@@ -1,0 +1,513 @@
+<!-- ===================== DOMAIN 1 ===================== -->
+<section class="domain" data-d="1">
+  <header class="dhead" id="d1">
+    <div class="dmeta"><span class="dchip">Domain 1</span><span class="dweight">25–30% of the exam</span></div>
+    <h2>Prepare the data</h2>
+    <p class="dsum">Getting data into Power BI with Power Query: connecting to sources, choosing a storage mode, profiling and cleaning, and shaping it into tables a model can use.</p>
+  </header>
+
+  <div class="obj" id="o-1-1" data-short="Get or connect to data">
+    <div class="ohead"><span class="onum">1.1</span><h3>Get or connect to data</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Power BI connects through <strong>Power Query</strong> to files, databases, Fabric items and online services. Each source needs credentials and a privacy level.</li>
+      <li><strong>Storage mode</strong> decides where data lives: Import (cached copy, fastest), DirectQuery (queried live), Dual (either), Direct Lake (Fabric Delta tables).</li>
+      <li>A <strong>live connection</strong> to a published semantic model has no Power Query and no model edits. A composite model can extend it.</li>
+      <li>On-premises sources need an <strong>on-premises data gateway</strong> for refresh in the service.</li>
+    </ul></div>
+    <p>The flow is always the same: <strong>Get data</strong> → pick a connector → choose tables in the <strong>Navigator</strong> → <strong>Load</strong>, or <strong>Transform data</strong> to open the Power Query Editor first.</p>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>Source family</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>Files</td><td class="plain">Excel, CSV/text, XML, JSON, PDF, Folder, SharePoint folder</td></tr>
+        <tr><td>Databases</td><td class="plain">SQL Server, Azure SQL, Oracle, MySQL, PostgreSQL, Snowflake</td></tr>
+        <tr><td>Fabric and Power Platform</td><td class="plain">Lakehouse, Warehouse, Power BI semantic models (from the OneLake catalog), Dataverse, dataflows</td></tr>
+        <tr><td>Azure</td><td class="plain">Azure Data Lake Storage Gen2, Azure Synapse Analytics, Azure Data Explorer</td></tr>
+        <tr><td>Online services</td><td class="plain">SharePoint Online lists, Dynamics 365, Salesforce</td></tr>
+        <tr><td>Other</td><td class="plain">Web, OData feed, ODBC, Blank query</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Storage modes</h4>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Mode</th><th>Where the data lives</th><th>Strengths</th><th>Watch out for</th></tr></thead>
+      <tbody>
+        <tr><td>Import</td><td class="plain">A compressed copy inside the model (the VertiPaq engine)</td><td class="plain">Fastest visuals; full DAX and Power Query</td><td class="plain">Needs refresh; model size limits (1 GB per model on Pro)</td></tr>
+        <tr><td>DirectQuery</td><td class="plain">Stays in the source; queries run when visuals load</td><td class="plain">Near real-time; very large data</td><td class="plain">Slower visuals; load on the source; some DAX and transforms limited</td></tr>
+        <tr><td>Dual</td><td class="plain">Cached or queried live, whichever suits the query</td><td class="plain">Dimension tables that serve both Import and DirectQuery facts</td><td class="plain">Only meaningful in composite models</td></tr>
+        <tr><td>Direct Lake</td><td class="plain">Delta tables in OneLake, loaded straight into memory</td><td class="plain">Import-like speed without copying data or scheduled imports</td><td class="plain">Fabric only; can fall back to DirectQuery</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout tip"><span class="lbl">Remember</span><p>A <strong>composite model</strong> mixes storage modes: a huge fact table in DirectQuery, small dimension tables in Dual, lookup tables in Import.</p></div>
+    <h4>Shared semantic models</h4>
+    <ul class="list">
+      <li>A <strong>live connection</strong> to a Power BI semantic model (or Analysis Services) uses the remote model as it is. There's no Power Query, and you can only add report-level measures.</li>
+      <li><strong>Make changes to this model</strong> switches to <em>DirectQuery for Power BI semantic models</em>, a composite model where you can add your own tables and columns.</li>
+      <li>Building on someone else's semantic model needs <strong>Build</strong> permission on it.</li>
+    </ul>
+    <h4>Parameters, privacy and gateways</h4>
+    <ul class="list">
+      <li><strong>Power Query parameters</strong> (such as ServerName or Environment) switch sources without editing steps, and can be changed in the service under the semantic model's settings.</li>
+      <li><strong>Privacy levels</strong> (Private, Organizational, Public) control whether data from one source may be sent to another when queries are combined. Mismatched levels cause formula firewall errors or stop folding.</li>
+      <li><strong>Gateways</strong>: the standard on-premises data gateway is shared and supports scheduled refresh and DirectQuery; personal mode serves one user and Import only; a VNet data gateway reaches Azure sources inside a virtual network. Cloud sources need no gateway.</li>
+    </ul>
+<pre><code><span class="lang">Power Query M</span>let
+    Source = Sql.Database(ServerName, "SalesDB"),   <span class="c">// ServerName is a parameter</span>
+    Orders = Source{[Schema = "dbo", Item = "Orders"]}[Data]
+in
+    Orders</code></pre>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>A live connection is not DirectQuery: a live connection means no Power Query at all.</li><li>DirectQuery models don't need scheduled data refresh, but on-premises sources still need a gateway.</li><li>A personal-mode gateway can't be shared and doesn't support DirectQuery.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-1-1" data-obj="1.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-1-2" data-short="Profile and clean the data">
+    <div class="ohead"><span class="onum">1.2</span><h3>Profile and clean the data</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Turn on <strong>Column quality</strong>, <strong>Column distribution</strong> and <strong>Column profile</strong> on Power Query's View tab. They use the top 1,000 rows unless you switch to the entire data set.</li>
+      <li><strong>Distinct</strong> counts different values; <strong>unique</strong> counts values that appear exactly once.</li>
+      <li>Fix problems with Replace values, Fill down, Trim, Clean, Change type, Replace or Remove errors, and Remove duplicates.</li>
+      <li>Keep steps <strong>foldable</strong> so the source does the work; check with View Native Query.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>Profiling tool</th><th>What it shows</th></tr></thead>
+      <tbody>
+        <tr><td>Column quality</td><td class="plain">Percentage of Valid, Error and Empty values in each column</td></tr>
+        <tr><td>Column distribution</td><td class="plain">Distinct and unique counts with a small histogram</td></tr>
+        <tr><td>Column profile</td><td class="plain">Statistics (count, nulls, min, max, average, standard deviation) and a value distribution for the selected column</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Common fixes</h4>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>Problem</th><th>Fix in Power Query</th></tr></thead>
+      <tbody>
+        <tr><td class="plain">Leading or trailing spaces</td><td class="plain">Transform › Format › <strong>Trim</strong></td></tr>
+        <tr><td class="plain">Non-printable characters</td><td class="plain">Format › <strong>Clean</strong></td></tr>
+        <tr><td class="plain">Inconsistent casing (“seattle”, “Seattle”)</td><td class="plain">Format › Capitalize Each Word or UPPERCASE</td></tr>
+        <tr><td class="plain">Blanks under a group heading</td><td class="plain"><strong>Fill down</strong></td></tr>
+        <tr><td class="plain">Misspelled values or old codes</td><td class="plain"><strong>Replace values</strong></td></tr>
+        <tr><td class="plain">Numbers or dates stored as text</td><td class="plain"><strong>Change type</strong> (use <em>Using locale</em> for regional formats)</td></tr>
+        <tr><td class="plain">Conversion errors</td><td class="plain"><strong>Keep errors</strong> to inspect, then Replace errors or Remove errors</td></tr>
+        <tr><td class="plain">Duplicate keys</td><td class="plain"><strong>Remove duplicates</strong> on the key column</td></tr>
+        <tr><td class="plain">Junk rows from a report-style file</td><td class="plain">Remove top rows, Use first row as headers, Remove blank rows</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Query folding</h4>
+    <p>Power Query turns steps into one native query (for example SQL) that the source runs. Folding keeps refresh fast and is what incremental refresh relies on. Right-click a step and choose <strong>View Native Query</strong>, or watch the step indicators. Steps such as adding an index column, some custom M, or combining sources usually break folding, so place them as late as possible.</p>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Profiling statistics come from the top 1,000 rows by default.</li><li>Distinct ≠ unique: for A, A, B, C there are 3 distinct values and 2 unique ones.</li><li>Trim removes only leading and trailing spaces, not spaces between words.</li><li>Remove duplicates in Power Query is case-sensitive.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-1-2" data-obj="1.2"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-1-3" data-short="Transform and load the data">
+    <div class="ohead"><span class="onum">1.3</span><h3>Transform and load the data</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Shape data into a <strong>star schema</strong>: narrow fact tables of numbers and keys, plus dimension tables of descriptive attributes.</li>
+      <li><strong>Merge</strong> joins queries side by side (adds columns); <strong>Append</strong> stacks queries (adds rows).</li>
+      <li><strong>Unpivot</strong> turns columns into rows, such as one column per month becoming Month and Value.</li>
+      <li><strong>Reference</strong> builds on another query's output; <strong>Duplicate</strong> copies its steps. Turn off <strong>Enable load</strong> on helper queries.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Operation</th><th>What it does</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Group By</td><td class="plain">Aggregates rows</td><td class="plain">Total sales per region</td></tr>
+        <tr><td>Pivot column</td><td class="plain">Turns row values into columns</td><td class="plain">Months down the side → months across the top</td></tr>
+        <tr><td>Unpivot columns</td><td class="plain">Turns columns into attribute/value rows</td><td class="plain">Jan, Feb, Mar columns → Month, Sales</td></tr>
+        <tr><td>Transpose</td><td class="plain">Swaps rows and columns</td><td class="plain">A sideways Excel range</td></tr>
+        <tr><td>Split column</td><td class="plain">Splits by delimiter, length or position</td><td class="plain">“Smith, Ana” → Last name, First name</td></tr>
+        <tr><td>Column from examples</td><td class="plain">Infers a transformation from values you type</td><td class="plain">Pull the year out of a product code</td></tr>
+        <tr><td>Conditional column</td><td class="plain">If-then rules without code</td><td class="plain">Size band from quantity</td></tr>
+        <tr><td>Custom column</td><td class="plain">Any M expression</td><td class="plain">Margin = Sales − Cost</td></tr>
+        <tr><td>Expand</td><td class="plain">Turns nested records or lists into columns or rows</td><td class="plain">JSON from a web API</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Merge join kinds</h4>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>Join kind</th><th>Keeps</th></tr></thead>
+      <tbody>
+        <tr><td>Left outer (default)</td><td class="plain">All rows from the first table, plus matches from the second</td></tr>
+        <tr><td>Right outer</td><td class="plain">All rows from the second table, plus matches from the first</td></tr>
+        <tr><td>Full outer</td><td class="plain">All rows from both tables</td></tr>
+        <tr><td>Inner</td><td class="plain">Only rows that match in both</td></tr>
+        <tr><td>Left anti</td><td class="plain">Rows in the first table with no match in the second</td></tr>
+        <tr><td>Right anti</td><td class="plain">Rows in the second table with no match in the first</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout tip"><span class="lbl">Remember</span><p>A left anti join is the quick way to find orphans, such as orders whose customer isn't in the customer table. Turn on <strong>fuzzy matching</strong> to merge on similar text.</p></div>
+    <h4>From one flat table to a star schema</h4>
+    <ol class="list">
+      <li>Right-click the flat query › <strong>Reference</strong>. Keep the product columns, then Remove duplicates to get a Product dimension.</li>
+      <li>Repeat for Customer and any other dimension; build or reuse a Date table.</li>
+      <li>In the fact query keep only keys and numeric columns.</li>
+      <li>Clear <strong>Enable load</strong> on the original staging query so it doesn't appear in the model.</li>
+    </ol>
+    <h4>Keys and loading</h4>
+    <ul class="list">
+      <li>Relationship keys should be single, clean columns with matching data types; whole numbers are best. Add an <strong>Index column</strong> as a surrogate key when the source has none.</li>
+      <li>Each query has <strong>Enable load</strong> and <strong>Include in report refresh</strong> settings.</li>
+      <li><strong>Custom functions</strong> apply the same logic to many files or rows. <strong>Dataflows</strong> (Gen2 in Fabric) share prep logic across semantic models.</li>
+    </ul>
+<pre><code><span class="lang">Power Query M</span><span class="c">// add a margin column</span>
+= Table.AddColumn(Sales, "Margin", each [SalesAmount] - [TotalCost], type number)
+
+<span class="c">// total sales per region</span>
+= Table.Group(Sales, {"Region"}, {{"Total Sales", each List.Sum([SalesAmount]), type number}})
+
+<span class="c">// unpivot every column except Product (keeps working when new months appear)</span>
+= Table.UnpivotOtherColumns(Source, {"Product"}, "Month", "Sales")</code></pre>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Merge adds columns (a join); Append adds rows (a union).</li><li>Use <em>Unpivot other columns</em> so new month columns are handled automatically.</li><li>A query with load disabled can still feed other queries.</li><li>A referenced query changes when its source query changes; a duplicate doesn't.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-1-3" data-obj="1.3"> I can explain this objective</label>
+  </div>
+</section>
+
+<!-- ===================== DOMAIN 2 ===================== -->
+<section class="domain" data-d="2">
+  <header class="dhead" id="d2">
+    <div class="dmeta"><span class="dchip">Domain 2</span><span class="dweight">25–30% of the exam</span></div>
+    <h2>Model the data</h2>
+    <p class="dsum">Turning tables into a fast, correct semantic model: relationships, a date table, DAX measures and performance tuning.</p>
+  </header>
+
+  <div class="obj" id="o-2-1" data-short="Design and implement a data model">
+    <div class="ohead"><span class="onum">2.1</span><h3>Design and implement a data model</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Use a <strong>star schema</strong>: facts in the middle, one-to-many relationships from each dimension, single-direction filters.</li>
+      <li>Relationships have <strong>cardinality</strong>, a <strong>cross-filter direction</strong>, and are either <strong>active</strong> or <strong>inactive</strong>.</li>
+      <li><strong>Role-playing dimensions</strong> (Order Date, Ship Date) use one active relationship plus inactive ones switched on with USERELATIONSHIP.</li>
+      <li>Add a proper <strong>date table</strong> and mark it; set Sort by column, data categories, hierarchies and default summarization.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Property</th><th>Options</th><th>Guidance</th></tr></thead>
+      <tbody>
+        <tr><td>Cardinality</td><td class="plain">One-to-many, one-to-one, many-to-many</td><td class="plain">One-to-many from dimension to fact is the norm. Many-to-many usually signals a bridge table or tables at different grains.</td></tr>
+        <tr><td>Cross-filter direction</td><td class="plain">Single, Both</td><td class="plain">Single by default. Both can create ambiguous paths and slow queries; use it sparingly or with CROSSFILTER inside one measure.</td></tr>
+        <tr><td>Active</td><td class="plain">Active (solid line) or inactive (dashed)</td><td class="plain">Only one active path may exist between two tables.</td></tr>
+        <tr><td>Assume referential integrity</td><td class="plain">On or off (DirectQuery)</td><td class="plain">Lets Power BI send inner joins, which are faster.</td></tr>
+      </tbody>
+    </table></div>
+    <h4>The date table</h4>
+    <ul class="list">
+      <li>One row per day with no gaps, covering every date in your facts. Mark it with Table tools › <strong>Mark as date table</strong>; the date column must be unique.</li>
+      <li>Build it in Power Query or DAX, for example <code>Date = CALENDAR(DATE(2022,1,1), DATE(2026,12,31))</code> or <code>CALENDARAUTO()</code>, then add Year, Quarter, Month and Month number.</li>
+      <li>Turn off <strong>Auto date/time</strong> (File › Options) in bigger models; it creates a hidden date table for every date column.</li>
+    </ul>
+    <h4>Columns: Power Query or DAX?</h4>
+    <p>Shape data as far upstream as possible and as far downstream as necessary. Prefer the source or Power Query for new columns; they compress better. Use DAX <strong>calculated columns</strong> when you need model context such as RELATED, and <strong>calculated tables</strong> for things like a date table or a copy of a role-playing dimension.</p>
+    <h4>Make the model easy to use</h4>
+    <ul class="list">
+      <li><strong>Sort by column</strong>: sort Month Name by Month Number.</li>
+      <li><strong>Data category</strong>: City, Country, Postal code, Latitude, Web URL, Image URL. This enables maps, links and images.</li>
+      <li><strong>Hierarchies</strong>: Year › Quarter › Month › Day, or Category › Subcategory › Product.</li>
+      <li>Hide keys and technical columns, group fields in display folders, set formats and default summarization (Year should be <em>Don't summarize</em>).</li>
+    </ul>
+<pre><code><span class="lang">DAX</span>Sales by Ship Date =
+CALCULATE (
+    [Total Sales],
+    USERELATIONSHIP ( Sales[ShipDateKey], 'Date'[DateKey] )   <span class="c">-- turn on the inactive relationship</span>
+)</code></pre>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Bidirectional filters everywhere cause ambiguity and slow reports.</li><li>An inactive relationship does nothing until a measure uses USERELATIONSHIP.</li><li>Month names sort alphabetically unless you set Sort by column.</li><li>Time intelligence needs a marked, contiguous date table.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-2-1" data-obj="2.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-2-2" data-short="Model calculations with DAX">
+    <div class="ohead"><span class="onum">2.2</span><h3>Create model calculations by using DAX</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Measures</strong> are calculated at query time in each visual's filter context. <strong>Calculated columns</strong> are calculated at refresh, row by row, and stored.</li>
+      <li><strong>CALCULATE</strong> changes the filter context; it's the most important function in DAX.</li>
+      <li><strong>Iterators</strong> (SUMX, AVERAGEX, RANKX) evaluate an expression for each row, then aggregate.</li>
+      <li><strong>Time intelligence</strong> (TOTALYTD, SAMEPERIODLASTYEAR, DATEADD) needs a marked date table.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th></th><th>Measure</th><th>Calculated column</th></tr></thead>
+      <tbody>
+        <tr><td>Evaluated</td><td class="plain">At query time, for every visual cell</td><td class="plain">At refresh, for every row</td></tr>
+        <tr><td>Context</td><td class="plain">Filter context</td><td class="plain">Row context</td></tr>
+        <tr><td>Stored</td><td class="plain">No, only the formula</td><td class="plain">Yes, uses memory</td></tr>
+        <tr><td>Use for</td><td class="plain">Totals, ratios, YTD, comparisons</td><td class="plain">Row attributes to slice or filter by</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Core patterns</h4>
+<pre><code><span class="lang">DAX</span>Total Sales   = SUM ( Sales[SalesAmount] )
+Revenue       = SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] )        <span class="c">-- iterator</span>
+Customers     = DISTINCTCOUNT ( Sales[CustomerID] )
+Margin %      = DIVIDE ( [Total Sales] - [Total Cost], [Total Sales] )      <span class="c">-- safe divide</span>
+West Sales    = CALCULATE ( [Total Sales], Geography[Region] = "West" )
+% of All      = DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], REMOVEFILTERS ( Geography ) ) )
+Sales YTD     = TOTALYTD ( [Total Sales], 'Date'[Date] )
+Sales LY      = CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+YoY %         = VAR LastYear = [Sales LY] RETURN DIVIDE ( [Total Sales] - LastYear, LastYear )
+Product Rank  = RANKX ( ALL ( Product[Name] ), [Total Sales] )
+Closing Stock = CALCULATE ( SUM ( Inventory[Units] ), LASTDATE ( 'Date'[Date] ) )  <span class="c">-- semi-additive</span></code></pre>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Family</th><th>Functions</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Aggregation</td><td class="plain">SUM, AVERAGE, MIN, MAX, COUNT, COUNTROWS, DISTINCTCOUNT</td><td class="plain">Basic totals and counts</td></tr>
+        <tr><td>Iterators</td><td class="plain">SUMX, AVERAGEX, COUNTX, MAXX, RANKX</td><td class="plain">Row-by-row expressions</td></tr>
+        <tr><td>Filter</td><td class="plain">CALCULATE, FILTER, ALL, ALLEXCEPT, REMOVEFILTERS, KEEPFILTERS</td><td class="plain">Change what is counted</td></tr>
+        <tr><td>Relationships</td><td class="plain">RELATED, RELATEDTABLE, USERELATIONSHIP, CROSSFILTER</td><td class="plain">Use or change relationships</td></tr>
+        <tr><td>Time intelligence</td><td class="plain">TOTALYTD, DATESYTD, SAMEPERIODLASTYEAR, DATEADD, PARALLELPERIOD, DATESINPERIOD</td><td class="plain">Period-to-date and period comparisons</td></tr>
+        <tr><td>Logic and information</td><td class="plain">IF, SWITCH, ISBLANK, HASONEVALUE, SELECTEDVALUE</td><td class="plain">Conditions and context checks</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Semi-additive measures</h4>
+    <p>Balances and stock levels add up across products but not across time. Take the value at the end of the period with LASTDATE, LASTNONBLANK or CLOSINGBALANCEMONTH instead of summing every day.</p>
+    <h4>Calculation groups and quick measures</h4>
+    <ul class="list">
+      <li><strong>Quick measures</strong> generate DAX for common patterns such as running totals or year-over-year change.</li>
+      <li><strong>Calculation groups</strong> apply one set of logic (YTD, prior year, YoY %) to any measure, so you don't write each variant. Create them in Model view; <code>SELECTEDMEASURE()</code> stands for whichever measure is being modified.</li>
+      <li>Prefer <strong>explicit measures</strong> written in DAX over implicit ones created by dragging a numeric column. Models with calculation groups require explicit measures.</li>
+    </ul>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Use DIVIDE rather than “/” to avoid divide-by-zero errors.</li><li>COUNT counts non-blank values in a column, COUNTROWS counts rows in a table, DISTINCTCOUNT counts different values.</li><li>A calculated column can't respond to slicers; a measure can.</li><li>RELATED looks up from the many side to the one side.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-2-2" data-obj="2.2"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-2-3" data-short="Optimize model performance">
+    <div class="ohead"><span class="onum">2.3</span><h3>Optimize model performance</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Smaller is faster: remove unused columns and rows, reduce <strong>cardinality</strong> and use the right data types.</li>
+      <li><strong>Performance Analyzer</strong> shows how long each visual's DAX query and rendering take; copy the query into DAX query view.</li>
+      <li>Avoid bidirectional relationships, unneeded calculated columns and very wide tables; prefer a star schema with integer keys.</li>
+      <li><strong>Incremental refresh</strong> refreshes only recent data, using parameters named RangeStart and RangeEnd.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>Technique</th><th>Why it helps</th></tr></thead>
+      <tbody>
+        <tr><td class="plain">Remove columns no report uses</td><td class="plain">Every column costs memory, especially high-cardinality text</td></tr>
+        <tr><td class="plain">Filter out old or irrelevant rows</td><td class="plain">Less data to compress and scan</td></tr>
+        <tr><td class="plain">Split DateTime into Date and Time</td><td class="plain">Two low-cardinality columns compress far better than one</td></tr>
+        <tr><td class="plain">Round decimals you don't need</td><td class="plain">Fewer distinct values</td></tr>
+        <tr><td class="plain">Turn off Auto date/time</td><td class="plain">Removes hidden date tables</td></tr>
+        <tr><td class="plain">Move calculated columns into Power Query</td><td class="plain">Better compression</td></tr>
+        <tr><td class="plain">Aggregation tables</td><td class="plain">Summary queries hit a small Import table; detail goes to DirectQuery</td></tr>
+        <tr><td class="plain">Single-direction relationships</td><td class="plain">Simpler, faster filter propagation</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Tools</h4>
+    <ul class="list">
+      <li><strong>Performance Analyzer</strong> (Optimize ribbon): records DAX query, Visual display and Other time for each visual, with Copy query.</li>
+      <li><strong>DAX query view</strong>: write and run DAX queries (EVALUATE) inside Power BI Desktop.</li>
+      <li>External tools such as DAX Studio and Tabular Editor's Best Practice Analyzer go deeper.</li>
+    </ul>
+    <h4>Incremental refresh</h4>
+    <ul class="list">
+      <li>Create two Date/Time parameters named exactly <strong>RangeStart</strong> and <strong>RangeEnd</strong>, filter the table on them in Power Query, then define the policy on the table (for example store 5 years, refresh the last 10 days) and publish.</li>
+      <li>The filter should fold to the source. Optionally add a real-time DirectQuery partition for the latest data (a hybrid table).</li>
+      <li>The <strong>large semantic model storage format</strong> lets models on Premium or Fabric capacity grow beyond 10 GB.</li>
+    </ul>
+<pre><code><span class="lang">DAX query view</span>EVALUATE
+SUMMARIZECOLUMNS ( 'Date'[Year], "Sales", [Total Sales] )
+ORDER BY 'Date'[Year]</code></pre>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Performance Analyzer measures visuals, not refresh time.</li><li>RangeStart and RangeEnd are case-sensitive names and must be Date/Time parameters.</li><li>Cardinality (distinct values), not row count, is often the biggest driver of model size.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-2-3" data-obj="2.3"> I can explain this objective</label>
+  </div>
+</section>
+
+<!-- ===================== DOMAIN 3 ===================== -->
+<section class="domain" data-d="3">
+  <header class="dhead" id="d3">
+    <div class="dmeta"><span class="dchip">Domain 3</span><span class="dweight">25–30% of the exam</span></div>
+    <h2>Visualize and analyze the data</h2>
+    <p class="dsum">Building reports people can read and use: choosing visuals, formatting, interactions, storytelling features and the analytics that reveal trends.</p>
+  </header>
+
+  <div class="obj" id="o-3-1" data-short="Create reports">
+    <div class="ohead"><span class="onum">3.1</span><h3>Create reports</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Pick the visual from the question: compare (bar/column), trend (line), part-to-whole (pie, treemap), relationship (scatter), one number (card, KPI), detail (table, matrix), place (map).</li>
+      <li>Filters apply at <strong>visual</strong>, <strong>page</strong> or <strong>report</strong> level; slicers put filters on the canvas.</li>
+      <li><strong>Conditional formatting</strong> colors values by rules, gradients or a field value; <strong>themes</strong> style the whole report.</li>
+      <li><strong>Paginated reports</strong> (Power BI Report Builder) are pixel-perfect, printable and run to many pages.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>To show…</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td class="plain">Comparison across categories</td><td>Bar or column chart</td></tr>
+        <tr><td class="plain">Trend over time</td><td>Line or area chart</td></tr>
+        <tr><td class="plain">Values and a trend on one chart</td><td>Line and clustered column (combo)</td></tr>
+        <tr><td class="plain">Rank changing over time</td><td>Ribbon chart</td></tr>
+        <tr><td class="plain">How increases and decreases build a total</td><td>Waterfall</td></tr>
+        <tr><td class="plain">Drop-off through stages</td><td>Funnel</td></tr>
+        <tr><td class="plain">Part-to-whole with few categories</td><td>Pie or donut</td></tr>
+        <tr><td class="plain">Part-to-whole in nested categories</td><td>Treemap</td></tr>
+        <tr><td class="plain">Relationship between two measures</td><td>Scatter (or bubble)</td></tr>
+        <tr><td class="plain">One headline number</td><td>Card</td></tr>
+        <tr><td class="plain">Value against a target with trend</td><td>KPI or gauge</td></tr>
+        <tr><td class="plain">Pivot-style grid with subtotals</td><td>Matrix</td></tr>
+        <tr><td class="plain">Values by location</td><td>Map, filled map, Azure Maps</td></tr>
+        <tr><td class="plain">The same chart repeated per category</td><td>Small multiples</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Filters and slicers</h4>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>Level</th><th>Applies to</th></tr></thead>
+      <tbody>
+        <tr><td>Visual</td><td class="plain">One visual (can filter on a measure, such as Sales &gt; 1,000)</td></tr>
+        <tr><td>Page</td><td class="plain">Every visual on the page</td></tr>
+        <tr><td>Report</td><td class="plain">Every page</td></tr>
+        <tr><td>Drillthrough</td><td class="plain">A target page, filtered by the value a user drills through on</td></tr>
+      </tbody>
+    </table></div>
+    <p>Filter types include basic, advanced, <strong>Top N</strong> (needs a “by value” measure) and <strong>relative date</strong>. Slicers come as lists, dropdowns, numeric or date ranges and relative dates; the <strong>Sync slicers</strong> pane applies one slicer across pages.</p>
+    <h4>Formatting</h4>
+    <ul class="list">
+      <li><strong>Themes</strong>: built-in or a JSON theme file that sets colors, fonts and visual defaults.</li>
+      <li><strong>Conditional formatting</strong>: background color, font color, data bars, icons or web URL, driven by a gradient, rules or a field value (a measure returning a color).</li>
+      <li><strong>Page settings</strong>: canvas size, background and wallpaper, plus a <strong>mobile layout</strong> for phones.</li>
+      <li><strong>Accessibility</strong>: alt text, tab order, clear titles, sufficient contrast, and markers so color isn't the only cue.</li>
+    </ul>
+    <h4>Paginated reports</h4>
+    <p>Built in <strong>Power BI Report Builder</strong> (.rdl files), paginated reports suit invoices, statements and operational lists that span pages. They support parameters and export to PDF, Excel and Word. A paginated report visual can embed one inside a Power BI report.</p>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>A report-level filter affects every page, not just the current one.</li><li>Top N filtering needs a measure to rank by.</li><li>A paginated report is not an interactive Power BI report; pick it when the scenario says print, pixel-perfect or many pages.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-3-1" data-obj="3.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-3-2" data-short="Usability and storytelling">
+    <div class="ohead"><span class="onum">3.2</span><h3>Enhance reports for usability and storytelling</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Bookmarks</strong> save a report state; <strong>buttons</strong> navigate to bookmarks, pages or drillthrough targets.</li>
+      <li>The <strong>Selection pane</strong> shows, hides and layers visuals. Combine it with bookmarks for toggles and pop-ups.</li>
+      <li><strong>Drillthrough</strong> opens a detail page filtered to what you right-clicked; <strong>drill down</strong> moves through a hierarchy inside one visual.</li>
+      <li><strong>Edit interactions</strong> decides whether selecting in one visual filters, highlights or ignores the others.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>Feature</th><th>Use it to</th></tr></thead>
+      <tbody>
+        <tr><td>Bookmarks</td><td class="plain">Capture a view, with Data, Display and Current page options</td></tr>
+        <tr><td>Buttons</td><td class="plain">Back, Bookmark, Drill through, Page navigation, Q&amp;A, Web URL, Apply or Clear all slicers</td></tr>
+        <tr><td>Page and bookmark navigators</td><td class="plain">Generate a set of navigation buttons automatically</td></tr>
+        <tr><td>Drillthrough</td><td class="plain">Open a detail page filtered by the clicked value; <em>Keep all filters</em> carries other filters too</td></tr>
+        <tr><td>Cross-report drillthrough</td><td class="plain">Drill into a page in another report in the same workspace</td></tr>
+        <tr><td>Report page tooltips</td><td class="plain">Show a small page of visuals on hover</td></tr>
+        <tr><td>Edit interactions</td><td class="plain">Set each visual to Filter, Highlight or None</td></tr>
+        <tr><td>Drill down and up</td><td class="plain">Move through hierarchy levels, or expand all down one level</td></tr>
+        <tr><td>Sync slicers</td><td class="plain">Keep one slicer selection across pages</td></tr>
+        <tr><td>Field parameters</td><td class="plain">Let readers switch the measure or dimension a visual shows</td></tr>
+        <tr><td>Personalize visuals</td><td class="plain">Let readers change a visual's type and fields without edit rights</td></tr>
+        <tr><td>Sparklines</td><td class="plain">Mini trend lines inside table and matrix cells</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout tip"><span class="lbl">Remember</span><p>A bookmark stores <strong>Data</strong> (filters, slicers, sort, drill), <strong>Display</strong> (visibility, spotlight, focus) and the <strong>Current page</strong>. Clear Data to make a show/hide bookmark that keeps the reader's own filters.</p></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Drillthrough opens another page; drill down stays in the same visual.</li><li>Bookmarks remember what's hidden in the Selection pane.</li><li>In Power BI Desktop you Ctrl+click a button to test it; in the service a normal click works.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-3-2" data-obj="3.2"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-3-3" data-short="Identify patterns and trends">
+    <div class="ohead"><span class="onum">3.3</span><h3>Identify patterns and trends</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>The <strong>Analytics pane</strong> adds reference lines (constant, average, median, percentile, min, max), trend lines, error bars and forecasts.</li>
+      <li><strong>Forecasting</strong> and <strong>anomaly detection</strong> work on line charts with a date axis.</li>
+      <li>AI visuals: <strong>Key influencers</strong> explains what drives a metric; <strong>Decomposition tree</strong> breaks a measure down by dimensions; <strong>Q&amp;A</strong> answers plain-language questions; <strong>smart narrative</strong> writes a summary.</li>
+      <li>Use <strong>bins</strong>, <strong>groups</strong>, <strong>Top N</strong> and <strong>clustering</strong> to find segments.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>Need</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td class="plain">Show the average or a target on a chart</td><td>Analytics pane reference line</td></tr>
+        <tr><td class="plain">Project a line into the future</td><td>Forecast</td></tr>
+        <tr><td class="plain">Flag unexpected spikes and dips</td><td>Find anomalies</td></tr>
+        <tr><td class="plain">Find what makes churn or low ratings more likely</td><td>Key influencers</td></tr>
+        <tr><td class="plain">Ad hoc root cause by any dimension</td><td>Decomposition tree (with AI splits)</td></tr>
+        <tr><td class="plain">Find natural groups in a scatter chart</td><td>Automatic clustering</td></tr>
+        <tr><td class="plain">Turn numbers into bands (ages 0–9, 10–19)</td><td>Bins</td></tr>
+        <tr><td class="plain">Combine items into custom categories</td><td>Groups</td></tr>
+        <tr><td class="plain">Summarize a page in words</td><td>Smart narrative or Copilot summary</td></tr>
+        <tr><td class="plain">Ask questions in plain language</td><td>Q&amp;A visual</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Key influencers ranks drivers of an outcome; Decomposition tree drills a total down level by level.</li><li>Anomaly detection and forecasting need a line chart with a date axis.</li><li>Reference lines live in the Analytics pane, not the Format pane.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-3-3" data-obj="3.3"> I can explain this objective</label>
+  </div>
+</section>
+
+<!-- ===================== DOMAIN 4 ===================== -->
+<section class="domain" data-d="4">
+  <header class="dhead" id="d4">
+    <div class="dmeta"><span class="dchip">Domain 4</span><span class="dweight">15–20% of the exam</span></div>
+    <h2>Manage and secure Power BI</h2>
+    <p class="dsum">Sharing content safely: workspaces, apps, refresh and gateways, deployment, and security with roles, permissions and labels.</p>
+  </header>
+
+  <div class="obj" id="o-4-1" data-short="Workspaces and assets">
+    <div class="ohead"><span class="onum">4.1</span><h3>Create and manage workspaces and assets</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Workspaces hold reports, semantic models, dashboards and dataflows. Roles are <strong>Admin</strong>, <strong>Member</strong>, <strong>Contributor</strong> and <strong>Viewer</strong>.</li>
+      <li><strong>Apps</strong> package workspace content for large audiences; each workspace has one app with one or more audiences.</li>
+      <li>Semantic models refresh on a schedule (up to 8 a day on Pro, 48 on Premium or Fabric capacity) through a gateway for on-premises data.</li>
+      <li><strong>Deployment pipelines</strong> move content from Development to Test to Production, with deployment rules.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Capability</th><th>Admin</th><th>Member</th><th>Contributor</th><th>Viewer</th></tr></thead>
+      <tbody>
+        <tr><td>View and interact with content</td><td class="plain">Yes</td><td class="plain">Yes</td><td class="plain">Yes</td><td class="plain">Yes</td></tr>
+        <tr><td>Create, edit and delete content; publish reports</td><td class="plain">Yes</td><td class="plain">Yes</td><td class="plain">Yes</td><td class="plain">No</td></tr>
+        <tr><td>Share items and allow resharing</td><td class="plain">Yes</td><td class="plain">Yes</td><td class="plain">No</td><td class="plain">No</td></tr>
+        <tr><td>Publish and update the app</td><td class="plain">Yes</td><td class="plain">Yes</td><td class="plain">Only if an admin allows it</td><td class="plain">No</td></tr>
+        <tr><td>Add people with the same or lower role</td><td class="plain">Yes</td><td class="plain">Yes (not Admins)</td><td class="plain">No</td><td class="plain">No</td></tr>
+        <tr><td>Manage Admins; update or delete the workspace</td><td class="plain">Yes</td><td class="plain">No</td><td class="plain">No</td><td class="plain">No</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Ways to share</h4>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>Option</th><th>Best for</th></tr></thead>
+      <tbody>
+        <tr><td>App</td><td class="plain">A curated set of content for many people; audiences show different content to different groups</td></tr>
+        <tr><td>Workspace access</td><td class="plain">Colleagues who build content with you</td></tr>
+        <tr><td>Direct sharing or links</td><td class="plain">One report or dashboard, ad hoc</td></tr>
+        <tr><td>Teams and SharePoint</td><td class="plain">Putting reports where people already work</td></tr>
+        <tr><td>Subscriptions</td><td class="plain">Scheduled email snapshots of a report or dashboard</td></tr>
+        <tr><td>Data alerts</td><td class="plain">A notification when a dashboard card, KPI or gauge tile crosses a threshold</td></tr>
+        <tr><td>Analyze in Excel</td><td class="plain">Pivot tables on the semantic model (needs Build permission)</td></tr>
+        <tr><td>Publish to web</td><td class="plain">A public embed anyone on the internet can see; no security, and admins can turn it off</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Licences in one breath</h4>
+    <p>Free users can view content only when it sits in a Fabric F64 (or Premium P1) capacity or larger. <strong>Pro</strong> lets you share and collaborate in shared capacity. <strong>Premium Per User</strong> adds premium features for licensed users. Fabric and Premium capacities add bigger models, more refreshes and features such as deployment pipelines.</p>
+    <h4>Refresh, gateways and lifecycle</h4>
+    <ul class="list">
+      <li><strong>Scheduled refresh</strong>: up to 8 times a day on Pro, 48 on capacity; refresh failure emails go to owners. DirectQuery and live connections don't import, so they need no scheduled data refresh.</li>
+      <li>Map each on-premises source to a gateway connection and store credentials in the semantic model settings.</li>
+      <li><strong>Deployment pipelines</strong> compare and deploy between stages; <strong>deployment rules</strong> swap data sources or parameter values per stage.</li>
+      <li><strong>Git integration</strong> with Power BI Project files (.pbip) puts reports and models under source control. A template (.pbit) carries the report and model without data.</li>
+      <li><strong>Endorsement</strong> (Promoted, Certified), <strong>lineage view</strong> and <strong>impact analysis</strong> help people find trusted items and see what a change will affect.</li>
+    </ul>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Contributors can build and publish but can't share items or manage access.</li><li>Data alerts work on dashboard tiles (cards, KPIs, gauges), not on report visuals.</li><li>Publish to web is public; never use it for internal or sensitive data.</li><li>Pro allows 8 scheduled refreshes a day; capacity allows 48.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-4-1" data-obj="4.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-4-2" data-short="Secure and govern items">
+    <div class="ohead"><span class="onum">4.2</span><h3>Secure and govern Power BI items</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Row-level security</strong> (RLS) filters rows per user: define roles with DAX filters in Desktop, then assign users or groups to roles in the service.</li>
+      <li><strong>Dynamic RLS</strong> uses USERPRINCIPALNAME() to match the signed-in user against a column or a security table.</li>
+      <li>RLS only restricts people with <strong>Viewer</strong> access; workspace Admins, Members and Contributors see all data.</li>
+      <li>Item permissions (Read, Reshare, Build, Write), <strong>sensitivity labels</strong> and <strong>endorsement</strong> govern who uses what.</li>
+    </ul></div>
+    <div class="flow" aria-label="Setting up row-level security">
+      <div class="step"><b>Define roles</b><span>Modeling › Manage roles</span></div>
+      <div class="step"><b>Add DAX filters</b><span>On the table to restrict</span></div>
+      <div class="step"><b>Test in Desktop</b><span>View as a role</span></div>
+      <div class="step"><b>Publish</b><span>To a workspace</span></div>
+      <div class="step"><b>Assign members</b><span>Semantic model › Security</span></div>
+      <div class="step"><b>Validate</b><span>Test as role in the service</span></div>
+    </div>
+<pre><code><span class="lang">DAX role filters</span><span class="c">-- static role: only the West region</span>
+[Region] = "West"
+
+<span class="c">-- dynamic role: each salesperson sees only their rows</span>
+[SalespersonEmail] = USERPRINCIPALNAME ()</code></pre>
+    <p>Role filters flow through relationships from the filtered table to related tables. Assign <strong>security groups</strong> rather than individuals. <strong>Object-level security</strong> (OLS) hides whole tables or columns from a role and is set up with external tools such as Tabular Editor.</p>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>Permission</th><th>Lets a user</th></tr></thead>
+      <tbody>
+        <tr><td>Read</td><td class="plain">Open and view the item</td></tr>
+        <tr><td>Reshare</td><td class="plain">Share it with others</td></tr>
+        <tr><td>Build</td><td class="plain">Create new reports, composite models and Analyze in Excel on a semantic model</td></tr>
+        <tr><td>Write</td><td class="plain">Edit the item</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Governance</h4>
+    <ul class="list">
+      <li><strong>Sensitivity labels</strong> from Microsoft Purview Information Protection classify items (for example Confidential). Labels follow data into exports and downstream items.</li>
+      <li><strong>Endorsement</strong>: <em>Promoted</em> can be set by people who can edit the item; <em>Certified</em> only by reviewers the Power BI admin authorizes.</li>
+      <li>The <strong>admin portal</strong> tenant settings control export, external sharing and publish to web; activity logs record who did what.</li>
+    </ul>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Roles are created in Desktop, but members are assigned in the service.</li><li>RLS doesn't apply to workspace Admins, Members or Contributors.</li><li>Building a report on someone else's semantic model needs Build permission.</li><li>Only admin-authorized users can certify content.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-4-2" data-obj="4.2"> I can explain this objective</label>
+  </div>
+</section>

@@ -1,0 +1,544 @@
+<!-- ===================== DOMAIN 1 ===================== -->
+<section class="domain" data-d="1">
+  <header class="dhead" id="d1">
+    <div class="dmeta"><span class="dchip">Domain 1</span><span class="dweight">25–30% of the exam</span></div>
+    <h2>Describe core data concepts</h2>
+    <p class="dsum">The vocabulary the rest of the exam is built on: what shape data comes in, where it is stored, the two big workload types, and who does what.</p>
+  </header>
+
+  <div class="obj" id="o-1-1" data-short="Ways to represent data">
+    <div class="ohead"><span class="onum">1.1</span><h3>Describe ways to represent data</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul><li><strong>Structured</strong>: a fixed schema shared by every row (SQL tables, CSV).</li><li><strong>Semi-structured</strong>: field names travel with each record and can vary (JSON, XML).</li><li><strong>Unstructured</strong>: no schema at all (images, video, PDFs).</li></ul></div>
+    <p class="covers"><b>Outline:</b> features of structured, semi-structured and unstructured data.</p>
+    <p>Data is a collection of facts about <strong>entities</strong> (a customer, an order, a sensor) and their <strong>attributes</strong> (name, date, temperature). How rigidly those attributes are defined decides which of three shapes the data takes.</p>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Shape</th><th>What defines it</th><th>Examples</th><th>Usual home</th></tr></thead>
+      <tbody>
+        <tr><td>Structured</td><td class="plain">A fixed schema. Every record has the same fields with the same data types, arranged in rows and columns.</td><td class="plain">SQL tables, spreadsheets, CSV exports</td><td class="plain">Relational database</td></tr>
+        <tr><td>Semi-structured</td><td class="plain">Self-describing. Field names travel with the data, fields can differ between records, and values can be nested.</td><td class="plain">JSON, XML, YAML, key-value pairs</td><td class="plain">Document / NoSQL database, data lake files</td></tr>
+        <tr><td>Unstructured</td><td class="plain">No predefined data model at all.</td><td class="plain">Images, video, audio, PDFs, Word files, free text</td><td class="plain">Blob storage, data lake</td></tr>
+      </tbody>
+    </table></div>
+    <p>Semi-structured data in practice: two customers in the same collection, with different fields.</p>
+<pre><code><span class="lang">JSON</span>{ "customerID": "103248",
+  "name": { "first": "Gina", "last": "Diaz" },
+  "contact": [ { "email": "gina@contoso.com" }, { "phone": "555-0175" } ] }
+
+{ "customerID": "103249",
+  "name": { "title": "Mr", "first": "Hiro", "last": "Mori" },
+  "loyaltyTier": "Gold" }</code></pre>
+    <div class="callout tip"><span class="lbl">Remember</span><p>Ask where the schema lives. In the table definition: <strong>structured</strong>. Inside each record and free to vary: <strong>semi-structured</strong>. Nowhere: <strong>unstructured</strong>.</p></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>JSON and XML are <strong>semi-structured</strong>, not unstructured, even though they're text files.</li><li>A CSV file is <strong>structured</strong>. Being plain text doesn't make it unstructured.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-1-1" data-obj="1.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-1-2" data-short="Options for data storage">
+    <div class="ohead"><span class="onum">1.2</span><h3>Identify options for data storage</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul><li>CSV, JSON and XML are text. Avro is row-based binary. Parquet and ORC are columnar binary, built for analytics.</li><li>NoSQL comes in four types: key-value, document, column-family and graph.</li><li>Match the store to the job: Azure SQL for relational, Cosmos DB for global NoSQL, Blob for files, Azure Files for SMB shares, ADLS Gen2 for data lakes.</li></ul></div>
+    <p class="covers"><b>Outline:</b> common file formats, features of common data stores including databases, and Azure datastores for common use cases.</p>
+    <p>Data is persisted either in <strong>files</strong> (in a file system, blob store or data lake) or in a <strong>database</strong> that manages structure, indexing and querying for you.</p>
+    <h4>Common file formats</h4>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Format</th><th>How it stores data</th><th>Good for</th></tr></thead>
+      <tbody>
+        <tr><td>Delimited text (CSV, TSV)</td><td class="plain">Plain text. Fields separated by a comma or tab, one record per line, optional header row.</td><td class="plain">Simple, human-readable exchange that almost every tool can open</td></tr>
+        <tr><td>JSON</td><td class="plain">Text. Objects of name–value pairs and arrays, nested to any depth.</td><td class="plain">APIs, web apps, document databases</td></tr>
+        <tr><td>XML</td><td class="plain">Text. Elements in tags with attributes. Verbose.</td><td class="plain">Older integrations and config files</td></tr>
+        <tr><td>BLOB</td><td class="plain">Binary large object: raw bytes interpreted by the app.</td><td class="plain">Images, video, audio, app-specific documents</td></tr>
+        <tr><td>Avro</td><td class="plain">Binary, <strong>row-based</strong>. Schema stored as JSON in a header.</td><td class="plain">Serialization, message streams (for example Kafka), write-heavy loads</td></tr>
+        <tr><td>ORC</td><td class="plain">Binary, <strong>columnar</strong>, organized in stripes. Built for Apache Hive.</td><td class="plain">Hadoop / Hive analytics</td></tr>
+        <tr><td>Parquet</td><td class="plain">Binary, <strong>columnar</strong>, organized in row groups with strong compression and encoding.</td><td class="plain">Analytics in Spark, Fabric and Databricks; the file format under Delta Lake</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout tip"><span class="lbl">Remember</span><p>Columnar files (Parquet, ORC) let a query read only the columns it needs across billions of rows, which suits analytics. Row-based Avro is quick to write whole records, which suits streaming and serialization.</p></div>
+    <h4>Common data stores</h4>
+    <p><strong>Relational databases</strong> store structured data in tables with a fixed schema, link tables with keys, and are queried with SQL. <strong>Non-relational (NoSQL) databases</strong> drop the fixed schema. Know the four NoSQL families:</p>
+    <div class="grid">
+      <div class="box"><span class="k">Key-value</span><h5>Lookup by key</h5><p>Each record is a unique key plus a value the database treats as opaque. Very fast reads and writes by key.</p><p><strong>Azure:</strong> Table storage, Cosmos DB for Table</p></div>
+      <div class="box"><span class="k">Document</span><h5>JSON documents</h5><p>The value is a document whose fields the database can index and query.</p><p><strong>Azure:</strong> Cosmos DB for NoSQL, Cosmos DB for MongoDB</p></div>
+      <div class="box"><span class="k">Column-family</span><h5>Wide columns</h5><p>Rows hold groups of related columns. Rows can have different columns, and sparse data costs nothing.</p><p><strong>Azure:</strong> Cosmos DB for Apache Cassandra</p></div>
+      <div class="box"><span class="k">Graph</span><h5>Nodes and edges</h5><p>Entities are nodes, relationships are edges. Traversing connections is fast.</p><p><strong>Azure:</strong> Cosmos DB for Apache Gremlin</p></div>
+    </div>
+    <h4>Azure datastores for common use cases</h4>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>If you need to store…</th><th>Reach for</th></tr></thead>
+      <tbody>
+        <tr><td class="plain">Transactional relational data for a SQL Server–based app</td><td>Azure SQL Database, Azure SQL Managed Instance or SQL Server on Azure VMs</td></tr>
+        <tr><td class="plain">Relational data for an app built on PostgreSQL or MySQL</td><td>Azure Database for PostgreSQL / MySQL</td></tr>
+        <tr><td class="plain">Globally distributed NoSQL data with millisecond latency</td><td>Azure Cosmos DB</td></tr>
+        <tr><td class="plain">Images, video, backups and other unstructured files</td><td>Azure Blob Storage</td></tr>
+        <tr><td class="plain">Files on a share that servers mount over SMB or NFS</td><td>Azure Files</td></tr>
+        <tr><td class="plain">Simple, low-cost key-value entities</td><td>Azure Table Storage</td></tr>
+        <tr><td class="plain">Raw files for big-data analytics, with folders and ACLs</td><td>Azure Data Lake Storage Gen2</td></tr>
+        <tr><td class="plain">Modeled analytical data for reporting</td><td>Microsoft Fabric warehouse or lakehouse, Azure Databricks</td></tr>
+        <tr><td class="plain">High-volume telemetry and logs queried in real time</td><td>Fabric Eventhouse or Azure Data Explorer</td></tr>
+      </tbody>
+    </table></div>
+    <label class="gotit"><input type="checkbox" id="got-1-2" data-obj="1.2"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-1-3" data-short="Common data workloads">
+    <div class="ohead"><span class="onum">1.3</span><h3>Describe common data workloads</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul><li><strong>OLTP</strong> records events: many small writes, normalized, protected by ACID transactions.</li><li><strong>OLAP</strong> analyzes history: large reads and aggregations over denormalized star schemas.</li><li>ACID stands for Atomicity, Consistency, Isolation, Durability.</li></ul></div>
+    <p class="covers"><b>Outline:</b> features of transactional workloads and of analytical workloads.</p>
+    <h4>Transactional workloads (OLTP)</h4>
+    <p>Online transaction processing records business events as they happen: a sale, a payment, a stock movement. Many users perform small, fast reads and writes at the same time. Data is usually <strong>normalized</strong>, and every change runs inside a <strong>transaction</strong> that follows ACID rules.</p>
+    <div class="grid">
+      <div class="box"><span class="k">A · Atomicity</span><p>All of the transaction succeeds, or none of it does. A transfer can't debit one account without crediting the other.</p></div>
+      <div class="box"><span class="k">C · Consistency</span><p>A transaction moves the database from one valid state to another, keeping every rule and constraint.</p></div>
+      <div class="box"><span class="k">I · Isolation</span><p>Concurrent transactions can't see or interfere with each other's half-finished work.</p></div>
+      <div class="box"><span class="k">D · Durability</span><p>Once committed, a change survives crashes and power loss.</p></div>
+    </div>
+    <h4>Analytical workloads (OLAP)</h4>
+    <p>Analytical systems are read-optimized. They hold large volumes of historical data copied from operational systems, typically reshaped into a <strong>denormalized</strong> model, so analysts can aggregate, slice and spot trends.</p>
+    <div class="flow" aria-label="Typical analytical flow">
+      <div class="step"><b>Operational data</b><span>OLTP databases, apps, files</span></div>
+      <div class="step"><b>ETL / ELT</b><span>Extract, clean, reshape</span></div>
+      <div class="step"><b>Analytical store</b><span>Warehouse, lake or lakehouse</span></div>
+      <div class="step"><b>Model</b><span>Measures by dimensions</span></div>
+      <div class="step"><b>Reports</b><span>Dashboards and insight</span></div>
+    </div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th></th><th>Transactional (OLTP)</th><th>Analytical (OLAP)</th></tr></thead>
+      <tbody>
+        <tr><td>Purpose</td><td class="plain">Run the business: record each event</td><td class="plain">Understand the business: find patterns</td></tr>
+        <tr><td>Operations</td><td class="plain">Many small inserts, updates and point reads</td><td class="plain">Large reads and aggregations; bulk loads</td></tr>
+        <tr><td>Data</td><td class="plain">Current, row by row</td><td class="plain">Historical, summarized</td></tr>
+        <tr><td>Design</td><td class="plain">Normalized; ACID transactions</td><td class="plain">Denormalized; star schema</td></tr>
+        <tr><td>Users</td><td class="plain">Applications and front-line staff</td><td class="plain">Analysts, data scientists, executives</td></tr>
+        <tr><td>Example</td><td class="plain">Checkout in an online store</td><td class="plain">Revenue by region over five years</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><p>Judge the workload by what the question says the system <em>does</em>, not by where the data came from. Aggregating years of orders is analytical even though those orders started in an OLTP system.</p></div>
+    <label class="gotit"><input type="checkbox" id="got-1-3" data-obj="1.3"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-1-4" data-short="Roles and responsibilities">
+    <div class="ohead"><span class="onum">1.4</span><h3>Identify roles and responsibilities for data workloads</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul><li><strong>Database administrator</strong>: availability, backups, security and permissions.</li><li><strong>Data engineer</strong>: pipelines and data stores for analytics.</li><li><strong>Data analyst</strong>: models, reports and dashboards.</li></ul></div>
+    <p class="covers"><b>Outline:</b> responsibilities of database administrators, data engineers and data analysts.</p>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Role</th><th>Responsible for</th><th>Typical tools</th></tr></thead>
+      <tbody>
+        <tr><td>Database administrator</td><td class="plain">Designing, implementing and operating databases. Availability and disaster recovery, backup and restore, patching and upgrades, performance tuning, and security: users, roles and permissions.</td><td class="plain">Azure portal, SQL Server Management Studio, VS Code with the MSSQL extension, Azure CLI and PowerShell</td></tr>
+        <tr><td>Data engineer</td><td class="plain">Building and maintaining pipelines that ingest, clean and transform data from many sources. Designing the data stores used for analytics. Data quality and privacy inside the pipelines.</td><td class="plain">Data Factory pipelines, Microsoft Fabric, Azure Databricks, Spark notebooks, SQL, Python</td></tr>
+        <tr><td>Data analyst</td><td class="plain">Exploring and modeling data, finding trends, and building reports and dashboards that help the business decide.</td><td class="plain">Power BI, Excel, SQL</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout tip"><span class="lbl">Remember</span><p>DBA <strong>keeps it running</strong>. Data engineer <strong>moves and shapes it</strong>. Data analyst <strong>explains it</strong>.</p></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>“Grant a user read access” or “configure backups” is the DBA, not the data engineer.</li><li>“Build a Power BI report” is the analyst. Building the pipeline that feeds the report is the engineer.</li><li>Azure Data Studio was retired in early 2026. Older courseware still lists it as a DBA tool; if it appears, treat it as a SQL query and management tool.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-1-4" data-obj="1.4"> I can explain this objective</label>
+  </div>
+</section>
+
+<!-- ===================== DOMAIN 2 ===================== -->
+<section class="domain" data-d="2">
+  <header class="dhead" id="d2">
+    <div class="dmeta"><span class="dchip">Domain 2</span><span class="dweight">20–25% of the exam</span></div>
+    <h2>Identify considerations for relational data on Azure</h2>
+    <p class="dsum">How relational databases are designed and queried, and which Azure service fits which migration or new-build scenario.</p>
+  </header>
+
+  <div class="obj" id="o-2-1" data-short="Relational concepts">
+    <div class="ohead"><span class="onum">2.1</span><h3>Describe relational concepts</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul><li>Tables of rows and columns. A primary key identifies each row; a foreign key links to another table.</li><li>Normalization stores each fact once, at the cost of more joins.</li><li>DDL defines objects, DML works with rows, DCL manages permissions.</li><li>Views are saved queries, stored procedures are saved code, indexes speed up lookups.</li></ul></div>
+    <p class="covers"><b>Outline:</b> features of relational data, normalization, common SQL statements and common database objects.</p>
+    <h4>Features of relational data</h4>
+    <ul class="list">
+      <li>Data is held in <strong>tables</strong> (one per entity) made of <strong>rows</strong> (records) and <strong>columns</strong> (attributes). Every column has a <strong>data type</strong>, and every row has the same columns.</li>
+      <li>A <strong>primary key</strong> uniquely identifies each row and can't be NULL. A key built from several columns is a <strong>composite key</strong>.</li>
+      <li>A <strong>foreign key</strong> is a column that references the primary key of another table. That's how relationships (one-to-many, many-to-many through a linking table) are expressed.</li>
+      <li>Data is queried with <strong>SQL</strong>, and the database enforces the schema and constraints.</li>
+    </ul>
+    <h4>Normalization</h4>
+    <p>Normalization is a schema design process that removes duplicate data and keeps it consistent. Picture one wide sales sheet where every line repeats the customer's name and address and the product's name and price. Change an address and you must change it on every line. A normalized design splits that sheet apart:</p>
+    <div class="grid">
+      <div class="box"><span class="k">Customer</span><p><code>CustomerID</code> PK<br>Name, Address</p></div>
+      <div class="box"><span class="k">Product</span><p><code>ProductID</code> PK<br>Name, Price</p></div>
+      <div class="box"><span class="k">SalesOrder</span><p><code>OrderID</code> PK<br><code>CustomerID</code> FK, OrderDate</p></div>
+      <div class="box"><span class="k">LineItem</span><p><code>OrderID</code> + <code>LineNo</code> composite PK<br><code>ProductID</code> FK, Quantity</p></div>
+    </div>
+    <ul class="list">
+      <li>Separate each <strong>entity</strong> into its own table.</li>
+      <li>Separate each discrete <strong>attribute</strong> into its own column, holding one value.</li>
+      <li>Identify each row with a <strong>primary key</strong>.</li>
+      <li>Link related entities with <strong>foreign keys</strong>.</li>
+    </ul>
+    <p class="small muted">Formal normal forms, for reference: 1NF has atomic values and no repeating groups; 2NF also has no column depending on only part of a composite key; 3NF also has no non-key column depending on another non-key column.</p>
+    <div class="callout tip"><span class="lbl">Why it matters</span><p>Normalization cuts storage and update anomalies but means more joins at query time. That's why OLTP systems normalize and analytical models <strong>denormalize</strong> into star schemas.</p></div>
+    <h4>Common SQL statements</h4>
+    <p>SQL is an ANSI standard. Vendors add their own dialects: <strong>Transact-SQL (T-SQL)</strong> for SQL Server and Azure SQL, <strong>PL/pgSQL</strong> for PostgreSQL, <strong>PL/SQL</strong> for Oracle.</p>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>Category</th><th>Statements</th><th>Used to</th></tr></thead>
+      <tbody>
+        <tr><td>DDL · Data Definition</td><td class="plain"><code>CREATE</code> <code>ALTER</code> <code>DROP</code> <code>RENAME</code></td><td class="plain">Create, change and remove objects such as tables and views</td></tr>
+        <tr><td>DML · Data Manipulation</td><td class="plain"><code>SELECT</code> <code>INSERT</code> <code>UPDATE</code> <code>DELETE</code></td><td class="plain">Read and change the rows inside tables</td></tr>
+        <tr><td>DCL · Data Control</td><td class="plain"><code>GRANT</code> <code>DENY</code> <code>REVOKE</code></td><td class="plain">Manage permissions</td></tr>
+      </tbody>
+    </table></div>
+<pre><code><span class="lang">T-SQL</span><span class="c">-- DDL: define a table</span>
+CREATE TABLE Product (
+    ProductID  INT            PRIMARY KEY,
+    Name       NVARCHAR(100)  NOT NULL,
+    Price      DECIMAL(10,2)  NULL
+);
+
+<span class="c">-- DML: add, change, read and remove rows</span>
+INSERT INTO Product (ProductID, Name, Price) VALUES (1, 'Kayak', 499.00);
+UPDATE Product SET Price = 449.00 WHERE ProductID = 1;
+SELECT Name, Price FROM Product WHERE Price &gt; 100 ORDER BY Price DESC;
+DELETE FROM Product WHERE ProductID = 1;
+
+<span class="c">-- Join two tables on a foreign key</span>
+SELECT c.Name, o.OrderDate
+FROM Customer AS c
+JOIN SalesOrder AS o ON o.CustomerID = c.CustomerID;
+
+<span class="c">-- DCL: permissions</span>
+GRANT SELECT, INSERT ON Product TO user1;</code></pre>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li><code>UPDATE</code> or <code>DELETE</code> without a <code>WHERE</code> clause affects <strong>every row</strong>.</li><li><code>DELETE</code> removes rows and keeps the table. <code>DROP TABLE</code> removes the table itself.</li><li><code>ALTER</code> (DDL) changes structure; <code>UPDATE</code> (DML) changes data.</li><li>Microsoft's material counts <code>SELECT</code> as DML.</li></ul></div>
+    <h4>Common database objects</h4>
+    <div class="grid">
+      <div class="box"><span class="k">View</span><h5>A saved query</h5><p>A virtual table defined by a <code>SELECT</code>. Simplifies complex joins and can expose only some columns.</p></div>
+      <div class="box"><span class="k">Stored procedure</span><h5>Saved, parameterized code</h5><p>SQL statements stored in the database and run on demand with <code>EXEC</code>. Encapsulates business logic.</p></div>
+      <div class="box"><span class="k">Index</span><h5>Faster lookups</h5><p>Like a book's index: a structure that finds rows by column value without scanning the table. Costs storage and adds work to every insert and update.</p></div>
+    </div>
+<pre><code><span class="lang">T-SQL</span>CREATE VIEW Deliveries AS
+SELECT o.OrderID, o.OrderDate, c.Name, c.Address
+FROM SalesOrder AS o JOIN Customer AS c ON o.CustomerID = c.CustomerID;
+
+CREATE PROCEDURE RenameProduct @ProductID INT, @NewName NVARCHAR(100)
+AS UPDATE Product SET Name = @NewName WHERE ProductID = @ProductID;
+
+EXEC RenameProduct 201, 'Spanner';
+
+CREATE INDEX idx_ProductName ON Product(Name);</code></pre>
+    <p class="small muted">A table can have one <strong>clustered</strong> index, which sets the physical order of rows, and many <strong>nonclustered</strong> indexes, which are separate structures pointing back to the rows.</p>
+    <label class="gotit"><input type="checkbox" id="got-2-1" data-obj="2.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-2-2" data-short="Relational Azure services">
+    <div class="ohead"><span class="onum">2.2</span><h3>Describe relational Azure data services</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul><li><strong>SQL Server on Azure VMs</strong>: IaaS with full control, including the OS.</li><li><strong>SQL Managed Instance</strong>: PaaS with near-full SQL Server compatibility, including SQL Agent and cross-database queries.</li><li><strong>SQL Database</strong>: PaaS single database or elastic pool for new cloud apps.</li><li>Apps built on PostgreSQL or MySQL go to Azure Database for PostgreSQL or MySQL.</li></ul></div>
+    <p class="covers"><b>Outline:</b> the Azure SQL family (SQL Database, SQL Managed Instance, SQL Server on Azure VMs) and Azure services for open-source databases.</p>
+    <h4>The Azure SQL family</h4>
+    <p>All three run the SQL Server engine. They differ in how much you manage and how closely they match an on-premises SQL Server.</p>
+    <div class="grid">
+      <div class="box"><span class="k">IaaS · most control</span><h5>SQL Server on Azure VMs</h5><ul><li>Full SQL Server on a Windows or Linux VM</li><li>You manage the OS, SQL Server updates and configuration</li><li>100% compatible; any version or feature</li><li>Best for lift-and-shift with no changes, or when you need OS-level access</li></ul></div>
+      <div class="box"><span class="k">PaaS · instance-scoped</span><h5>Azure SQL Managed Instance</h5><ul><li>Fully managed instance inside your virtual network</li><li>Near-100% compatible with SQL Server</li><li>Keeps SQL Server Agent, cross-database queries, Database Mail, linked servers, CLR, Service Broker</li><li>Best for migrating many on-prem databases with minimal changes</li></ul></div>
+      <div class="box"><span class="k">PaaS · database-scoped</span><h5>Azure SQL Database</h5><ul><li>Fully managed single database or elastic pool</li><li>Always on the latest engine; automated backups, patching and high availability</li><li>Serverless tier auto-scales and auto-pauses; Hyperscale grows to 128 TB</li><li>Best for new cloud apps and SaaS</li></ul></div>
+    </div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th></th><th>SQL Server on Azure VMs</th><th>SQL Managed Instance</th><th>SQL Database</th></tr></thead>
+      <tbody>
+        <tr><td>Service model</td><td class="plain">IaaS</td><td class="plain">PaaS</td><td class="plain">PaaS</td></tr>
+        <tr><td>OS access</td><td class="plain">Yes</td><td class="plain">No</td><td class="plain">No</td></tr>
+        <tr><td>Patching and backups</td><td class="plain">You (automation available)</td><td class="plain">Azure</td><td class="plain">Azure</td></tr>
+        <tr><td>SQL Server Agent, cross-database queries</td><td class="plain">Yes</td><td class="plain">Yes</td><td class="plain">No (use elastic jobs / elastic query)</td></tr>
+        <tr><td>Typical scenario</td><td class="plain">Lift-and-shift; legacy version; extra software on the server</td><td class="plain">Migrate on-prem instances, minimal code change</td><td class="plain">New cloud-native or multi-tenant apps</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Azure SQL Database deployment options</h4>
+    <ul class="list">
+      <li><strong>Single database</strong>: dedicated resources, billed per database. Provisioned or <strong>serverless</strong> (scales compute automatically and pauses when idle, so you pay mainly for storage).</li>
+      <li><strong>Elastic pool</strong>: many databases share one pool of resources. Ideal when each tenant's usage is unpredictable and peaks at different times.</li>
+      <li>Two purchase models: <strong>vCore</strong> (choose compute and storage separately) and <strong>DTU</strong> (a bundled measure of CPU, memory and I/O).</li>
+    </ul>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>“Fully managed” <em>and</em> “needs SQL Server Agent or cross-database queries” points to <strong>Managed Instance</strong>, not SQL Database.</li><li>“Needs access to the operating system” or “third-party software on the same server” points to <strong>SQL Server on Azure VMs</strong>.</li><li>“Many tenant databases with variable usage” points to an <strong>elastic pool</strong>.</li></ul></div>
+    <h4>Azure services for open-source databases</h4>
+    <p>Azure runs the community editions of popular open-source engines as managed PaaS (the <strong>flexible server</strong> deployment). Azure handles high availability, automated backups with point-in-time restore (up to 35 days), patching, monitoring, encryption and scaling.</p>
+    <div class="grid">
+      <div class="box"><span class="k">Object-relational</span><h5>Azure Database for PostgreSQL</h5><p>Rich data types including JSON, procedural code in PL/pgSQL, and extensions such as PostGIS for geospatial data and pgvector for vector search. Elastic clusters add horizontal scale-out.</p></div>
+      <div class="box"><span class="k">Web workhorse</span><h5>Azure Database for MySQL</h5><p>The relational engine behind the LAMP stack (Linux, Apache, MySQL, PHP) and many web apps and content management systems.</p></div>
+      <div class="box"><span class="k">Retired</span><h5>Azure Database for MariaDB</h5><p>Retired in September 2025; Microsoft points MariaDB workloads to Azure Database for MySQL. Older practice questions may still list it.</p></div>
+    </div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><p>If an app already runs on PostgreSQL or MySQL and must keep its engine, the answer is Azure Database for PostgreSQL or MySQL. Azure SQL is SQL Server only.</p></div>
+    <label class="gotit"><input type="checkbox" id="got-2-2" data-obj="2.2"> I can explain this objective</label>
+  </div>
+</section>
+
+<!-- ===================== DOMAIN 3 ===================== -->
+<section class="domain" data-d="3">
+  <header class="dhead" id="d3">
+    <div class="dmeta"><span class="dchip">Domain 3</span><span class="dweight">15–20% of the exam</span></div>
+    <h2>Describe considerations for working with non-relational data on Azure</h2>
+    <p class="dsum">Azure Storage for files and simple entities, and Azure Cosmos DB for globally distributed NoSQL applications.</p>
+  </header>
+
+  <div class="obj" id="o-3-1" data-short="Azure Storage">
+    <div class="ohead"><span class="onum">3.1</span><h3>Describe the capabilities of Azure storage</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul><li>Blob storage holds unstructured objects: block blobs for files, page blobs for VM disks, append blobs for logs.</li><li>Access tiers Hot, Cool, Cold and Archive trade storage cost against access cost. Archive must be rehydrated before reading.</li><li>ADLS Gen2 is Blob storage plus a hierarchical namespace. Azure Files gives SMB/NFS shares. Table storage is key-value, keyed by PartitionKey + RowKey.</li></ul></div>
+    <p class="covers"><b>Outline:</b> features of Azure Blob storage, Azure Files and Azure Table storage.</p>
+    <p>Everything starts with a <strong>storage account</strong>, the container for blob containers, file shares, tables and queues. Each account picks a redundancy option: <strong>LRS</strong> (three copies in one datacenter), <strong>ZRS</strong> (across availability zones), <strong>GRS</strong> (copied to a paired region) or <strong>GZRS</strong> (zones plus a paired region).</p>
+    <h4>Azure Blob storage</h4>
+    <p>Object storage for massive amounts of unstructured data. The hierarchy is <strong>storage account → container → blob</strong>. Folders are virtual: a slash in a blob name such as <code>2026/11/sales.csv</code> just looks like a path.</p>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>Blob type</th><th>How it works</th><th>Use it for</th></tr></thead>
+      <tbody>
+        <tr><td>Block blob</td><td class="plain">Set of blocks uploaded and managed individually; up to about 190.7 TiB</td><td class="plain">Most files: documents, images, video, backups</td></tr>
+        <tr><td>Page blob</td><td class="plain">Collection of 512-byte pages for random read/write; up to 8 TB</td><td class="plain">Virtual machine disks (VHDs)</td></tr>
+        <tr><td>Append blob</td><td class="plain">Block blob that only allows adding blocks at the end</td><td class="plain">Logging</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Access tier</th><th>Access pattern</th><th>Minimum stay</th><th>Cost trade-off</th></tr></thead>
+      <tbody>
+        <tr><td>Hot</td><td class="plain">Frequently read or written</td><td class="plain">None</td><td class="plain">Highest storage cost, lowest access cost</td></tr>
+        <tr><td>Cool</td><td class="plain">Infrequent access</td><td class="plain">30 days</td><td class="plain">Cheaper storage, dearer access</td></tr>
+        <tr><td>Cold</td><td class="plain">Rarely accessed, still online</td><td class="plain">90 days</td><td class="plain">Cheaper again</td></tr>
+        <tr><td>Archive</td><td class="plain">Almost never; offline</td><td class="plain">180 days</td><td class="plain">Lowest storage cost; must be <strong>rehydrated</strong> (up to 15 hours) before reading</td></tr>
+      </tbody>
+    </table></div>
+    <p>Lifecycle management policies can move blobs between tiers automatically, for example to Cool after 30 days and Archive after a year. Typical uses: serving images and documents to browsers, streaming video and audio, backups and archives, and holding data for analysis.</p>
+    <h4>Azure Data Lake Storage Gen2</h4>
+    <p>Not a separate service: it's Blob storage with the <strong>hierarchical namespace</strong> turned on. That adds real directories (fast, atomic renames and deletes), POSIX-style access control lists, and Hadoop-compatible access used by Spark, Azure Databricks, Azure Synapse Analytics and Microsoft Fabric. You can enable it on a new account or upgrade an existing one, but you can't turn it off again.</p>
+    <h4>Azure Files</h4>
+    <ul class="list">
+      <li>Fully managed file shares in the cloud that Windows, Linux and macOS machines mount like a network drive.</li>
+      <li>Accessed over <strong>SMB</strong> (Server Message Block) or <strong>NFS</strong> (Network File System, premium tier for Linux).</li>
+      <li>Shares up to 100 TiB. <strong>Premium</strong> tier on SSD; <strong>standard</strong> tiers on HDD (transaction optimized, hot, cool).</li>
+      <li><strong>Azure File Sync</strong> caches shares on on-premises Windows Servers for fast local access.</li>
+      <li>Use it to replace or extend on-premises file servers and to lift and shift apps that expect a file share.</li>
+    </ul>
+    <h4>Azure Table storage</h4>
+    <p>A low-cost NoSQL <strong>key-value</strong> store. A table holds <strong>entities</strong> (rows) made of <strong>properties</strong> (columns). Each entity is uniquely identified by its <strong>PartitionKey + RowKey</strong>, and the service adds a Timestamp. There is no fixed schema, so entities in the same table can carry different properties.</p>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>PartitionKey</th><th>RowKey</th><th>Properties</th></tr></thead>
+      <tbody>
+        <tr><td class="plain">Customers-EU</td><td class="plain">1001</td><td class="plain">Name = Ana · City = Lisbon</td></tr>
+        <tr><td class="plain">Customers-EU</td><td class="plain">1002</td><td class="plain">Name = Lars · Email = lars@fabrikam.com · Tier = Gold</td></tr>
+        <tr><td class="plain">Customers-US</td><td class="plain">2001</td><td class="plain">Name = Maya · Phone = 555-0142</td></tr>
+      </tbody>
+    </table></div>
+    <p>Partitions spread the table across storage nodes, and a lookup by both keys is very fast. Typical uses: user profiles, device registries, address books and app metadata.</p>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Table storage is <strong>not relational</strong>: no joins, no foreign keys, no stored procedures.</li><li>“Archive” is an access tier, not a blob type.</li><li>Archive-tier blobs can't be read until they're rehydrated.</li><li>“SMB share” always means Azure Files, never Blob storage.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-3-1" data-obj="3.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-3-2" data-short="Azure Cosmos DB">
+    <div class="ohead"><span class="onum">3.2</span><h3>Describe the capabilities and features of Azure Cosmos DB</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul><li>Globally distributed NoSQL with single-digit millisecond latency, automatic indexing and no fixed schema.</li><li>Throughput is measured in RU/s. There are five consistency levels; Session is the default.</li><li>Pick the API by data model: NoSQL, MongoDB, PostgreSQL, Cassandra, Gremlin or Table.</li></ul></div>
+    <p class="covers"><b>Outline:</b> use cases for Azure Cosmos DB and its APIs.</p>
+    <p>Azure Cosmos DB is a fully managed, globally distributed, multi-model NoSQL database.</p>
+    <ul class="list">
+      <li><strong>Global distribution</strong>: add or remove Azure regions with a click, with optional multi-region writes.</li>
+      <li><strong>Low latency</strong>: single-digit millisecond reads and writes at the 99th percentile.</li>
+      <li><strong>Availability</strong>: up to 99.999% for multi-region accounts.</li>
+      <li><strong>Automatic indexing</strong> of every property by default, with no schema to manage.</li>
+      <li><strong>Elastic scale</strong> of storage and throughput, measured in <strong>Request Units per second (RU/s)</strong>. Capacity is provisioned (manual or autoscale) or serverless.</li>
+      <li>Resource model: <strong>account → database → container → item</strong>. A container's <strong>partition key</strong> decides how items are spread across partitions.</li>
+    </ul>
+    <h4>Five consistency levels</h4>
+    <div class="spectrum">
+      <span>Strong</span><span>Bounded staleness</span><span class="def">Session<em>default</em></span><span>Consistent prefix</span><span>Eventual</span>
+    </div>
+    <div class="axis"><span>← Stronger consistency</span><span>Lower latency, higher availability →</span></div>
+    <h4>Use cases</h4>
+    <div class="grid">
+      <div class="box"><h5>IoT and telematics</h5><p>Absorb bursts of device data at high write rates; feed real-time analytics.</p></div>
+      <div class="box"><h5>Retail and marketing</h5><p>Product catalogs with varying attributes, shopping carts, order history.</p></div>
+      <div class="box"><h5>Gaming</h5><p>Player profiles, leaderboards and social features with millisecond reads worldwide.</p></div>
+      <div class="box"><h5>Web and mobile</h5><p>User-generated content, personalization and social graphs at global scale.</p></div>
+    </div>
+    <h4>Cosmos DB APIs</h4>
+    <p>You choose one API per account. It determines the data model and the query language your app uses.</p>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>API</th><th>Data model</th><th>Query with</th><th>Choose it when</th></tr></thead>
+      <tbody>
+        <tr><td>NoSQL</td><td class="plain">JSON documents</td><td class="plain">SQL-like syntax</td><td class="plain">Building a new app; the native API</td></tr>
+        <tr><td>MongoDB</td><td class="plain">BSON documents</td><td class="plain">MongoDB Query Language</td><td class="plain">Moving a MongoDB app with minimal code change</td></tr>
+        <tr><td>PostgreSQL</td><td class="plain">Distributed relational tables</td><td class="plain">SQL</td><td class="plain">Sharding PostgreSQL across nodes</td></tr>
+        <tr><td>Apache Cassandra</td><td class="plain">Column-family</td><td class="plain">Cassandra Query Language (CQL)</td><td class="plain">Existing Cassandra workloads</td></tr>
+        <tr><td>Apache Gremlin</td><td class="plain">Graph: vertices and edges</td><td class="plain">Gremlin traversals</td><td class="plain">Highly connected data: social networks, recommendations, org charts</td></tr>
+        <tr><td>Table</td><td class="plain">Key-value</td><td class="plain">Table SDKs / OData</td><td class="plain">Upgrading Azure Table storage apps for global distribution and secondary indexes</td></tr>
+      </tbody>
+    </table></div>
+<pre><code><span class="lang">One query per API</span><span class="c">-- NoSQL</span>
+SELECT c.name, c.address.city FROM c WHERE c.address.city = 'Seattle'
+
+<span class="c">// MongoDB</span>
+db.products.find({ category: "kayaks" })
+
+<span class="c">-- Cassandra (CQL)</span>
+SELECT * FROM employees WHERE id = 2;
+
+<span class="c">// Gremlin: who reports to Sam?</span>
+g.V().hasLabel('employee').has('name','Sam').in('reportsTo').values('name')</code></pre>
+    <p class="small muted">Microsoft now steers new distributed-PostgreSQL projects to Azure Database for PostgreSQL elastic clusters, but the PostgreSQL API still appears in the Cosmos DB API list you should know.</p>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Cosmos DB doesn't need a schema defined up front. Any answer saying it does is wrong.</li><li>RU/s is Cosmos DB. DTUs belong to Azure SQL Database.</li><li>“Existing Table storage app needs global distribution” means <strong>Cosmos DB for Table</strong>, not a bigger storage account.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-3-2" data-obj="3.2"> I can explain this objective</label>
+  </div>
+</section>
+
+<!-- ===================== DOMAIN 4 ===================== -->
+<section class="domain" data-d="4">
+  <header class="dhead" id="d4">
+    <div class="dmeta"><span class="dchip">Domain 4</span><span class="dweight">25–30% of the exam</span></div>
+    <h2>Describe an analytics workload on Azure</h2>
+    <p class="dsum">How data gets from source systems into an analytical store, how streaming differs from batch, and how Power BI turns models into visuals.</p>
+  </header>
+
+  <div class="obj" id="o-4-1" data-short="Large-scale analytics">
+    <div class="ohead"><span class="onum">4.1</span><h3>Describe common elements of large-scale analytics</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul><li>Data flows from sources, through ingestion (ETL or ELT), into a store, then a model, then visuals.</li><li>Warehouse: tables, schema on write. Lake: files, schema on read. Lakehouse: both, via Delta Lake.</li><li>Microsoft Fabric is the unified SaaS platform on OneLake. Azure Databricks is the Apache Spark platform.</li></ul></div>
+    <p class="covers"><b>Outline:</b> data ingestion and processing, analytical data stores, and Microsoft cloud services for large-scale analytics including Azure Databricks and Microsoft Fabric.</p>
+    <div class="flow" aria-label="Large-scale analytics architecture">
+      <div class="step"><b>Sources</b><span>OLTP databases, SaaS apps, files, devices</span></div>
+      <div class="step"><b>Ingest and process</b><span>Pipelines, Spark, SQL; ETL or ELT</span></div>
+      <div class="step"><b>Analytical store</b><span>Warehouse, lake or lakehouse</span></div>
+      <div class="step"><b>Semantic model</b><span>Tables, relationships, measures</span></div>
+      <div class="step"><b>Visualize</b><span>Power BI reports and dashboards</span></div>
+    </div>
+    <h4>Data ingestion and processing</h4>
+    <p>A <strong>pipeline</strong> orchestrates <strong>activities</strong> (copy data, run a notebook, run a stored procedure) that connect to sources through <strong>linked services</strong> or connections. Pipelines run on a schedule or when an event fires, such as a file arriving.</p>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th></th><th>ETL</th><th>ELT</th></tr></thead>
+      <tbody>
+        <tr><td>Order</td><td class="plain">Extract → Transform → Load</td><td class="plain">Extract → Load → Transform</td></tr>
+        <tr><td>Where transformation runs</td><td class="plain">In a separate engine before the target</td><td class="plain">Inside the target store, using its compute</td></tr>
+        <tr><td>Fits</td><td class="plain">Cleaning or masking before data lands</td><td class="plain">Cloud lakes and lakehouses that scale compute on demand</td></tr>
+      </tbody>
+    </table></div>
+    <p>Lakehouses commonly layer data in a <strong>medallion architecture</strong>: <strong>Bronze</strong> (raw, as ingested), <strong>Silver</strong> (cleaned and conformed) and <strong>Gold</strong> (business-ready, often a star schema).</p>
+    <h4>Analytical data stores</h4>
+    <div class="grid">
+      <div class="box"><span class="k">Schema on write</span><h5>Data warehouse</h5><p>A relational database tuned for reads, modeled as fact and dimension tables and queried with SQL. Best when data is structured and users know SQL.</p></div>
+      <div class="box"><span class="k">Schema on read</span><h5>Data lake</h5><p>A distributed file store holding raw structured, semi-structured and unstructured files cheaply. Processed with Spark.</p></div>
+      <div class="box"><span class="k">Both</span><h5>Lakehouse</h5><p>Lake files in an open table format with a relational layer on top, so the same data serves SQL queries and Spark.</p></div>
+    </div>
+    <p>A warehouse typically uses a <strong>star schema</strong>: a central <strong>fact table</strong> of numeric measures, joined by keys to <strong>dimension tables</strong> of descriptive attributes. Normalize the dimensions further and you get a <strong>snowflake schema</strong>.</p>
+    <div class="tw"><div class="star" role="img" aria-label="Star schema: FactSales in the centre, joined to DimDate, DimProduct, DimCustomer and DimStore">
+      <div class="tb" style="grid-area:n"><b>DimDate</b><span>DateKey <em>PK</em></span><span>Date, Month</span><span>Quarter, Year</span></div>
+      <div class="tb" style="grid-area:w"><b>DimProduct</b><span>ProductKey <em>PK</em></span><span>Name, Category</span><span>Brand</span></div>
+      <div class="tb fact" style="grid-area:f"><b>FactSales</b><span>DateKey <em>FK</em></span><span>ProductKey <em>FK</em></span><span>CustomerKey <em>FK</em></span><span>StoreKey <em>FK</em></span><span>Quantity <em>measure</em></span><span>SalesAmount <em>measure</em></span></div>
+      <div class="tb" style="grid-area:e"><b>DimCustomer</b><span>CustomerKey <em>PK</em></span><span>Name, Segment</span><span>City, Country</span></div>
+      <div class="tb" style="grid-area:s"><b>DimStore</b><span>StoreKey <em>PK</em></span><span>StoreName</span><span>Region</span></div>
+    </div></div>
+    <p><strong>Delta Lake</strong> is the open table format behind most lakehouses: Parquet files plus a transaction log. It adds ACID transactions, schema enforcement, updates and deletes, and <strong>time travel</strong> to earlier versions.</p>
+    <h4>Microsoft cloud services for large-scale analytics</h4>
+    <div class="grid">
+      <div class="box"><span class="k">SaaS · unified</span><h5>Microsoft Fabric</h5><ul>
+        <li>One analytics platform with capacity-based billing</li>
+        <li><strong>OneLake</strong>: one logical lake per tenant, built on ADLS Gen2, storing tables as Delta Parquet</li>
+        <li>Workloads: Data Factory (pipelines, Dataflows Gen2), Data Engineering (lakehouse, Spark notebooks), Data Warehouse (T-SQL), Data Science, Real-Time Intelligence, Databases and Power BI</li>
+        <li><strong>Shortcuts</strong> reference external data (ADLS, Amazon S3) without copying it; <strong>mirroring</strong> replicates operational databases into OneLake in near real time</li>
+      </ul></div>
+      <div class="box"><span class="k">PaaS · Spark</span><h5>Azure Databricks</h5><ul>
+        <li>The Databricks platform hosted on Azure, built on Apache Spark</li>
+        <li>Collaborative notebooks in Python, SQL, Scala and R</li>
+        <li>Delta Lake (created by Databricks) and Unity Catalog for governance</li>
+        <li>SQL warehouses for BI, plus machine learning tooling</li>
+        <li>Skills carry over to Databricks on other clouds</li>
+      </ul></div>
+    </div>
+    <p>Also in the family: <strong>Azure Data Factory</strong> (stand-alone pipeline orchestration), <strong>Azure Synapse Analytics</strong> (dedicated and serverless SQL pools, Spark pools and pipelines; Microsoft positions Fabric as the path forward) and <strong>Azure HDInsight</strong> (managed open-source clusters such as Hadoop, Spark and Kafka).</p>
+<pre><code><span class="lang">PySpark in a Fabric or Databricks notebook</span>df = spark.read.load("Files/sales/*.csv", format="csv", header=True)
+df.groupBy("Region").sum("Revenue").show()
+df.write.format("delta").mode("overwrite").saveAsTable("sales")   <span class="c"># a lakehouse table</span></code></pre>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>“SaaS”, “OneLake” or “single unified platform including Power BI” means <strong>Microsoft Fabric</strong>.</li><li>“Apache Spark platform from the creators of Delta Lake” or “Unity Catalog” means <strong>Azure Databricks</strong>.</li><li>Data lake = schema on <em>read</em>; data warehouse = schema on <em>write</em>.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-4-1" data-obj="4.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-4-2" data-short="Real-time analytics">
+    <div class="ohead"><span class="onum">4.2</span><h3>Describe considerations for real-time data analytics</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul><li>Batch processes collected data on a schedule; streaming processes each event as it arrives.</li><li>Event Hubs and IoT Hub ingest. Stream Analytics processes. Eventhouse stores and queries with KQL. Activator raises alerts.</li></ul></div>
+    <p class="covers"><b>Outline:</b> the difference between batch and streaming data, and Microsoft cloud services for real-time analytics.</p>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th></th><th>Batch processing</th><th>Stream processing</th></tr></thead>
+      <tbody>
+        <tr><td>Data scope</td><td class="plain">All the data collected over a period</td><td class="plain">The latest event, or a short rolling window</td></tr>
+        <tr><td>Data size</td><td class="plain">Large, bounded datasets</td><td class="plain">Individual events or micro-batches, unbounded</td></tr>
+        <tr><td>Latency</td><td class="plain">Minutes to hours</td><td class="plain">Seconds or milliseconds</td></tr>
+        <tr><td>Analysis</td><td class="plain">Complex, over full history</td><td class="plain">Simple: aggregates, filters, alerts</td></tr>
+        <tr><td>Examples</td><td class="plain">Nightly sales load, monthly payroll</td><td class="plain">Fraud detection, IoT sensors, clickstreams, stock ticks</td></tr>
+      </tbody>
+    </table></div>
+    <p>Real solutions often do both: stream events for instant dashboards and alerts, and also land them in the lake for later batch analysis.</p>
+    <div class="flow" aria-label="Stream processing pipeline">
+      <div class="step"><b>Event source</b><span>Devices, apps, logs</span></div>
+      <div class="step"><b>Ingest</b><span>Event Hubs, IoT Hub, Eventstream</span></div>
+      <div class="step"><b>Process</b><span>Stream Analytics, Spark Structured Streaming</span></div>
+      <div class="step"><b>Sink</b><span>Eventhouse, lakehouse, SQL, dashboard, alert</span></div>
+    </div>
+    <h4>Services for real-time analytics</h4>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Service</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>Azure Event Hubs</td><td class="plain">Big-data event ingestion that can take millions of events per second. Partitions for scale, consumer groups for multiple readers, a Kafka-compatible endpoint, and Capture to land raw events in storage. It ingests; it doesn't analyze.</td></tr>
+        <tr><td>Azure IoT Hub</td><td class="plain">Event ingestion built for devices, adding device identity, management and cloud-to-device messaging.</td></tr>
+        <tr><td>Azure Stream Analytics</td><td class="plain">PaaS stream processing. A job reads <strong>inputs</strong> (Event Hubs, IoT Hub, Blob/ADLS), runs a SQL-like <strong>query</strong>, and writes to <strong>outputs</strong> such as Power BI, Azure SQL, Cosmos DB, Blob or a lakehouse.</td></tr>
+        <tr><td>Fabric Real-Time Intelligence</td><td class="plain"><strong>Eventstream</strong> captures, transforms and routes events without code. <strong>Eventhouse</strong> holds KQL databases tuned for time-series, telemetry and logs. <strong>Real-Time Dashboards</strong> visualize them, the <strong>Real-Time hub</strong> catalogs streams, and <strong>Activator</strong> triggers alerts or actions when data meets a condition.</td></tr>
+        <tr><td>Azure Data Explorer</td><td class="plain">Stand-alone service for fast analytics over large log and telemetry volumes using KQL; the same engine as Eventhouse.</td></tr>
+        <tr><td>Spark Structured Streaming</td><td class="plain">Streaming DataFrames in Azure Databricks or Fabric, often reading from and writing to Delta Lake tables.</td></tr>
+      </tbody>
+    </table></div>
+<pre><code><span class="lang">Stream Analytics query</span>SELECT DeviceId, AVG(Temperature) AS AvgTemp
+INTO   [powerbi-output]
+FROM   [iothub-input] TIMESTAMP BY EventTime
+GROUP BY DeviceId, TumblingWindow(minute, 5)</code></pre>
+<pre><code><span class="lang">KQL in an Eventhouse</span>Telemetry
+| where Temperature &gt; 30
+| summarize AvgTemp = avg(Temperature) by DeviceId, bin(Timestamp, 5m)</code></pre>
+    <h4>Window functions (useful background)</h4>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>Window</th><th>Behaviour</th></tr></thead>
+      <tbody>
+        <tr><td>Tumbling</td><td class="plain">Fixed size, no overlap: “count every 5 minutes”</td></tr>
+        <tr><td>Hopping</td><td class="plain">Fixed size, overlapping: “last 10 minutes, every 5 minutes”</td></tr>
+        <tr><td>Sliding</td><td class="plain">Emits output only when an event enters or leaves the window</td></tr>
+        <tr><td>Session</td><td class="plain">Groups events that arrive close together, closing after a gap</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Event Hubs <strong>ingests</strong>; Stream Analytics <strong>processes</strong>. Pick by the verb in the question.</li><li>Eventhouse and Azure Data Explorer are queried with <strong>KQL</strong>, not T-SQL.</li><li>“Alert when a value crosses a threshold” in Fabric is <strong>Activator</strong>.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-4-2" data-obj="4.2"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-4-3" data-short="Power BI">
+    <div class="ohead"><span class="onum">4.3</span><h3>Describe data visualization in Microsoft Power BI</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul><li>Author in Power BI Desktop, publish and share in the Power BI service, view anywhere including mobile.</li><li>Models have measures (numbers to aggregate), dimensions (ways to slice) and hierarchies (drill-down).</li><li>Choose visuals by question: trend → line, compare → bar, one number → card, correlation → scatter.</li></ul></div>
+    <p class="covers"><b>Outline:</b> capabilities of Power BI, features of data models in Power BI, and choosing appropriate visualizations.</p>
+    <h4>Capabilities and components</h4>
+    <div class="flow" aria-label="Power BI workflow">
+      <div class="step"><b>Power BI Desktop</b><span>Free Windows app: connect, shape with Power Query, model, author reports</span></div>
+      <div class="step"><b>Publish</b><span>To a workspace in the Power BI service</span></div>
+      <div class="step"><b>Power BI service</b><span>Share, schedule refresh, build dashboards and apps</span></div>
+      <div class="step"><b>Consume</b><span>Browser, Teams and the Power BI mobile apps</span></div>
+    </div>
+    <ul class="list">
+      <li><strong>Power Query</strong> connects to hundreds of sources and cleans and shapes the data.</li>
+      <li><strong>Reports</strong> have one or more pages of interactive visuals built on one semantic model. <strong>Dashboards</strong> are single-page canvases in the service, made of tiles pinned from one or more reports.</li>
+      <li>Visuals are interactive: selecting a bar <strong>cross-filters</strong> or cross-highlights the rest of the page; <strong>slicers</strong> filter on the canvas; users can <strong>drill down</strong> through hierarchies; <strong>Q&amp;A</strong> answers natural-language questions.</li>
+      <li>On-premises data reaches the service through an <strong>on-premises data gateway</strong>.</li>
+    </ul>
+    <h4>Data models</h4>
+    <p>A Power BI <strong>semantic model</strong> (formerly called a dataset) is an analytical model: tables, relationships between them, and calculations, usually shaped as a star schema.</p>
+    <div class="grid">
+      <div class="box"><span class="k">Measures</span><p>Numeric values that are aggregated when sliced, written in <strong>DAX</strong>: <code>Total Sales = SUM(Sales[Amount])</code>.</p></div>
+      <div class="box"><span class="k">Dimensions</span><p>Descriptive tables (product, customer, date) whose attributes group and filter the measures.</p></div>
+      <div class="box"><span class="k">Hierarchies</span><p>Ordered attributes such as Year › Quarter › Month › Day, enabling drill-down and drill-up.</p></div>
+      <div class="box"><span class="k">Relationships</span><p>Usually one-to-many from a dimension's key to the fact table, with a filter direction.</p></div>
+    </div>
+    <p>Models load data in <strong>Import</strong> mode (cached copy, fastest), <strong>DirectQuery</strong> (queries the source live) or, in Fabric, <strong>Direct Lake</strong> (reads Delta tables in OneLake directly). A dedicated <strong>date table</strong> enables time intelligence such as year-to-date.</p>
+    <h4>Choosing a visual</h4>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>To show…</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td class="plain">Detailed values in rows</td><td>Table</td></tr>
+        <tr><td class="plain">Values grouped by rows and columns with subtotals, like a pivot table</td><td>Matrix</td></tr>
+        <tr><td class="plain">One headline number</td><td>Card</td></tr>
+        <tr><td class="plain">Progress of a value against a target</td><td>KPI or gauge</td></tr>
+        <tr><td class="plain">Comparison across categories</td><td>Bar or column chart</td></tr>
+        <tr><td class="plain">Trend over time</td><td>Line or area chart</td></tr>
+        <tr><td class="plain">Part-to-whole with a few categories</td><td>Pie or donut chart</td></tr>
+        <tr><td class="plain">Part-to-whole in nested categories</td><td>Treemap</td></tr>
+        <tr><td class="plain">Relationship between two measures</td><td>Scatter (or bubble) chart</td></tr>
+        <tr><td class="plain">Values by geography</td><td>Map or filled map</td></tr>
+        <tr><td class="plain">How increases and decreases add up to a total</td><td>Waterfall chart</td></tr>
+        <tr><td class="plain">Drop-off through stages of a process</td><td>Funnel chart</td></tr>
+        <tr><td class="plain">A filter users click on the page</td><td>Slicer</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Dashboards are built in the <strong>service</strong>, not in Desktop.</li><li>Correlation between two numbers is a <strong>scatter</strong> chart, not a line chart.</li><li>A matrix is the answer whenever the question mentions pivoting or subtotals across rows <em>and</em> columns.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-4-3" data-obj="4.3"> I can explain this objective</label>
+  </div>
+</section>

@@ -1,0 +1,118 @@
+<div class="tool sheet" style="max-width:900px">
+  <div class="tool-head">
+    <p class="eyebrow">Final review · PL-300</p>
+    <h2 style="margin-bottom:0">Cheat sheet</h2>
+    <p class="muted">Most PL-300 questions describe a scenario and ask which feature, setting or DAX pattern solves it. Learn this table first.</p>
+  </div>
+  <h2>Which feature?</h2>
+  <label class="filter" for="cs-filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cs-filter" type="search" placeholder="Filter scenarios, for example refresh, drillthrough or RLS" autocomplete="off"></label>
+  <p class="small muted" id="cs-none" hidden>No scenarios match. Try a shorter word.</p>
+  <div class="tw"><table class="tbl grp" id="cs-table">
+    <thead><tr><th>Scenario</th><th>Answer</th></tr></thead>
+    <tbody>
+      <tr class="sep"><td colspan="2">Prepare the data</td></tr>
+      <tr><td>Huge source table, users need near real-time numbers</td><td>DirectQuery</td></tr>
+      <tr><td>Best performance and full DAX for data that fits in memory</td><td>Import</td></tr>
+      <tr><td>Dimension shared by Import and DirectQuery facts</td><td>Dual storage mode</td></tr>
+      <tr><td>Reports on Fabric lakehouse Delta tables without importing</td><td>Direct Lake</td></tr>
+      <tr><td>Reuse a published model as-is</td><td>Live connection</td></tr>
+      <tr><td>Extend a published model with your own table</td><td>Composite model (DirectQuery for semantic models)</td></tr>
+      <tr><td>Switch dev and prod servers in one place</td><td>Power Query parameter</td></tr>
+      <tr><td>Refresh from an on-premises database</td><td>On-premises data gateway</td></tr>
+      <tr><td>See error and empty percentages per column</td><td>Column quality</td></tr>
+      <tr><td>Profile the whole file, not the first rows</td><td>Profile entire data set</td></tr>
+      <tr><td>Blanks under group headings</td><td>Fill down</td></tr>
+      <tr><td>Extra spaces at the start or end</td><td>Trim</td></tr>
+      <tr><td>Stack two tables with the same columns</td><td>Append queries</td></tr>
+      <tr><td>Add columns from another table by key</td><td>Merge queries</td></tr>
+      <tr><td>Find rows with no match in another table</td><td>Merge, left anti join</td></tr>
+      <tr><td>Month columns into rows</td><td>Unpivot other columns</td></tr>
+      <tr><td>Helper query shouldn't become a table</td><td>Clear Enable load</td></tr>
+      <tr class="sep"><td colspan="2">Model the data</td></tr>
+      <tr><td>Sales by ship date with an inactive relationship</td><td>USERELATIONSHIP in CALCULATE</td></tr>
+      <tr><td>Months sort alphabetically</td><td>Sort by column</td></tr>
+      <tr><td>Time intelligence returns wrong results</td><td>Mark a contiguous date table</td></tr>
+      <tr><td>Value changes with slicers</td><td>Measure (not calculated column)</td></tr>
+      <tr><td>Row-by-row maths then sum</td><td>SUMX (iterator)</td></tr>
+      <tr><td>Avoid divide-by-zero errors</td><td>DIVIDE</td></tr>
+      <tr><td>Percent of total ignoring a filter</td><td>CALCULATE with REMOVEFILTERS or ALL</td></tr>
+      <tr><td>Same period last year</td><td>SAMEPERIODLASTYEAR</td></tr>
+      <tr><td>Stock or balance at period end</td><td>Semi-additive measure (LASTDATE)</td></tr>
+      <tr><td>Same YTD/PY logic for many measures</td><td>Calculation group</td></tr>
+      <tr><td>Find slow visuals</td><td>Performance Analyzer</td></tr>
+      <tr><td>Refresh only recent data</td><td>Incremental refresh (RangeStart, RangeEnd)</td></tr>
+      <tr class="sep"><td colspan="2">Visualize and analyze</td></tr>
+      <tr><td>Trend over time</td><td>Line chart</td></tr>
+      <tr><td>Contribution of ups and downs to a total</td><td>Waterfall chart</td></tr>
+      <tr><td>Pivot-style grid with subtotals</td><td>Matrix</td></tr>
+      <tr><td>One slicer across several pages</td><td>Sync slicers</td></tr>
+      <tr><td>Show only the top 10 items</td><td>Top N filter</td></tr>
+      <tr><td>Printable, multi-page, pixel-perfect output</td><td>Paginated report</td></tr>
+      <tr><td>Toggle visuals with a button</td><td>Bookmark + Selection pane</td></tr>
+      <tr><td>Jump to a detail page for a clicked item</td><td>Drillthrough</td></tr>
+      <tr><td>Stop one visual filtering another</td><td>Edit interactions</td></tr>
+      <tr><td>Let readers swap the measure in a chart</td><td>Field parameter</td></tr>
+      <tr><td>What drives low ratings?</td><td>Key influencers</td></tr>
+      <tr><td>Break a total down level by level</td><td>Decomposition tree</td></tr>
+      <tr><td>Project a line into the future</td><td>Forecast (Analytics pane)</td></tr>
+      <tr class="sep"><td colspan="2">Manage and secure</td></tr>
+      <tr><td>Share curated content with thousands</td><td>App (with audiences)</td></tr>
+      <tr><td>Can build and publish but not share</td><td>Contributor role</td></tr>
+      <tr><td>Manage the app and share, not delete workspace</td><td>Member role</td></tr>
+      <tr><td>Email when a KPI crosses a threshold</td><td>Data alert on a dashboard tile</td></tr>
+      <tr><td>Dev → Test → Prod with different sources</td><td>Deployment pipeline + rules</td></tr>
+      <tr><td>Each user sees only their own rows</td><td>Dynamic RLS (USERPRINCIPALNAME)</td></tr>
+      <tr><td>Hide a salary column from some users</td><td>Object-level security</td></tr>
+      <tr><td>Build reports on another team's model</td><td>Build permission</td></tr>
+      <tr><td>Classification that follows exported data</td><td>Sensitivity label</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Pairs people mix up</h2>
+  <div class="grid">
+    <div class="box"><span class="k">Combine queries</span><p><strong>Merge</strong>: join, adds columns.<br><strong>Append</strong>: union, adds rows.</p></div>
+    <div class="box"><span class="k">Connections</span><p><strong>DirectQuery</strong>: you still own the model.<br><strong>Live connection</strong>: no Power Query, no model edits.</p></div>
+    <div class="box"><span class="k">Calculations</span><p><strong>Measure</strong>: query time, filter context.<br><strong>Calculated column</strong>: refresh time, row context, stored.</p></div>
+    <div class="box"><span class="k">Queries</span><p><strong>Reference</strong>: follows the original.<br><strong>Duplicate</strong>: independent copy.</p></div>
+    <div class="box"><span class="k">Navigation</span><p><strong>Drill down</strong>: next level in the same visual.<br><strong>Drillthrough</strong>: another page, filtered.</p></div>
+    <div class="box"><span class="k">AI visuals</span><p><strong>Key influencers</strong>: what drives a result.<br><strong>Decomposition tree</strong>: break a total down.</p></div>
+    <div class="box"><span class="k">Counting</span><p><strong>COUNT</strong>: non-blank values.<br><strong>COUNTROWS</strong>: table rows.<br><strong>DISTINCTCOUNT</strong>: different values.</p></div>
+    <div class="box"><span class="k">Endorsement</span><p><strong>Promoted</strong>: anyone who can edit.<br><strong>Certified</strong>: admin-approved reviewers only.</p></div>
+    <div class="box"><span class="k">Profiling</span><p><strong>Distinct</strong>: different values.<br><strong>Unique</strong>: values seen once.</p></div>
+  </div>
+
+  <h2>DAX at a glance</h2>
+<pre><code><span class="lang">DAX</span>Total Sales = SUM ( Sales[Amount] )
+Revenue     = SUMX ( Sales, Sales[Qty] * Sales[Price] )
+Margin %    = DIVIDE ( [Profit], [Total Sales] )
+% of Total  = DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], REMOVEFILTERS ( Product ) ) )
+Sales YTD   = TOTALYTD ( [Total Sales], 'Date'[Date] )
+Sales LY    = CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+Ship Sales  = CALCULATE ( [Total Sales], USERELATIONSHIP ( Sales[ShipDate], 'Date'[Date] ) )
+RLS filter  = [Email] = USERPRINCIPALNAME ()</code></pre>
+
+  <h2>Acronyms and file types</h2>
+  <dl class="gloss">
+    <div><dt>DAX</dt><dd>Data Analysis Expressions, for measures and columns</dd></div>
+    <div><dt>M</dt><dd>Power Query formula language</dd></div>
+    <div><dt>RLS</dt><dd>Row-level security</dd></div>
+    <div><dt>OLS</dt><dd>Object-level security</dd></div>
+    <div><dt>UPN</dt><dd>User principal name (sign-in name)</dd></div>
+    <div><dt>.pbix</dt><dd>Power BI Desktop file with report, model and data</dd></div>
+    <div><dt>.pbit</dt><dd>Template: report and model, no data</dd></div>
+    <div><dt>.pbip</dt><dd>Power BI Project, text files for Git</dd></div>
+    <div><dt>.rdl</dt><dd>Paginated report definition</dd></div>
+    <div><dt>PPU</dt><dd>Premium Per User licence</dd></div>
+    <div><dt>F SKU</dt><dd>Fabric capacity size, such as F64</dd></div>
+    <div><dt>XMLA</dt><dd>Endpoint that lets tools read and write models</dd></div>
+  </dl>
+
+  <h2>On exam day</h2>
+  <ul class="list">
+    <li>Read the last sentence first: it tells you whether they want a feature, a role, a DAX function or a storage mode.</li>
+    <li>Watch for “minimize effort”, “without importing”, “real-time” and “only their own data”; each points to a specific answer.</li>
+    <li>Case studies give a long scenario; answer from the requirements stated, not from what you'd do at work.</li>
+    <li>For “choose two”, both must be right to score. Rule out the clearly wrong options first.</li>
+    <li>Answer everything; there's no penalty for guessing.</li>
+  </ul>
+</div>

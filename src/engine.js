@@ -1,0 +1,872 @@
+(function(){
+"use strict";
+/* ================= helpers ================= */
+var $ = function(s, r){ return (r || document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+var store = {
+  get: function(k, d){ try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set: function(k, v){ try { if (v === null || v === undefined) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var narrow = window.matchMedia ? window.matchMedia("(max-width: 900px)") : { matches: false };
+function mk(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function smooth(){ return reduceMotion ? "auto" : "smooth"; }
+function has(o, k){ return Object.prototype.hasOwnProperty.call(o, k); }
+function instant(fn){ var root = document.documentElement, st = root.style, prev = st.scrollBehavior; st.scrollBehavior = "auto"; void getComputedStyle(root).scrollBehavior; try { fn(); } finally { st.scrollBehavior = prev; } }
+function toTop(){ instant(function(){ window.scrollTo({ top: 0, left: 0 }); }); }
+function toSet(arr){ var o = {}; (Array.isArray(arr) ? arr : []).forEach(function(k){ o[k] = true; }); return o; }
+function midW(r){ var m = String(r).match(/(\d+)\D+(\d+)/); return m ? (parseInt(m[1], 10) + parseInt(m[2], 10)) / 2 : 1; }
+
+/* ================= catalogue ================= */
+var READY = /*@READY@*/["dp-900"];
+var COUNTS = /*@COUNTS@*/{};
+var SG_URL = "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/";
+var ASSOC_FACTS = [["700", "score needed to pass, on a 1–1,000 scale"], ["~100 min", "typical answering time; confirm when you book"], ["Case studies", "associate exams can include scenario-based case studies"], ["Renew yearly", "free online renewal assessment on Microsoft Learn"]];
+var GUIDES = [
+ { slug: "dp-900", key: "dp900", code: "DP-900", level: "Fundamentals", title: "Microsoft Azure Data Fundamentals", cert: "Microsoft Certified: Azure Data Fundamentals", role: "For anyone starting out with data in the cloud.", asOf: "July 21, 2026", tags: ["Data concepts", "SQL basics", "Azure data services"],
+   why: "Start with DP-900. It covers the core data concepts the other four exams assume.",
+   facts: [["700", "score needed to pass, on a 1–1,000 scale"], ["~45 min", "typical answering time; confirm when you book"], ["No labs", "multiple choice, matching, yes/no and drag-and-drop items"], ["No expiry", "Fundamentals certifications don't need renewing"]],
+   sugg: ["Parquet", "ACID", "Managed Instance", "Cosmos DB", "Archive", "Delta Lake", "Star schema", "Power BI", "KQL", "Normalization"],
+   domains: [ { n: "Core data concepts", short: "Core concepts", w: "25–30%" }, { n: "Relational data on Azure", short: "Relational", w: "20–25%" }, { n: "Non-relational data on Azure", short: "Non-relational", w: "15–20%" }, { n: "Analytics workloads on Azure", short: "Analytics", w: "25–30%" } ] },
+ { slug: "pl-300", key: "pl300", code: "PL-300", level: "Associate", title: "Microsoft Power BI Data Analyst", cert: "Microsoft Certified: Power BI Data Analyst Associate", role: "For analysts who turn data into Power BI reports and dashboards.", asOf: "April 20, 2026", tags: ["Power Query", "DAX", "Power BI"],
+   audience: "You turn data into business insight with clear visuals and help others analyze data for themselves. You work with business stakeholders, analytics engineers and data engineers, and you're expected to be comfortable with Power Query and DAX.",
+   why: "PL-300 fits. It's the Power BI Data Analyst exam: preparing, modeling and visualizing data, then managing and securing Power BI.",
+   facts: ASSOC_FACTS, sugg: ["CALCULATE", "Storage mode", "Merge", "Unpivot", "Star schema", "Row-level security", "Bookmark", "Drillthrough", "Workspace roles", "Incremental refresh"],
+   domains: [
+     { n: "Prepare the data", short: "Prepare", w: "25–30%", s: ["Get or connect to data", "Profile and clean the data", "Transform and load the data"] },
+     { n: "Model the data", short: "Model", w: "25–30%", s: ["Design and implement a data model", "Create model calculations by using DAX", "Optimize model performance"] },
+     { n: "Visualize and analyze the data", short: "Visualize", w: "25–30%", s: ["Create reports", "Enhance reports for usability and storytelling", "Identify patterns and trends"] },
+     { n: "Manage and secure Power BI", short: "Manage", w: "15–20%", s: ["Create and manage workspaces and assets", "Secure and govern Power BI items"] } ] },
+ { slug: "dp-600", key: "dp600", code: "DP-600", level: "Associate", title: "Implementing Analytics Solutions Using Microsoft Fabric", cert: "Microsoft Certified: Fabric Analytics Engineer Associate", role: "For analytics engineers who prepare data and build semantic models in Fabric.", asOf: "October 19, 2026", tags: ["SQL", "KQL", "DAX"],
+   audience: "You build and manage analytics assets such as semantic models, warehouses and lakehouses: preparing and enriching data, securing and maintaining those assets, and managing semantic models. You work with architects, analysts, engineers and administrators, and query data with SQL, KQL and DAX.",
+   why: "DP-600 fits. It's for analytics engineers who prepare data and build semantic models, warehouses and lakehouses in Microsoft Fabric.",
+   facts: ASSOC_FACTS, sugg: ["Direct Lake", "Lakehouse", "Warehouse", "Shortcut", "Deployment pipeline", "Dataflow Gen2", "V-Order", "KQL", "Calculation group", "XMLA"],
+   domains: [
+     { n: "Maintain a data analytics solution", short: "Maintain", w: "25–30%", s: ["Implement security and governance", "Maintain the analytics development lifecycle"] },
+     { n: "Prepare data", short: "Prepare", w: "45–50%", s: ["Get data", "Transform data", "Query and analyze data"] },
+     { n: "Implement and manage semantic models", short: "Semantic models", w: "25–30%", s: ["Design and build semantic models", "Optimize enterprise-scale semantic models"] } ] },
+ { slug: "dp-700", key: "dp700", code: "DP-700", level: "Associate", title: "Implementing Data Engineering Solutions Using Microsoft Fabric", cert: "Microsoft Certified: Fabric Data Engineer Associate", role: "For data engineers who build and run ingestion pipelines in Fabric.", asOf: null, tags: ["SQL", "PySpark", "KQL"],
+   audience: "You know data loading patterns, data architectures and orchestration. You ingest and transform data, secure and manage an analytics solution, and monitor and optimize it, working with analytics engineers, architects, analysts and administrators. You should be comfortable with SQL, PySpark and KQL.",
+   why: "DP-700 fits. It's for data engineers: loading patterns, batch and streaming ingestion, orchestration and monitoring in Microsoft Fabric.",
+   facts: ASSOC_FACTS, sugg: ["Pipeline", "Notebook", "Eventstream", "Mirroring", "SCD Type 2", "OPTIMIZE", "Capacity Metrics", "Workspace roles", "Spark pool", "KQL"],
+   domains: [
+     { n: "Implement and manage an analytics solution", short: "Implement and manage", w: "30–35%", s: ["Configure Microsoft Fabric workspace settings", "Implement lifecycle management in Fabric", "Configure security and governance", "Orchestrate processes"] },
+     { n: "Ingest and transform data", short: "Ingest and transform", w: "30–35%", s: ["Design and implement loading patterns", "Ingest and transform batch data", "Ingest and transform streaming data"] },
+     { n: "Monitor and optimize an analytics solution", short: "Monitor and optimize", w: "30–35%", s: ["Monitor Fabric items", "Identify and resolve errors", "Optimize performance"] } ] },
+ { slug: "dp-800", key: "dp800", code: "DP-800", level: "Associate", title: "Developing AI-Enabled Database Solutions", cert: "Microsoft Certified: SQL AI Developer Associate", role: "For developers who build AI features into SQL Server, Azure SQL and Fabric databases.", asOf: "March 12, 2026", tags: ["T-SQL", "Vectors and embeddings", "CI/CD"],
+   audience: "You design and build AI-enabled database solutions on SQL Server, Azure SQL and SQL databases in Microsoft Fabric. You write T-SQL, use GitHub CI/CD and AI-assisted development tools, and understand embeddings, vectors and models. You work with app developers, DBAs, architects, AI engineers and security teams.",
+   why: "DP-800 fits. It's for developers adding AI to SQL databases with T-SQL, embeddings, intelligent search and retrieval-augmented generation (RAG).",
+   facts: ASSOC_FACTS, sugg: ["VECTOR", "Embedding", "RAG", "JSON", "Columnstore", "Always Encrypted", "SQL Database Projects", "Query Store", "Hybrid search", "Copilot"],
+   domains: [
+     { n: "Design and develop database solutions", short: "Develop", w: "35–40%", s: ["Design and implement database objects", "Implement programmability objects", "Write advanced T-SQL code", "Design and implement SQL solutions by using AI-assisted tools"] },
+     { n: "Secure, optimize, and deploy database solutions", short: "Secure and deploy", w: "35–40%", s: ["Implement data security and compliance", "Optimize database performance", "Implement CI/CD by using SQL Database Projects", "Integrate SQL solutions with Azure services"] },
+     { n: "Implement AI capabilities in database solutions", short: "AI capabilities", w: "25–30%", s: ["Design and implement models and embeddings", "Design and implement intelligent search", "Design and implement retrieval-augmented generation (RAG)"] } ] }
+];
+GUIDES.forEach(function(g){ g.status = READY.indexOf(g.slug) >= 0 ? "ready" : "soon"; g.counts = COUNTS[g.slug] || { obj: 0, cards: 0, qs: 0 }; });
+function guideBySlug(s){ for (var i = 0; i < GUIDES.length; i++) if (GUIDES[i].slug === s) return GUIDES[i]; return null; }
+
+/* ================= active guide state ================= */
+var G = null, DATA = {};
+var CARDS = [], QS = [], objs = [], OBJ_IDS = [], SHORT = {};
+var got = {}, known = {}, planDone = {}, qlast = {}, best = null, QZ = null, qzScreen = "setup";
+var article = $("#notes-article"), sheetBox = $("#sheet-box"), planBox = $("#plan-box");
+function sk(k){ return G.key + ":" + k; }
+function gget(k, d){ return store.get(sk(k), d); }
+function gset(k, v){ store.set(sk(k), v); }
+function dShort(d){ var x = G.domains[d - 1]; return x ? x.short : "Area " + d; }
+function dLong(d){ var x = G.domains[d - 1]; return x ? x.n : "Area " + d; }
+function vHref(view){ return "#" + G.slug + (view && view !== "home" ? "-" + view : ""); }
+function objHash(s){ return "#" + G.slug + "-o-" + String(s).replace(".", "-"); }
+function domHash(d){ return "#" + G.slug + "-d" + d; }
+function objName(s){ return s + " " + (SHORT[s] || ""); }
+function knownCount(list){ return (list || CARDS).filter(function(c){ return known[c.t]; }).length; }
+function answered(q){ return has(qlast, q.q); }
+
+function loadGuide(slug){
+  if (DATA[slug]) return Promise.resolve(DATA[slug]);
+  return fetch("guides/" + slug + ".json", { cache: "no-cache" }).then(function(r){
+    if (!r.ok) throw new Error("the server answered " + r.status);
+    return r.json();
+  }).then(function(d){ DATA[slug] = d; return d; });
+}
+
+function activate(slug){
+  var g = guideBySlug(slug), d = DATA[slug];
+  G = g; CARDS = d.cards; QS = d.qs;
+  got = toSet(gget("got", [])); known = toSet(gget("known", [])); planDone = toSet(gget("plan", []));
+  qlast = gget("qlast", {}); if (!qlast || typeof qlast !== "object" || Array.isArray(qlast)) qlast = {};
+  best = gget("best", null); if (typeof best !== "number") best = null;
+  QZ = loadAttempt(); qzScreen = "setup";
+  store.set("hub:last", slug);
+  var crumb = $(".crumb"); crumb.textContent = g.code; crumb.setAttribute("href", vHref("home"));
+  $$(".tab").forEach(function(t){ t.setAttribute("href", vHref(t.getAttribute("data-view"))); });
+  $("#h-notes").href = vHref("notes"); $("#h-fc").href = vHref("flashcards"); $("#h-pr").href = vHref("practice");
+  $("#notes-eyebrow").textContent = "Step 1 · Learn · " + g.code;
+  article.innerHTML = d.notes; buildNotes();
+  sheetBox.innerHTML = d.sheet; stackTables(sheetBox); planBox.innerHTML = d.plan; paintPlan();
+  buildChips();
+  FC.d = 0; FC.hide = false; $("#fc-hide").checked = false; fcChips(); fcNewRound();
+  $("#full-text").textContent = "All " + QS.length + " questions, shuffled. About " + Math.max(10, Math.round(QS.length / 2)) + " minutes. Your best score is saved.";
+  qzView("setup"); paintSetup();
+  buildSearchIndex(); closeSearch();
+  paintOverviewStatic();
+  resetIdle();
+  currentKey = null;
+}
+
+/* ================= routing ================= */
+var GVIEWS = ["notes", "flashcards", "practice", "cheatsheet", "plan"];
+var LEGACY = { home: "home", notes: "notes", flashcards: "flashcards", practice: "practice", cheatsheet: "cheatsheet", plan: "plan" };
+var TARGET_RE = /^(o-\d+-\d+|d\d+)$/;
+function parseHash(h){
+  if (!h || h === "guides") return { view: "guides" };
+  if (has(LEGACY, h)) return { slug: "dp-900", view: LEGACY[h] };
+  if (TARGET_RE.test(h)) return { slug: "dp-900", view: "notes", target: h };
+  for (var i = 0; i < GUIDES.length; i++) {
+    var g = GUIDES[i];
+    if (h === g.slug) return { slug: g.slug, view: g.status === "ready" ? "home" : "exam" };
+    if (h.indexOf(g.slug + "-") === 0) {
+      if (g.status !== "ready") return { slug: g.slug, view: "exam" };
+      var rest = h.slice(g.slug.length + 1);
+      if (GVIEWS.indexOf(rest) >= 0) return { slug: g.slug, view: rest };
+      if (TARGET_RE.test(rest)) return { slug: g.slug, view: "notes", target: rest };
+      return { slug: g.slug, view: "home" };
+    }
+  }
+  return { view: "guides" };
+}
+function rawHash(){ var h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) {} return h; }
+var current = null, currentKey = null, pending = null;
+function show(view, scrollTop, key){
+  var changed = currentKey !== key;
+  $$(".view").forEach(function(v){ v.hidden = v.getAttribute("data-view") !== view; });
+  $$(".tab").forEach(function(t){ if (t.getAttribute("data-view") === view) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current"); });
+  document.body.classList.toggle("hub", view === "guides" || view === "exam" || view === "loading");
+  current = view; currentKey = key;
+  if (scrollTop && changed) toTop();
+}
+function route(scrollTop){
+  var r = parseHash(rawHash());
+  if (r.view === "guides") { closeSearch(); show("guides", scrollTop, "guides"); paintGuides(); return; }
+  if (r.view === "exam") { closeSearch(); renderExam(r.slug); show("exam", scrollTop, "exam:" + r.slug); return; }
+  var g = guideBySlug(r.slug);
+  if (!G || G.slug !== g.slug) {
+    if (!DATA[g.slug]) {
+      showLoading(g, null); show("loading", true, "loading:" + g.slug);
+      loadGuide(g.slug).then(function(){ var now = parseHash(rawHash()); if (now.slug === g.slug && now.view !== "exam") { activate(g.slug); route(true); } })
+        ["catch"](function(err){ if (parseHash(rawHash()).slug === g.slug) showLoading(g, err); });
+      return;
+    }
+    activate(g.slug);
+  }
+  show(r.view, scrollTop, G.slug + ":" + r.view);
+  if (r.view === "home") paintHome();
+  if (r.view === "practice") {
+    if (pending && pending.slug === G.slug) { var pm = pending.mode; pending = null; qzStartMode(pm); }
+    else if (qzScreen === "setup") paintSetup();
+  }
+  if (r.target) { var el = document.getElementById(r.target); if (el) instant(function(){ el.scrollIntoView({ block: "start" }); }); }
+}
+function go(name){ if (rawHash() === name) route(true); else location.hash = name; }
+window.addEventListener("hashchange", function(){ route(true); });
+function showLoading(g, err){
+  $("#ld-code").textContent = g.code + " study guide";
+  $("#ld-title").textContent = err ? "This guide didn't load" : "Loading the " + g.code + " guide…";
+  $("#ld-text").textContent = err ? "Check your connection and try again (" + (err.message || "unknown error") + ")." : "This takes a moment the first time.";
+  $("#ld-actions").hidden = !err;
+}
+$("#ld-retry").addEventListener("click", function(){ route(true); });
+
+/* ================= landing ================= */
+function rawProgress(g){
+  var gt = store.get(g.key + ":got", []), kn = store.get(g.key + ":known", []), bs = store.get(g.key + ":best", null), at = store.get(g.key + ":attempt", null), ql = store.get(g.key + ":qlast", {});
+  var c = g.counts;
+  return {
+    obj: Math.min(Array.isArray(gt) ? gt.length : 0, c.obj || 999),
+    known: Math.min(Array.isArray(kn) ? kn.length : 0, c.cards || 9999),
+    best: typeof bs === "number" ? bs : null,
+    att: at && Array.isArray(at.order) && Array.isArray(at.results) && at.results.length < at.order.length ? at : null,
+    ans: ql && typeof ql === "object" ? Object.keys(ql).length : 0
+  };
+}
+function hasProgress(p){ return p.obj > 0 || p.known > 0 || p.best != null || !!p.att || p.ans > 0; }
+function progressText(g, p){
+  var parts = [];
+  if (p.obj) parts.push(p.obj + " of " + g.counts.obj + " objectives ticked");
+  if (p.known) parts.push(p.known + " of " + g.counts.cards + " cards known");
+  if (p.best != null) parts.push("best practice score " + p.best + "%");
+  if (p.att) parts.push("a practice set waiting at question " + (p.att.results.length + 1) + " of " + p.att.order.length);
+  else if (p.ans && p.best == null) parts.push(p.ans + " practice questions answered");
+  var s = parts.join(", ");
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) + "." : "Not started yet.";
+}
+function weightBar(g, cls){
+  var bar = mk("div", cls || "gbar"); bar.setAttribute("aria-hidden", "true");
+  g.domains.forEach(function(d, i){ var s = mk("span"); s.setAttribute("data-d", (i % 4) + 1); s.style.flex = String(midW(d.w)); bar.appendChild(s); });
+  return bar;
+}
+function tagList(g){ var t = mk("div", "gtags"); g.tags.forEach(function(x){ t.appendChild(mk("span", null, x)); }); return t; }
+function outlineNote(g){ return g.domains.length + " skill areas · " + (g.asOf ? "outline of " + g.asOf : "outline checked Nov 2026"); }
+function guideTop(g){
+  var top = mk("div", "gtop"), l = mk("div", "gtl");
+  l.appendChild(mk("span", "gcode", g.code)); l.appendChild(mk("span", "lvl", g.level)); top.appendChild(l);
+  top.appendChild(mk("span", "gstatus " + (g.status === "ready" ? "ready" : "soon"), g.status === "ready" ? "Guide ready" : "Guide coming soon"));
+  return top;
+}
+function guideCard(g){
+  var p = rawProgress(g), ready = g.status === "ready";
+  var c = mk("article", "gcard feature"); c.id = "g-" + g.slug;
+  var info = mk("div", "ginfo");
+  info.appendChild(guideTop(g)); info.appendChild(mk("h3", null, g.title)); info.appendChild(mk("p", "grole", g.role));
+  info.appendChild(weightBar(g)); info.appendChild(mk("p", "gmeta", outlineNote(g))); info.appendChild(tagList(g));
+  var side = mk("div", "gside"), prog = mk("div", "gprog");
+  [[ready ? p.obj + "/" + g.counts.obj : "–", "Objectives ticked"], [ready ? p.known + "/" + g.counts.cards : "–", "Cards known"], [ready && p.best != null ? p.best + "%" : "–", "Best score"]].forEach(function(x){
+    var b = mk("div", "gstat"); b.appendChild(mk("b", null, x[0])); b.appendChild(mk("span", null, x[1])); prog.appendChild(b);
+  });
+  side.appendChild(prog);
+  var row = mk("div", "row");
+  if (ready) {
+    var open = mk("a", "btn primary", hasProgress(p) ? "Continue the guide" : "Open the guide"); open.href = "#" + g.slug;
+    var quiz = mk("a", "btn", "Quick 10-question quiz"); quiz.href = "#" + g.slug + "-practice"; quiz.setAttribute("data-qmode", "quick"); quiz.setAttribute("data-qslug", g.slug);
+    row.appendChild(open); row.appendChild(quiz);
+  } else {
+    var see = mk("a", "btn primary", "See what's covered →"); see.href = "#" + g.slug;
+    row.appendChild(see);
+  }
+  side.appendChild(row);
+  c.appendChild(info); c.appendChild(side);
+  return c;
+}
+function renderHub(){
+  var fund = $("#g-fund"), assoc = $("#g-assoc"); fund.innerHTML = ""; assoc.innerHTML = "";
+  GUIDES.forEach(function(g){ (g.level === "Fundamentals" ? fund : assoc).appendChild(guideCard(g)); });
+}
+function paintGuides(){
+  renderHub();
+  var last = guideBySlug(store.get("hub:last", "")), cand = null;
+  if (last && last.status === "ready" && hasProgress(rawProgress(last))) cand = last;
+  GUIDES.forEach(function(g){ if (!cand && g.status === "ready" && hasProgress(rawProgress(g))) cand = g; });
+  if (cand) {
+    $("#g-cont-title").textContent = "Continue " + cand.code;
+    $("#g-cont-text").textContent = progressText(cand, rawProgress(cand));
+    var b = $("#g-cont-btn"); b.textContent = "Continue studying"; b.href = "#" + cand.slug;
+  } else {
+    $("#g-cont-title").textContent = "New here? Start with DP-900";
+    $("#g-cont-text").textContent = "It covers the data basics the other four exams build on.";
+    var b2 = $("#g-cont-btn"); b2.textContent = "Start DP-900"; b2.href = "#dp-900";
+  }
+  var picked = $("#pick .chip[aria-pressed='true']");
+  if (picked) { var gc = document.getElementById("g-" + picked.getAttribute("data-pick")); if (gc) gc.classList.add("picked"); }
+}
+$$("#pick .chip").forEach(function(ch){
+  ch.addEventListener("click", function(){
+    var slug = ch.getAttribute("data-pick"), g = guideBySlug(slug);
+    if (!g) return;
+    $$("#pick .chip").forEach(function(o){ o.setAttribute("aria-pressed", o === ch ? "true" : "false"); });
+    $$(".gcard").forEach(function(c){ c.classList.toggle("picked", c.id === "g-" + slug); });
+    var why = $("#pick-why"); why.innerHTML = "";
+    why.appendChild(document.createTextNode(g.why + " "));
+    var a = mk("a", null, g.status === "ready" ? "Open the " + g.code + " guide →" : "See what " + g.code + " covers →"); a.href = "#" + g.slug;
+    why.appendChild(a);
+    var card = document.getElementById("g-" + slug);
+    if (card) card.scrollIntoView({ behavior: smooth(), block: "nearest" });
+  });
+});
+function renderExam(slug){
+  var idx = -1; GUIDES.forEach(function(g, i){ if (g.slug === slug) idx = i; });
+  var g = GUIDES[idx]; if (!g) return;
+  $("#ex-code").textContent = g.code; $("#ex-level").textContent = g.level;
+  $("#ex-title").textContent = g.title; $("#ex-role").textContent = g.role;
+  $("#ex-asof").textContent = g.asOf ? "Skills outline as of " + g.asOf + ", from Microsoft's official study guide." : "Microsoft's study guide doesn't show an outline date for this exam; checked November 2026.";
+  var bw = $("#ex-bar"); bw.innerHTML = ""; bw.appendChild(weightBar(g, "wbar"));
+  var list = $("#ex-doms"); list.innerHTML = "";
+  g.domains.forEach(function(d, i){
+    var li = mk("li", "ex-dom"); li.setAttribute("data-d", (i % 4) + 1);
+    var h = mk("div", "ex-dom-h"); h.appendChild(mk("b", null, d.n)); h.appendChild(mk("span", null, d.w)); li.appendChild(h);
+    if (d.s) { var ul = mk("ul"); d.s.forEach(function(s){ ul.appendChild(mk("li", null, s)); }); li.appendChild(ul); }
+    list.appendChild(li);
+  });
+  var kv = $("#ex-kv"); kv.innerHTML = "";
+  [["Certification", g.cert], ["Level", g.level], ["Passing score", "700 out of 1,000"], ["Renewal", g.level === "Fundamentals" ? "Doesn't expire" : "Yearly, with a free online assessment"]].forEach(function(p){
+    var row = mk("div"); row.appendChild(mk("dt", null, p[0])); row.appendChild(mk("dd", null, p[1])); kv.appendChild(row);
+  });
+  $("#ex-aud").textContent = g.audience || "";
+  var tg = $("#ex-tags"); tg.innerHTML = ""; tg.appendChild(tagList(g));
+  var sg = $("#ex-sg"); sg.href = SG_URL + g.slug; sg.querySelector("b").textContent = g.code + " study guide on Microsoft Learn";
+  var nav = $("#ex-nav"); nav.innerHTML = "";
+  var prev = GUIDES[idx - 1], next = GUIDES[idx + 1];
+  var pa = mk("a", "nextlink", prev ? "← " + prev.code : "← All study guides"); pa.href = prev ? "#" + prev.slug : "#guides";
+  var na = mk("a", "nextlink", next ? next.code + " →" : "All study guides →"); na.href = next ? "#" + next.slug : "#guides";
+  nav.appendChild(pa); nav.appendChild(na);
+}
+
+/* ================= overview ================= */
+function paintOverviewStatic(){
+  $("#ov-eyebrow").textContent = "Exam " + G.code + " · " + G.title;
+  $("#ov-title").textContent = G.code + " Study Guide";
+  var bar = $("#ov-wbar"); bar.innerHTML = "";
+  G.domains.forEach(function(d, i){ var s = mk("span"); s.setAttribute("data-d", i + 1); s.style.flex = String(midW(d.w)); bar.appendChild(s); });
+  var lg = $("#ov-legend"); lg.innerHTML = "";
+  G.domains.forEach(function(d, i){ var li = mk("li"); li.setAttribute("data-d", i + 1); li.appendChild(mk("i")); li.appendChild(mk("span", null, d.n)); li.appendChild(mk("b", null, d.w)); lg.appendChild(li); });
+  $("#ov-wnote").textContent = "Bar widths use the midpoint of each range. " + (G.asOf ? "Skills outline dated " + G.asOf + "." : "Microsoft's page shows no outline date; checked November 2026.");
+  var f = $("#ov-facts"); f.innerHTML = "";
+  G.facts.forEach(function(x){ var d = mk("div", "fact"); d.appendChild(mk("b", null, x[0])); d.appendChild(mk("span", null, x[1])); f.appendChild(d); });
+}
+function areaStats(d){
+  var qs = QS.filter(function(q){ return q.d === d; }), ans = qs.filter(answered);
+  var right = ans.filter(function(q){ return qlast[q.q] === 1; }).length;
+  return { n: ans.length, right: right, pct: ans.length ? Math.round(right / ans.length * 100) : null };
+}
+function mini(text, frac){
+  var w = mk("div", "mini"); w.appendChild(mk("span", null, text));
+  var t = mk("div", "t"), f = mk("div", "f"); f.style.width = Math.round(frac * 100) + "%"; t.appendChild(f); w.appendChild(t);
+  return w;
+}
+function paintAreas(){
+  var box = $("#areas"); box.innerHTML = "";
+  G.domains.forEach(function(dm, i){
+    var d = i + 1;
+    var ids = OBJ_IDS.filter(function(id){ return id.split(".")[0] === String(d); });
+    var oDone = ids.filter(function(id){ return got[id]; }).length;
+    var cards = CARDS.filter(function(c){ return c.d === d; }), cK = knownCount(cards);
+    var st = areaStats(d);
+    var row = mk("div", "area"); row.setAttribute("data-d", d);
+    var nm = mk("div", "area-name"); nm.appendChild(mk("b", null, dm.n)); nm.appendChild(mk("span", null, dm.w + " of the exam")); row.appendChild(nm);
+    row.appendChild(mini("Notes " + oDone + "/" + ids.length, ids.length ? oDone / ids.length : 0));
+    row.appendChild(mini("Cards " + cK + "/" + cards.length, cards.length ? cK / cards.length : 0));
+    row.appendChild(mini(st.n ? "Practice " + st.pct + "% right" : "Not practiced yet", st.n ? st.right / st.n : 0));
+    var acts = mk("div", "acts");
+    var a1 = mk("a", "btn sm", "Read"); a1.href = domHash(d);
+    var a2 = mk("a", "btn sm", "Cards"); a2.href = vHref("flashcards"); a2.setAttribute("data-cards", d);
+    var a3 = mk("a", "btn sm", "Quiz"); a3.href = vHref("practice"); a3.setAttribute("data-qmode", "d" + d);
+    acts.appendChild(a1); acts.appendChild(a2); acts.appendChild(a3); row.appendChild(acts);
+    box.appendChild(row);
+  });
+}
+function computeNext(){
+  if (inProgress()) return { title: "Finish your practice set", text: QZ.label + ": you're on question " + (QZ.results.length + 1) + " of " + QZ.order.length + ". Your answers so far are saved.", btn: "Resume practice", href: vHref("practice"), qmode: "resume" };
+  var untick = OBJ_IDS.filter(function(id){ return !got[id]; });
+  var nK = knownCount(), nAns = QS.filter(answered).length;
+  if (untick.length === OBJ_IDS.length && !nK && !nAns) return { title: "Start with the basics", text: "Begin with " + objName(OBJ_IDS[0]) + ". Each objective takes about 10 to 15 minutes to read.", btn: "Start reading", href: objHash(OBJ_IDS[0]), alt: { label: "Or see what you already know", href: vHref("practice"), qmode: "quick" } };
+  if (untick.length) {
+    var last = gget("last", null), s = (last && untick.indexOf(last) >= 0) ? last : untick[0];
+    return { title: "Continue with " + objName(s), text: (OBJ_IDS.length - untick.length) + " of " + OBJ_IDS.length + " objectives ticked. Read the key points, then tick “I can explain this” when it's clear.", btn: "Continue reading", href: objHash(s), alt: { label: "Review flashcards", href: vHref("flashcards") } };
+  }
+  var unknown = CARDS.length - nK;
+  if (unknown > Math.round(CARDS.length * 0.25)) return { title: "Lock it in with flashcards", text: "You've ticked every objective. " + unknown + " cards aren't marked as known yet; aim for at least three quarters.", btn: "Study flashcards", href: vHref("flashcards"), alt: { label: "Practice questions", href: vHref("practice") } };
+  if (best == null) return { title: "Take the full practice", text: "Answer all " + QS.length + " questions to see where you stand in each exam area.", btn: "Start full practice", href: vHref("practice"), qmode: "full" };
+  var weak = null;
+  G.domains.forEach(function(dm, i){ var st = areaStats(i + 1); if (st.n >= 3 && st.pct < 80 && (!weak || st.pct < weak.pct)) weak = { d: i + 1, pct: st.pct }; });
+  if (weak) return { title: "Strengthen " + dLong(weak.d).toLowerCase(), text: "You're getting " + weak.pct + "% right in this area. Reread its key points, then practice it on its own.", btn: "Practice this area", href: vHref("practice"), qmode: "d" + weak.d, alt: { label: "Reread the notes", href: domHash(weak.d) } };
+  if (best < 80) return { title: "Retake the full practice", text: "Your best score is " + best + "%. Aim for 80% or more before you book the exam.", btn: "Start full practice", href: vHref("practice"), qmode: "full" };
+  return { title: "You look ready", text: "Best full practice score: " + best + "%. Skim the cheat sheet, try Microsoft's exam sandbox, then book the exam.", btn: "Open the cheat sheet", href: vHref("cheatsheet"), alt: { label: "Official resources", href: vHref("plan") } };
+}
+function setLink(a, label, href, qmode){ a.textContent = label; a.setAttribute("href", href); if (qmode) a.setAttribute("data-qmode", qmode); else a.removeAttribute("data-qmode"); }
+function paintHome(){
+  var nObj = OBJ_IDS.filter(function(id){ return got[id]; }).length;
+  $("#h-obj").textContent = nObj; $("#h-obj-t").textContent = OBJ_IDS.length; $("#h-obj-bar").style.width = (OBJ_IDS.length ? nObj / OBJ_IDS.length * 100 : 0) + "%";
+  var nK = knownCount();
+  $("#h-cards").textContent = nK; $("#h-cards-t").textContent = CARDS.length; $("#h-cards-bar").style.width = (CARDS.length ? nK / CARDS.length * 100 : 0) + "%";
+  var nAns = QS.filter(answered).length;
+  $("#h-quiz").textContent = best != null ? "Best full practice score: " + best + "%" : (nAns ? nAns + " of " + QS.length + " questions tried" : "No questions answered yet");
+  $("#h-quiz-bar").style.width = (best != null ? best : (QS.length ? nAns / QS.length * 100 : 0)) + "%";
+  paintAreas();
+  var n = computeNext();
+  $("#next-title").textContent = n.title; $("#next-text").textContent = n.text;
+  setLink($("#next-btn"), n.btn, n.href, n.qmode);
+  var alt = $("#next-alt");
+  if (n.alt) { alt.hidden = false; setLink(alt, n.alt.label, n.alt.href, n.alt.qmode); } else alt.hidden = true;
+}
+
+/* ================= notes ================= */
+var notesModeSet = function(m){
+  article.classList.toggle("quick", m === "quick");
+  $$(".seg button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-mode") === m ? "true" : "false"); });
+  store.set("hub:mode", m);
+};
+$$(".seg button").forEach(function(b){ b.addEventListener("click", function(){ notesModeSet(b.getAttribute("data-mode")); }); });
+notesModeSet(store.get("hub:mode", "full") === "quick" ? "quick" : "full");
+var spy = null;
+function buildNotes(){
+  objs = $$(".obj", article);
+  OBJ_IDS = objs.map(function(o){ return o.querySelector(".onum").textContent.trim(); });
+  SHORT = {};
+  objs.forEach(function(o, i){ var h = o.querySelector("h3").textContent.trim(); SHORT[OBJ_IDS[i]] = o.getAttribute("data-short") || h; });
+  var toc = $("#toc-body"); toc.innerHTML = "";
+  $$(".domain", article).forEach(function(dom){
+    var d = dom.getAttribute("data-d"), wrap = mk("div", "toc-d"); wrap.setAttribute("data-d", d);
+    var dh = mk("div", "toc-dh"), b = mk("button", null, dShort(parseInt(d, 10))); b.type = "button"; b.setAttribute("data-jump", "d" + d);
+    var p = mk("span"); p.id = "toc-p" + d; dh.appendChild(b); dh.appendChild(p); wrap.appendChild(dh);
+    var ul = mk("ul");
+    $$(".obj", dom).forEach(function(o){
+      var s = o.querySelector(".onum").textContent.trim(), li = mk("li"), bt = mk("button");
+      li.setAttribute("data-toc-obj", s); bt.type = "button"; bt.setAttribute("data-jump", o.id);
+      bt.appendChild(mk("b", null, s)); bt.appendChild(document.createTextNode(SHORT[s])); li.appendChild(bt); ul.appendChild(li);
+    });
+    wrap.appendChild(ul); toc.appendChild(wrap);
+  });
+  objs.forEach(function(o, i){
+    var dom = o.closest(".domain"), d = dom.getAttribute("data-d");
+    var foot = mk("div", "ofoot"), gl = o.querySelector(".gotit"); if (gl) foot.appendChild(gl);
+    var next = objs[i + 1];
+    if (next) {
+      var a = mk("a", "nextlink", "Next: " + objName(OBJ_IDS[i + 1]) + " →"); a.href = objHash(OBJ_IDS[i + 1]);
+      a.addEventListener("click", function(e){ e.preventDefault(); next.scrollIntoView({ behavior: smooth(), block: "start" }); });
+      foot.appendChild(a);
+    }
+    o.appendChild(foot);
+    if (!next || next.closest(".domain") !== dom) {
+      var cta = mk("div", "dcta"), row = mk("div", "row"), q, c; cta.setAttribute("data-d", d);
+      if (!next) { cta.appendChild(mk("p", null, "That's the whole outline. Ready for a full practice run?")); q = mk("a", "btn primary sm", "Start full practice"); q.href = vHref("practice"); q.setAttribute("data-qmode", "full"); }
+      else { cta.appendChild(mk("p", null, "Finished domain " + d + "? Check what stuck before moving on.")); q = mk("a", "btn primary sm", "Quiz me on this area"); q.href = vHref("practice"); q.setAttribute("data-qmode", "d" + d); }
+      c = mk("a", "btn sm", "Flashcards for this area"); c.href = vHref("flashcards"); c.setAttribute("data-cards", d);
+      row.appendChild(q); row.appendChild(c); cta.appendChild(row); dom.appendChild(cta);
+    }
+  });
+  var td = $("#toc-details"); if (td) td.open = !narrow.matches;
+  if (spy) spy.disconnect();
+  if ("IntersectionObserver" in window) {
+    spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        var s = en.target.querySelector(".onum").textContent.trim();
+        $$("[data-toc-obj]").forEach(function(li){ li.classList.toggle("current", li.getAttribute("data-toc-obj") === s); });
+        gset("last", s);
+      });
+    }, { rootMargin: "-25% 0px -65% 0px" });
+    objs.forEach(function(o){ spy.observe(o); });
+  }
+  stackTables(article);
+  paintObjectives();
+}
+function paintObjectives(){
+  var n = OBJ_IDS.filter(function(id){ return got[id]; }).length;
+  $("#toc-total").textContent = n + "/" + OBJ_IDS.length + " ticked";
+  G.domains.forEach(function(dm, i){
+    var d = i + 1, ids = OBJ_IDS.filter(function(id){ return id.split(".")[0] === String(d); });
+    var el = $("#toc-p" + d); if (el) el.textContent = ids.filter(function(id){ return got[id]; }).length + "/" + ids.length;
+  });
+  $$("[data-toc-obj]").forEach(function(li){ li.classList.toggle("done", !!got[li.getAttribute("data-toc-obj")]); });
+  $$("[data-obj]", article).forEach(function(el){ el.checked = !!got[el.getAttribute("data-obj")]; });
+}
+article.addEventListener("change", function(e){
+  var el = e.target; if (!el.matches || !el.matches("[data-obj]")) return;
+  var id = el.getAttribute("data-obj");
+  if (el.checked) got[id] = true; else delete got[id];
+  gset("got", Object.keys(got)); paintObjectives();
+});
+$("#toc-body").addEventListener("click", function(e){
+  var b = e.target.closest && e.target.closest("[data-jump]"); if (!b) return;
+  var el = document.getElementById(b.getAttribute("data-jump")); if (!el) return;
+  el.scrollIntoView({ behavior: smooth(), block: "start" });
+  var td = $("#toc-details"); if (narrow.matches && td) td.open = false;
+});
+
+/* ================= flashcards ================= */
+var FC = { d: 0, hide: false, deck: [], pos: 0, flipped: false, marks: {}, learning: [] };
+var fcCard = $("#fc-card");
+function buildChips(){
+  var f = $("#fc-filter"); f.innerHTML = "";
+  var all = mk("button", "chip", "All cards"); all.type = "button"; all.setAttribute("data-fd", "0"); f.appendChild(all);
+  G.domains.forEach(function(dm, i){
+    var b = mk("button", "chip"); b.type = "button"; b.setAttribute("data-fd", i + 1); b.setAttribute("data-d", i + 1);
+    b.appendChild(mk("i")); b.appendChild(document.createTextNode(dm.short)); f.appendChild(b);
+  });
+  var a = $("#area-btns"); a.innerHTML = "";
+  G.domains.forEach(function(dm, i){
+    var b = mk("button", "chip"); b.type = "button"; b.setAttribute("data-qmode", "d" + (i + 1)); b.setAttribute("data-d", i + 1);
+    b.appendChild(mk("i")); b.appendChild(document.createTextNode(dm.short)); a.appendChild(b);
+  });
+}
+$("#fc-filter").addEventListener("click", function(e){ var ch = e.target.closest && e.target.closest(".chip"); if (ch) fcSetDomain(parseInt(ch.getAttribute("data-fd"), 10)); });
+function fcChips(){ $$("#fc-filter .chip").forEach(function(o){ o.setAttribute("aria-pressed", parseInt(o.getAttribute("data-fd"), 10) === FC.d ? "true" : "false"); }); }
+function fcSetDomain(d){ FC.d = d; fcChips(); fcNewRound(); }
+function fcNewRound(list){
+  FC.deck = list || CARDS.map(function(c, i){ return i; }).filter(function(i){ return (FC.d === 0 || CARDS[i].d === FC.d) && (!FC.hide || !known[CARDS[i].t]); });
+  FC.pos = 0; FC.marks = {}; FC.flipped = false;
+  fcRender(true);
+}
+function fcRender(instantFlip){
+  var empty = FC.deck.length === 0, done = !empty && FC.pos >= FC.deck.length;
+  $("#fc-empty").hidden = !empty; $("#fc-run").hidden = empty || done; $("#fc-done").hidden = !done;
+  $("#fc-shuffle").disabled = empty || done;
+  $("#fc-known-n").textContent = knownCount() + " of " + CARDS.length + " cards known overall.";
+  if (done) { fcSummary(); return; }
+  if (empty) return;
+  var c = CARDS[FC.deck[FC.pos]];
+  if (instantFlip) fcCard.classList.add("instant");
+  fcCard.classList.toggle("flipped", FC.flipped);
+  $("#fc-term").textContent = c.t; $("#fc-term2").textContent = c.t; $("#fc-def").textContent = c.a;
+  if (instantFlip) { void fcCard.offsetWidth; fcCard.classList.remove("instant"); }
+  var tag = $("#fc-dtag"); tag.textContent = dShort(c.d); tag.setAttribute("data-d", c.d);
+  $("#fc-ktag").hidden = !known[c.t];
+  $("#fc-count").textContent = "Card " + (FC.pos + 1) + " of " + FC.deck.length;
+  $("#fc-fill").style.width = (FC.pos / FC.deck.length * 100) + "%";
+  var k = 0, l = 0; Object.keys(FC.marks).forEach(function(p){ if (FC.marks[p] === "k") k++; else l++; });
+  $("#fc-k").textContent = k + " knew"; $("#fc-l").textContent = l + " still learning";
+  $("#fc-front-actions").hidden = FC.flipped; $("#fc-back-actions").hidden = !FC.flipped;
+  $("#fc-prev").disabled = FC.pos === 0;
+  var nl = $("#fc-notes"); nl.href = objHash(c.s); nl.textContent = "Read " + c.s + " in the notes →";
+  fcCard.setAttribute("aria-label", FC.flipped ? c.t + ": " + c.a + " Press to flip back." : c.t + ". Press to show the answer.");
+}
+function keepFocus(){ var a = document.activeElement; if (a && a !== document.body && a.offsetParent === null && fcCard.offsetParent !== null) fcCard.focus({ preventScroll: true }); }
+function fcFlip(){ if (!FC.deck.length || FC.pos >= FC.deck.length) return; FC.flipped = !FC.flipped; fcRender(false); keepFocus(); }
+function fcGo(p){ FC.pos = Math.max(0, p); FC.flipped = false; fcRender(true); keepFocus(); }
+function fcMark(kind){
+  if (!FC.flipped || FC.pos >= FC.deck.length) return;
+  var c = CARDS[FC.deck[FC.pos]]; FC.marks[FC.pos] = kind;
+  if (kind === "k") known[c.t] = true; else delete known[c.t];
+  gset("known", Object.keys(known)); fcGo(FC.pos + 1);
+}
+function fcSummary(){
+  var k = 0, l = 0; FC.learning = [];
+  Object.keys(FC.marks).forEach(function(p){ if (FC.marks[p] === "k") k++; else { l++; FC.learning.push(FC.deck[p]); } });
+  $("#fc-done-title").textContent = l === 0 ? "You knew all " + k + " cards in this round." : "Round complete.";
+  $("#fc-done-text").textContent = l === 0 ? "Try another area, or check yourself with practice questions." : "You knew " + k + " and are still learning " + l + ". Go through those " + l + " again while they're fresh.";
+  var again = $("#fc-again"); again.hidden = l === 0; again.textContent = "Review the " + l + " I'm still learning";
+  var qz = $("#fc-quiz"); qz.setAttribute("data-qmode", FC.d ? "d" + FC.d : "quick"); qz.href = vHref("practice");
+  var a = document.activeElement; if (!a || a === document.body || a.offsetParent === null) (l ? again : $("#fc-restart")).focus({ preventScroll: true });
+}
+fcCard.addEventListener("click", fcFlip);
+$("#fc-show").addEventListener("click", fcFlip);
+$("#fc-prev").addEventListener("click", function(){ if (FC.pos > 0) fcGo(FC.pos - 1); });
+$("#fc-learn").addEventListener("click", function(){ fcMark("l"); });
+$("#fc-knew").addEventListener("click", function(){ fcMark("k"); });
+$("#fc-again").addEventListener("click", function(){ fcNewRound(FC.learning.slice()); });
+$("#fc-restart").addEventListener("click", function(){ fcNewRound(); });
+$("#fc-shuffle").addEventListener("click", function(){ FC.deck = shuffle(FC.deck); FC.pos = 0; FC.marks = {}; FC.flipped = false; fcRender(true); });
+$("#fc-hide").addEventListener("change", function(e){ FC.hide = e.target.checked; fcNewRound(); });
+$("#fc-show-all").addEventListener("click", function(){ $("#fc-hide").checked = false; FC.hide = false; fcNewRound(); });
+function fcKey(e, tag){
+  if ($("#fc-run").hidden) return;
+  var k = e.key;
+  if (k === " " || k === "Enter") { if (tag === "BUTTON" || tag === "A" || tag === "INPUT") return; fcFlip(); e.preventDefault(); }
+  else if (k === "1") fcMark("l");
+  else if (k === "2") fcMark("k");
+  else if (k === "ArrowLeft") { if (FC.pos > 0) fcGo(FC.pos - 1); e.preventDefault(); }
+  else if (k === "ArrowRight") { if (!FC.flipped) fcFlip(); e.preventDefault(); }
+}
+
+/* ================= practice ================= */
+function modeLabel(m){
+  if (m === "quick") return "Quick 10"; if (m === "full") return "Full practice"; if (m === "mistakes") return "My mistakes"; if (m === "retry") return "Retry missed";
+  if (/^d\d$/.test(m)) return dLong(parseInt(m.charAt(1), 10));
+  return "Practice";
+}
+function loadAttempt(){
+  var a = gget("attempt", null);
+  if (!a || !Array.isArray(a.order) || !a.order.length || !Array.isArray(a.results)) return null;
+  if (a.order.some(function(i){ return typeof i !== "number" || i < 0 || i >= QS.length; })) return null;
+  if (a.results.length >= a.order.length) return null;
+  return { mode: a.mode, label: modeLabel(a.mode), order: a.order, results: a.results, pos: a.results.length, checked: false, sel: [] };
+}
+function inProgress(){ return !!(QZ && QZ.results.length < QZ.order.length); }
+function saveAttempt(){ gset("attempt", inProgress() ? { mode: QZ.mode, order: QZ.order, results: QZ.results } : null); }
+function modeList(mode){
+  var all = QS.map(function(q, i){ return i; });
+  if (mode === "quick") return shuffle(all).slice(0, 10);
+  if (mode === "mistakes") return shuffle(all.filter(function(i){ return qlast[QS[i].q] === 0; }));
+  if (/^d\d$/.test(mode)) { var d = parseInt(mode.charAt(1), 10); return shuffle(all.filter(function(i){ return QS[i].d === d; })); }
+  return shuffle(all);
+}
+function qzView(s){ qzScreen = s; $("#qz-setup").hidden = s !== "setup"; $("#qz-run").hidden = s !== "run"; $("#qz-results").hidden = s !== "results"; }
+function qzStartMode(mode, list){
+  var order = list || modeList(mode);
+  if (!order.length) return;
+  QZ = { mode: mode, label: modeLabel(mode), order: order, results: [], pos: 0, checked: false, sel: [] };
+  saveAttempt(); qzView("run"); qzRenderQ();
+  if (current === "practice") toTop();
+}
+function qzResume(){ if (!inProgress()) { qzView("setup"); paintSetup(); return; } QZ.pos = QZ.results.length; qzView("run"); qzRenderQ(); }
+function paintSetup(){
+  var ip = inProgress();
+  $("#qz-resume").hidden = !ip; $("#qz-replace-note").hidden = !ip;
+  if (ip) $("#qz-resume-text").textContent = QZ.label + " · question " + (QZ.results.length + 1) + " of " + QZ.order.length;
+  var wrong = QS.filter(function(q){ return qlast[q.q] === 0; }).length;
+  $("#mode-mistakes").setAttribute("aria-disabled", wrong ? "false" : "true");
+  $("#mistakes-text").textContent = wrong ? wrong + (wrong === 1 ? " question" : " questions") + " you got wrong the last time you saw them." : "None yet. Questions you miss collect here so you can retry them.";
+  $("#qz-best").textContent = best != null ? "Your best full practice score: " + best + "%." : "Tip: take the full practice once you've read the notes. Your best score is saved.";
+}
+function paintSeg(){
+  var seg = $("#qz-seg"); seg.innerHTML = "";
+  QZ.order.forEach(function(_, k){ var i = mk("i"), r = QZ.results[k]; if (r) i.className = r.ok ? "ok" : "no"; else if (k === QZ.pos) i.className = "cur"; seg.appendChild(i); });
+}
+function paintRunning(){ var ok = QZ.results.filter(function(r){ return r.ok; }).length; $("#qz-running").textContent = "Score so far: " + ok + " / " + QZ.results.length; }
+function qzRenderQ(){
+  var q = QS[QZ.order[QZ.pos]], multi = q.a.length > 1;
+  QZ.sel = []; QZ.checked = false;
+  $("#qz-mode").textContent = QZ.label;
+  $("#qz-count").textContent = "Question " + (QZ.pos + 1) + " of " + QZ.order.length;
+  paintSeg();
+  var tag = $("#qz-dtag"); tag.textContent = dShort(q.d); tag.setAttribute("data-d", q.d);
+  $("#qz-q").textContent = q.q;
+  $("#qz-hint").textContent = multi ? "Choose " + q.a.length + ". You need every correct option to score." : "Choose one.";
+  var box = $("#qz-opts"); box.innerHTML = "";
+  var perm = shuffle(q.o.map(function(_, k){ return k; }));   // show options in a fresh random order
+  perm.forEach(function(orig, k){
+    var text = q.o[orig];
+    var lab = mk("label", "opt"); lab.setAttribute("for", "qz-o" + k);
+    var inp = mk("input"); inp.type = multi ? "checkbox" : "radio"; inp.name = "qz-opt"; inp.id = "qz-o" + k; inp.value = String(orig);
+    lab.appendChild(inp); lab.appendChild(mk("span", "letter", "ABCDEF".charAt(k))); lab.appendChild(mk("span", "otext", text)); lab.appendChild(mk("span", "mark"));
+    inp.addEventListener("change", function(){
+      if (QZ.checked) return;
+      QZ.sel = $$("#qz-opts input").filter(function(el){ return el.checked; }).map(function(el){ return parseInt(el.value, 10); });
+      $("#qz-check").disabled = QZ.sel.length === 0;
+    });
+    box.appendChild(lab);
+  });
+  var fb = $("#qz-feedback"); fb.hidden = true; fb.className = "feedback"; fb.innerHTML = "";
+  var btn = $("#qz-check"); btn.textContent = "Check answer"; btn.disabled = true;
+  paintRunning();
+}
+function sameSet(a, b){ return a.length === b.length && a.slice().sort().join(",") === b.slice().sort().join(","); }
+function qzCheck(){
+  if (QZ.checked) {
+    QZ.pos++;
+    if (QZ.pos >= QZ.order.length) { qzFinish(); return; }
+    qzRenderQ();
+    var top = $("#qz-run").getBoundingClientRect().top + window.scrollY - 120;
+    if (top < window.scrollY) window.scrollTo({ top: Math.max(0, top), behavior: smooth() });
+    return;
+  }
+  if (!QZ.sel.length) return;
+  var idx = QZ.order[QZ.pos], q = QS[idx], ok = sameSet(QZ.sel, q.a);
+  QZ.checked = true;
+  QZ.results.push({ i: idx, ok: ok, sel: QZ.sel.slice() });
+  qlast[q.q] = ok ? 1 : 0; gset("qlast", qlast); saveAttempt();
+  $$("#qz-opts .opt").forEach(function(lab){
+    var inp = lab.querySelector("input"), k = parseInt(inp.value, 10);
+    inp.disabled = true; lab.classList.add("locked");
+    var mark = lab.querySelector(".mark"), isAns = q.a.indexOf(k) >= 0, picked = QZ.sel.indexOf(k) >= 0;
+    if (isAns) { lab.classList.add("is-correct"); mark.textContent = picked ? "Correct" : "Answer"; }
+    else if (picked) { lab.classList.add("is-wrong"); mark.textContent = "Your pick"; }
+  });
+  var fb = $("#qz-feedback"); fb.className = "feedback " + (ok ? "ok" : "no"); fb.innerHTML = "";
+  fb.appendChild(mk("b", null, ok ? "Correct." : "Not quite.")); fb.appendChild(mk("span", null, q.x));
+  var rl = mk("a", "review-link", "Review " + objName(q.s) + " in the notes →"); rl.href = objHash(q.s); fb.appendChild(rl);
+  fb.hidden = false;
+  var btn = $("#qz-check"); btn.textContent = QZ.pos === QZ.order.length - 1 ? "See results" : "Next question"; btn.disabled = false; btn.focus({ preventScroll: true });
+  paintSeg(); paintRunning();
+}
+function qzFinish(){
+  var res = QZ.results, n = res.length, ok = res.filter(function(r){ return r.ok; }).length, pct = n ? Math.round(ok / n * 100) : 0;
+  saveAttempt();
+  if (QZ.mode === "full" && n === QS.length && (best == null || pct > best)) { best = pct; gset("best", best); }
+  $("#qz-res-label").textContent = QZ.label + " · result";
+  $("#qz-pct").textContent = pct + "%";
+  var v = $("#qz-verdict");
+  v.textContent = pct >= 80 ? "Exam-ready on this set." : (pct >= 70 ? "Close. Review the misses below, then retry them." : "Keep going. Reread the notes for the areas below.");
+  v.className = "verdict " + (pct >= 80 ? "ok" : "no");
+  $("#qz-raw").textContent = ok + " of " + n + " correct";
+  var bd = $("#qz-bd"); bd.innerHTML = "";
+  G.domains.forEach(function(dm, i){
+    var d = i + 1, rs = res.filter(function(r){ return QS[r.i].d === d; }); if (!rs.length) return;
+    var k = rs.filter(function(r){ return r.ok; }).length, row = mk("div", "bd-row"); row.setAttribute("data-d", d);
+    row.appendChild(mk("span", null, dm.n));
+    var tr = mk("div", "bd-track"), fill = mk("div", "bd-fill"); fill.style.width = (k / rs.length * 100) + "%"; tr.appendChild(fill);
+    row.appendChild(tr); row.appendChild(mk("b", null, k + "/" + rs.length)); bd.appendChild(row);
+  });
+  var missed = res.filter(function(r){ return !r.ok; });
+  QZ.missed = missed.map(function(r){ return r.i; });
+  $("#qz-missed-h").textContent = missed.length ? "Review what you missed (" + missed.length + ")" : "Nothing missed. Well done.";
+  $("#qz-retry-missed").hidden = missed.length === 0;
+  var ml = $("#qz-missed"); ml.innerHTML = "";
+  missed.forEach(function(r){
+    var q = QS[r.i], m = mk("div", "miss"); m.setAttribute("data-d", q.d);
+    m.appendChild(mk("span", "dtag", dShort(q.d)));
+    m.appendChild(mk("p", "q", q.q));
+    m.appendChild(mk("p", "y", "You chose: " + r.sel.map(function(k){ return q.o[k]; }).join("; ")));
+    m.appendChild(mk("p", "a", "Answer: " + q.a.map(function(k){ return q.o[k]; }).join("; ")));
+    m.appendChild(mk("p", "x", q.x));
+    var rl = mk("a", "review-link", "Review " + objName(q.s) + " in the notes →"); rl.href = objHash(q.s); m.appendChild(rl);
+    ml.appendChild(m);
+  });
+  qzView("results"); toTop();
+}
+$("#qz-check").addEventListener("click", qzCheck);
+$("#qz-exit").addEventListener("click", function(){ saveAttempt(); qzView("setup"); paintSetup(); toTop(); });
+$("#qz-choose").addEventListener("click", function(){ qzView("setup"); paintSetup(); toTop(); });
+$("#qz-retry-missed").addEventListener("click", function(){ if (QZ && QZ.missed && QZ.missed.length) qzStartMode("retry", shuffle(QZ.missed)); });
+function qzKey(e, tag){
+  var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  var idx = "abcdef".indexOf(k); if (idx < 0 && /^[1-6]$/.test(k)) idx = parseInt(k, 10) - 1;
+  if (k.length === 1 && idx >= 0) {
+    var inp = $$("#qz-opts input")[idx];
+    if (!QZ.checked && inp) { inp.checked = inp.type === "checkbox" ? !inp.checked : true; inp.dispatchEvent(new Event("change", { bubbles: true })); inp.focus({ preventScroll: true }); }
+    e.preventDefault(); return;
+  }
+  if (k === "Enter") { if (tag === "BUTTON" || tag === "A") return; var b = $("#qz-check"); if (!b.disabled) { b.click(); e.preventDefault(); } }
+}
+
+/* ================= reset (current guide) ================= */
+var resetWrap = $("#reset-wrap");
+function resetIdle(){ resetWrap.innerHTML = ""; var b = mk("button", "linkish", "Reset progress for " + (G ? G.code : "this guide")); b.type = "button"; b.addEventListener("click", resetAsk); resetWrap.appendChild(b); }
+function resetAsk(){
+  resetWrap.innerHTML = "";
+  var box = mk("span", "confirm"); box.appendChild(mk("span", null, "Erase " + G.code + " ticks, known cards, scores and plan progress?"));
+  var yes = mk("button", "btn sm", "Erase " + G.code + " progress"); yes.type = "button"; yes.addEventListener("click", resetAll);
+  var no = mk("button", "btn ghost sm", "Cancel"); no.type = "button"; no.addEventListener("click", resetIdle);
+  box.appendChild(yes); box.appendChild(no); resetWrap.appendChild(box); no.focus();
+}
+function resetAll(){
+  got = {}; known = {}; planDone = {}; qlast = {}; best = null; QZ = null;
+  ["got", "known", "plan", "qlast", "best", "attempt", "last"].forEach(function(k){ gset(k, null); });
+  paintObjectives(); paintPlan(); fcNewRound(); qzView("setup"); paintSetup(); paintHome(); resetIdle();
+}
+
+/* ================= plan + cheat sheet ================= */
+function paintPlan(){
+  var inputs = $$("[data-plan]", planBox);
+  inputs.forEach(function(el){ el.checked = !!planDone[el.getAttribute("data-plan")]; });
+  var n = $("#plan-n", planBox); if (n) n.textContent = inputs.filter(function(el){ return el.checked; }).length;
+  $$(".day .up", planBox).forEach(function(u){ u.parentNode.removeChild(u); });
+  var first = inputs.filter(function(el){ return !el.checked; })[0];
+  if (first) { var dn = first.parentNode.querySelector(".dn"); if (dn) dn.appendChild(mk("span", "up", "Up next")); }
+}
+planBox.addEventListener("change", function(e){
+  var el = e.target; if (!el.matches || !el.matches("[data-plan]")) return;
+  var id = el.getAttribute("data-plan"); if (el.checked) planDone[id] = true; else delete planDone[id];
+  gset("plan", Object.keys(planDone)); paintPlan();
+});
+sheetBox.addEventListener("input", function(e){
+  var csIn = e.target; if (!csIn || csIn.id !== "cs-filter") return;
+  var q = csIn.value.trim().toLowerCase(), sep = null, shown = 0, total = 0;
+  function close(){ if (sep) sep.hidden = shown === 0; }
+  $$("#cs-table tbody tr", sheetBox).forEach(function(r){
+    if (r.classList.contains("sep")) { close(); sep = r; shown = 0; return; }
+    var ok = !q || r.textContent.toLowerCase().indexOf(q) >= 0; r.hidden = !ok; if (ok) { shown++; total++; }
+  });
+  close(); var none = $("#cs-none", sheetBox); if (none) none.hidden = total > 0;
+});
+
+/* ================= search ================= */
+var IDX = [];
+function buildSearchIndex(){
+  IDX = CARDS.map(function(c){ return { kind: "card", t: c.t, a: c.a, s: c.s, d: c.d }; });
+  objs.forEach(function(o, i){
+    var keys = o.querySelector(".keys");
+    IDX.push({ kind: "obj", t: OBJ_IDS[i] + " " + o.querySelector("h3").textContent, a: keys ? keys.textContent.replace(/^\s*Key points/, "").replace(/\s+/g, " ").trim() : "", s: OBJ_IDS[i], d: parseInt(o.closest(".domain").getAttribute("data-d"), 10) });
+  });
+}
+function runSearch(raw){
+  var q = raw.trim().toLowerCase(); if (!q) return [];
+  var words = q.split(/\s+/), out = [];
+  IDX.forEach(function(it){
+    var t = it.t.toLowerCase(), a = it.a.toLowerCase(), sc = 0;
+    if (t === q) sc = 10; else if (t.indexOf(q) === 0) sc = 6; else if (t.indexOf(q) >= 0) sc = 4; else if (a.indexOf(q) >= 0) sc = 2;
+    else if (words.every(function(w){ return t.indexOf(w) >= 0 || a.indexOf(w) >= 0; })) sc = 1;
+    if (sc) out.push({ it: it, sc: sc - (it.kind === "obj" ? 0.5 : 0) });
+  });
+  out.sort(function(x, y){ return y.sc - x.sc; });
+  return out.slice(0, 14).map(function(o){ return o.it; });
+}
+function hl(parent, text, q){
+  var lower = text.toLowerCase(), i = 0;
+  if (q) { for (;;) { var j = lower.indexOf(q, i); if (j < 0) break; if (j > i) parent.appendChild(document.createTextNode(text.slice(i, j))); parent.appendChild(mk("mark", null, text.slice(j, j + q.length))); i = j + q.length; } }
+  if (i < text.length) parent.appendChild(document.createTextNode(text.slice(i)));
+}
+function renderSearch(){
+  var raw = $("#search-q").value, q = raw.trim().toLowerCase(), box = $("#search-res"); box.innerHTML = "";
+  if (!q) {
+    box.appendChild(mk("p", "sr-h", "Try one of these in " + G.code));
+    var sg = mk("div", "sugg");
+    (G.sugg || []).forEach(function(w){ var b = mk("button", "chip", w); b.type = "button"; b.addEventListener("click", function(){ $("#search-q").value = w; renderSearch(); $("#search-q").focus(); }); sg.appendChild(b); });
+    box.appendChild(sg); return;
+  }
+  var res = runSearch(raw);
+  if (!res.length) { box.appendChild(mk("p", "sr-none", "No matches for “" + raw.trim() + "” in " + G.code + ". Try a shorter word.")); return; }
+  box.appendChild(mk("p", "sr-h", res.length + (res.length === 1 ? " match" : " matches") + " in " + G.code + " · Enter opens the first"));
+  res.forEach(function(it){
+    var a = mk("a", "sr"); a.href = objHash(it.s); a.setAttribute("data-d", it.d);
+    a.appendChild(mk("em", null, it.kind === "obj" ? "Objective · " + dShort(it.d) : "Term · " + it.s + " " + dShort(it.d)));
+    var b = mk("b"); hl(b, it.t, q); a.appendChild(b);
+    var sp = mk("span"); hl(sp, it.kind === "obj" ? "Open this objective in the notes" : it.a, q); a.appendChild(sp);
+    box.appendChild(a);
+  });
+}
+var lastFocus = null;
+function openSearch(){
+  var s = $("#search"); if (!s.hidden || !G || document.body.classList.contains("hub")) return;
+  lastFocus = document.activeElement; s.hidden = false; document.body.style.overflow = "hidden";
+  var i = $("#search-q"); i.focus(); i.select(); renderSearch();
+}
+function closeSearch(){
+  var s = $("#search"); if (s.hidden) return;
+  s.hidden = true; document.body.style.overflow = "";
+  if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+}
+$("#search-open").addEventListener("click", openSearch);
+$("#search-close").addEventListener("click", closeSearch);
+$("#search").addEventListener("click", function(e){ if (e.target === e.currentTarget) closeSearch(); });
+$("#search-q").addEventListener("input", renderSearch);
+$("#search-q").addEventListener("keydown", function(e){ if (e.key === "Enter") { var f = $("#search-res .sr"); if (f) { e.preventDefault(); f.click(); } } });
+
+/* ================= global clicks and keys ================= */
+document.addEventListener("click", function(e){
+  var t = e.target; if (!t || !t.closest) return;
+  var qm = t.closest("[data-qmode]");
+  if (qm) {
+    e.preventDefault();
+    if (qm.getAttribute("aria-disabled") === "true") return;
+    var m = qm.getAttribute("data-qmode"), qs = qm.getAttribute("data-qslug");
+    if (qs && (!G || G.slug !== qs)) { pending = { slug: qs, mode: m }; go(qs + "-practice"); return; }
+    if (!G) return;
+    if (m === "resume") qzResume(); else qzStartMode(m);
+    if (qzScreen === "setup") paintSetup();
+    go(G.slug + "-practice"); return;
+  }
+  var fc = t.closest("[data-cards]");
+  if (fc && G) { e.preventDefault(); fcSetDomain(parseInt(fc.getAttribute("data-cards"), 10)); go(G.slug + "-flashcards"); return; }
+  var a = t.closest("a[href^='#']");
+  if (a) { closeSearch(); var h = a.getAttribute("href"); if (!e.defaultPrevented && h === location.hash) { e.preventDefault(); route(true); } }
+});
+document.addEventListener("keydown", function(e){
+  var tag = (e.target && e.target.tagName) || "";
+  var typing = tag === "TEXTAREA" || tag === "SELECT" || (tag === "INPUT" && e.target.type !== "radio" && e.target.type !== "checkbox") || (e.target && e.target.isContentEditable);
+  if (!$("#search").hidden) { if (e.key === "Escape") { closeSearch(); e.preventDefault(); } return; }
+  if ((e.key === "/" && !typing) || ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K"))) { if (G && !document.body.classList.contains("hub")) { openSearch(); e.preventDefault(); } return; }
+  if (typing || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (current === "flashcards") fcKey(e, tag);
+  else if (current === "practice" && qzScreen === "run") qzKey(e, tag);
+});
+var totop = $("#totop");
+function paintTop(){ totop.hidden = window.scrollY < 900; }
+window.addEventListener("scroll", paintTop, { passive: true });
+totop.addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: smooth() }); });
+
+/* ================= responsive tables (re-run after content swaps) ================= */
+function stackTables(root){
+  $$("table.tbl", root).forEach(function(tb){
+    var heads = $$("thead th", tb).map(function(th){ return th.textContent.trim(); });
+    if (heads.length < 3) return;
+    tb.classList.add("stack");
+    var rows = $$("tbody tr", tb);
+    if (rows.length && rows.every(function(r){ return r.cells[0] && r.cells[0].classList.contains("plain"); })) tb.classList.add("stack-all");
+    rows.forEach(function(r){ Array.prototype.forEach.call(r.cells, function(td, i){ if (heads[i]) td.setAttribute("data-label", heads[i]); }); });
+  });
+}
+
+/* ================= theme ================= */
+var rootEl = document.documentElement;
+var themePref = store.get("dp900:theme", "auto"); if (themePref !== "light" && themePref !== "dark") themePref = "auto";
+var hostTheme = themePref === "auto" ? rootEl.getAttribute("data-theme") : (window.__dp900HostTheme || null);
+function applyTheme(){
+  var want = themePref === "auto" ? hostTheme : themePref;
+  if (want === "light" || want === "dark") { if (rootEl.getAttribute("data-theme") !== want) rootEl.setAttribute("data-theme", want); }
+  else if (rootEl.hasAttribute("data-theme")) rootEl.removeAttribute("data-theme");
+  $$("[data-theme-set]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-theme-set") === themePref ? "true" : "false"); });
+}
+$$("[data-theme-set]").forEach(function(b){ b.addEventListener("click", function(){ themePref = b.getAttribute("data-theme-set"); store.set("dp900:theme", themePref); applyTheme(); }); });
+if ("MutationObserver" in window) {
+  new MutationObserver(function(){
+    var cur = rootEl.getAttribute("data-theme");
+    if (themePref === "auto") hostTheme = cur; else if (cur !== themePref) { hostTheme = cur; applyTheme(); }
+  }).observe(rootEl, { attributes: true, attributeFilter: ["data-theme"] });
+}
+applyTheme();
+
+/* ================= start ================= */
+paintTop();
+route(false);
+})();

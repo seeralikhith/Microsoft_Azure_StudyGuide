@@ -1,2 +1,73 @@
 # Microsoft_Azure_StudyGuide
-Microsoft and Azure Certification Exams personalized study guide
+
+Microsoft and Azure certification exams personalized study guide: an interactive, single-page site with study notes, flashcards, practice questions, cheat sheets and study plans for five Microsoft data exams.
+
+| Exam | Certification | Objectives | Flashcards | Practice questions |
+|---|---|---|---|---|
+| **DP-900** | Azure Data Fundamentals | 11 | 87 | 62 |
+| **PL-300** | Power BI Data Analyst Associate | 11 | 97 | 61 |
+| **DP-600** | Fabric Analytics Engineer Associate | 7 | 73 | 54 |
+| **DP-700** | Fabric Data Engineer Associate | 10 | 82 | 54 |
+| **DP-800** | SQL AI Developer Associate | 11 | 95 | 58 |
+
+Each guide follows that exam's official Microsoft skills outline (dates are shown on each guide's overview page).
+
+## Features
+
+- **Landing page** with an exam picker ("Not sure which exam?") and your progress in every guide.
+- **Study notes** for every objective: key points, comparison tables, worked code (T-SQL, DAX, Power Query M, KQL, PySpark), and exam traps. A *Quick review* switch shows only key points and traps.
+- **Flashcards** with an honest-recall flow: *Still learning* cards come back in the next round.
+- **Practice questions** in exam style, with answer order shuffled every time, explanations, links back to the notes, and modes for Quick 10, full practice, one exam area, or your past mistakes. Unfinished sets can be resumed.
+- **Cheat sheet** with a filterable "which feature fits?" table, plus a **day-by-day study plan** with official resources.
+- **Search** across terms and objectives (press `/`), **light / dark / auto** theme, and a layout tested from 280px folding phones to 4K screens.
+- Progress is saved in your own browser (`localStorage`); nothing is sent anywhere.
+
+## Use it
+
+The page loads each guide from `guides/*.json`, so it needs to be served over HTTP. Opening `index.html` directly from disk won't load the guides, because browsers block `fetch` on `file://` URLs.
+
+- **GitHub Pages:** in the repository settings, enable Pages for the `main` branch (root folder). The site is served at `https://<user>.github.io/Microsoft_Azure_StudyGuide/`.
+- **Locally:** from the repository folder run either of these, then open http://localhost:8000
+
+```
+python -m http.server 8000
+npx serve -l 8000
+```
+
+## Edit and rebuild
+
+`index.html` and `guides/*.json` are generated. Edit the files in `src/`, then rebuild (Node.js 18 or later, no dependencies):
+
+```
+node build.js
+```
+
+The build checks every guide: each card and question must point to a real objective in the notes, answer indexes must be valid, and the HTML tags in each part must balance. If anything is wrong it stops and lists the problems.
+
+```
+src/
+  shell.html        page markup: header, landing page, and the guide views
+  engine.js         all page logic (routing, notes, flashcards, practice, search, theme)
+  base.css          styles
+  extra.css         additional styles (loading state, landing cards, edge-case screens)
+  head-links.html   font links
+  guides/<exam>/
+    notes.html      study notes, one .obj block per objective
+    sheet.html      cheat sheet
+    plan.html       study plan
+    data.js         module.exports = { cards: [...], qs: [...] }
+build.js            builds index.html and guides/<exam>.json from src/
+```
+
+Card format: `{ d: <domain>, s: "<objective>", t: "<term>", a: "<answer>" }`.
+Question format: `{ d, s, q: "<question>", o: ["option", ...], a: [<correct option indexes>], x: "<explanation>" }`.
+
+`node build.js --artifact <file>` also writes a body-only version of the page for hosts that wrap pages in their own `<html>`, `<head>` and `<body>`.
+
+## Disclaimer
+
+These are unofficial study guides, not affiliated with or endorsed by Microsoft. Exam outlines, service names and limits change; confirm details on [Microsoft Learn](https://learn.microsoft.com/credentials/) before exam day.
+
+## License
+
+[CC0 1.0 Universal](LICENSE)

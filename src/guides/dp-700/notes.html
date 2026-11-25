@@ -1,0 +1,352 @@
+<!-- ===================== DOMAIN 1 ===================== -->
+<section class="domain" data-d="1">
+  <header class="dhead" id="d1">
+    <div class="dmeta"><span class="dchip">Domain 1</span><span class="dweight">30–35% of the exam</span></div>
+    <h2>Implement and manage an analytics solution</h2>
+    <p class="dsum">Setting up Fabric workspaces for data engineering, putting them under source control, securing them, and orchestrating the jobs that move data.</p>
+  </header>
+
+  <div class="obj" id="o-1-1" data-short="Workspace settings">
+    <div class="ohead"><span class="onum">1.1</span><h3>Configure Microsoft Fabric workspace settings</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Spark settings</strong>: the pre-warmed <strong>starter pool</strong> starts in seconds; <strong>custom pools</strong> set node size and autoscale limits.</li>
+      <li><strong>Environments</strong> bundle libraries, Spark properties and the runtime version; set a default environment for the workspace.</li>
+      <li><strong>High concurrency mode</strong> lets notebooks (and pipeline notebook activities) share Spark sessions; the <strong>native execution engine</strong> speeds up Spark SQL and DataFrame work.</li>
+      <li>Workspaces also have domain, OneLake and data workflow (Apache Airflow) settings, and are assigned to a capacity.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Setting</th><th>What it controls</th><th>Choose it when</th></tr></thead>
+      <tbody>
+        <tr><td>Starter pool</td><td class="plain">Pre-warmed default Spark cluster</td><td class="plain">Fast session start for everyday notebooks</td></tr>
+        <tr><td>Custom Spark pool</td><td class="plain">Node family and size, autoscale min/max nodes, dynamic executor allocation</td><td class="plain">Heavy or unusual workloads needing bigger or more nodes</td></tr>
+        <tr><td>Environment</td><td class="plain">Public and custom libraries, Spark properties, runtime version, compute</td><td class="plain">Consistent, reusable package sets across notebooks and jobs</td></tr>
+        <tr><td>High concurrency</td><td class="plain">Several notebooks share one Spark session</td><td class="plain">Cutting start-up time and cost for many short notebooks</td></tr>
+        <tr><td>Native execution engine</td><td class="plain">Vectorized C++ execution for Spark</td><td class="plain">Faster queries on Parquet and Delta without code changes</td></tr>
+        <tr><td>Domain</td><td class="plain">Which business domain the workspace belongs to</td><td class="plain">Data mesh governance and discovery</td></tr>
+        <tr><td>OneLake</td><td class="plain">Whether external apps can access the workspace's OneLake data</td><td class="plain">Using tools such as OneLake file explorer or Azure Databricks</td></tr>
+        <tr><td>Data workflows</td><td class="plain">Apache Airflow job runtime and pool</td><td class="plain">Teams that orchestrate with Airflow DAGs</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Libraries go in an environment, not in each notebook, when they must be consistent across jobs.</li><li>Starter pools start fastest; custom pools take longer to start but can be sized for the job.</li><li>High concurrency shares sessions; it doesn't add nodes.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-1-1" data-obj="1.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-1-2" data-short="Lifecycle management">
+    <div class="ohead"><span class="onum">1.2</span><h3>Implement lifecycle management in Fabric</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Git integration</strong> links a workspace to a branch (and folder) in Azure DevOps or GitHub; commit from the workspace, update from Git, resolve conflicts.</li>
+      <li><strong>Branch out</strong> creates a new workspace connected to a new feature branch.</li>
+      <li><strong>Deployment pipelines</strong> promote items through 2–10 stages with deployment rules and automatic rebinding of related items.</li>
+      <li><strong>Database projects</strong> manage warehouse and SQL database schema as code; <strong>variable libraries</strong> hold stage-specific values.</li>
+    </ul></div>
+    <div class="flow" aria-label="Fabric CI/CD flow">
+      <div class="step"><b>Branch out</b><span>Feature workspace + branch</span></div>
+      <div class="step"><b>Build and commit</b><span>Notebooks, pipelines, schema</span></div>
+      <div class="step"><b>Pull request</b><span>Review, merge to main</span></div>
+      <div class="step"><b>Update dev workspace</b><span>From Git</span></div>
+      <div class="step"><b>Deploy</b><span>Pipeline: Test → Prod</span></div>
+    </div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Tool</th><th>Purpose</th><th>Remember</th></tr></thead>
+      <tbody>
+        <tr><td>Git integration</td><td class="plain">Source control for workspace items</td><td class="plain">Azure DevOps or GitHub; one workspace connects to one branch</td></tr>
+        <tr><td>Deployment pipelines</td><td class="plain">Promote content between environments</td><td class="plain">Compare stages, deploy selected items, deployment rules</td></tr>
+        <tr><td>Database projects</td><td class="plain">Warehouse or SQL database schema as code</td><td class="plain">Build a DACPAC, deploy schema changes, keep history in Git</td></tr>
+        <tr><td>Variable library</td><td class="plain">Named values per stage (connection IDs, paths)</td><td class="plain">Pipelines and notebooks read the value for the current stage</td></tr>
+        <tr><td>Fabric REST APIs</td><td class="plain">Automate deployments from CI/CD tools</td><td class="plain">Used from Azure DevOps or GitHub Actions</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Git handles history and collaboration; deployment pipelines handle promotion between stages.</li><li>Lakehouse data isn't stored in Git, only item definitions and metadata.</li><li>Changing a connection per stage is a deployment rule or variable library job, not a code edit.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-1-2" data-obj="1.2"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-1-3" data-short="Security and governance">
+    <div class="ohead"><span class="onum">1.3</span><h3>Configure security and governance</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Layer access: <strong>workspace roles</strong> → <strong>item permissions</strong> → <strong>row-, column-, object- and file-level</strong> controls inside items.</li>
+      <li>Warehouses support RLS (security policies), CLS (column GRANTs) and <strong>dynamic data masking</strong>; <strong>OneLake data access roles</strong> secure lakehouse folders.</li>
+      <li>Govern with <strong>sensitivity labels</strong> and <strong>endorsement</strong>.</li>
+      <li><strong>Workspace monitoring</strong> stores logs and metrics in an eventhouse you can query with KQL.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Level</th><th>Control</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td>Workspace</td><td class="plain">Admin, Member, Contributor, Viewer roles</td><td class="plain">Workspace access settings</td></tr>
+        <tr><td>Item</td><td class="plain">Share with Read, ReadData, ReadAll, Build and more</td><td class="plain">Item sharing dialog</td></tr>
+        <tr><td>Row</td><td class="plain">Security policy with a predicate function</td><td class="plain">Warehouse or SQL analytics endpoint (T-SQL)</td></tr>
+        <tr><td>Column</td><td class="plain">GRANT SELECT on specific columns</td><td class="plain">Warehouse or SQL analytics endpoint</td></tr>
+        <tr><td>Object</td><td class="plain">GRANT/DENY on tables, views, schemas; OLS in semantic models</td><td class="plain">T-SQL; Tabular Editor</td></tr>
+        <tr><td>File and folder</td><td class="plain">OneLake data access roles</td><td class="plain">Lakehouse (Manage OneLake security)</td></tr>
+        <tr><td>Value</td><td class="plain">Dynamic data masking</td><td class="plain">Warehouse column definitions</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="list">
+      <li><strong>Sensitivity labels</strong> (Microsoft Purview) classify items and flow downstream; <strong>endorsement</strong> marks items Promoted, Certified or Master data.</li>
+      <li><strong>Workspace monitoring</strong> creates a monitoring eventhouse with logs for supported items, queried with KQL or dashboards.</li>
+      <li>Network options include managed private endpoints and a <strong>workspace identity</strong> for trusted access to firewall-protected storage.</li>
+    </ul>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Restricting lakehouse folders for Spark users is a OneLake data access role, not T-SQL RLS.</li><li>Masking isn't encryption; privileged users can still see real values.</li><li>Viewers can query SQL endpoints but can't run Spark against the lakehouse.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-1-3" data-obj="1.3"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-1-4" data-short="Orchestrate processes">
+    <div class="ohead"><span class="onum">1.4</span><h3>Orchestrate processes</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Pick the tool: <strong>pipelines</strong> orchestrate and copy, <strong>Dataflow Gen2</strong> does low-code transforms, <strong>notebooks</strong> run code, <strong>Apache Airflow jobs</strong> run Python DAGs.</li>
+      <li>Pipelines use activities, <strong>parameters</strong>, <strong>variables</strong> and <strong>dynamic expressions</strong>, with control flow like ForEach, If Condition, Switch and Until.</li>
+      <li>Run on a <strong>schedule</strong> or on <strong>events</strong> such as a file arriving in storage.</li>
+      <li>Pass values into notebooks with a <strong>parameter cell</strong>; chain notebooks with notebookutils.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Activity</th><th>Use it to</th></tr></thead>
+      <tbody>
+        <tr><td>Copy data</td><td class="plain">Move data between stores</td></tr>
+        <tr><td>Notebook / Dataflow / Stored procedure / Script</td><td class="plain">Run a transformation step</td></tr>
+        <tr><td>Lookup</td><td class="plain">Read a config table or a single value (for metadata-driven loads)</td></tr>
+        <tr><td>Get Metadata</td><td class="plain">List files or check if a file exists</td></tr>
+        <tr><td>ForEach</td><td class="plain">Loop over items, sequentially or in parallel (batch count)</td></tr>
+        <tr><td>If Condition / Switch</td><td class="plain">Branch on an expression</td></tr>
+        <tr><td>Until</td><td class="plain">Repeat until a condition is true</td></tr>
+        <tr><td>Set / Append variable</td><td class="plain">Store values during a run</td></tr>
+        <tr><td>Invoke pipeline</td><td class="plain">Call a child pipeline</td></tr>
+        <tr><td>Fail</td><td class="plain">Stop the run with a custom error</td></tr>
+        <tr><td>Web / Office 365 Outlook / Teams</td><td class="plain">Call an API or send notifications</td></tr>
+      </tbody>
+    </table></div>
+    <p>Activities connect with dependency conditions: <strong>on success</strong>, <strong>on failure</strong>, <strong>on completion</strong> and <strong>on skip</strong>. Expressions reference values with syntax such as <code>@pipeline().parameters.TableName</code> or <code>@activity('Lookup config').output.value</code>.</p>
+<pre><code><span class="lang">Notebook parameter cell (toggle “parameter cell”)</span>table_name = "sales"        <span class="c"># default, overridden by the pipeline</span>
+load_date  = "2026-11-24"
+
+<span class="c"># run another notebook and get its exit value</span>
+result = notebookutils.notebook.run("Load_Silver", 600, {"table_name": table_name})
+notebookutils.notebook.exit("done")</code></pre>
+    <div class="callout tip"><span class="lbl">Remember</span><p>A <strong>metadata-driven</strong> pipeline is the classic pattern: Lookup reads a list of tables from a control table, ForEach loops over them, and a parameterized Copy activity loads each one.</p></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>To run a step only if the previous one fails, use the on-failure path.</li><li>ForEach runs in parallel by default; tick Sequential when order matters.</li><li>“When a file lands in storage” points to an event-based trigger, not a schedule.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-1-4" data-obj="1.4"> I can explain this objective</label>
+  </div>
+</section>
+
+<!-- ===================== DOMAIN 2 ===================== -->
+<section class="domain" data-d="2">
+  <header class="dhead" id="d2">
+    <div class="dmeta"><span class="dchip">Domain 2</span><span class="dweight">30–35% of the exam</span></div>
+    <h2>Ingest and transform data</h2>
+    <p class="dsum">Designing full and incremental loads, building batch transformations with Spark, SQL and dataflows, and processing streams in real time.</p>
+  </header>
+
+  <div class="obj" id="o-2-1" data-short="Loading patterns">
+    <div class="ohead"><span class="onum">2.1</span><h3>Design and implement loading patterns</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Full loads</strong> replace everything (simple, fine for small tables); <strong>incremental loads</strong> move only new or changed rows.</li>
+      <li>Detect changes with a <strong>watermark</strong> column, <strong>change data capture</strong> (CDC), or let <strong>mirroring</strong> handle it.</li>
+      <li>Upsert with <strong>MERGE</strong>; keep history with <strong>SCD Type 2</strong>.</li>
+      <li>Load dimensions before facts, look up <strong>surrogate keys</strong>, and handle <strong>late-arriving</strong> data with inferred members.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Pattern</th><th>How it works</th><th>Use when</th></tr></thead>
+      <tbody>
+        <tr><td>Full load</td><td class="plain">Truncate and reload the whole table</td><td class="plain">Small tables or no reliable change column</td></tr>
+        <tr><td>Watermark (high-water mark)</td><td class="plain">Store the last ModifiedDate or ID loaded; next run takes rows above it</td><td class="plain">The source has a reliable, increasing column</td></tr>
+        <tr><td>Change data capture</td><td class="plain">Read the source's log of inserts, updates and deletes</td><td class="plain">You also need deletes and every change</td></tr>
+        <tr><td>Mirroring</td><td class="plain">Fabric replicates changes continuously</td><td class="plain">Supported source and you want no pipeline to manage</td></tr>
+        <tr><td>Append only</td><td class="plain">Insert new rows, never update</td><td class="plain">Events, logs, immutable facts</td></tr>
+        <tr><td>Upsert (MERGE)</td><td class="plain">Update matches, insert new rows</td><td class="plain">Dimensions and corrected facts</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Loading a dimensional model</h4>
+    <ol class="list">
+      <li>Land raw data in bronze; clean and conform it in silver.</li>
+      <li>Load <strong>dimensions</strong> first (Type 1 overwrite or Type 2 new rows with effective dates and an IsCurrent flag).</li>
+      <li>Load <strong>facts</strong>, swapping business keys for dimension surrogate keys.</li>
+      <li>If a fact arrives before its dimension row, insert an <strong>inferred member</strong> (a placeholder dimension row) and update it when the real data arrives.</li>
+    </ol>
+<pre><code><span class="lang">Watermark pattern (pipeline + T-SQL)</span><span class="c">-- 1. Lookup: last watermark</span>
+SELECT LastValue FROM ctl.Watermark WHERE TableName = 'Orders';
+<span class="c">-- 2. Copy: source query uses it</span>
+SELECT * FROM dbo.Orders WHERE ModifiedDate &gt; '@{activity('GetWatermark').output.firstRow.LastValue}';
+<span class="c">-- 3. Stored procedure: move the watermark forward</span>
+UPDATE ctl.Watermark SET LastValue = @NewMax WHERE TableName = 'Orders';</code></pre>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>A watermark can't see deleted rows; use CDC or soft deletes for those.</li><li>Facts loaded before dimensions get missing keys; load dimensions first or use inferred members.</li><li>Type 2 needs surrogate keys because the business key repeats.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-2-1" data-obj="2.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-2-2" data-short="Batch data">
+    <div class="ohead"><span class="onum">2.2</span><h3>Ingest and transform batch data</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Choose the store (lakehouse, warehouse, eventhouse) and the engine (Dataflow Gen2, notebook, T-SQL, KQL) to match skills and workload.</li>
+      <li>Use <strong>shortcuts</strong> to read data in place and <strong>mirroring</strong> for live database replicas; copy the rest with pipelines.</li>
+      <li>In Spark, read with an explicit schema, transform DataFrames, and write Delta tables, partitioning only on low-cardinality columns.</li>
+      <li>Handle duplicates, missing values, late data and schema changes deliberately.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Engine</th><th>Best for</th><th>Skills</th></tr></thead>
+      <tbody>
+        <tr><td>Dataflow Gen2</td><td class="plain">Low-code transforms with many connectors</td><td class="plain">Power Query</td></tr>
+        <tr><td>Notebook (Spark)</td><td class="plain">Large volumes, complex or semi-structured data, ML prep</td><td class="plain">PySpark, Spark SQL, Scala</td></tr>
+        <tr><td>T-SQL</td><td class="plain">Set-based transforms inside a warehouse</td><td class="plain">SQL</td></tr>
+        <tr><td>KQL</td><td class="plain">Transforming telemetry in an eventhouse (update policies)</td><td class="plain">KQL</td></tr>
+      </tbody>
+    </table></div>
+<pre><code><span class="lang">PySpark</span>from pyspark.sql import functions as F
+from pyspark.sql.types import StructType, StructField, StringType, IntegerType, DateType
+
+schema = StructType([StructField("OrderID", IntegerType()), StructField("Customer", StringType()),
+                     StructField("OrderDate", DateType()), StructField("Amount", IntegerType())])
+
+raw = spark.read.schema(schema).option("header", True).csv("Files/landing/orders/*.csv")
+
+clean = (raw.dropDuplicates(["OrderID"])
+            .fillna({"Amount": 0})
+            .withColumn("Year", F.year("OrderDate")))
+
+(clean.write.format("delta").mode("append")
+      .partitionBy("Year")
+      .option("mergeSchema", "true")          <span class="c"># allow new columns</span>
+      .saveAsTable("silver_orders"))</code></pre>
+<pre><code><span class="lang">PySpark: Delta MERGE (upsert)</span>from delta.tables import DeltaTable
+target = DeltaTable.forName(spark, "gold_dim_customer")
+(target.alias("t").merge(updates.alias("s"), "t.CustomerID = s.CustomerID")
+       .whenMatchedUpdateAll()
+       .whenNotMatchedInsertAll()
+       .execute())</code></pre>
+    <ul class="list">
+      <li><strong>Denormalize</strong> with joins, <strong>aggregate</strong> with groupBy, deduplicate with dropDuplicates or a ROW_NUMBER window.</li>
+      <li><strong>Late-arriving data</strong>: reprocess recent partitions, or MERGE corrections in.</li>
+      <li><strong>Schema evolution</strong>: mergeSchema adds new columns; schema enforcement rejects mismatched writes by default.</li>
+    </ul>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Partitioning on a high-cardinality column (such as CustomerID) creates millions of tiny files; partition by date or another low-cardinality column.</li><li>Inferring schema on large CSVs is slow and error-prone; define the schema.</li><li>mode("overwrite") replaces the table; mode("append") adds to it.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-2-2" data-obj="2.2"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-2-3" data-short="Streaming data">
+    <div class="ohead"><span class="onum">2.3</span><h3>Ingest and transform streaming data</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Three streaming engines: <strong>Eventstream</strong> (no-code), <strong>Spark Structured Streaming</strong> (notebooks) and <strong>KQL</strong> in an eventhouse.</li>
+      <li>Eventstreams read from sources such as Azure Event Hubs, IoT Hub, database CDC and custom endpoints, transform events, and route them to destinations.</li>
+      <li>Aggregate streams with <strong>windows</strong>: tumbling, hopping, sliding, session and snapshot.</li>
+      <li>Structured Streaming writes to Delta tables with a <strong>checkpoint</strong> for fault tolerance.</li>
+    </ul></div>
+    <div class="flow" aria-label="Eventstream">
+      <div class="step"><b>Sources</b><span>Event Hubs, IoT Hub, CDC, custom endpoint, Fabric events</span></div>
+      <div class="step"><b>Transform</b><span>Filter, manage fields, aggregate, group by window, join, union</span></div>
+      <div class="step"><b>Destinations</b><span>Eventhouse, lakehouse, Activator, derived stream</span></div>
+    </div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Window</th><th>Behavior</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Tumbling</td><td class="plain">Fixed size, no overlap, each event in one window</td><td class="plain">Count per 5 minutes</td></tr>
+        <tr><td>Hopping</td><td class="plain">Fixed size, overlapping (hop smaller than size)</td><td class="plain">Last 10 minutes, every 5 minutes</td></tr>
+        <tr><td>Sliding</td><td class="plain">Output only when events enter or leave the window</td><td class="plain">Alert if 3 failures within 1 minute</td></tr>
+        <tr><td>Session</td><td class="plain">Groups bursts of activity separated by a gap</td><td class="plain">A user's clicks until 10 minutes of inactivity</td></tr>
+        <tr><td>Snapshot</td><td class="plain">Groups events with the same timestamp</td><td class="plain">Readings sent together</td></tr>
+      </tbody>
+    </table></div>
+<pre><code><span class="lang">Spark Structured Streaming</span>stream = (spark.readStream.format("delta").table("bronze_events"))
+
+agg = (stream.withWatermark("EventTime", "10 minutes")
+             .groupBy(F.window("EventTime", "5 minutes"), "DeviceId")
+             .agg(F.avg("Temperature").alias("AvgTemp")))
+
+(agg.writeStream.format("delta")
+    .outputMode("append")
+    .option("checkpointLocation", "Files/checkpoints/device_agg")
+    .toTable("silver_device_5min"))</code></pre>
+    <ul class="list">
+      <li>In an eventhouse, <strong>update policies</strong> transform data as it's ingested into another table, and <strong>materialized views</strong> keep aggregates up to date.</li>
+      <li>Turn on <strong>OneLake availability</strong> to expose eventhouse tables as Delta in OneLake for Spark, SQL and Power BI.</li>
+    </ul>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Without a checkpoint location, a restarted stream can't resume where it left off.</li><li>Tumbling windows don't overlap; hopping windows do.</li><li>A watermark in Structured Streaming bounds how late data can arrive and still be counted.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-2-3" data-obj="2.3"> I can explain this objective</label>
+  </div>
+</section>
+
+<!-- ===================== DOMAIN 3 ===================== -->
+<section class="domain" data-d="3">
+  <header class="dhead" id="d3">
+    <div class="dmeta"><span class="dchip">Domain 3</span><span class="dweight">30–35% of the exam</span></div>
+    <h2>Monitor and optimize an analytics solution</h2>
+    <p class="dsum">Watching runs and capacity, diagnosing failures across pipelines, notebooks, dataflows and streams, and tuning storage and compute.</p>
+  </header>
+
+  <div class="obj" id="o-3-1" data-short="Monitor Fabric items">
+    <div class="ohead"><span class="onum">3.1</span><h3>Monitor Fabric items</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>The <strong>Monitoring hub</strong> shows runs of pipelines, notebooks, Spark jobs, dataflows and semantic model refreshes across workspaces.</li>
+      <li>The <strong>Fabric Capacity Metrics app</strong> shows capacity unit (CU) consumption, smoothing, throttling and which items use the most.</li>
+      <li><strong>Workspace monitoring</strong> stores detailed logs in an eventhouse; query them with KQL.</li>
+      <li>Drill into Spark with the application details page and Spark UI; set <strong>Activator</strong> alerts on failures or thresholds.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Need</th><th>Tool</th></tr></thead>
+      <tbody>
+        <tr><td class="plain">Did last night's pipeline succeed, and which activity failed?</td><td>Monitoring hub → pipeline run details</td></tr>
+        <tr><td class="plain">Which items consume the most capacity; are we being throttled?</td><td>Fabric Capacity Metrics app</td></tr>
+        <tr><td class="plain">Why is a Spark job slow?</td><td>Spark application details, Spark UI, run series analysis</td></tr>
+        <tr><td class="plain">Refresh history of a dataflow or semantic model</td><td>Item refresh history / Monitoring hub</td></tr>
+        <tr><td class="plain">Query logs across items in a workspace</td><td>Workspace monitoring (KQL)</td></tr>
+        <tr><td class="plain">Is an eventstream receiving and sending data?</td><td>Eventstream data insights and runtime logs</td></tr>
+        <tr><td class="plain">Get notified when something fails or crosses a limit</td><td>Activator alert or pipeline notification activity</td></tr>
+        <tr><td class="plain">Slow warehouse queries</td><td>Query insights views (queryinsights schema)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Job status lives in the Monitoring hub; capacity usage and throttling live in the Capacity Metrics app.</li><li>Throttling is a capacity problem; tuning one query may not fix it if other workloads saturate the capacity.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-3-1" data-obj="3.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-3-2" data-short="Resolve errors">
+    <div class="ohead"><span class="onum">3.2</span><h3>Identify and resolve errors</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Read the failing activity's <strong>error output</strong> first: authentication, missing paths, schema mismatches and timeouts are the usual causes.</li>
+      <li>Build resilience into pipelines with <strong>retry</strong> settings, <strong>timeouts</strong>, on-failure paths and the <strong>Fail</strong> activity.</li>
+      <li>Spark failures often come from memory pressure, data skew or bad data; check driver logs and Spark UI stages.</li>
+      <li>Warehouse writes can hit <strong>snapshot isolation conflicts</strong> when two transactions update the same table.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Item</th><th>Common error</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td>Pipeline</td><td class="plain">Copy activity fails on credentials or firewall</td><td class="plain">Update the connection, gateway or workspace identity; allow access on the source</td></tr>
+        <tr><td>Pipeline</td><td class="plain">Transient source errors</td><td class="plain">Set retry count and interval on the activity</td></tr>
+        <tr><td>Dataflow Gen2</td><td class="plain">Refresh fails on data type conversion</td><td class="plain">Fix types or replace errors in Power Query; check refresh history details</td></tr>
+        <tr><td>Notebook</td><td class="plain">Out of memory or executor lost</td><td class="plain">Bigger nodes or more executors, avoid collect() on large data, fix skewed joins</td></tr>
+        <tr><td>Notebook</td><td class="plain">Delta write rejected for schema mismatch</td><td class="plain">Align columns, or use mergeSchema when new columns are intended</td></tr>
+        <tr><td>Eventstream / eventhouse</td><td class="plain">Ingestion failures from schema or format</td><td class="plain">Check data insights and ingestion failure logs; fix the mapping</td></tr>
+        <tr><td>Warehouse</td><td class="plain">Write-write conflict between transactions</td><td class="plain">Serialize conflicting loads or retry the transaction</td></tr>
+        <tr><td>Shortcut</td><td class="plain">Data not visible</td><td class="plain">Check the target path still exists and the connection's permissions</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>A pipeline that should alert on failure needs an activity on the on-failure path, not on-success.</li><li>Retries help with transient errors, not with bad credentials or wrong paths.</li><li>collect() pulls all data to the driver and is a common cause of out-of-memory errors.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-3-2" data-obj="3.2"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-3-3" data-short="Optimize performance">
+    <div class="ohead"><span class="onum">3.3</span><h3>Optimize performance</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Delta tables: <strong>OPTIMIZE</strong> small files, <strong>V-Order</strong> for read speed, <strong>Z-Order</strong> for selective filters, <strong>VACUUM</strong> old files, sensible partitioning.</li>
+      <li>Spark: native execution engine, autoscale, caching reused DataFrames, broadcast joins for small tables, adaptive query execution.</li>
+      <li>Pipelines: parallel copies, ForEach batch count, staging for large copies.</li>
+      <li>Warehouses and eventhouses: statistics and query insights; caching, retention, update policies and materialized views.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Area</th><th>Technique</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td>Lakehouse tables</td><td class="plain">OPTIMIZE (bin compaction), optimized write, auto compaction</td><td class="plain">Fewer, larger files; faster reads</td></tr>
+        <tr><td>Lakehouse tables</td><td class="plain">V-Order</td><td class="plain">Faster Direct Lake and SQL reads</td></tr>
+        <tr><td>Lakehouse tables</td><td class="plain">Z-Order on filter columns</td><td class="plain">More file skipping</td></tr>
+        <tr><td>Lakehouse tables</td><td class="plain">Partition by date (low cardinality)</td><td class="plain">Partition pruning without tiny files</td></tr>
+        <tr><td>Spark</td><td class="plain">Broadcast small dimension in joins</td><td class="plain">Avoids a costly shuffle</td></tr>
+        <tr><td>Spark</td><td class="plain">cache() a DataFrame reused several times</td><td class="plain">Avoids recomputation</td></tr>
+        <tr><td>Spark</td><td class="plain">Native execution engine, autoscale, high concurrency</td><td class="plain">Faster execution, quicker starts</td></tr>
+        <tr><td>Pipelines</td><td class="plain">Degree of copy parallelism, ForEach batch count</td><td class="plain">More throughput</td></tr>
+        <tr><td>Warehouse</td><td class="plain">Up-to-date statistics, right data types, avoid SELECT *</td><td class="plain">Better query plans, less I/O</td></tr>
+        <tr><td>Eventhouse</td><td class="plain">Hot cache policy, retention policy, materialized views</td><td class="plain">Fast recent queries, controlled storage</td></tr>
+      </tbody>
+    </table></div>
+<pre><code><span class="lang">Spark SQL and PySpark</span>OPTIMIZE silver_orders ZORDER BY (CustomerID);
+VACUUM silver_orders RETAIN 168 HOURS;
+
+from pyspark.sql.functions import broadcast
+joined = facts.join(broadcast(dim_product), "ProductID")</code></pre>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Too many partitions is a performance problem, not a fix.</li><li>VACUUM doesn't compact files; OPTIMIZE does.</li><li>Broadcast only small tables; broadcasting a large one can exhaust executor memory.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-3-3" data-obj="3.3"> I can explain this objective</label>
+  </div>
+</section>

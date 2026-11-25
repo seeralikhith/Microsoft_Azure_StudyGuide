@@ -1,0 +1,103 @@
+<div class="tool sheet" style="max-width:900px">
+  <div class="tool-head">
+    <p class="eyebrow">Final review · DP-600</p>
+    <h2 style="margin-bottom:0">Cheat sheet</h2>
+    <p class="muted">DP-600 questions usually name a Fabric scenario and ask for the item, permission, technique or storage mode that fits. Learn this table first.</p>
+  </div>
+  <h2>Which option?</h2>
+  <label class="filter" for="cs-filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cs-filter" type="search" placeholder="Filter scenarios, for example Direct Lake, shortcut or SCD" autocomplete="off"></label>
+  <p class="small muted" id="cs-none" hidden>No scenarios match. Try a shorter word.</p>
+  <div class="tw"><table class="tbl grp" id="cs-table">
+    <thead><tr><th>Scenario</th><th>Answer</th></tr></thead>
+    <tbody>
+      <tr class="sep"><td colspan="2">Maintain the solution</td></tr>
+      <tr><td>Query one warehouse with SQL, nothing else in the workspace</td><td>Item permission + ReadData</td></tr>
+      <tr><td>Read lakehouse files from Spark in another workspace</td><td>ReadAll</td></tr>
+      <tr><td>Hide some columns from SQL users</td><td>Column-level security (GRANT on columns)</td></tr>
+      <tr><td>Filter warehouse rows per user</td><td>Security policy + predicate function</td></tr>
+      <tr><td>Show xxx@xxxx.com instead of emails</td><td>Dynamic data masking</td></tr>
+      <tr><td>Restrict lakehouse folders for Spark users</td><td>OneLake data access roles</td></tr>
+      <tr><td>Classification that flows to downstream items</td><td>Sensitivity label</td></tr>
+      <tr><td>See what breaks if you change an item</td><td>Impact analysis</td></tr>
+      <tr><td>Branches, history, pull requests</td><td>Git integration</td></tr>
+      <tr><td>Dev → Test → Prod with different connections</td><td>Deployment pipeline + rules</td></tr>
+      <tr><td>Edit a published model with Tabular Editor</td><td>XMLA endpoint (read/write)</td></tr>
+      <tr><td>Model definitions as diffable text</td><td>.pbip with TMDL</td></tr>
+      <tr class="sep"><td colspan="2">Prepare data</td></tr>
+      <tr><td>Full T-SQL DML and transactions</td><td>Warehouse</td></tr>
+      <tr><td>Spark, files and Delta tables</td><td>Lakehouse</td></tr>
+      <tr><td>Streaming telemetry queried with KQL</td><td>Eventstream → eventhouse</td></tr>
+      <tr><td>Use S3 or ADLS data without copying</td><td>Shortcut</td></tr>
+      <tr><td>Near real-time replica of Azure SQL or Snowflake</td><td>Mirroring</td></tr>
+      <tr><td>Low-code Power Query load to a lakehouse</td><td>Dataflow Gen2</td></tr>
+      <tr><td>Simple batch or incremental copy</td><td>Copy job</td></tr>
+      <tr><td>Load Parquet files into a warehouse fast</td><td>COPY INTO</td></tr>
+      <tr><td>Create and fill a table from a query</td><td>CTAS</td></tr>
+      <tr><td>Keep history when attributes change</td><td>SCD Type 2</td></tr>
+      <tr><td>Upsert into a Delta table</td><td>MERGE INTO</td></tr>
+      <tr><td>Thousands of small files</td><td>OPTIMIZE</td></tr>
+      <tr><td>Faster reads for Power BI and SQL</td><td>V-Order</td></tr>
+      <tr><td>Previous row's value</td><td>LAG</td></tr>
+      <tr><td>Ranks without gaps</td><td>DENSE_RANK</td></tr>
+      <tr><td>Join items in the same workspace</td><td>Three-part names</td></tr>
+      <tr><td>No-code query on a warehouse</td><td>Visual query editor</td></tr>
+      <tr class="sep"><td colspan="2">Semantic models</td></tr>
+      <tr><td>Huge lakehouse table, near-Import speed, no import</td><td>Direct Lake</td></tr>
+      <tr><td>Direct Lake suddenly slower after SQL views or RLS</td><td>DirectQuery fallback</td></tr>
+      <tr><td>Error instead of silent fallback</td><td>DirectLakeBehavior = DirectLakeOnly</td></tr>
+      <tr><td>Same YTD/PY logic for many measures</td><td>Calculation group</td></tr>
+      <tr><td>Format changes by context</td><td>Dynamic format string</td></tr>
+      <tr><td>Many-to-many between dimensions</td><td>Bridge table</td></tr>
+      <tr><td>Many concurrent report users</td><td>Query scale-out</td></tr>
+      <tr><td>Slow summaries over a huge DirectQuery fact</td><td>Aggregation table</td></tr>
+      <tr><td>Model over 10 GB on capacity</td><td>Large semantic model storage format</td></tr>
+      <tr><td>Refresh one partition from automation</td><td>Enhanced refresh API / XMLA</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Pairs people mix up</h2>
+  <div class="grid">
+    <div class="box"><span class="k">Stores</span><p><strong>Lakehouse</strong>: Spark writes; SQL endpoint read-only.<br><strong>Warehouse</strong>: T-SQL reads and writes.</p></div>
+    <div class="box"><span class="k">No-copy vs copy</span><p><strong>Shortcut</strong>: reference in place.<br><strong>Mirroring</strong>: replicated Delta copy.</p></div>
+    <div class="box"><span class="k">Delta maintenance</span><p><strong>OPTIMIZE</strong>: compact files.<br><strong>VACUUM</strong>: delete old files.<br><strong>V-Order</strong>: faster reads.</p></div>
+    <div class="box"><span class="k">History</span><p><strong>SCD Type 1</strong>: overwrite.<br><strong>SCD Type 2</strong>: new row with dates.</p></div>
+    <div class="box"><span class="k">Ranking</span><p><strong>RANK</strong>: 1, 1, 3.<br><strong>DENSE_RANK</strong>: 1, 1, 2.<br><strong>ROW_NUMBER</strong>: 1, 2, 3.</p></div>
+    <div class="box"><span class="k">Permissions</span><p><strong>ReadData</strong>: SQL queries.<br><strong>ReadAll</strong>: OneLake files and Spark.<br><strong>Build</strong>: reports on the model.</p></div>
+    <div class="box"><span class="k">Lifecycle</span><p><strong>Git</strong>: history and collaboration.<br><strong>Deployment pipelines</strong>: promote between stages.</p></div>
+    <div class="box"><span class="k">Files</span><p><strong>.pbip</strong>: project for Git.<br><strong>.pbit</strong>: template, no data.<br><strong>.pbids</strong>: connection only.</p></div>
+    <div class="box"><span class="k">Scaling</span><p><strong>Query scale-out</strong>: more readers.<br><strong>Incremental refresh</strong>: faster refresh.</p></div>
+  </div>
+
+  <h2>Code at a glance</h2>
+<pre><code><span class="lang">T-SQL · KQL · PySpark</span>-- T-SQL: running total
+SUM(Sales) OVER (PARTITION BY Region ORDER BY OrderDate)
+-- T-SQL: load files
+COPY INTO dbo.Sales FROM 'https://…/*.parquet' WITH (FILE_TYPE = 'PARQUET');
+// KQL: 5-minute averages
+Telemetry | where Timestamp &gt; ago(1h) | summarize avg(Temp) by DeviceId, bin(Timestamp, 5m)
+# PySpark: clean and save as Delta
+df.dropDuplicates(["OrderID"]).write.format("delta").mode("overwrite").saveAsTable("silver_orders")</code></pre>
+
+  <h2>Acronyms</h2>
+  <dl class="gloss">
+    <div><dt>SCD</dt><dd>Slowly changing dimension</dd></div>
+    <div><dt>CTAS</dt><dd>CREATE TABLE AS SELECT</dd></div>
+    <div><dt>CTE</dt><dd>Common table expression</dd></div>
+    <div><dt>KQL</dt><dd>Kusto Query Language</dd></div>
+    <div><dt>TMDL</dt><dd>Tabular Model Definition Language</dd></div>
+    <div><dt>XMLA</dt><dd>Endpoint for tools to manage models</dd></div>
+    <div><dt>RLS / CLS</dt><dd>Row- / column-level security</dd></div>
+    <div><dt>OLS</dt><dd>Object-level security</dd></div>
+    <div><dt>DDM</dt><dd>Dynamic data masking</dd></div>
+    <div><dt>DACPAC</dt><dd>Compiled database project package</dd></div>
+  </dl>
+
+  <h2>On exam day</h2>
+  <ul class="list">
+    <li>Prepare data is nearly half the exam; make sure you can choose between lakehouse, warehouse and eventhouse instantly.</li>
+    <li>“Without copying” means shortcut; “near real-time replica” means mirroring; “near-Import performance on lakehouse data” means Direct Lake.</li>
+    <li>Read code options carefully: many wrong answers differ by one keyword (RANK vs DENSE_RANK, project vs extend).</li>
+    <li>For “choose two”, both must be right to score. Rule out the clearly wrong options first.</li>
+    <li>Answer every question; there's no penalty for guessing.</li>
+  </ul>
+</div>

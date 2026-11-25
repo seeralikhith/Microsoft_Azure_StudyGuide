@@ -1,0 +1,105 @@
+<div class="tool sheet" style="max-width:900px">
+  <div class="tool-head">
+    <p class="eyebrow">Final review · DP-700</p>
+    <h2 style="margin-bottom:0">Cheat sheet</h2>
+    <p class="muted">DP-700 scenarios usually ask which setting, activity, loading pattern or tuning step solves a data engineering problem. Learn this table first.</p>
+  </div>
+  <h2>Which option?</h2>
+  <label class="filter" for="cs-filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cs-filter" type="search" placeholder="Filter scenarios, for example watermark, window or throttling" autocomplete="off"></label>
+  <p class="small muted" id="cs-none" hidden>No scenarios match. Try a shorter word.</p>
+  <div class="tw"><table class="tbl grp" id="cs-table">
+    <thead><tr><th>Scenario</th><th>Answer</th></tr></thead>
+    <tbody>
+      <tr class="sep"><td colspan="2">Implement and manage</td></tr>
+      <tr><td>Notebook sessions slow to start</td><td>Starter pool</td></tr>
+      <tr><td>Same libraries for every notebook and job</td><td>Environment (workspace default)</td></tr>
+      <tr><td>Many short notebooks share compute</td><td>High concurrency mode</td></tr>
+      <tr><td>Faster Spark without code changes</td><td>Native execution engine</td></tr>
+      <tr><td>Isolated workspace for a feature branch</td><td>Branch out</td></tr>
+      <tr><td>Dev → Test → Prod with different connections</td><td>Deployment pipeline + rules / variable library</td></tr>
+      <tr><td>Warehouse schema in pull requests</td><td>Database project</td></tr>
+      <tr><td>Spark users limited to some lakehouse folders</td><td>OneLake data access roles</td></tr>
+      <tr><td>Warehouse rows filtered per user</td><td>Security policy + predicate</td></tr>
+      <tr><td>Obscure emails for non-admins</td><td>Dynamic data masking</td></tr>
+      <tr><td>Query workspace logs with KQL</td><td>Workspace monitoring</td></tr>
+      <tr><td>Reach firewall-protected storage</td><td>Workspace identity (trusted access)</td></tr>
+      <tr><td>Loop over tables from a control table</td><td>Lookup + ForEach</td></tr>
+      <tr><td>Run a step only after a failure</td><td>On-failure dependency</td></tr>
+      <tr><td>Start when a file arrives</td><td>Event-based trigger</td></tr>
+      <tr><td>Pass values into a notebook</td><td>Parameter cell</td></tr>
+      <tr class="sep"><td colspan="2">Ingest and transform</td></tr>
+      <tr><td>Only rows changed since last run</td><td>Watermark incremental load</td></tr>
+      <tr><td>Also capture deletes</td><td>Change data capture / mirroring</td></tr>
+      <tr><td>Fact arrives before its dimension</td><td>Inferred member</td></tr>
+      <tr><td>Keep attribute history</td><td>SCD Type 2</td></tr>
+      <tr><td>Update or insert in one step</td><td>MERGE (upsert)</td></tr>
+      <tr><td>Read external storage without copying</td><td>Shortcut</td></tr>
+      <tr><td>Slow or wrongly typed CSV reads</td><td>Explicit schema</td></tr>
+      <tr><td>New source column should be kept</td><td>mergeSchema</td></tr>
+      <tr><td>Partition column for a big table</td><td>Low-cardinality column such as year</td></tr>
+      <tr><td>No-code stream from Event Hubs</td><td>Eventstream</td></tr>
+      <tr><td>Fixed, non-overlapping intervals</td><td>Tumbling window</td></tr>
+      <tr><td>Overlapping rolling intervals</td><td>Hopping window</td></tr>
+      <tr><td>Group bursts of activity</td><td>Session window</td></tr>
+      <tr><td>Stream restarts where it stopped</td><td>Checkpoint location</td></tr>
+      <tr><td>Transform data on ingestion in an eventhouse</td><td>Update policy</td></tr>
+      <tr class="sep"><td colspan="2">Monitor and optimize</td></tr>
+      <tr><td>Did a run succeed? Which activity failed?</td><td>Monitoring hub</td></tr>
+      <tr><td>CU usage and throttling</td><td>Capacity Metrics app</td></tr>
+      <tr><td>Slow Spark stage</td><td>Spark application details / Spark UI</td></tr>
+      <tr><td>Longest warehouse queries</td><td>Query insights</td></tr>
+      <tr><td>Transient copy failures</td><td>Retry count and interval</td></tr>
+      <tr><td>Stop with a custom error</td><td>Fail activity</td></tr>
+      <tr><td>Out of memory after collect()</td><td>Keep data distributed</td></tr>
+      <tr><td>Thousands of tiny files</td><td>OPTIMIZE</td></tr>
+      <tr><td>Filters on a high-cardinality column</td><td>Z-Order</td></tr>
+      <tr><td>Remove old unreferenced files</td><td>VACUUM</td></tr>
+      <tr><td>Join a big table to a small one</td><td>Broadcast join</td></tr>
+      <tr><td>Fast queries on recent eventhouse data</td><td>Hot cache policy</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Pairs people mix up</h2>
+  <div class="grid">
+    <div class="box"><span class="k">Monitoring</span><p><strong>Monitoring hub</strong>: run status.<br><strong>Capacity Metrics</strong>: CU and throttling.</p></div>
+    <div class="box"><span class="k">Lifecycle</span><p><strong>Git</strong>: history, branches.<br><strong>Deployment pipeline</strong>: promote stages.</p></div>
+    <div class="box"><span class="k">Changes</span><p><strong>Watermark</strong>: new and updated rows.<br><strong>CDC</strong>: also deletes.</p></div>
+    <div class="box"><span class="k">Windows</span><p><strong>Tumbling</strong>: no overlap.<br><strong>Hopping</strong>: overlap.<br><strong>Session</strong>: gap-based.</p></div>
+    <div class="box"><span class="k">Delta</span><p><strong>OPTIMIZE</strong>: compact.<br><strong>VACUUM</strong>: delete old files.<br><strong>Z-Order</strong>: cluster.</p></div>
+    <div class="box"><span class="k">Schema</span><p><strong>Enforcement</strong>: reject mismatches.<br><strong>mergeSchema</strong>: add new columns.</p></div>
+    <div class="box"><span class="k">Pipelines</span><p><strong>Parameter</strong>: fixed per run.<br><strong>Variable</strong>: changes during the run.</p></div>
+    <div class="box"><span class="k">Spark pools</span><p><strong>Starter</strong>: fast start.<br><strong>Custom</strong>: sized for the job.</p></div>
+    <div class="box"><span class="k">Security</span><p><strong>OneLake roles</strong>: folders for Spark.<br><strong>T-SQL RLS</strong>: rows for SQL.</p></div>
+  </div>
+
+  <h2>Code at a glance</h2>
+<pre><code><span class="lang">PySpark · Spark SQL · pipeline expressions</span># read with schema, write Delta partitioned by year
+spark.read.schema(schema).csv("Files/landing/*.csv").write.format("delta").partitionBy("Year").saveAsTable("silver_orders")
+# streaming with a checkpoint
+df.writeStream.format("delta").option("checkpointLocation", "Files/chk/orders").toTable("silver_orders_stream")
+-- maintenance
+OPTIMIZE silver_orders ZORDER BY (CustomerID);  VACUUM silver_orders RETAIN 168 HOURS;
+-- pipeline expressions
+@pipeline().parameters.TableName     @activity('Lookup config').output.value</code></pre>
+
+  <h2>Acronyms</h2>
+  <dl class="gloss">
+    <div><dt>CDC</dt><dd>Change data capture</dd></div>
+    <div><dt>SCD</dt><dd>Slowly changing dimension</dd></div>
+    <div><dt>CU</dt><dd>Capacity unit</dd></div>
+    <div><dt>AQE</dt><dd>Adaptive query execution</dd></div>
+    <div><dt>DAG</dt><dd>Directed acyclic graph (Airflow)</dd></div>
+    <div><dt>KQL</dt><dd>Kusto Query Language</dd></div>
+    <div><dt>DDM</dt><dd>Dynamic data masking</dd></div>
+    <div><dt>DACPAC</dt><dd>Compiled database project package</dd></div>
+  </dl>
+
+  <h2>On exam day</h2>
+  <ul class="list">
+    <li>The three domains carry equal weight; don't skip monitoring and optimization.</li>
+    <li>Watch the verbs: “orchestrate” → pipeline; “low-code transform” → Dataflow Gen2; “complex transform at scale” → notebook; “real time” → eventstream.</li>
+    <li>Code questions often hinge on one option: checkpointLocation, mergeSchema, mode, ZORDER BY.</li>
+    <li>For “choose two”, both must be right to score. Rule out the clearly wrong options first.</li>
+    <li>Answer every question; there's no penalty for guessing.</li>
+  </ul>
+</div>

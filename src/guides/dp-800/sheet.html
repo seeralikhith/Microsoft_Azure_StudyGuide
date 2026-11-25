@@ -1,0 +1,108 @@
+<div class="tool sheet" style="max-width:900px">
+  <div class="tool-head">
+    <p class="eyebrow">Final review · DP-800</p>
+    <h2 style="margin-bottom:0">Cheat sheet</h2>
+    <p class="muted">DP-800 scenarios ask which T-SQL feature, security control, deployment step or AI technique fits. Learn this table first.</p>
+  </div>
+  <h2>Which feature?</h2>
+  <label class="filter" for="cs-filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cs-filter" type="search" placeholder="Filter scenarios, for example vector, encrypt or dacpac" autocomplete="off"></label>
+  <p class="small muted" id="cs-none" hidden>No scenarios match. Try a shorter word.</p>
+  <div class="tw"><table class="tbl grp" id="cs-table">
+    <thead><tr><th>Scenario</th><th>Answer</th></tr></thead>
+    <tbody>
+      <tr class="sep"><td colspan="2">Design and develop</td></tr>
+      <tr><td>Automatic row history, query past dates</td><td>Temporal table</td></tr>
+      <tr><td>Provably untampered, insert-only records</td><td>Append-only ledger table</td></tr>
+      <tr><td>Store embeddings</td><td>vector(n) column</td></tr>
+      <tr><td>Flexible attributes queried as JSON</td><td>Native json type</td></tr>
+      <tr><td>All-or-nothing multi-table change</td><td>XACT_ABORT + TRY/CATCH + THROW</td></tr>
+      <tr><td>Fastest function type</td><td>Inline table-valued function</td></tr>
+      <tr><td>Make a join view updatable</td><td>INSTEAD OF trigger</td></tr>
+      <tr><td>Numbers shared across tables</td><td>Sequence</td></tr>
+      <tr><td>Walk a hierarchy</td><td>Recursive CTE</td></tr>
+      <tr><td>Top N per group, keep empty groups</td><td>OUTER APPLY</td></tr>
+      <tr><td>JSON array into rows</td><td>OPENJSON … WITH</td></tr>
+      <tr><td>Upsert and log changes</td><td>MERGE … OUTPUT $action</td></tr>
+      <tr><td>Pattern validation</td><td>REGEXP_LIKE</td></tr>
+      <tr><td>Typo-tolerant name matching</td><td>JARO_WINKLER / EDIT_DISTANCE</td></tr>
+      <tr><td>AI help with your real schema in VS Code</td><td>GitHub Copilot + MSSQL extension</td></tr>
+      <tr class="sep"><td colspan="2">Secure, optimize, deploy</td></tr>
+      <tr><td>Passwordless app connection</td><td>Managed identity + Entra user</td></tr>
+      <tr><td>Hide values even from DBAs</td><td>Always Encrypted</td></tr>
+      <tr><td>Equality lookups on encrypted column</td><td>Deterministic encryption</td></tr>
+      <tr><td>Range or LIKE on encrypted data</td><td>Always Encrypted with secure enclaves</td></tr>
+      <tr><td>Protect stolen files and backups</td><td>TDE</td></tr>
+      <tr><td>Show XXX-XXX-1234 to support</td><td>Dynamic data masking</td></tr>
+      <tr><td>Tenant isolation on read and write</td><td>RLS FILTER + BLOCK predicates</td></tr>
+      <tr><td>Key lookups on a hot query</td><td>Covering index (INCLUDE)</td></tr>
+      <tr><td>Index only active rows</td><td>Filtered index</td></tr>
+      <tr><td>Analytics on an OLTP table</td><td>Nonclustered columnstore</td></tr>
+      <tr><td>Plan regression after deployment</td><td>Query Store: force plan / automatic tuning</td></tr>
+      <tr><td>Readers blocked by writers</td><td>RCSI</td></tr>
+      <tr><td>Schema as code</td><td>SQL Database Project (.sqlproj)</td></tr>
+      <tr><td>Build output</td><td>.dacpac</td></tr>
+      <tr><td>Preview deployment changes</td><td>SqlPackage /Action:Script</td></tr>
+      <tr><td>Reference data after deploy</td><td>Post-deployment script</td></tr>
+      <tr><td>Stop destructive deployments</td><td>BlockOnPossibleDataLoss</td></tr>
+      <tr><td>Call an API from T-SQL</td><td>sp_invoke_external_rest_endpoint</td></tr>
+      <tr><td>REST/GraphQL with no backend code</td><td>Data API builder</td></tr>
+      <tr><td>Function on table changes</td><td>Azure Functions SQL trigger (change tracking)</td></tr>
+      <tr><td>Row changes as events</td><td>Change event streaming</td></tr>
+      <tr class="sep"><td colspan="2">AI capabilities</td></tr>
+      <tr><td>Register an embedding model</td><td>CREATE EXTERNAL MODEL</td></tr>
+      <tr><td>Generate an embedding in T-SQL</td><td>AI_GENERATE_EMBEDDINGS</td></tr>
+      <tr><td>Split long text before embedding</td><td>Chunking (AI_GENERATE_CHUNKS)</td></tr>
+      <tr><td>Changed embedding model</td><td>Re-embed everything</td></tr>
+      <tr><td>Search by meaning</td><td>Vector search</td></tr>
+      <tr><td>Exact k-nearest neighbors</td><td>VECTOR_DISTANCE + ORDER BY</td></tr>
+      <tr><td>Fast search over millions of vectors</td><td>Vector index (DiskANN) + VECTOR_SEARCH</td></tr>
+      <tr><td>Exact codes plus natural language</td><td>Hybrid search (RRF)</td></tr>
+      <tr><td>Answers grounded in your data</td><td>Retrieval-augmented generation</td></tr>
+      <tr><td>Reduce made-up answers</td><td>Grounding system message + better retrieval</td></tr>
+      <tr><td>Only answer from permitted documents</td><td>RLS on the retrieval query</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Pairs people mix up</h2>
+  <div class="grid">
+    <div class="box"><span class="k">History</span><p><strong>Temporal</strong>: keeps history.<br><strong>Ledger</strong>: proves no tampering.</p></div>
+    <div class="box"><span class="k">Encryption</span><p><strong>TDE</strong>: files at rest.<br><strong>Always Encrypted</strong>: hidden from the server.</p></div>
+    <div class="box"><span class="k">Always Encrypted</span><p><strong>Deterministic</strong>: equality works.<br><strong>Randomized</strong>: stronger, fewer operations.</p></div>
+    <div class="box"><span class="k">Hiding data</span><p><strong>Masking</strong>: obscured results.<br><strong>RLS</strong>: rows removed entirely.</p></div>
+    <div class="box"><span class="k">JSON</span><p><strong>JSON_VALUE</strong>: scalar.<br><strong>JSON_QUERY</strong>: object or array.</p></div>
+    <div class="box"><span class="k">APPLY</span><p><strong>CROSS</strong>: drops empty.<br><strong>OUTER</strong>: keeps empty.</p></div>
+    <div class="box"><span class="k">Vector search</span><p><strong>Exact</strong>: every row, perfect.<br><strong>Approximate</strong>: indexed, fast.</p></div>
+    <div class="box"><span class="k">Models</span><p><strong>Embedding model</strong>: makes vectors.<br><strong>Chat model</strong>: writes answers.</p></div>
+    <div class="box"><span class="k">Change capture</span><p><strong>Change tracking</strong>: which rows.<br><strong>CDC</strong>: old and new values.</p></div>
+  </div>
+
+  <h2>Code at a glance</h2>
+<pre><code><span class="lang">T-SQL</span>DECLARE @q vector(1536) = AI_GENERATE_EMBEDDINGS(@question USE MODEL EmbedSmall);
+SELECT TOP (5) DocID, Content FROM kb.Chunk ORDER BY VECTOR_DISTANCE('cosine', Embedding, @q);
+EXEC sp_invoke_external_rest_endpoint @url = N'https://…/chat/completions', @method = 'POST',
+     @credential = [https://contoso-ai.openai.azure.com], @payload = @payload, @response = @resp OUTPUT;
+SELECT JSON_VALUE(@resp, '$.result.choices[0].message.content');</code></pre>
+
+  <h2>Acronyms</h2>
+  <dl class="gloss">
+    <div><dt>RAG</dt><dd>Retrieval-augmented generation</dd></div>
+    <div><dt>ANN</dt><dd>Approximate nearest neighbor</dd></div>
+    <div><dt>kNN</dt><dd>k-nearest neighbors (exact)</dd></div>
+    <div><dt>RRF</dt><dd>Reciprocal Rank Fusion</dd></div>
+    <div><dt>MCP</dt><dd>Model Context Protocol</dd></div>
+    <div><dt>TDE</dt><dd>Transparent Data Encryption</dd></div>
+    <div><dt>RCSI</dt><dd>Read committed snapshot isolation</dd></div>
+    <div><dt>IQP</dt><dd>Intelligent query processing</dd></div>
+    <div><dt>CDC</dt><dd>Change data capture</dd></div>
+    <div><dt>DACPAC</dt><dd>Compiled database project package</dd></div>
+  </dl>
+
+  <h2>On exam day</h2>
+  <ul class="list">
+    <li>Two domains carry 35–40% each; T-SQL depth and security/performance matter as much as AI.</li>
+    <li>Many AI features are new; read options for the exact function names (AI_GENERATE_EMBEDDINGS, VECTOR_DISTANCE, VECTOR_SEARCH).</li>
+    <li>“Even administrators can't see it” means Always Encrypted; “stolen backup” means TDE.</li>
+    <li>For “choose two”, both must be right to score. Rule out the clearly wrong options first.</li>
+    <li>Answer every question; there's no penalty for guessing.</li>
+  </ul>
+</div>

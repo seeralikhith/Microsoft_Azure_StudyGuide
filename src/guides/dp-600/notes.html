@@ -1,0 +1,320 @@
+<!-- ===================== DOMAIN 1 ===================== -->
+<section class="domain" data-d="1">
+  <header class="dhead" id="d1">
+    <div class="dmeta"><span class="dchip">Domain 1</span><span class="dweight">25–30% of the exam</span></div>
+    <h2>Maintain a data analytics solution</h2>
+    <p class="dsum">Keeping a Fabric analytics solution secure, governed and under control: access at every layer, labels and endorsement, source control and deployment.</p>
+  </header>
+
+  <div class="obj" id="o-1-1" data-short="Security and governance">
+    <div class="ohead"><span class="onum">1.1</span><h3>Implement security and governance</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Access is layered: <strong>workspace roles</strong>, then <strong>item permissions</strong>, then data-level security inside the item (SQL permissions, RLS, CLS, masking, OneLake data access roles).</li>
+      <li>Warehouses and SQL analytics endpoints support <strong>GRANT/DENY</strong>, <strong>row-level security</strong> (security policies), <strong>column-level security</strong> and <strong>dynamic data masking</strong>.</li>
+      <li>Semantic models add <strong>RLS</strong> and <strong>OLS</strong> for report consumers.</li>
+      <li>Governance tools: <strong>sensitivity labels</strong>, <strong>endorsement</strong> (Promoted, Certified, Master data), lineage, impact analysis and domains.</li>
+    </ul></div>
+    <h4>Workspace roles</h4>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Role</th><th>Can do</th></tr></thead>
+      <tbody>
+        <tr><td>Admin</td><td class="plain">Everything, including managing access for Admins and deleting the workspace</td></tr>
+        <tr><td>Member</td><td class="plain">Everything Contributors can, plus share items and add people with Member or lower roles</td></tr>
+        <tr><td>Contributor</td><td class="plain">Create, edit and delete items; run notebooks and pipelines; write data</td></tr>
+        <tr><td>Viewer</td><td class="plain">View items and query warehouse and SQL analytics endpoint data (subject to SQL permissions); no Spark or direct OneLake file access</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Item permissions</h4>
+    <p>Share a single item without giving workspace access. For a lakehouse or warehouse the key choices are <strong>Read</strong> (connect), <strong>ReadData</strong> (query all data through SQL), <strong>ReadAll</strong> (read the underlying files with Spark or OneLake APIs) and <strong>Build</strong> (create reports on its semantic model). Semantic models use Read, Build, Reshare and Write.</p>
+    <h4>Data-level security in the warehouse</h4>
+<pre><code><span class="lang">T-SQL</span><span class="c">-- object permission</span>
+GRANT SELECT ON dbo.Sales TO [analysts@contoso.com];
+
+<span class="c">-- column-level security: only these columns</span>
+GRANT SELECT ON dbo.Customer (CustomerID, Name, City) TO [support@contoso.com];
+
+<span class="c">-- dynamic data masking</span>
+ALTER TABLE dbo.Customer ALTER COLUMN Email ADD MASKED WITH (FUNCTION = 'email()');
+
+<span class="c">-- row-level security: predicate function + security policy</span>
+CREATE FUNCTION sec.fn_region(@Region AS varchar(20))
+RETURNS TABLE WITH SCHEMABINDING
+AS RETURN SELECT 1 AS ok WHERE @Region = USER_NAME() OR IS_MEMBER('SalesAdmins') = 1;
+
+CREATE SECURITY POLICY sec.RegionFilter
+ADD FILTER PREDICATE sec.fn_region(SalesRegion) ON dbo.Sales WITH (STATE = ON);</code></pre>
+    <ul class="list">
+      <li><strong>OneLake data access roles</strong> restrict which lakehouse folders and tables a role can read through OneLake and Spark.</li>
+      <li><strong>Semantic model RLS</strong> uses DAX role filters (often USERPRINCIPALNAME()); <strong>OLS</strong> hides tables or columns from a role.</li>
+      <li>Security defined in the SQL endpoint applies to SQL queries. A Direct Lake model that reads through the SQL endpoint falls back to DirectQuery to respect it.</li>
+    </ul>
+    <h4>Governance</h4>
+    <ul class="list">
+      <li><strong>Sensitivity labels</strong> (Microsoft Purview) classify items and flow downstream, for example from a lakehouse to the reports built on it.</li>
+      <li><strong>Endorsement</strong>: Promoted (by item editors), Certified (by admin-approved reviewers), Master data (for core reference data items).</li>
+      <li><strong>Lineage view</strong> and <strong>impact analysis</strong> show what depends on an item before you change it. <strong>Domains</strong> group workspaces by business area.</li>
+    </ul>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Workspace Viewers can query SQL data but can't open lakehouse files with Spark; that needs ReadAll or a higher role.</li><li>Masking hides values from casual queries; it isn't encryption and privileged users still see the data.</li><li>Semantic model RLS doesn't restrict workspace Admins, Members or Contributors.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-1-1" data-obj="1.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-1-2" data-short="Development lifecycle">
+    <div class="ohead"><span class="onum">1.2</span><h3>Maintain the analytics development lifecycle</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Git integration</strong> connects a workspace to a branch in Azure DevOps or GitHub; you commit workspace changes and update from the repo.</li>
+      <li><strong>Power BI Desktop projects</strong> (.pbip) save reports and models as text: <strong>TMDL</strong> for models, PBIR for reports.</li>
+      <li><strong>Deployment pipelines</strong> promote content through stages (Development, Test, Production, up to 10) with <strong>deployment rules</strong>.</li>
+      <li>Reuse assets with templates (.pbit), data source files (.pbids), shared semantic models and the <strong>XMLA endpoint</strong>.</li>
+    </ul></div>
+    <div class="flow" aria-label="A typical Fabric lifecycle">
+      <div class="step"><b>Develop</b><span>Feature branch or dev workspace</span></div>
+      <div class="step"><b>Commit</b><span>Git integration, pull request</span></div>
+      <div class="step"><b>Deploy to Test</b><span>Deployment pipeline</span></div>
+      <div class="step"><b>Validate</b><span>Compare stages, test data</span></div>
+      <div class="step"><b>Deploy to Production</b><span>Rules swap sources</span></div>
+    </div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Tool</th><th>What it's for</th><th>Remember</th></tr></thead>
+      <tbody>
+        <tr><td>Git integration</td><td class="plain">Version control for workspace items</td><td class="plain">One workspace ↔ one branch; commit from the workspace, update from Git</td></tr>
+        <tr><td>Deployment pipelines</td><td class="plain">Promote content between workspaces</td><td class="plain">2–10 stages; compare, selective deploy, deployment rules for data sources and parameters</td></tr>
+        <tr><td>.pbip (with TMDL and PBIR)</td><td class="plain">Desktop files as folders of text</td><td class="plain">Readable diffs and merges in Git</td></tr>
+        <tr><td>.pbit</td><td class="plain">Report and model template without data</td><td class="plain">Prompts for parameters when opened</td></tr>
+        <tr><td>.pbids</td><td class="plain">A data source connection file</td><td class="plain">Opens Desktop already connected to a source</td></tr>
+        <tr><td>SQL database projects</td><td class="plain">Warehouse schema as code (.sqlproj, DACPAC)</td><td class="plain">Build and deploy schema changes</td></tr>
+        <tr><td>XMLA endpoint</td><td class="plain">Manage semantic models with external tools</td><td class="plain">Read/write must be enabled in capacity settings; used by Tabular Editor and SSMS</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout tip"><span class="lbl">Remember</span><p>Git is about <strong>history and collaboration</strong>; deployment pipelines are about <strong>promoting content between environments</strong>. Many teams use both.</p></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>.pbit is a template, .pbids is a connection file, .pbip is a project for source control.</li><li>Deployment rules change data sources or parameters per stage; they don't change report visuals.</li><li>Editing models with Tabular Editor in the service requires the XMLA endpoint set to read/write.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-1-2" data-obj="1.2"> I can explain this objective</label>
+  </div>
+</section>
+
+<!-- ===================== DOMAIN 2 ===================== -->
+<section class="domain" data-d="2">
+  <header class="dhead" id="d2">
+    <div class="dmeta"><span class="dchip">Domain 2</span><span class="dweight">45–50% of the exam</span></div>
+    <h2>Prepare data</h2>
+    <p class="dsum">Nearly half the exam: choosing a Fabric data store, bringing data in, transforming it into a star schema, and querying it with SQL, KQL and Spark.</p>
+  </header>
+
+  <div class="obj" id="o-2-1" data-short="Get data">
+    <div class="ohead"><span class="onum">2.1</span><h3>Get data</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Pick the store by workload: <strong>lakehouse</strong> (Spark, files and Delta tables), <strong>warehouse</strong> (full T-SQL), <strong>eventhouse</strong> (real-time KQL), <strong>SQL database</strong> (operational).</li>
+      <li><strong>Shortcuts</strong> point to data in OneLake, ADLS Gen2, Amazon S3 and more without copying it. <strong>Mirroring</strong> keeps a near real-time Delta copy of a database.</li>
+      <li>Ingest with <strong>pipelines</strong> (Copy activity, copy job), <strong>Dataflow Gen2</strong>, <strong>notebooks</strong>, <strong>eventstreams</strong>, or T-SQL (COPY INTO, CTAS).</li>
+      <li>A lakehouse's <strong>SQL analytics endpoint</strong> is read-only T-SQL over its Delta tables.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Store</th><th>Best for</th><th>Query with</th></tr></thead>
+      <tbody>
+        <tr><td>Lakehouse</td><td class="plain">Data engineering with Spark; files of any format plus Delta tables</td><td class="plain">Spark (PySpark, Spark SQL); read-only T-SQL via the SQL analytics endpoint</td></tr>
+        <tr><td>Warehouse</td><td class="plain">SQL-first teams; full DML and DDL, multi-table transactions</td><td class="plain">T-SQL (read and write)</td></tr>
+        <tr><td>Eventhouse (KQL database)</td><td class="plain">Streaming telemetry, logs and time series</td><td class="plain">KQL (and some T-SQL)</td></tr>
+        <tr><td>SQL database in Fabric</td><td class="plain">Operational (OLTP) apps, replicated to OneLake automatically</td><td class="plain">T-SQL</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Bring data in without copying</h4>
+    <ul class="list">
+      <li><strong>Shortcuts</strong>: a pointer in a lakehouse to data in another OneLake location, ADLS Gen2, Amazon S3, S3-compatible storage, Google Cloud Storage or Dataverse. No copy, no duplication; permissions come from the source.</li>
+      <li><strong>Mirroring</strong>: continuous replication of Azure SQL Database, Azure SQL Managed Instance, Azure Cosmos DB, Snowflake, SQL Server and other sources into OneLake as Delta tables, ready for SQL and Direct Lake.</li>
+    </ul>
+    <h4>Ingestion tools</h4>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Tool</th><th>Style</th><th>Choose it when</th></tr></thead>
+      <tbody>
+        <tr><td>Pipeline Copy activity</td><td class="plain">Low-code, orchestrated</td><td class="plain">Moving large volumes from many sources on a schedule</td></tr>
+        <tr><td>Copy job</td><td class="plain">Simple guided copy</td><td class="plain">Batch or incremental copies without building a pipeline</td></tr>
+        <tr><td>Dataflow Gen2</td><td class="plain">Power Query, low-code</td><td class="plain">Analysts transforming as they load, with an output destination</td></tr>
+        <tr><td>Notebook</td><td class="plain">Code (PySpark, Spark SQL)</td><td class="plain">Complex logic, semi-structured data, large-scale transforms</td></tr>
+        <tr><td>Eventstream</td><td class="plain">No-code streaming</td><td class="plain">Real-time events into an eventhouse or lakehouse</td></tr>
+        <tr><td>T-SQL (COPY INTO, CTAS)</td><td class="plain">Code in the warehouse</td><td class="plain">Loading files from storage or reshaping tables with SQL</td></tr>
+      </tbody>
+    </table></div>
+<pre><code><span class="lang">T-SQL in a warehouse</span>COPY INTO dbo.StagingSales
+FROM 'https://contosodata.blob.core.windows.net/sales/2026/*.parquet'
+WITH (FILE_TYPE = 'PARQUET');</code></pre>
+    <p>Discover existing items through the <strong>OneLake catalog</strong>, and connect Power BI to them directly, for example with a Direct Lake semantic model on a lakehouse.</p>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>A shortcut is a reference; mirroring is a replicated copy.</li><li>You can't INSERT, UPDATE or DELETE lakehouse tables through the SQL analytics endpoint; use Spark or a warehouse.</li><li>Real-time telemetry points to an eventstream and an eventhouse, not a nightly pipeline.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-2-1" data-obj="2.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-2-2" data-short="Transform data">
+    <div class="ohead"><span class="onum">2.2</span><h3>Transform data</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Transform with <strong>Dataflow Gen2</strong> (Power Query), <strong>notebooks</strong> (Spark) or <strong>T-SQL</strong> (views, stored procedures, CTAS) and orchestrate with pipelines.</li>
+      <li>Model the gold layer as a <strong>star schema</strong> with surrogate keys; track history with <strong>slowly changing dimensions</strong> (Type 1 overwrites, Type 2 keeps history).</li>
+      <li>Clean data: remove duplicates, handle nulls and missing values, fix types, filter, join and aggregate.</li>
+      <li>Keep Delta tables fast with <strong>V-Order</strong>, <strong>OPTIMIZE</strong> (compaction) and <strong>VACUUM</strong> (old file cleanup).</li>
+    </ul></div>
+    <div class="flow" aria-label="Medallion architecture">
+      <div class="step"><b>Bronze</b><span>Raw data as it arrived</span></div>
+      <div class="step"><b>Silver</b><span>Cleaned, typed, deduplicated</span></div>
+      <div class="step"><b>Gold</b><span>Star schema, aggregates, ready for Power BI</span></div>
+    </div>
+    <h4>Slowly changing dimensions</h4>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>Type</th><th>Behavior</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Type 1</td><td class="plain">Overwrite the old value; no history</td><td class="plain">Fixing a misspelled name</td></tr>
+        <tr><td>Type 2</td><td class="plain">Add a new row; keep the old one with effective dates and an IsCurrent flag</td><td class="plain">A customer moving region, where past sales stay with the old region</td></tr>
+        <tr><td>Type 3</td><td class="plain">Keep the previous value in an extra column</td><td class="plain">CurrentRegion and PreviousRegion</td></tr>
+      </tbody>
+    </table></div>
+<pre><code><span class="lang">PySpark in a notebook</span>df = spark.read.table("bronze_orders")
+clean = (df.dropDuplicates(["OrderID"])
+           .na.fill({"Discount": 0})
+           .withColumn("OrderDate", df.OrderDate.cast("date"))
+           .filter("Quantity &gt; 0"))
+clean.write.mode("overwrite").format("delta").saveAsTable("silver_orders")</code></pre>
+<pre><code><span class="lang">Spark SQL: Type 1 upsert with MERGE</span>MERGE INTO gold_dim_customer AS t
+USING silver_customer AS s
+ON t.CustomerID = s.CustomerID
+WHEN MATCHED THEN UPDATE SET t.Name = s.Name, t.City = s.City
+WHEN NOT MATCHED THEN INSERT (CustomerID, Name, City) VALUES (s.CustomerID, s.Name, s.City);</code></pre>
+<pre><code><span class="lang">T-SQL in a warehouse</span>CREATE TABLE gold.FactSales AS
+SELECT d.DateKey, p.ProductKey, s.Quantity, s.Quantity * s.UnitPrice AS SalesAmount
+FROM silver.Sales AS s
+JOIN gold.DimDate AS d ON d.[Date] = s.OrderDate
+JOIN gold.DimProduct AS p ON p.ProductID = s.ProductID;</code></pre>
+    <h4>Delta table maintenance</h4>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>Feature</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>V-Order</td><td class="plain">Write-time Parquet optimization that speeds up reads by Power BI (Direct Lake) and SQL</td></tr>
+        <tr><td>OPTIMIZE</td><td class="plain">Compacts many small files into fewer large ones</td></tr>
+        <tr><td>Z-Order</td><td class="plain">Co-locates related values to improve filtering on chosen columns</td></tr>
+        <tr><td>VACUUM</td><td class="plain">Deletes files no longer referenced, older than the retention period (7 days by default)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>V-Order is a Fabric write optimization for reads; Z-Order clusters data by columns. They're different features.</li><li>VACUUM removes the history that time travel needs.</li><li>Type 2 dimensions need surrogate keys, because the business key repeats.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-2-2" data-obj="2.2"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-2-3" data-short="Query and analyze data">
+    <div class="ohead"><span class="onum">2.3</span><h3>Query and analyze data</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Query warehouses and SQL analytics endpoints with the <strong>SQL query editor</strong> or the no-code <strong>visual query editor</strong>.</li>
+      <li>Use T-SQL joins, aggregates, <strong>window functions</strong> and CTEs; query across warehouses and lakehouses in the same workspace with <strong>three-part names</strong>.</li>
+      <li>Query eventhouses with <strong>KQL</strong> in a KQL queryset: where, project, extend, summarize, top, render.</li>
+      <li>Explore with notebooks (Spark SQL), DAX query view on semantic models, and Copilot.</li>
+    </ul></div>
+<pre><code><span class="lang">T-SQL</span><span class="c">-- running total and rank per region</span>
+SELECT Region, OrderDate, SalesAmount,
+       SUM(SalesAmount) OVER (PARTITION BY Region ORDER BY OrderDate) AS RunningTotal,
+       RANK() OVER (PARTITION BY Region ORDER BY SalesAmount DESC)   AS SalesRank,
+       LAG(SalesAmount) OVER (PARTITION BY Region ORDER BY OrderDate) AS PreviousSale
+FROM gold.FactSales;
+
+<span class="c">-- cross-database query in the same workspace</span>
+SELECT TOP 10 c.Name, SUM(s.SalesAmount) AS Sales
+FROM SalesWarehouse.gold.FactSales AS s
+JOIN CustomerLakehouse.dbo.customers AS c ON c.CustomerID = s.CustomerID
+GROUP BY c.Name
+ORDER BY Sales DESC;</code></pre>
+<pre><code><span class="lang">KQL</span>Telemetry
+| where Timestamp &gt; ago(1h) and Temperature &gt; 30
+| extend TempF = Temperature * 9 / 5 + 32
+| summarize AvgTemp = avg(Temperature), Readings = count() by DeviceId, bin(Timestamp, 5m)
+| top 10 by AvgTemp desc</code></pre>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>Window function</th><th>Returns</th></tr></thead>
+      <tbody>
+        <tr><td>ROW_NUMBER()</td><td class="plain">A unique sequence per partition (great for deduplicating)</td></tr>
+        <tr><td>RANK() / DENSE_RANK()</td><td class="plain">Rank with gaps after ties / without gaps</td></tr>
+        <tr><td>LAG() / LEAD()</td><td class="plain">A value from the previous / next row</td></tr>
+        <tr><td>SUM() OVER (ORDER BY …)</td><td class="plain">A running total</td></tr>
+        <tr><td>NTILE(n)</td><td class="plain">Splits rows into n roughly equal groups</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>RANK leaves gaps after ties (1, 1, 3); DENSE_RANK doesn't (1, 1, 2).</li><li>Three-part names work across items in the same workspace.</li><li>In KQL, summarize groups and aggregates; extend adds a column; project picks columns.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-2-3" data-obj="2.3"> I can explain this objective</label>
+  </div>
+</section>
+
+<!-- ===================== DOMAIN 3 ===================== -->
+<section class="domain" data-d="3">
+  <header class="dhead" id="d3">
+    <div class="dmeta"><span class="dchip">Domain 3</span><span class="dweight">25–30% of the exam</span></div>
+    <h2>Implement and manage semantic models</h2>
+    <p class="dsum">Designing semantic models on Fabric data, choosing the right storage mode, writing advanced DAX, and keeping enterprise-scale models fast.</p>
+  </header>
+
+  <div class="obj" id="o-3-1" data-short="Design and build semantic models">
+    <div class="ohead"><span class="onum">3.1</span><h3>Design and build semantic models</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Storage modes: <strong>Import</strong>, <strong>DirectQuery</strong>, <strong>Direct Lake</strong> and <strong>composite</strong> (mixed).</li>
+      <li><strong>Direct Lake</strong> reads Delta tables in OneLake into memory without importing; a refresh only <strong>reframes</strong> to the latest table version.</li>
+      <li>Direct Lake on the SQL endpoint can <strong>fall back to DirectQuery</strong> (SQL views, SQL security, or capacity guardrails exceeded). The DirectLakeBehavior setting controls this.</li>
+      <li>Use star schemas, bridge tables for many-to-many, calculation groups, field parameters, dynamic format strings and DAX window functions.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Mode</th><th>Data freshness</th><th>Performance</th><th>Typical use</th></tr></thead>
+      <tbody>
+        <tr><td>Import</td><td class="plain">As of the last refresh</td><td class="plain">Fastest</td><td class="plain">Most models that fit in memory</td></tr>
+        <tr><td>DirectQuery</td><td class="plain">Live</td><td class="plain">Depends on the source</td><td class="plain">Huge or constantly changing sources</td></tr>
+        <tr><td>Direct Lake</td><td class="plain">Latest Delta version after reframing (automatic by default)</td><td class="plain">Close to Import</td><td class="plain">Large Fabric lakehouse or warehouse data</td></tr>
+        <tr><td>Composite</td><td class="plain">Mixed</td><td class="plain">Mixed</td><td class="plain">Big DirectQuery facts with Import or Dual dimensions; extending shared models</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Direct Lake details</h4>
+    <ul class="list">
+      <li>Tables must be <strong>Delta tables in OneLake</strong> (lakehouse tables, warehouse tables, mirrored or shortcut Delta data).</li>
+      <li><strong>Framing</strong> is the Direct Lake refresh: a quick metadata operation that points the model at the latest Delta version.</li>
+      <li><strong>Fallback</strong> to DirectQuery happens on the SQL-endpoint flavor when queries hit SQL views, tables protected by SQL RLS/OLS, or when capacity guardrails (rows per table, model size) are exceeded. Set <strong>DirectLakeBehavior</strong> to Automatic, DirectLakeOnly or DirectQueryOnly.</li>
+    </ul>
+    <h4>Advanced modeling and DAX</h4>
+<pre><code><span class="lang">DAX</span><span class="c">-- variables keep logic readable and avoid recalculation</span>
+Margin % =
+VAR Sales = [Total Sales]
+VAR Cost  = [Total Cost]
+RETURN DIVIDE ( Sales - Cost, Sales )
+
+<span class="c">-- window function: previous month's sales</span>
+Sales PM =
+CALCULATE ( [Total Sales], OFFSET ( -1, ALLSELECTED ( 'Date'[Year], 'Date'[Month] ), ORDERBY ( 'Date'[Year], ASC, 'Date'[Month], ASC ) ) )
+
+<span class="c">-- calculation item in a calculation group</span>
+YTD = CALCULATE ( SELECTEDMEASURE (), DATESYTD ( 'Date'[Date] ) )</code></pre>
+    <ul class="list">
+      <li><strong>Calculation groups</strong> apply time intelligence or currency logic to any measure; <strong>dynamic format strings</strong> change a measure's format by context.</li>
+      <li><strong>Field parameters</strong> let report users switch measures or dimensions.</li>
+      <li><strong>Bridge tables</strong> resolve many-to-many relationships (for example customers and accounts).</li>
+      <li>Implement <strong>RLS</strong> (DAX roles) and <strong>OLS</strong> (hidden tables/columns), often edited in Tabular Editor through the XMLA endpoint.</li>
+    </ul>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Direct Lake can't read CSV files or non-Delta data.</li><li>A Direct Lake refresh doesn't copy data; it reframes.</li><li>If a question says queries suddenly got slower after adding SQL views or RLS in the warehouse, think DirectQuery fallback.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-3-1" data-obj="3.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-3-2" data-short="Optimize enterprise-scale models">
+    <div class="ohead"><span class="onum">3.2</span><h3>Optimize enterprise-scale semantic models</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Find bottlenecks with <strong>Performance Analyzer</strong>, <strong>DAX query view</strong>, DAX Studio and the <strong>Best Practice Analyzer</strong>.</li>
+      <li>Shrink models: remove unused columns, reduce cardinality, integer keys, no Auto date/time; use <strong>aggregations</strong>, <strong>incremental refresh</strong> and partitions.</li>
+      <li>Speed up Direct Lake with <strong>V-Order</strong>, compacted files (OPTIMIZE) and staying within capacity <strong>guardrails</strong>.</li>
+      <li>Scale reads with <strong>query scale-out</strong>; manage large models with the <strong>large semantic model storage format</strong> and the XMLA endpoint.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td class="plain">Slow DAX measure</td><td class="plain">Use variables, avoid FILTER over whole tables, prefer filter arguments and KEEPFILTERS, avoid nested iterators over large tables</td></tr>
+        <tr><td class="plain">Model too large</td><td class="plain">Remove columns, split DateTime, reduce precision, avoid calculated columns on big tables</td></tr>
+        <tr><td class="plain">Summary queries over billions of rows</td><td class="plain">User-defined aggregation tables (or automatic aggregations) over a DirectQuery fact</td></tr>
+        <tr><td class="plain">Long refresh of historical data</td><td class="plain">Incremental refresh policy and partitions; refresh partitions through XMLA or the enhanced refresh API</td></tr>
+        <tr><td class="plain">Direct Lake falling back to DirectQuery</td><td class="plain">Avoid SQL views and SQL-level security for Direct Lake tables; stay within guardrails; set DirectLakeOnly to surface problems</td></tr>
+        <tr><td class="plain">Slow Direct Lake cold queries</td><td class="plain">V-Order, OPTIMIZE small files, keep only needed columns</td></tr>
+        <tr><td class="plain">Many concurrent report users</td><td class="plain">Query scale-out (read-only replicas)</td></tr>
+        <tr><td class="plain">Model over 10 GB</td><td class="plain">Large semantic model storage format</td></tr>
+      </tbody>
+    </table></div>
+<pre><code><span class="lang">DAX: slower vs faster</span><span class="c">-- slower: FILTER iterates the whole Sales table</span>
+Red Sales = CALCULATE ( [Total Sales], FILTER ( Sales, RELATED ( Product[Color] ) = "Red" ) )
+
+<span class="c">-- faster: filter argument on a column</span>
+Red Sales = CALCULATE ( [Total Sales], Product[Color] = "Red" )</code></pre>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Query scale-out helps with many readers, not with slow refreshes.</li><li>Aggregations answer summary queries; detail queries still go to the detailed table.</li><li>Managing partitions with external tools needs the XMLA endpoint enabled for read/write.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-3-2" data-obj="3.2"> I can explain this objective</label>
+  </div>
+</section>

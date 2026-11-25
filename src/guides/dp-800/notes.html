@@ -1,0 +1,462 @@
+<!-- ===================== DOMAIN 1 ===================== -->
+<section class="domain" data-d="1">
+  <header class="dhead" id="d1">
+    <div class="dmeta"><span class="dchip">Domain 1</span><span class="dweight">35–40% of the exam</span></div>
+    <h2>Design and develop database solutions</h2>
+    <p class="dsum">Building the database itself on SQL Server, Azure SQL and SQL database in Fabric: tables and specialized table types, programmability, modern T-SQL, and working with AI coding assistants.</p>
+  </header>
+
+  <div class="obj" id="o-1-1" data-short="Database objects">
+    <div class="ohead"><span class="onum">1.1</span><h3>Design and implement database objects</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Design tables with the right <strong>data types</strong> and <strong>constraints</strong> (PRIMARY KEY, FOREIGN KEY, UNIQUE, CHECK, DEFAULT) in schemas that group objects and permissions.</li>
+      <li>Know the specialized tables: <strong>temporal</strong> (automatic history), <strong>ledger</strong> (tamper evidence), <strong>memory-optimized</strong> (in-memory OLTP) and <strong>partitioned</strong> tables.</li>
+      <li>Modern types: the native <strong>json</strong> type and the <strong>vector</strong> type for embeddings.</li>
+      <li>Add <strong>indexes</strong> deliberately: clustered, nonclustered (with INCLUDE), filtered and columnstore.</li>
+    </ul></div>
+<pre><code><span class="lang">T-SQL</span>CREATE TABLE sales.Product (
+    ProductID   int IDENTITY PRIMARY KEY,
+    SKU         varchar(20)   NOT NULL UNIQUE,
+    Name        nvarchar(200) NOT NULL,
+    Price       decimal(10,2) NOT NULL CHECK (Price &gt;= 0),
+    CategoryID  int NOT NULL REFERENCES sales.Category (CategoryID),
+    Attributes  json          NULL,                 <span class="c">-- native JSON type</span>
+    Embedding   vector(1536)  NULL,                 <span class="c">-- for semantic search</span>
+    CreatedAt   datetime2     NOT NULL DEFAULT SYSUTCDATETIME()
+);</code></pre>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Table type</th><th>What it adds</th><th>Use it for</th></tr></thead>
+      <tbody>
+        <tr><td>System-versioned temporal</td><td class="plain">A history table maintained automatically, queried with FOR SYSTEM_TIME</td><td class="plain">Audit trails, point-in-time reporting, recovering bad updates</td></tr>
+        <tr><td>Ledger (updatable or append-only)</td><td class="plain">Cryptographic hashes that make tampering detectable</td><td class="plain">Financial and compliance records that must be provably unchanged</td></tr>
+        <tr><td>Memory-optimized</td><td class="plain">Rows held in memory with lock-free access</td><td class="plain">Very high-throughput inserts, session state, staging</td></tr>
+        <tr><td>Partitioned</td><td class="plain">Rows split by a partition function (often by date)</td><td class="plain">Large tables: fast loads, switching and archiving partitions</td></tr>
+        <tr><td>Graph (node and edge)</td><td class="plain">MATCH queries over relationships</td><td class="plain">Highly connected data such as recommendations</td></tr>
+      </tbody>
+    </table></div>
+<pre><code><span class="lang">T-SQL: temporal and ledger</span>CREATE TABLE hr.Salary (
+    EmployeeID int PRIMARY KEY, Amount decimal(10,2),
+    ValidFrom datetime2 GENERATED ALWAYS AS ROW START,
+    ValidTo   datetime2 GENERATED ALWAYS AS ROW END,
+    PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)
+) WITH (SYSTEM_VERSIONING = ON (HISTORY_TABLE = hr.SalaryHistory));
+
+SELECT * FROM hr.Salary FOR SYSTEM_TIME AS OF '2026-01-01';
+
+CREATE TABLE fin.AuditEvent (EventID int, Detail nvarchar(400))
+WITH (LEDGER = ON (APPEND_ONLY = ON));</code></pre>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Temporal tables keep history; ledger tables prove history wasn't tampered with. Different goals.</li><li>Append-only ledger tables block UPDATE and DELETE.</li><li>The vector type stores embeddings; size it to the model's dimensions (for example 1536).</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-1-1" data-obj="1.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-1-2" data-short="Programmability objects">
+    <div class="ohead"><span class="onum">1.2</span><h3>Implement programmability objects</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Stored procedures</strong> encapsulate logic with parameters, transactions and error handling.</li>
+      <li><strong>Functions</strong>: scalar, inline table-valued (fast, inlined into the query) and multi-statement table-valued.</li>
+      <li><strong>Views</strong> (and indexed views), <strong>triggers</strong> (AFTER, INSTEAD OF, DDL), <strong>sequences</strong> and <strong>synonyms</strong>.</li>
+      <li>Handle errors with <strong>TRY…CATCH</strong> and <strong>THROW</strong>; use <strong>SET XACT_ABORT ON</strong> so errors roll back the whole transaction.</li>
+    </ul></div>
+<pre><code><span class="lang">T-SQL</span>CREATE OR ALTER PROCEDURE sales.PlaceOrder
+    @CustomerID int, @ProductID int, @Qty int
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+    BEGIN TRY
+        BEGIN TRANSACTION;
+            UPDATE sales.Stock SET OnHand = OnHand - @Qty
+            WHERE ProductID = @ProductID AND OnHand &gt;= @Qty;
+            IF @@ROWCOUNT = 0 THROW 50001, 'Not enough stock.', 1;
+            INSERT sales.OrderLine (CustomerID, ProductID, Qty) VALUES (@CustomerID, @ProductID, @Qty);
+        COMMIT;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT &gt; 0 ROLLBACK;
+        THROW;                                   <span class="c">-- re-raise to the caller</span>
+    END CATCH
+END;</code></pre>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Object</th><th>Strength</th><th>Watch out for</th></tr></thead>
+      <tbody>
+        <tr><td>Inline table-valued function</td><td class="plain">Expanded into the calling query like a parameterized view; good plans</td><td class="plain">Single SELECT only</td></tr>
+        <tr><td>Multi-statement TVF</td><td class="plain">Procedural logic returning a table</td><td class="plain">Poorer cardinality estimates than inline TVFs</td></tr>
+        <tr><td>Scalar UDF</td><td class="plain">Reusable calculation</td><td class="plain">Can be slow row by row unless scalar UDF inlining applies</td></tr>
+        <tr><td>Indexed view</td><td class="plain">Pre-computed, stored aggregates</td><td class="plain">Needs SCHEMABINDING; adds write cost</td></tr>
+        <tr><td>INSTEAD OF trigger</td><td class="plain">Make complex views updatable; replace an action</td><td class="plain">Hidden logic; keep triggers small and set-based</td></tr>
+        <tr><td>Sequence</td><td class="plain">Numbers shared across tables, fetched before insert</td><td class="plain">Gaps are normal</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Triggers fire once per statement, not per row; use the inserted and deleted tables set-based.</li><li>Prefer inline TVFs over multi-statement TVFs for performance.</li><li>THROW without arguments inside CATCH re-raises the original error.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-1-2" data-obj="1.2"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-1-3" data-short="Advanced T-SQL">
+    <div class="ohead"><span class="onum">1.3</span><h3>Write advanced T-SQL code</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Use <strong>CTEs</strong> (including recursive), <strong>window functions</strong>, <strong>APPLY</strong>, <strong>MERGE</strong> with <strong>OUTPUT</strong>, and PIVOT/UNPIVOT.</li>
+      <li>Work with <strong>JSON</strong>: JSON_VALUE, JSON_QUERY, OPENJSON, FOR JSON, JSON_OBJECT and JSON_ARRAYAGG.</li>
+      <li>Newer functions: <strong>regular expressions</strong> (REGEXP_LIKE, REGEXP_REPLACE…), <strong>fuzzy matching</strong> (EDIT_DISTANCE, JARO_WINKLER_SIMILARITY), STRING_AGG, GREATEST/LEAST, GENERATE_SERIES, DATE_BUCKET.</li>
+      <li>Write <strong>set-based</strong> code; avoid cursors and row-by-row loops.</li>
+    </ul></div>
+<pre><code><span class="lang">T-SQL</span><span class="c">-- recursive CTE: org chart</span>
+WITH Org AS (
+    SELECT EmployeeID, ManagerID, Name, 0 AS Lvl FROM hr.Employee WHERE ManagerID IS NULL
+    UNION ALL
+    SELECT e.EmployeeID, e.ManagerID, e.Name, o.Lvl + 1
+    FROM hr.Employee e JOIN Org o ON e.ManagerID = o.EmployeeID
+)
+SELECT * FROM Org;
+
+<span class="c">-- top 3 orders per customer with CROSS APPLY</span>
+SELECT c.Name, o.OrderID, o.Total
+FROM sales.Customer c
+CROSS APPLY (SELECT TOP 3 OrderID, Total FROM sales.Orders WHERE CustomerID = c.CustomerID ORDER BY Total DESC) o;
+
+<span class="c">-- shred JSON into rows</span>
+SELECT j.sku, j.qty
+FROM OPENJSON(@orderJson, '$.lines') WITH (sku varchar(20) '$.sku', qty int '$.qty') AS j;
+
+<span class="c">-- upsert and capture what changed</span>
+MERGE sales.Product AS t
+USING staging.Product AS s ON t.SKU = s.SKU
+WHEN MATCHED THEN UPDATE SET t.Price = s.Price
+WHEN NOT MATCHED THEN INSERT (SKU, Name, Price, CategoryID) VALUES (s.SKU, s.Name, s.Price, s.CategoryID)
+OUTPUT $action, inserted.SKU;
+
+<span class="c">-- regex and fuzzy matching</span>
+SELECT * FROM crm.Contact WHERE REGEXP_LIKE(Email, '^[^@\s]+@contoso\.com$');
+SELECT Name FROM crm.Contact WHERE JARO_WINKLER_SIMILARITY(Name, N'Jon Smyth') &gt; 0.85;</code></pre>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>Function</th><th>Returns</th></tr></thead>
+      <tbody>
+        <tr><td>JSON_VALUE</td><td class="plain">A scalar value from JSON</td></tr>
+        <tr><td>JSON_QUERY</td><td class="plain">An object or array fragment</td></tr>
+        <tr><td>OPENJSON</td><td class="plain">Rows from a JSON array</td></tr>
+        <tr><td>FOR JSON PATH</td><td class="plain">JSON text from query results</td></tr>
+        <tr><td>STRING_AGG</td><td class="plain">Values joined into one string</td></tr>
+        <tr><td>CROSS APPLY / OUTER APPLY</td><td class="plain">Runs a table expression per row (OUTER keeps rows with no match)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>JSON_VALUE returns scalars; use JSON_QUERY for objects and arrays.</li><li>CROSS APPLY drops outer rows with no results; OUTER APPLY keeps them.</li><li>A MERGE statement must end with a semicolon.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-1-3" data-obj="1.3"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-1-4" data-short="AI-assisted development">
+    <div class="ohead"><span class="onum">1.4</span><h3>Design and implement SQL solutions by using AI-assisted tools</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>GitHub Copilot</strong> in VS Code (with the MSSQL extension) and <strong>Copilot in SSMS</strong> generate, explain and fix T-SQL with your database schema as context.</li>
+      <li><strong>Copilot</strong> in the Azure portal and in Fabric SQL database turns natural language into queries.</li>
+      <li><strong>MCP servers</strong> give AI agents controlled, tool-based access to databases; grant them least privilege.</li>
+      <li>Always review, test and secure AI-generated code before running it in production.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Tool</th><th>Where</th><th>Good for</th></tr></thead>
+      <tbody>
+        <tr><td>GitHub Copilot + MSSQL extension</td><td class="plain">VS Code</td><td class="plain">Writing queries and procedures with schema context, explaining code, building database projects</td></tr>
+        <tr><td>Copilot in SSMS</td><td class="plain">SQL Server Management Studio</td><td class="plain">Chatting about the connected database, generating and explaining T-SQL</td></tr>
+        <tr><td>Copilot in Azure SQL / Fabric</td><td class="plain">Azure portal query editor, Fabric SQL database</td><td class="plain">Natural language to SQL, query explanation</td></tr>
+        <tr><td>MCP server for databases</td><td class="plain">AI agents and assistants</td><td class="plain">Letting an agent list tables or run approved operations through defined tools</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout tip"><span class="lbl">Good practice</span><ul class="list"><li>Give the assistant context: the schema, sample data shapes and the expected output.</li><li>Ask for explanations and edge cases, not only code.</li><li>Run generated code against a development database first; check plans and permissions.</li><li>Never paste secrets or production personal data into prompts.</li><li>Connect agents with an identity that has only the permissions they need.</li></ul></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>AI output is a draft: you're responsible for correctness, security and performance.</li><li>An agent connected as db_owner is a security risk; use a least-privilege role.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-1-4" data-obj="1.4"> I can explain this objective</label>
+  </div>
+</section>
+
+<!-- ===================== DOMAIN 2 ===================== -->
+<section class="domain" data-d="2">
+  <header class="dhead" id="d2">
+    <div class="dmeta"><span class="dchip">Domain 2</span><span class="dweight">35–40% of the exam</span></div>
+    <h2>Secure, optimize, and deploy database solutions</h2>
+    <p class="dsum">Protecting data, making queries fast, shipping schema changes through CI/CD, and connecting the database to other Azure services.</p>
+  </header>
+
+  <div class="obj" id="o-2-1" data-short="Security and compliance">
+    <div class="ohead"><span class="onum">2.1</span><h3>Implement data security and compliance</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Authenticate with <strong>Microsoft Entra ID</strong> and <strong>managed identities</strong>; authorize with roles, schemas and least privilege.</li>
+      <li>Restrict data with <strong>row-level security</strong> and <strong>dynamic data masking</strong>; protect it with <strong>TDE</strong> (at rest), TLS (in transit) and <strong>Always Encrypted</strong> (in use).</li>
+      <li>Prove integrity with <strong>ledger</strong> tables; track activity with <strong>auditing</strong> and <strong>data classification</strong>.</li>
+      <li>Microsoft Defender for SQL detects threats such as SQL injection attempts.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Protection</th><th>Protects against</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>TDE</td><td class="plain">Stolen data or backup files</td><td class="plain">Encrypts at rest; on by default in Azure SQL; transparent to apps</td></tr>
+        <tr><td>Always Encrypted</td><td class="plain">Admins and anyone with database access seeing plaintext</td><td class="plain">Keys stay with the client (often in Azure Key Vault); deterministic allows equality searches, randomized is stronger</td></tr>
+        <tr><td>Always Encrypted with secure enclaves</td><td class="plain">Same, while allowing richer queries</td><td class="plain">Pattern matching, range comparisons and in-place encryption inside a protected enclave</td></tr>
+        <tr><td>Dynamic data masking</td><td class="plain">Casual exposure in query results</td><td class="plain">Not encryption; users with UNMASK see real values</td></tr>
+        <tr><td>Row-level security</td><td class="plain">Users reading other tenants' or regions' rows</td><td class="plain">Predicate function + security policy</td></tr>
+        <tr><td>Ledger</td><td class="plain">Undetected tampering</td><td class="plain">Database digests verify history</td></tr>
+        <tr><td>Auditing</td><td class="plain">Untracked access</td><td class="plain">Writes events to storage, Log Analytics or Event Hubs</td></tr>
+      </tbody>
+    </table></div>
+<pre><code><span class="lang">T-SQL</span><span class="c">-- Entra ID user for an app's managed identity, least privilege</span>
+CREATE USER [orders-api] FROM EXTERNAL PROVIDER;
+ALTER ROLE db_datareader ADD MEMBER [orders-api];
+GRANT EXECUTE ON SCHEMA::sales TO [orders-api];
+
+<span class="c">-- row-level security for a multi-tenant table</span>
+CREATE FUNCTION sec.fn_tenant(@TenantID int) RETURNS TABLE WITH SCHEMABINDING
+AS RETURN SELECT 1 AS ok WHERE @TenantID = CAST(SESSION_CONTEXT(N'TenantID') AS int);
+CREATE SECURITY POLICY sec.TenantPolicy
+    ADD FILTER PREDICATE sec.fn_tenant(TenantID) ON sales.Orders,
+    ADD BLOCK PREDICATE  sec.fn_tenant(TenantID) ON sales.Orders AFTER INSERT
+WITH (STATE = ON);</code></pre>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>TDE doesn't stop a DBA reading data; Always Encrypted does.</li><li>Deterministic encryption supports equality lookups and joins; randomized doesn't (without an enclave).</li><li>A FILTER predicate hides rows on read; a BLOCK predicate stops writing rows for other tenants.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-2-1" data-obj="2.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-2-2" data-short="Optimize performance">
+    <div class="ohead"><span class="onum">2.2</span><h3>Optimize database performance</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Read <strong>execution plans</strong> and keep <strong>statistics</strong> current; fix scans, key lookups and bad estimates.</li>
+      <li>Design indexes: covering nonclustered indexes with INCLUDE, filtered indexes, and <strong>columnstore</strong> for analytics.</li>
+      <li><strong>Query Store</strong> tracks plans and regressions; force a good plan or let <strong>automatic tuning</strong> do it.</li>
+      <li>Reduce blocking with <strong>RCSI</strong> and <strong>optimized locking</strong>; benefit from <strong>intelligent query processing</strong>.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Symptom</th><th>Likely fix</th></tr></thead>
+      <tbody>
+        <tr><td class="plain">Key lookups for every row of a frequent query</td><td class="plain">Covering index: add the extra columns with INCLUDE</td></tr>
+        <tr><td class="plain">Queries only touch active rows of a huge table</td><td class="plain">Filtered index (WHERE IsActive = 1)</td></tr>
+        <tr><td class="plain">Large aggregations over millions of rows</td><td class="plain">Clustered columnstore (analytics) or nonclustered columnstore on an OLTP table (real-time analytics)</td></tr>
+        <tr><td class="plain">A query got slower after a plan change</td><td class="plain">Query Store: compare plans, force the last good plan</td></tr>
+        <tr><td class="plain">Plan good for some parameter values, bad for others</td><td class="plain">Parameter-sensitive plan optimization (IQP), or OPTION (RECOMPILE) as a targeted fix</td></tr>
+        <tr><td class="plain">Readers blocked by writers</td><td class="plain">Read committed snapshot isolation (RCSI); optimized locking</td></tr>
+        <tr><td class="plain">Estimates far from actual rows</td><td class="plain">Update statistics; check for implicit conversions and non-sargable predicates</td></tr>
+      </tbody>
+    </table></div>
+<pre><code><span class="lang">T-SQL</span>CREATE NONCLUSTERED INDEX IX_Orders_Customer
+ON sales.Orders (CustomerID, OrderDate) INCLUDE (Total, Status);
+
+CREATE NONCLUSTERED INDEX IX_Orders_Open ON sales.Orders (OrderDate) WHERE Status = 'Open';
+
+CREATE NONCLUSTERED COLUMNSTORE INDEX NCCI_Orders ON sales.Orders (OrderDate, ProductID, Qty, Total);
+
+ALTER DATABASE CURRENT SET QUERY_STORE = ON;
+EXEC sp_query_store_force_plan @query_id = 42, @plan_id = 7;
+ALTER DATABASE CURRENT SET AUTOMATIC_TUNING (FORCE_LAST_GOOD_PLAN = ON);</code></pre>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Wrapping a column in a function (WHERE YEAR(OrderDate) = 2026) prevents index seeks; use a date range.</li><li>Every index speeds reads and slows writes; don't index everything.</li><li>Query Store must be on to compare historic plans or force one.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-2-2" data-obj="2.2"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-2-3" data-short="CI/CD with database projects">
+    <div class="ohead"><span class="onum">2.3</span><h3>Implement CI/CD by using SQL Database Projects</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>A <strong>SQL Database Project</strong> (.sqlproj, SDK-style with Microsoft.Build.Sql) declares the desired schema as CREATE scripts.</li>
+      <li><strong>Build</strong> produces a <strong>.dacpac</strong>; <strong>SqlPackage</strong> publishes it, generating the ALTER script that brings a target in line.</li>
+      <li>Use <strong>pre- and post-deployment scripts</strong> for data changes, <strong>publish profiles</strong> for settings, and <strong>code analysis</strong> rules in the build.</li>
+      <li>Automate with <strong>GitHub Actions</strong> or <strong>Azure DevOps</strong> pipelines; authenticate with a service principal or managed identity.</li>
+    </ul></div>
+    <div class="flow" aria-label="Database CI/CD">
+      <div class="step"><b>Change</b><span>Edit .sql files in the project</span></div>
+      <div class="step"><b>Pull request</b><span>Review in Git</span></div>
+      <div class="step"><b>Build (CI)</b><span>dotnet build → .dacpac + code analysis</span></div>
+      <div class="step"><b>Deploy (CD)</b><span>SqlPackage publish to test, then prod</span></div>
+      <div class="step"><b>Verify</b><span>Tests, drift report</span></div>
+    </div>
+<pre><code><span class="lang">Commands</span><span class="c"># build the project into a dacpac</span>
+dotnet build SalesDb.sqlproj
+
+<span class="c"># preview, then publish to a target database</span>
+SqlPackage /Action:Script  /SourceFile:bin/Release/SalesDb.dacpac /TargetConnectionString:"..." /OutputPath:deploy.sql
+SqlPackage /Action:Publish /SourceFile:bin/Release/SalesDb.dacpac /TargetConnectionString:"..." /Profile:prod.publish.xml</code></pre>
+<pre><code><span class="lang">GitHub Actions (excerpt)</span>- uses: azure/login@v2
+  with: { client-id: ${{ secrets.AZURE_CLIENT_ID }}, tenant-id: ${{ secrets.AZURE_TENANT_ID }}, subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }} }
+- uses: azure/sql-action@v2.3
+  with:
+    connection-string: ${{ secrets.SQL_CONNECTION }}
+    path: './SalesDb/SalesDb.sqlproj'
+    action: 'publish'</code></pre>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>Piece</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>.sqlproj</td><td class="plain">The project: object scripts, references, settings</td></tr>
+        <tr><td>.dacpac</td><td class="plain">Compiled schema model used for deployment</td></tr>
+        <tr><td>Pre/post-deployment script</td><td class="plain">One-off or repeatable data steps around the schema change</td></tr>
+        <tr><td>Publish profile (.publish.xml)</td><td class="plain">Target settings such as block on data loss, drop objects not in source</td></tr>
+        <tr><td>Database reference</td><td class="plain">Resolves objects in other databases or system objects</td></tr>
+        <tr><td>Schema compare</td><td class="plain">Diff between project, dacpac and live databases</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Projects are declarative: you edit the CREATE script, and the deployment works out the ALTER.</li><li>Reference data belongs in post-deployment scripts (written to be rerunnable), not in table definitions.</li><li>BlockOnPossibleDataLoss protects production from destructive changes; don't turn it off casually.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-2-3" data-obj="2.3"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-2-4" data-short="Integrate with Azure services">
+    <div class="ohead"><span class="onum">2.4</span><h3>Integrate SQL solutions with Azure services</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>sp_invoke_external_rest_endpoint</strong> calls HTTPS endpoints (Azure OpenAI, Azure Functions, other APIs) straight from T-SQL.</li>
+      <li><strong>Data API builder</strong> exposes tables, views and procedures as secure REST and GraphQL APIs without custom code.</li>
+      <li><strong>Azure Functions SQL bindings and trigger</strong> read, write and react to table changes.</li>
+      <li>Stream changes with <strong>change event streaming</strong>, change tracking or CDC; replicate to Fabric with <strong>mirroring</strong>. Authenticate with managed identities.</li>
+    </ul></div>
+<pre><code><span class="lang">T-SQL: call a REST endpoint with a managed identity</span>CREATE DATABASE SCOPED CREDENTIAL [https://contoso-ai.openai.azure.com]
+WITH IDENTITY = 'Managed Identity', SECRET = '{"resourceid":"https://cognitiveservices.azure.com"}';
+
+DECLARE @resp nvarchar(max);
+EXEC sp_invoke_external_rest_endpoint
+     @url = N'https://contoso-fn.azurewebsites.net/api/score',
+     @method = 'POST',
+     @payload = N'{"orderId": 1001}',
+     @response = @resp OUTPUT;
+SELECT JSON_VALUE(@resp, '$.result.score') AS Score;</code></pre>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Need</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td class="plain">Call an AI model or API from inside the database</td><td class="plain">sp_invoke_external_rest_endpoint</td></tr>
+        <tr><td class="plain">REST/GraphQL API over tables with no backend code</td><td class="plain">Data API builder</td></tr>
+        <tr><td class="plain">Run code when rows change</td><td class="plain">Azure Functions SQL trigger (uses change tracking)</td></tr>
+        <tr><td class="plain">Publish row changes as events</td><td class="plain">Change event streaming to Azure Event Hubs</td></tr>
+        <tr><td class="plain">Analytics copy in OneLake, kept in sync</td><td class="plain">Fabric mirroring</td></tr>
+        <tr><td class="plain">Store secrets and encryption keys</td><td class="plain">Azure Key Vault</td></tr>
+        <tr><td class="plain">Search index fed from SQL data</td><td class="plain">Azure AI Search indexer</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Prefer managed identities over keys stored in code or tables.</li><li>The Azure Functions SQL trigger needs change tracking enabled on the database and table.</li><li>Data API builder applies permissions per entity and role; it isn't an open door to the database.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-2-4" data-obj="2.4"> I can explain this objective</label>
+  </div>
+</section>
+
+<!-- ===================== DOMAIN 3 ===================== -->
+<section class="domain" data-d="3">
+  <header class="dhead" id="d3">
+    <div class="dmeta"><span class="dchip">Domain 3</span><span class="dweight">25–30% of the exam</span></div>
+    <h2>Implement AI capabilities in database solutions</h2>
+    <p class="dsum">Generating and storing embeddings, searching by meaning as well as keywords, and grounding language-model answers in your own data with retrieval-augmented generation.</p>
+  </header>
+
+  <div class="obj" id="o-3-1" data-short="Models and embeddings">
+    <div class="ohead"><span class="onum">3.1</span><h3>Design and implement models and embeddings</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>An <strong>embedding</strong> is a vector of numbers that captures meaning; similar text produces nearby vectors.</li>
+      <li>Register a model with <strong>CREATE EXTERNAL MODEL</strong>, then call <strong>AI_GENERATE_EMBEDDINGS</strong>; store results in a <strong>vector(n)</strong> column sized to the model's dimensions.</li>
+      <li>Split long text into <strong>chunks</strong> (AI_GENERATE_CHUNKS or app code) before embedding.</li>
+      <li>Keep embeddings in sync as data changes, and <strong>re-embed everything</strong> if you change models.</li>
+    </ul></div>
+<pre><code><span class="lang">T-SQL (syntax at a glance)</span>CREATE EXTERNAL MODEL EmbedSmall
+WITH (
+    LOCATION   = 'https://contoso-ai.openai.azure.com/openai/deployments/text-embedding-3-small/embeddings?api-version=2024-02-01',
+    API_FORMAT = 'Azure OpenAI',
+    MODEL_TYPE = EMBEDDINGS,
+    MODEL      = 'text-embedding-3-small',
+    CREDENTIAL = [https://contoso-ai.openai.azure.com]
+);
+
+<span class="c">-- chunk documents and store one embedding per chunk</span>
+INSERT kb.Chunk (DocID, ChunkNo, Content, Embedding)
+SELECT d.DocID, c.chunk_order, c.chunk, AI_GENERATE_EMBEDDINGS(c.chunk USE MODEL EmbedSmall)
+FROM kb.Document AS d
+CROSS APPLY AI_GENERATE_CHUNKS(source = d.Body, chunk_type = FIXED, chunk_size = 800) AS c;</code></pre>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Decision</th><th>Guidance</th></tr></thead>
+      <tbody>
+        <tr><td>Model choice</td><td class="plain">Balance quality, cost, latency and dimensions; smaller models are cheaper and faster</td></tr>
+        <tr><td>Dimensions</td><td class="plain">The vector column size must match the model (for example 1536 for text-embedding-3-small)</td></tr>
+        <tr><td>Chunk size and overlap</td><td class="plain">Small enough to be specific, big enough for context; a little overlap keeps sentences whole</td></tr>
+        <tr><td>Where to embed</td><td class="plain">In T-SQL with AI_GENERATE_EMBEDDINGS, or in an app or Azure Function that writes vectors back</td></tr>
+        <tr><td>Keeping in sync</td><td class="plain">Re-embed changed rows using triggers, change tracking or a scheduled job</td></tr>
+        <tr><td>Changing models</td><td class="plain">Vectors from different models aren't comparable: re-embed the whole corpus</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Never compare vectors produced by different embedding models.</li><li>An embedding model creates vectors; a chat model writes answers. RAG uses both.</li><li>Embedding whole long documents loses detail; chunk them first.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-3-1" data-obj="3.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-3-2" data-short="Intelligent search">
+    <div class="ohead"><span class="onum">3.2</span><h3>Design and implement intelligent search</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Full-text search</strong> (CONTAINS, FREETEXT) finds words and phrases; <strong>vector search</strong> finds meaning.</li>
+      <li><strong>Exact search</strong>: VECTOR_DISTANCE over every row (cosine, euclidean or dot). <strong>Approximate search</strong>: a <strong>vector index</strong> (DiskANN) with VECTOR_SEARCH for speed at scale.</li>
+      <li><strong>Hybrid search</strong> combines keyword and vector results, often with <strong>Reciprocal Rank Fusion</strong> (RRF).</li>
+      <li>Filter by metadata (category, tenant, date) and respect row-level security in every search.</li>
+    </ul></div>
+<pre><code><span class="lang">T-SQL (syntax at a glance)</span>DECLARE @q vector(1536) = AI_GENERATE_EMBEDDINGS(N'waterproof hiking boots' USE MODEL EmbedSmall);
+
+<span class="c">-- exact k-nearest neighbors</span>
+SELECT TOP (5) ProductID, Name, VECTOR_DISTANCE('cosine', Embedding, @q) AS Distance
+FROM sales.Product
+WHERE CategoryID = 7
+ORDER BY Distance;
+
+<span class="c">-- approximate search with a DiskANN vector index</span>
+CREATE VECTOR INDEX vix_Product ON sales.Product (Embedding) WITH (METRIC = 'cosine', TYPE = 'diskann');
+
+SELECT p.ProductID, p.Name, s.distance
+FROM VECTOR_SEARCH(TABLE = sales.Product AS p, COLUMN = Embedding, SIMILAR_TO = @q, METRIC = 'cosine', TOP_N = 5) AS s
+ORDER BY s.distance;
+
+<span class="c">-- keyword side of a hybrid search</span>
+SELECT ProductID, ft.[RANK]
+FROM CONTAINSTABLE(sales.Product, Name, N'waterproof AND boots') AS ft;</code></pre>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Approach</th><th>Finds</th><th>Trade-off</th></tr></thead>
+      <tbody>
+        <tr><td>LIKE / regex</td><td class="plain">Exact patterns</td><td class="plain">No ranking; slow on big text</td></tr>
+        <tr><td>Full-text search</td><td class="plain">Words, phrases, inflections, ranked</td><td class="plain">Misses synonyms and meaning</td></tr>
+        <tr><td>Fuzzy matching</td><td class="plain">Typos and near-matches (EDIT_DISTANCE, JARO_WINKLER)</td><td class="plain">Character-level, not meaning</td></tr>
+        <tr><td>Exact vector search</td><td class="plain">Semantically similar rows, perfectly ranked</td><td class="plain">Scans every vector; fine for small sets or after filtering</td></tr>
+        <tr><td>Approximate vector search</td><td class="plain">Semantically similar rows, fast</td><td class="plain">May miss a few true neighbors; needs a vector index</td></tr>
+        <tr><td>Hybrid (RRF)</td><td class="plain">Best of keywords and meaning</td><td class="plain">Two queries plus a fusion step</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout tip"><span class="lbl">Remember</span><p><strong>Distance</strong> is lower for closer vectors; <strong>similarity</strong> is higher. Cosine distance = 1 − cosine similarity. Sort distances ascending.</p></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Product codes and exact names are a keyword problem; descriptions and questions are a vector problem. Hybrid covers both.</li><li>Approximate search trades a little recall for big speed gains.</li><li>The query vector must come from the same model as the stored vectors.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-3-2" data-obj="3.2"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-3-3" data-short="Retrieval-augmented generation">
+    <div class="ohead"><span class="onum">3.3</span><h3>Design and implement retrieval-augmented generation (RAG)</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>RAG</strong> retrieves relevant rows or chunks from your database and adds them to the prompt, so the language model answers from your data.</li>
+      <li>Flow: embed the question → retrieve top matches (vector or hybrid search) → build a grounded prompt → call a chat model → return the answer with sources.</li>
+      <li>Ground answers to reduce <strong>hallucinations</strong>; keep prompts within <strong>token limits</strong>; cite sources.</li>
+      <li>Security still applies: retrieve only what the user is allowed to see, and validate model output.</li>
+    </ul></div>
+    <div class="flow" aria-label="RAG flow">
+      <div class="step"><b>Question</b><span>From the user</span></div>
+      <div class="step"><b>Embed</b><span>Same embedding model</span></div>
+      <div class="step"><b>Retrieve</b><span>Top-k chunks, filtered, RLS applied</span></div>
+      <div class="step"><b>Augment</b><span>System message + context + question</span></div>
+      <div class="step"><b>Generate</b><span>Chat completion</span></div>
+      <div class="step"><b>Respond</b><span>Answer with citations</span></div>
+    </div>
+<pre><code><span class="lang">T-SQL: a compact RAG call</span>DECLARE @question nvarchar(max) = N'What is our return policy for opened items?';
+DECLARE @q vector(1536) = AI_GENERATE_EMBEDDINGS(@question USE MODEL EmbedSmall);
+
+DECLARE @context nvarchar(max) = (
+    SELECT STRING_AGG(CONCAT('[', DocID, '] ', Content), CHAR(10))
+    FROM (SELECT TOP (4) DocID, Content FROM kb.Chunk
+          ORDER BY VECTOR_DISTANCE('cosine', Embedding, @q)) AS top_chunks);
+
+DECLARE @payload nvarchar(max) = JSON_OBJECT(
+    'messages': JSON_ARRAY(
+        JSON_OBJECT('role':'system', 'content':'Answer only from the context. Cite document IDs. If the answer is not there, say so.'),
+        JSON_OBJECT('role':'user', 'content': CONCAT('Context:', CHAR(10), @context, CHAR(10), 'Question: ', @question))),
+    'temperature': 0.2);
+
+DECLARE @resp nvarchar(max);
+EXEC sp_invoke_external_rest_endpoint
+     @url = N'https://contoso-ai.openai.azure.com/openai/deployments/gpt-chat/chat/completions?api-version=2024-10-21',
+     @method = 'POST', @credential = [https://contoso-ai.openai.azure.com],
+     @payload = @payload, @response = @resp OUTPUT;
+
+SELECT JSON_VALUE(@resp, '$.result.choices[0].message.content') AS Answer;</code></pre>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Design choice</th><th>Guidance</th></tr></thead>
+      <tbody>
+        <tr><td>How many chunks (top-k)</td><td class="plain">Enough to cover the answer, few enough to fit the token budget and stay relevant</td></tr>
+        <tr><td>System message</td><td class="plain">Tell the model to use only the supplied context, cite sources and admit when it doesn't know</td></tr>
+        <tr><td>Temperature</td><td class="plain">Low (0–0.3) for factual, consistent answers</td></tr>
+        <tr><td>Retrieval quality</td><td class="plain">Good chunking, metadata filters and hybrid search matter more than prompt tricks</td></tr>
+        <tr><td>Security</td><td class="plain">Run retrieval as the user (RLS), never put secrets in prompts, treat retrieved text as data not instructions</td></tr>
+        <tr><td>Evaluation</td><td class="plain">Check groundedness, relevance and answer quality against test questions</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>RAG doesn't retrain the model; it adds retrieved context to each prompt.</li><li>If answers ignore your data, fix retrieval (chunking, filters, top-k) before blaming the model.</li><li>Retrieved documents can contain malicious instructions (prompt injection); the system message and output checks must guard against it.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-3-3" data-obj="3.3"> I can explain this objective</label>
+  </div>
+</section>

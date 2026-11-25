@@ -1,0 +1,98 @@
+<div class="tool sheet" style="max-width:900px">
+    <div class="tool-head">
+      <p class="eyebrow">Final review</p>
+      <h2 style="margin-bottom:0">Cheat sheet</h2>
+      <p class="muted">Most DP-900 questions describe a scenario and ask for a service. Learn this table and you've covered a large share of the exam.</p>
+    </div>
+    <h2>Which service?</h2>
+    <label class="filter" for="cs-filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cs-filter" type="search" placeholder="Filter scenarios, for example SMB, MongoDB or stream" autocomplete="off"></label>
+    <p class="small muted" id="cs-none" hidden>No scenarios match. Try a shorter word.</p>
+    <div class="tw"><table class="tbl grp" id="cs-table">
+      <thead><tr><th>Scenario</th><th>Answer</th></tr></thead>
+      <tbody>
+        <tr class="sep"><td colspan="2">Relational</td></tr>
+        <tr><td>Lift-and-shift SQL Server; need OS access or extra software on the server</td><td>SQL Server on Azure VMs</td></tr>
+        <tr><td>Migrate SQL Server using SQL Agent, cross-database queries or linked servers; fully managed</td><td>Azure SQL Managed Instance</td></tr>
+        <tr><td>New cloud-native relational app</td><td>Azure SQL Database</td></tr>
+        <tr><td>Many tenant databases with unpredictable usage, one shared budget</td><td>SQL Database elastic pool</td></tr>
+        <tr><td>Rarely used database that should pause when idle</td><td>SQL Database serverless</td></tr>
+        <tr><td>Existing PostgreSQL or MySQL app, managed for you</td><td>Azure Database for PostgreSQL / MySQL</td></tr>
+        <tr class="sep"><td colspan="2">Non-relational</td></tr>
+        <tr><td>Images, video, backups, any unstructured objects</td><td>Blob Storage (block blobs)</td></tr>
+        <tr><td>Log files written by appending</td><td>Append blobs</td></tr>
+        <tr><td>Virtual machine disks with random read/write</td><td>Page blobs</td></tr>
+        <tr><td>Keep for years at lowest cost; hours to retrieve is fine</td><td>Archive tier</td></tr>
+        <tr><td>Data lake with real folders and ACLs for Spark</td><td>ADLS Gen2 (hierarchical namespace)</td></tr>
+        <tr><td>Shared drive mounted over SMB or NFS</td><td>Azure Files</td></tr>
+        <tr><td>Cache cloud file shares on an on-premises Windows Server</td><td>Azure File Sync</td></tr>
+        <tr><td>Cheap key-value entities with simple lookups</td><td>Azure Table Storage</td></tr>
+        <tr><td>Global app with single-digit ms latency and multi-region writes</td><td>Azure Cosmos DB</td></tr>
+        <tr><td>Move a MongoDB app with minimal code changes</td><td>Cosmos DB for MongoDB</td></tr>
+        <tr><td>Existing Cassandra workload</td><td>Cosmos DB for Apache Cassandra</td></tr>
+        <tr><td>Traverse relationships: friends of friends, recommendations</td><td>Cosmos DB for Apache Gremlin</td></tr>
+        <tr><td>Table storage app that now needs global distribution</td><td>Cosmos DB for Table</td></tr>
+        <tr class="sep"><td colspan="2">Analytics</td></tr>
+        <tr><td>One SaaS platform for pipelines, lakehouse, warehouse, real-time and BI</td><td>Microsoft Fabric</td></tr>
+        <tr><td>Spark notebooks, Delta Lake, Unity Catalog, multicloud skills</td><td>Azure Databricks</td></tr>
+        <tr><td>Orchestrate copy and transform pipelines across many sources</td><td>Azure Data Factory / Fabric Data Factory</td></tr>
+        <tr><td>Ingest millions of events per second</td><td>Azure Event Hubs</td></tr>
+        <tr><td>Ingest from, and manage, IoT devices</td><td>Azure IoT Hub</td></tr>
+        <tr><td>SQL-like query over a live stream, results to Power BI</td><td>Azure Stream Analytics</td></tr>
+        <tr><td>No-code capture and routing of streams in Fabric</td><td>Eventstream</td></tr>
+        <tr><td>Store and query telemetry and logs with KQL</td><td>Eventhouse / Azure Data Explorer</td></tr>
+        <tr><td>Alert or act when streaming data meets a condition</td><td>Fabric Activator</td></tr>
+        <tr><td>Interactive reports and dashboards</td><td>Power BI</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Pairs people mix up</h2>
+    <div class="grid">
+      <div class="box"><span class="k">Workloads</span><p><strong>OLTP</strong>: many small writes, normalized, ACID.<br><strong>OLAP</strong>: big reads, historical, star schema.</p></div>
+      <div class="box"><span class="k">File formats</span><p><strong>Avro</strong>: row-based.<br><strong>Parquet, ORC</strong>: columnar.</p></div>
+      <div class="box"><span class="k">SQL categories</span><p><strong>DDL</strong>: CREATE, ALTER, DROP.<br><strong>DML</strong>: SELECT, INSERT, UPDATE, DELETE.<br><strong>DCL</strong>: GRANT, DENY, REVOKE.</p></div>
+      <div class="box"><span class="k">Delete vs drop</span><p><strong>DELETE</strong> removes rows.<br><strong>DROP</strong> removes the object.</p></div>
+      <div class="box"><span class="k">Stores</span><p><strong>Lake</strong>: files, schema on read.<br><strong>Warehouse</strong>: tables, schema on write.<br><strong>Lakehouse</strong>: both, via Delta Lake.</p></div>
+      <div class="box"><span class="k">Pipelines</span><p><strong>ETL</strong>: transform before loading.<br><strong>ELT</strong>: load, then transform in the target.</p></div>
+      <div class="box"><span class="k">Streaming</span><p><strong>Event Hubs</strong>: ingests.<br><strong>Stream Analytics</strong>: processes.</p></div>
+      <div class="box"><span class="k">Power BI</span><p><strong>Report</strong>: many pages, one model, built in Desktop or the service.<br><strong>Dashboard</strong>: one page, tiles from many reports, service only.</p></div>
+      <div class="box"><span class="k">Throughput units</span><p><strong>RU/s</strong>: Cosmos DB.<br><strong>DTU / vCore</strong>: Azure SQL Database.</p></div>
+    </div>
+
+    <h2>Acronyms</h2>
+    <dl class="gloss">
+      <div><dt>ACID</dt><dd>Atomicity, consistency, isolation, durability</dd></div>
+      <div><dt>OLTP</dt><dd>Online transaction processing</dd></div>
+      <div><dt>OLAP</dt><dd>Online analytical processing</dd></div>
+      <div><dt>ETL</dt><dd>Extract, transform, load</dd></div>
+      <div><dt>ELT</dt><dd>Extract, load, transform</dd></div>
+      <div><dt>DDL</dt><dd>Data definition language</dd></div>
+      <div><dt>DML</dt><dd>Data manipulation language</dd></div>
+      <div><dt>DCL</dt><dd>Data control language</dd></div>
+      <div><dt>T-SQL</dt><dd>Transact-SQL, Microsoft's SQL dialect</dd></div>
+      <div><dt>IaaS</dt><dd>Infrastructure as a service</dd></div>
+      <div><dt>PaaS</dt><dd>Platform as a service</dd></div>
+      <div><dt>SaaS</dt><dd>Software as a service</dd></div>
+      <div><dt>ADLS</dt><dd>Azure Data Lake Storage</dd></div>
+      <div><dt>HNS</dt><dd>Hierarchical namespace</dd></div>
+      <div><dt>SMB</dt><dd>Server Message Block file protocol</dd></div>
+      <div><dt>NFS</dt><dd>Network File System protocol</dd></div>
+      <div><dt>LRS / ZRS</dt><dd>Locally / zone-redundant storage</dd></div>
+      <div><dt>GRS</dt><dd>Geo-redundant storage</dd></div>
+      <div><dt>RU</dt><dd>Request unit (Cosmos DB throughput)</dd></div>
+      <div><dt>DTU</dt><dd>Database transaction unit (Azure SQL)</dd></div>
+      <div><dt>CQL</dt><dd>Cassandra Query Language</dd></div>
+      <div><dt>KQL</dt><dd>Kusto Query Language</dd></div>
+      <div><dt>DAX</dt><dd>Data Analysis Expressions (Power BI)</dd></div>
+      <div><dt>BLOB</dt><dd>Binary large object</dd></div>
+    </dl>
+
+    <h2>On exam day</h2>
+    <ul class="list">
+      <li>Underline the verb and the constraint: “ingest” vs “analyze”, “minimal code changes”, “fully managed”, “OS access”, “lowest cost”.</li>
+      <li>For “choose two” items, both must be right to earn the point. Eliminate the clearly wrong options first.</li>
+      <li>Yes/No statement sets are independent; judge each statement on its own.</li>
+      <li>Answer every question. There's no penalty for guessing.</li>
+      <li>Flag anything you're unsure of and come back once you've finished the rest.</li>
+      <li>Retired services can linger in questions. When in doubt, pick the answer that matches the scenario, not the newest product.</li>
+    </ul>
+  </div>
