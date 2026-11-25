@@ -1,0 +1,113 @@
+<div class="tool sheet" style="max-width:900px">
+  <div class="tool-head">
+    <p class="eyebrow">Final review · AZ-900</p>
+    <h2 style="margin-bottom:0">Cheat sheet</h2>
+    <p class="muted">AZ-900 questions usually describe a need and ask for the concept, service or tool that meets it. Learn this table first.</p>
+  </div>
+  <h2>Which one?</h2>
+  <label class="filter" for="cs-filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cs-filter" type="search" placeholder="Filter scenarios, for example region, MFA or cost" autocomplete="off"></label>
+  <p class="small muted" id="cs-none" hidden>No scenarios match. Try a shorter word.</p>
+  <div class="tw"><table class="tbl grp" id="cs-table">
+    <thead><tr><th>Scenario</th><th>Answer</th></tr></thead>
+    <tbody>
+      <tr class="sep"><td colspan="2">Cloud concepts</td></tr>
+      <tr><td>Always the customer's job, in every model</td><td>Data, devices, accounts, identities</td></tr>
+      <tr><td>On-premises plus public cloud working together</td><td>Hybrid cloud</td></tr>
+      <tr><td>Pay only for what you use</td><td>Consumption-based (OpEx)</td></tr>
+      <tr><td>Steady workload, biggest discount</td><td>Azure Reservations</td></tr>
+      <tr><td>Interruptible jobs, lowest price</td><td>Spot VMs</td></tr>
+      <tr><td>Reuse Windows Server or SQL licences</td><td>Azure Hybrid Benefit</td></tr>
+      <tr><td>Bigger machine</td><td>Scale up (vertical)</td></tr>
+      <tr><td>More machines</td><td>Scale out (horizontal)</td></tr>
+      <tr><td>Grows and shrinks automatically</td><td>Elasticity</td></tr>
+      <tr><td>Control the operating system</td><td>IaaS</td></tr>
+      <tr><td>Just deploy code</td><td>PaaS</td></tr>
+      <tr><td>Ready-made application</td><td>SaaS</td></tr>
+      <tr class="sep"><td colspan="2">Architecture and services</td></tr>
+      <tr><td>Survive a datacenter failure in one region</td><td>Availability zones</td></tr>
+      <tr><td>Survive a regional outage</td><td>Region pairs / geo-redundancy</td></tr>
+      <tr><td>Isolated cloud for US government</td><td>Azure Government (sovereign)</td></tr>
+      <tr><td>Apply policy to many subscriptions</td><td>Management group</td></tr>
+      <tr><td>Separate billing</td><td>Subscriptions</td></tr>
+      <tr><td>Group a project's resources</td><td>Resource group</td></tr>
+      <tr><td>Identical VMs that autoscale</td><td>Virtual Machine Scale Sets</td></tr>
+      <tr><td>Event-driven code, no servers</td><td>Azure Functions</td></tr>
+      <tr><td>Orchestrate many containers</td><td>Azure Kubernetes Service</td></tr>
+      <tr><td>Host a web app or API</td><td>Azure App Service</td></tr>
+      <tr><td>Cloud desktops</td><td>Azure Virtual Desktop</td></tr>
+      <tr><td>Private link to Azure, no internet</td><td>ExpressRoute</td></tr>
+      <tr><td>Encrypted tunnel over the internet</td><td>VPN Gateway</td></tr>
+      <tr><td>Connect two VNets</td><td>VNet peering</td></tr>
+      <tr><td>PaaS service on a private IP</td><td>Private endpoint</td></tr>
+      <tr><td>Copies across zones in one region</td><td>ZRS</td></tr>
+      <tr><td>Read from secondary region</td><td>RA-GRS / RA-GZRS</td></tr>
+      <tr><td>Cheapest, rarely read data</td><td>Archive tier</td></tr>
+      <tr><td>SMB file share</td><td>Azure Files</td></tr>
+      <tr><td>Script file copies to storage</td><td>AzCopy</td></tr>
+      <tr><td>Tens of terabytes, slow network</td><td>Azure Data Box</td></tr>
+      <tr><td>Discover and assess servers to migrate</td><td>Azure Migrate</td></tr>
+      <tr><td>Cloud identity and SSO</td><td>Microsoft Entra ID</td></tr>
+      <tr><td>Kerberos and Group Policy without DCs</td><td>Entra Domain Services</td></tr>
+      <tr><td>Require MFA off the corporate network</td><td>Conditional Access</td></tr>
+      <tr><td>Manage resources but not grant access</td><td>Contributor role</td></tr>
+      <tr><td>Secure score and threat protection</td><td>Microsoft Defender for Cloud</td></tr>
+      <tr class="sep"><td colspan="2">Management and governance</td></tr>
+      <tr><td>Estimate new resources' cost</td><td>Pricing calculator</td></tr>
+      <tr><td>Compare on-premises vs Azure cost</td><td>TCO calculator</td></tr>
+      <tr><td>Alert when spending nears a limit</td><td>Budget in Cost Management</td></tr>
+      <tr><td>Group costs by department</td><td>Tags</td></tr>
+      <tr><td>Allow only certain regions or SKUs</td><td>Azure Policy</td></tr>
+      <tr><td>Prevent accidental deletion</td><td>Resource lock</td></tr>
+      <tr><td>Classify data across the estate</td><td>Microsoft Purview</td></tr>
+      <tr><td>Commands in the browser</td><td>Azure Cloud Shell</td></tr>
+      <tr><td>Manage on-premises servers with Azure</td><td>Azure Arc</td></tr>
+      <tr><td>Repeatable deployments from files</td><td>ARM templates / Bicep</td></tr>
+      <tr><td>Best-practice recommendations</td><td>Azure Advisor</td></tr>
+      <tr><td>Azure outage affecting me</td><td>Service Health</td></tr>
+      <tr><td>App requests and failures</td><td>Application Insights</td></tr>
+      <tr><td>Query logs with KQL</td><td>Log Analytics</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Pairs people mix up</h2>
+  <div class="grid">
+    <div class="box"><span class="k">Resilience</span><p><strong>Availability zones</strong>: inside a region.<br><strong>Region pairs</strong>: two regions.</p></div>
+    <div class="box"><span class="k">VM availability</span><p><strong>Availability set</strong>: racks in one datacenter.<br><strong>Zones</strong>: separate datacenters.</p></div>
+    <div class="box"><span class="k">Connectivity</span><p><strong>VPN Gateway</strong>: encrypted, over internet.<br><strong>ExpressRoute</strong>: private, not over internet.</p></div>
+    <div class="box"><span class="k">Scaling</span><p><strong>Up</strong>: bigger.<br><strong>Out</strong>: more.<br><strong>Elastic</strong>: automatic.</p></div>
+    <div class="box"><span class="k">Cost tools</span><p><strong>Pricing calculator</strong>: new deployment.<br><strong>TCO</strong>: on-premises vs Azure.</p></div>
+    <div class="box"><span class="k">Control</span><p><strong>RBAC</strong>: who can do what.<br><strong>Policy</strong>: what's allowed.<br><strong>Locks</strong>: no delete/change.</p></div>
+    <div class="box"><span class="k">Monitoring</span><p><strong>Advisor</strong>: recommends.<br><strong>Monitor</strong>: measures.<br><strong>Service Health</strong>: Azure's status for you.</p></div>
+    <div class="box"><span class="k">Redundancy</span><p><strong>LRS</strong>: one datacenter.<br><strong>ZRS</strong>: zones.<br><strong>GRS/GZRS</strong>: plus paired region.</p></div>
+    <div class="box"><span class="k">Identity</span><p><strong>Entra ID</strong>: cloud identity.<br><strong>Entra Domain Services</strong>: legacy domain features.</p></div>
+  </div>
+
+  <h2>Acronyms</h2>
+  <dl class="gloss">
+    <div><dt>IaaS</dt><dd>Infrastructure as a service</dd></div>
+    <div><dt>PaaS</dt><dd>Platform as a service</dd></div>
+    <div><dt>SaaS</dt><dd>Software as a service</dd></div>
+    <div><dt>SLA</dt><dd>Service-level agreement</dd></div>
+    <div><dt>CapEx / OpEx</dt><dd>Capital / operational expenditure</dd></div>
+    <div><dt>TCO</dt><dd>Total cost of ownership</dd></div>
+    <div><dt>RBAC</dt><dd>Role-based access control</dd></div>
+    <div><dt>MFA</dt><dd>Multifactor authentication</dd></div>
+    <div><dt>SSO</dt><dd>Single sign-on</dd></div>
+    <div><dt>ARM</dt><dd>Azure Resource Manager</dd></div>
+    <div><dt>IaC</dt><dd>Infrastructure as code</dd></div>
+    <div><dt>VNet</dt><dd>Virtual network</dd></div>
+    <div><dt>NSG</dt><dd>Network security group</dd></div>
+    <div><dt>LRS / ZRS</dt><dd>Locally / zone-redundant storage</dd></div>
+    <div><dt>GRS / GZRS</dt><dd>Geo / geo-zone-redundant storage</dd></div>
+    <div><dt>AKS</dt><dd>Azure Kubernetes Service</dd></div>
+  </dl>
+
+  <h2>On exam day</h2>
+  <ul class="list">
+    <li>Architecture and services is the biggest domain (35–40%); know the hierarchy and the compute, network and storage options cold.</li>
+    <li>Many questions are “Yes/No” statements; judge each one on its own.</li>
+    <li>Look for the key phrase: “without the internet” → ExpressRoute; “no servers” → serverless; “control the OS” → IaaS.</li>
+    <li>For “choose two”, both must be right to score. Rule out the clearly wrong options first.</li>
+    <li>Answer every question; there's no penalty for guessing.</li>
+  </ul>
+</div>

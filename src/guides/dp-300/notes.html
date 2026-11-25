@@ -1,0 +1,579 @@
+<!-- ===================== DOMAIN 1 ===================== -->
+<section class="domain" data-d="1">
+  <header class="dhead" id="d1">
+    <div class="dmeta"><span class="dchip">Domain 1</span><span class="dweight">15–20% of the exam</span></div>
+    <h2>Plan and implement data platform resources</h2>
+    <p class="dsum">Choosing between Azure SQL Database, Azure SQL Managed Instance and SQL Server on Azure VMs, sizing them, scaling them, and moving existing databases in.</p>
+  </header>
+
+  <div class="obj" id="o-1-1" data-short="Deploy Azure SQL">
+    <div class="ohead"><span class="onum">1.1</span><h3>Plan and deploy Azure SQL solutions</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Azure SQL Database</strong> is a managed database (PaaS); <strong>Azure SQL Managed Instance</strong> is a managed SQL Server instance with near-full compatibility; <strong>SQL Server on Azure VMs</strong> is IaaS with full control.</li>
+      <li>Two purchasing models: <strong>DTU</strong> (bundled compute, memory and I/O) and <strong>vCore</strong> (choose cores, memory and storage separately; Azure Hybrid Benefit and reserved capacity apply).</li>
+      <li>vCore service tiers: <strong>General Purpose</strong> (remote storage, budget), <strong>Business Critical</strong> (local SSD, built-in replicas, lowest latency) and <strong>Hyperscale</strong> (up to 128 TB, fast scaling and restores).</li>
+      <li><strong>Serverless</strong> compute scales automatically and can auto-pause; <strong>provisioned</strong> compute is fixed and billed hourly.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> choose a deployment option, service tier, compute tier and hardware; deploy SQL Database, Managed Instance and SQL Server on Azure VMs; apply SQL Server configuration and VM-specific settings.</p>
+    <h4>Pick the deployment option</h4>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Option</th><th>You manage</th><th>Choose it when</th></tr></thead>
+      <tbody>
+        <tr><td>Azure SQL Database (single)</td><td class="plain">Schema, data, security, performance; no OS or instance</td><td class="plain">New cloud apps; one database per app; least admin effort</td></tr>
+        <tr><td>Azure SQL Database elastic pool</td><td class="plain">A pool of databases sharing compute</td><td class="plain">Many databases with varied, unpredictable usage (SaaS per-tenant)</td></tr>
+        <tr><td>Azure SQL Managed Instance</td><td class="plain">Instance-level settings, SQL Agent, logins; no OS</td><td class="plain">Lift-and-shift needing SQL Agent, cross-database queries, CLR, Service Broker or Database Mail</td></tr>
+        <tr><td>SQL Server on Azure VMs</td><td class="plain">Everything above the hypervisor: OS, patching, SQL Server</td><td class="plain">OS access, features PaaS lacks (SSRS, FILESTREAM, specific versions), third-party software on the server</td></tr>
+        <tr><td>SQL Server enabled by Azure Arc</td><td class="plain">Your own servers, managed from Azure</td><td class="plain">SQL Server stays on-premises or in another cloud but needs Azure inventory, Defender and licensing</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Service tiers (vCore)</h4>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Tier</th><th>Storage and HA</th><th>Best for</th></tr></thead>
+      <tbody>
+        <tr><td>General Purpose</td><td class="plain">Compute separate from remote premium storage; a standby node takes over on failure</td><td class="plain">Most business workloads at a balanced price</td></tr>
+        <tr><td>Business Critical</td><td class="plain">Local SSD; Always On-style group of four replicas; one free readable secondary; In-Memory OLTP</td><td class="plain">Low-latency OLTP, fastest failover, read scale-out</td></tr>
+        <tr><td>Hyperscale (SQL Database)</td><td class="plain">Page servers and log service; up to 128 TB; snapshot backups; up to four HA replicas and named replicas</td><td class="plain">Large or fast-growing databases, quick scale and restore</td></tr>
+      </tbody>
+    </table></div>
+    <div class="grid">
+      <div class="box"><span class="k">DTU tiers</span><p>Basic, Standard and Premium. Simple, but compute, memory and I/O scale together.</p></div>
+      <div class="box"><span class="k">Serverless</span><p>General Purpose and Hyperscale. Set min and max vCores; General Purpose can auto-pause after a delay and bills only storage while paused.</p></div>
+      <div class="box"><span class="k">Hardware</span><p>Standard-series is the default; premium-series adds faster CPUs; memory-optimized adds more memory per vCore.</p></div>
+    </div>
+    <h4>SQL Server on Azure VMs: settings that matter</h4>
+    <ul class="list">
+      <li>Register with the <strong>SQL IaaS Agent extension</strong> to get portal management, automated backup, Key Vault integration, storage configuration and licence switching.</li>
+      <li>Use memory-optimized VM sizes (E-series, M-series). Put data files on Premium SSD with <strong>read-only caching</strong>, the log on a separate disk with <strong>no caching</strong>, and <strong>tempdb on the local ephemeral D: drive</strong>.</li>
+      <li>Stripe several disks with Storage Spaces for throughput, format with 64 KB allocation units, and enable instant file initialization and lock pages in memory.</li>
+      <li>Use <strong>Azure Hybrid Benefit</strong> to reuse SQL Server licences with Software Assurance, on VMs, SQL Database and Managed Instance.</li>
+    </ul>
+<pre><code><span class="lang">Azure CLI</span>az sql server create -g rg-data -n sql-contoso -l westeurope \
+  --enable-ad-only-auth --external-admin-principal-type Group \
+  --external-admin-name "SQL Admins" --external-admin-sid &lt;group-object-id&gt;
+
+az sql db create -g rg-data -s sql-contoso -n SalesDb \
+  --edition GeneralPurpose --compute-model Serverless --family Gen5 \
+  --min-capacity 0.5 --capacity 4 --auto-pause-delay 60 \
+  --backup-storage-redundancy Zone</code></pre>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>SQL Agent, cross-database queries and Database Mail point to Managed Instance (or a VM), not SQL Database.</li><li>Elastic pools are a SQL Database feature; Managed Instance has instance pools instead.</li><li>Auto-pause applies to General Purpose serverless, not provisioned compute.</li><li>Needing the OS, SSRS or a specific SQL Server version means a VM.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-1-1" data-obj="1.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-1-2" data-short="Scale and performance">
+    <div class="ohead"><span class="onum">1.2</span><h3>Configure resources for scale and performance</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Scale up or down</strong> by changing vCores, DTUs or tier; the change completes with a brief reconnect.</li>
+      <li><strong>Elastic pools</strong> share eDTUs or vCores across databases; set per-database min and max limits.</li>
+      <li><strong>Read scale-out</strong> sends read-only connections (<code>ApplicationIntent=ReadOnly</code>) to a replica in Premium, Business Critical and Hyperscale.</li>
+      <li><strong>Scale out</strong> data with partitioning, sharding (elastic database tools) or Hyperscale named replicas.</li>
+      <li>Reduce storage and I/O with <strong>row, page or columnstore compression</strong>.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> configure scaling, elastic pools, table partitioning, data compression, and storage for SQL Server on VMs.</p>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Need</th><th>Feature</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>More power for one database</td><td class="plain">Scale up the tier or vCores</td><td class="plain">Online operation; connections drop briefly at the switch</td></tr>
+        <tr><td>Many small databases with spiky use</td><td class="plain">Elastic pool</td><td class="plain">Pool size covers combined peak, not the sum of each peak</td></tr>
+        <tr><td>Offload reporting reads</td><td class="plain">Read scale-out replica</td><td class="plain">Free in Premium and Business Critical; data may lag slightly</td></tr>
+        <tr><td>Many readers with their own compute</td><td class="plain">Hyperscale named replicas</td><td class="plain">Each can have its own size and security</td></tr>
+        <tr><td>Huge table, easier maintenance</td><td class="plain">Table partitioning</td><td class="plain">Partition function plus scheme; switch partitions in and out</td></tr>
+        <tr><td>Split tenants across databases</td><td class="plain">Sharding with elastic database tools</td><td class="plain">Shard map manager routes each key to its database</td></tr>
+        <tr><td>Less I/O and storage</td><td class="plain">Row, page or columnstore compression</td><td class="plain">Page compression suits read-heavy tables; columnstore suits analytics</td></tr>
+      </tbody>
+    </table></div>
+<pre><code><span class="lang">T-SQL</span><span class="c">-- Partition a fact table by year</span>
+CREATE PARTITION FUNCTION pfYear (date)
+    AS RANGE RIGHT FOR VALUES ('2025-01-01', '2026-01-01');
+CREATE PARTITION SCHEME psYear
+    AS PARTITION pfYear ALL TO ([PRIMARY]);
+CREATE TABLE dbo.Sales (SaleDate date NOT NULL, Amount money)
+    ON psYear (SaleDate);
+
+<span class="c">-- Page-compress an index</span>
+ALTER INDEX IX_Sales_Date ON dbo.Sales REBUILD WITH (DATA_COMPRESSION = PAGE);</code></pre>
+    <div class="callout tip"><span class="lbl">Remember</span><p>Estimate compression savings first with <code>sp_estimate_data_compression_savings</code>. Compression trades a little CPU for less I/O.</p></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Read scale-out is not available in General Purpose.</li><li>Moving between Hyperscale and other tiers is limited; plan before choosing Hyperscale.</li><li>Read-only caching suits data disks; the log disk should use no caching.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-1-2" data-obj="1.2"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-1-3" data-short="Migration strategy">
+    <div class="ohead"><span class="onum">1.3</span><h3>Plan and implement a migration strategy</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Offline</strong> migrations stop the source during the copy; <strong>online</strong> migrations keep it running and cut over with minimal downtime.</li>
+      <li><strong>Assess first</strong>: discover SQL Server estates and get target and size recommendations with <strong>Azure Migrate</strong>.</li>
+      <li><strong>Azure Database Migration Service (DMS)</strong> runs online and offline migrations to Managed Instance and SQL Server on VMs, and offline migrations to SQL Database.</li>
+      <li>For Managed Instance, also consider <strong>Managed Instance link</strong>, <strong>Log Replay Service</strong> and native restore from URL.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> evaluate requirements, choose online or offline, pick a tool, migrate between SQL platforms, and validate afterwards.</p>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Method</th><th>Target</th><th>Downtime</th></tr></thead>
+      <tbody>
+        <tr><td>Azure Database Migration Service</td><td class="plain">Managed Instance, SQL VM (online or offline); SQL Database (offline)</td><td class="plain">Minimal (online) or for the copy (offline)</td></tr>
+        <tr><td>Managed Instance link</td><td class="plain">Managed Instance from SQL Server 2016+</td><td class="plain">Near-real-time replication via distributed availability group; cut over when ready</td></tr>
+        <tr><td>Log Replay Service (LRS)</td><td class="plain">Managed Instance</td><td class="plain">Restores full, differential and log backups from Blob Storage until cutover</td></tr>
+        <tr><td>Native backup and restore from URL</td><td class="plain">Managed Instance, SQL VM</td><td class="plain">Offline; simple for small databases</td></tr>
+        <tr><td>BACPAC export and import (SqlPackage)</td><td class="plain">SQL Database, Managed Instance</td><td class="plain">Offline; schema and data in one file</td></tr>
+        <tr><td>Transactional replication</td><td class="plain">SQL Database as a push subscriber</td><td class="plain">Minimal; cut over when in sync</td></tr>
+        <tr><td>Azure Migrate (rehost the VM)</td><td class="plain">SQL Server on Azure VMs</td><td class="plain">Lift-and-shift of the whole server</td></tr>
+      </tbody>
+    </table></div>
+    <div class="flow" aria-label="Migration steps">
+      <div class="step"><b>Discover</b><span>Inventory servers and databases</span></div>
+      <div class="step"><b>Assess</b><span>Compatibility, target and size</span></div>
+      <div class="step"><b>Migrate</b><span>Online or offline</span></div>
+      <div class="step"><b>Cut over</b><span>Stop writes, final sync, repoint apps</span></div>
+      <div class="step"><b>Optimize</b><span>Baselines, statistics, right-size</span></div>
+    </div>
+    <ul class="list">
+      <li>After migrating, update statistics, compare performance to the source baseline, and raise the <strong>compatibility level</strong> once tested (Query Store helps catch regressions).</li>
+      <li>Older material mentions Data Migration Assistant; Azure Migrate is now the assessment starting point.</li>
+    </ul>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>“Minimal downtime” means an online method: DMS online, Managed Instance link, LRS or replication.</li><li>A BACPAC isn't a backup; it's a logical export of schema and data.</li><li>SQL Database can't restore a native .bak file; Managed Instance and VMs can.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-1-3" data-obj="1.3"> I can explain this objective</label>
+  </div>
+</section>
+
+<!-- ===================== DOMAIN 2 ===================== -->
+<section class="domain" data-d="2">
+  <header class="dhead" id="d2">
+    <div class="dmeta"><span class="dchip">Domain 2</span><span class="dweight">20–25% of the exam</span></div>
+    <h2>Implement a secure environment</h2>
+    <p class="dsum">Who can sign in and what they can do, how data is protected at rest and on the wire, and the controls that help meet compliance rules for sensitive data.</p>
+  </header>
+
+  <div class="obj" id="o-2-1" data-short="Authentication and authorization">
+    <div class="ohead"><span class="onum">2.1</span><h3>Configure database authentication and authorization</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Prefer <strong>Microsoft Entra authentication</strong>; turn on <strong>Microsoft Entra-only authentication</strong> to disable SQL logins.</li>
+      <li>Set a Microsoft Entra <strong>admin</strong> (ideally a group) on the logical server or managed instance.</li>
+      <li>Use <strong>contained database users</strong> so access travels with the database: <code>CREATE USER … FROM EXTERNAL PROVIDER</code>.</li>
+      <li>Grant through <strong>roles</strong>, apply <strong>least privilege</strong>, and use schemas to group permissions.</li>
+      <li><strong>Azure RBAC</strong> controls the Azure resource; <strong>SQL permissions</strong> control data access. They're separate.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> configure Microsoft Entra authentication, create users from identities, configure security principals, permissions and roles, and apply least privilege.</p>
+<pre><code><span class="lang">T-SQL</span><span class="c">-- In the user database</span>
+CREATE USER [app-orders] FROM EXTERNAL PROVIDER;     <span class="c">-- managed identity</span>
+CREATE USER [Data Analysts] FROM EXTERNAL PROVIDER;  <span class="c">-- Entra group</span>
+ALTER ROLE db_datareader ADD MEMBER [Data Analysts];
+
+CREATE ROLE OrderWriter;
+GRANT SELECT, INSERT, UPDATE ON SCHEMA::Sales TO OrderWriter;
+DENY  DELETE ON SCHEMA::Sales TO OrderWriter;
+ALTER ROLE OrderWriter ADD MEMBER [app-orders];</code></pre>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Role or principal</th><th>What it allows</th></tr></thead>
+      <tbody>
+        <tr><td>db_datareader / db_datawriter</td><td class="plain">Read or change data in every table</td></tr>
+        <tr><td>db_ddladmin</td><td class="plain">Create, alter and drop objects</td></tr>
+        <tr><td>db_owner</td><td class="plain">Everything in the database; avoid for apps</td></tr>
+        <tr><td>dbmanager / loginmanager (master, SQL Database)</td><td class="plain">Create databases / create logins</td></tr>
+        <tr><td>##MS_ServerStateReader## and other fixed server roles</td><td class="plain">Server-level permissions in SQL Database, such as viewing server state</td></tr>
+        <tr><td>SQL Server Contributor (Azure RBAC)</td><td class="plain">Manage servers and databases as resources, not read data</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout tip"><span class="lbl">Remember</span><p>Permissions resolve as: an explicit <strong>DENY</strong> wins over any GRANT. REVOKE just removes a GRANT or DENY.</p></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>A server admin can't be removed with T-SQL; change it on the server resource.</li><li>Contained users don't need a login in master.</li><li>Giving someone Azure Contributor on the server doesn't let them query data.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-2-1" data-obj="2.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-2-2" data-short="Data at rest and in transit">
+    <div class="ohead"><span class="onum">2.2</span><h3>Implement security for data at rest and data in transit</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Transparent data encryption (TDE)</strong> encrypts data files, log and backups at rest; it's on by default for new Azure SQL databases. Keys are service-managed or <strong>customer-managed in Azure Key Vault</strong>.</li>
+      <li><strong>Always Encrypted</strong> encrypts chosen columns in the client driver, so the server (and its admins) never sees plaintext.</li>
+      <li>Connections use <strong>TLS</strong>; set the minimum TLS version to 1.2 or higher.</li>
+      <li>Network: server and database <strong>firewall rules</strong>, <strong>virtual network rules</strong>, and <strong>private endpoints</strong> with public access disabled.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> implement TDE, object-level and Always Encrypted encryption, configure server and database firewall rules, private endpoints, and encrypted connections.</p>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Feature</th><th>Protects against</th><th>Key point</th></tr></thead>
+      <tbody>
+        <tr><td>TDE</td><td class="plain">Stolen files, disks or backups</td><td class="plain">Transparent to apps; data is plaintext in memory and to admins</td></tr>
+        <tr><td>Always Encrypted</td><td class="plain">Privileged users and the server itself</td><td class="plain">Client holds the column master key; set <code>Column Encryption Setting=Enabled</code></td></tr>
+        <tr><td>Always Encrypted with secure enclaves</td><td class="plain">Same, plus allows richer queries</td><td class="plain">Pattern matching and range comparisons inside a trusted enclave</td></tr>
+        <tr><td>Column encryption with keys and certificates</td><td class="plain">Readers without the key</td><td class="plain"><code>ENCRYPTBYKEY</code>; app code changes needed</td></tr>
+        <tr><td>TLS</td><td class="plain">Eavesdropping on the network</td><td class="plain">Enforced by Azure SQL; set a minimum version</td></tr>
+      </tbody>
+    </table></div>
+    <div class="grid">
+      <div class="box"><span class="k">Deterministic</span><p>Same plaintext → same ciphertext. Allows equality lookups, joins, grouping and indexes.</p></div>
+      <div class="box"><span class="k">Randomized</span><p>More secure; no searching or grouping unless you use secure enclaves.</p></div>
+      <div class="box"><span class="k">Two keys</span><p>Column master key (Key Vault or certificate store) protects the column encryption key stored in the database.</p></div>
+    </div>
+    <h4>Network access</h4>
+    <ul class="list">
+      <li><strong>Server-level IP rules</strong> apply to every database; set them in the portal, CLI or <code>sp_set_firewall_rule</code> in master.</li>
+      <li><strong>Database-level IP rules</strong> apply to one database and travel with it in geo-replication; create them only with <code>sp_set_database_firewall_rule</code>. They're checked first.</li>
+      <li>“Allow Azure services and resources to access this server” opens the server to all of Azure, not only your subscription.</li>
+      <li><strong>Private endpoints</strong> give the server a private IP in your virtual network; then set public network access to disabled.</li>
+    </ul>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>DBAs must not see salary values: Always Encrypted, not TDE or masking.</li><li>A customer-managed TDE key in Key Vault needs soft delete and purge protection; losing it makes the database inaccessible.</li><li>Database-level firewall rules can't be created in the portal.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-2-2" data-obj="2.2"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-2-3" data-short="Compliance controls">
+    <div class="ohead"><span class="onum">2.3</span><h3>Implement compliance controls for sensitive data</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Data Discovery and Classification</strong> labels sensitive columns with an information type and sensitivity label; labels flow into audit logs.</li>
+      <li><strong>Dynamic data masking</strong> hides values in query results for users without <code>UNMASK</code>; data isn't changed.</li>
+      <li><strong>Row-level security</strong> filters or blocks rows per user with a predicate function and a security policy.</li>
+      <li><strong>Auditing</strong> writes events to Azure Storage, Log Analytics or Event Hubs. <strong>Microsoft Defender for SQL</strong> adds vulnerability assessment and threat detection.</li>
+      <li><strong>Ledger</strong> makes tampering detectable with cryptographic digests.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> apply data classification, configure auditing, dynamic data masking, row-level security, Defender for SQL, ledger and Microsoft Purview governance.</p>
+<pre><code><span class="lang">T-SQL</span><span class="c">-- Mask emails and part of a phone number</span>
+ALTER TABLE Sales.Customer ALTER COLUMN Email ADD MASKED WITH (FUNCTION = 'email()');
+ALTER TABLE Sales.Customer ALTER COLUMN Phone ADD MASKED WITH (FUNCTION = 'partial(0,"XXX-XXX-",4)');
+GRANT UNMASK TO [Support Leads];
+
+<span class="c">-- Row-level security: reps see only their own customers</span>
+CREATE FUNCTION Security.fn_rep (@Rep sysname)
+    RETURNS TABLE WITH SCHEMABINDING
+AS RETURN SELECT 1 AS ok WHERE @Rep = USER_NAME() OR IS_MEMBER('Managers') = 1;
+GO
+CREATE SECURITY POLICY Security.RepFilter
+    ADD FILTER PREDICATE Security.fn_rep(SalesRep) ON Sales.Customer,
+    ADD BLOCK  PREDICATE Security.fn_rep(SalesRep) ON Sales.Customer AFTER INSERT
+    WITH (STATE = ON);</code></pre>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Requirement</th><th>Control</th></tr></thead>
+      <tbody>
+        <tr><td>Find and label personal data</td><td class="plain">Data Discovery and Classification</td></tr>
+        <tr><td>Show only the last four card digits to support staff</td><td class="plain">Dynamic data masking with partial()</td></tr>
+        <tr><td>Each tenant or rep sees only their rows</td><td class="plain">Row-level security filter predicate</td></tr>
+        <tr><td>Stop users inserting rows for other tenants</td><td class="plain">Row-level security block predicate</td></tr>
+        <tr><td>Record who read or changed data</td><td class="plain">Auditing (server or database level)</td></tr>
+        <tr><td>Alert on SQL injection or unusual access</td><td class="plain">Defender for SQL threat protection</td></tr>
+        <tr><td>Find misconfigurations and excess permissions</td><td class="plain">Defender for SQL vulnerability assessment</td></tr>
+        <tr><td>Prove records weren't tampered with</td><td class="plain">Ledger tables (updatable or append-only)</td></tr>
+        <tr><td>Catalog and govern data across the estate</td><td class="plain">Microsoft Purview</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Masking isn't encryption: users with ad hoc query access can infer values, and admins see everything.</li><li>Server-level auditing covers all databases on the server, in addition to any database-level audit.</li><li>Append-only ledger tables block updates and deletes; updatable ledger tables keep a history.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-2-3" data-obj="2.3"> I can explain this objective</label>
+  </div>
+</section>
+
+<!-- ===================== DOMAIN 3 ===================== -->
+<section class="domain" data-d="3">
+  <header class="dhead" id="d3">
+    <div class="dmeta"><span class="dchip">Domain 3</span><span class="dweight">20–25% of the exam</span></div>
+    <h2>Monitor, configure, and optimize database resources</h2>
+    <p class="dsum">Watching resource use, finding slow queries and why they're slow, and configuring indexes, statistics and database settings for steady performance.</p>
+  </header>
+
+  <div class="obj" id="o-3-1" data-short="Monitor resources">
+    <div class="ohead"><span class="onum">3.1</span><h3>Monitor resource activity and performance</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Start with a <strong>baseline</strong> so you can tell normal from abnormal.</li>
+      <li><strong>Azure Monitor metrics</strong> show CPU, data I/O, log I/O, storage, workers and sessions; <strong>diagnostic settings</strong> stream logs to Log Analytics.</li>
+      <li><strong>Database watcher</strong> collects detailed monitoring data from Azure SQL into a central store with dashboards.</li>
+      <li>Use <strong>DMVs</strong> for live detail and <strong>Extended Events</strong> for lightweight tracing.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> prepare an operational baseline, choose monitoring tools and metrics, interpret metrics, configure alerts, and use Extended Events.</p>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Tool</th><th>What it gives you</th></tr></thead>
+      <tbody>
+        <tr><td>sys.dm_db_resource_stats</td><td class="plain">CPU, I/O and memory every 15 seconds for about the last hour (per database)</td></tr>
+        <tr><td>sys.resource_stats (master)</td><td class="plain">Five-minute averages for 14 days (SQL Database)</td></tr>
+        <tr><td>sys.dm_os_wait_stats / sys.dm_db_wait_stats</td><td class="plain">What the engine is waiting on</td></tr>
+        <tr><td>sys.dm_exec_requests and sys.dm_exec_sessions</td><td class="plain">Running requests, blocking and session details</td></tr>
+        <tr><td>Azure Monitor metrics and alerts</td><td class="plain">Charts and alert rules, for example CPU over 80% for 15 minutes</td></tr>
+        <tr><td>Database watcher</td><td class="plain">Low-latency monitoring of many databases and instances in one place</td></tr>
+        <tr><td>Query Performance Insight</td><td class="plain">Portal view of top queries by CPU, duration and count (SQL Database)</td></tr>
+        <tr><td>Extended Events</td><td class="plain">Targeted tracing, such as deadlocks or long queries; database-scoped sessions in SQL Database</td></tr>
+        <tr><td>Intelligent Insights</td><td class="plain">Automatic detection of performance problems with a root-cause log</td></tr>
+      </tbody>
+    </table></div>
+<pre><code><span class="lang">T-SQL</span>SELECT TOP (20) end_time, avg_cpu_percent, avg_data_io_percent,
+       avg_log_write_percent, avg_memory_usage_percent
+FROM sys.dm_db_resource_stats
+ORDER BY end_time DESC;</code></pre>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>sys.dm_db_resource_stats covers about an hour; for two weeks of history use sys.resource_stats in master.</li><li>SQL Profiler isn't the answer in Azure SQL; use Extended Events.</li><li>Metrics are kept for 93 days; send logs to Log Analytics for longer analysis.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-3-1" data-obj="3.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-3-2" data-short="Query performance">
+    <div class="ohead"><span class="onum">3.2</span><h3>Monitor and optimize query performance</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Query Store</strong> keeps query text, plans and runtime stats over time; it's on by default in Azure SQL. Use it to find regressions and <strong>force a good plan</strong>.</li>
+      <li>Read <strong>execution plans</strong>: estimated vs actual rows, scans vs seeks, key lookups, spills and warnings.</li>
+      <li><strong>Wait types</strong> point to the bottleneck; <strong>blocking</strong> and <strong>deadlocks</strong> point to concurrency issues.</li>
+      <li><strong>Intelligent query processing</strong> features (adaptive joins, memory grant feedback, parameter-sensitive plans) need a recent compatibility level.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> configure Query Store, identify sessions causing blocking, assess growth and fragmentation, review execution plans, DMVs and wait statistics, and identify issues such as parameter sniffing.</p>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Wait type</th><th>Usually means</th></tr></thead>
+      <tbody>
+        <tr><td>PAGEIOLATCH_*</td><td class="plain">Reading data pages from disk: I/O pressure or missing indexes causing scans</td></tr>
+        <tr><td>WRITELOG</td><td class="plain">Log write latency or too many small commits</td></tr>
+        <tr><td>LCK_M_*</td><td class="plain">Blocking: sessions waiting on locks</td></tr>
+        <tr><td>SOS_SCHEDULER_YIELD</td><td class="plain">CPU pressure</td></tr>
+        <tr><td>CXPACKET / CXCONSUMER</td><td class="plain">Parallelism; check MAXDOP and skew</td></tr>
+        <tr><td>RESOURCE_SEMAPHORE</td><td class="plain">Queries waiting for memory grants</td></tr>
+      </tbody>
+    </table></div>
+<pre><code><span class="lang">T-SQL</span><span class="c">-- Who is blocking whom right now</span>
+SELECT session_id, blocking_session_id, wait_type, wait_time, command
+FROM sys.dm_exec_requests
+WHERE blocking_session_id &lt;&gt; 0;
+
+<span class="c">-- Force the last good plan for a regressed query</span>
+EXEC sp_query_store_force_plan @query_id = 42, @plan_id = 7;</code></pre>
+    <h4>Query Store views to know</h4>
+    <ul class="list">
+      <li><strong>Regressed queries</strong>: queries that got slower, often after a plan change.</li>
+      <li><strong>Top resource consuming queries</strong>: by CPU, duration, reads.</li>
+      <li><strong>Queries with forced plans</strong> and <strong>queries with high variation</strong> (a sign of parameter sniffing).</li>
+      <li><strong>Query Store hints</strong> apply options such as <code>RECOMPILE</code> or <code>MAXDOP</code> without changing code.</li>
+    </ul>
+    <div class="callout tip"><span class="lbl">Remember</span><p><strong>Parameter sniffing</strong>: a plan compiled for one parameter value is reused for very different values. Fixes include Query Store hints, <code>OPTION (RECOMPILE)</code>, <code>OPTIMIZE FOR</code> and parameter-sensitive plan optimization at compatibility level 160.</p></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>A big gap between estimated and actual rows suggests stale statistics.</li><li>Deadlocks are captured automatically by the system_health session (in SQL Server) or Extended Events.</li><li>Query Store in READ_ONLY mode stops capturing new data, often because it's full.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-3-2" data-obj="3.2"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-3-3" data-short="Optimal configuration">
+    <div class="ohead"><span class="onum">3.3</span><h3>Configure database solutions for optimal performance</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Indexes</strong>: maintain them based on fragmentation and usage; use online and <strong>resumable</strong> rebuilds to reduce impact.</li>
+      <li><strong>Statistics</strong>: keep auto create and auto update on; update manually after big loads.</li>
+      <li><strong>Automatic tuning</strong>: FORCE_LAST_GOOD_PLAN (on by default), plus CREATE_INDEX and DROP_INDEX in SQL Database.</li>
+      <li><strong>Database scoped configuration</strong> sets MAXDOP, legacy cardinality estimation and parameter sniffing per database.</li>
+      <li><strong>Resource Governor</strong> limits workloads on SQL Server and Managed Instance.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> implement index and statistics maintenance, configure automatic tuning, database scoped configuration, compatibility level and Resource Governor, and tune tempdb.</p>
+<pre><code><span class="lang">T-SQL</span><span class="c">-- Find fragmented indexes</span>
+SELECT OBJECT_NAME(ips.object_id) AS tbl, i.name, ips.avg_fragmentation_in_percent
+FROM sys.dm_db_index_physical_stats(DB_ID(), NULL, NULL, NULL, 'LIMITED') ips
+JOIN sys.indexes i ON i.object_id = ips.object_id AND i.index_id = ips.index_id
+WHERE ips.avg_fragmentation_in_percent &gt; 10 AND ips.page_count &gt; 1000;
+
+ALTER INDEX IX_Orders_Date ON Sales.Orders REBUILD WITH (ONLINE = ON, RESUMABLE = ON);
+UPDATE STATISTICS Sales.Orders WITH FULLSCAN;
+
+ALTER DATABASE SCOPED CONFIGURATION SET MAXDOP = 4;
+ALTER DATABASE CURRENT SET AUTOMATIC_TUNING (FORCE_LAST_GOOD_PLAN = ON, CREATE_INDEX = ON);</code></pre>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Setting</th><th>Use it to</th></tr></thead>
+      <tbody>
+        <tr><td>REORGANIZE</td><td class="plain">Light, always-online defragmentation of moderately fragmented indexes</td></tr>
+        <tr><td>REBUILD (ONLINE, RESUMABLE)</td><td class="plain">Fully rebuild heavily fragmented indexes; pause and resume in maintenance windows</td></tr>
+        <tr><td>Compatibility level</td><td class="plain">Turn on newer optimizer and intelligent query processing features</td></tr>
+        <tr><td>LEGACY_CARDINALITY_ESTIMATION</td><td class="plain">Fall back to the old estimator for one database after a regression</td></tr>
+        <tr><td>OPTIMIZE_FOR_AD_HOC_WORKLOADS</td><td class="plain">Cache a small stub for single-use queries to save plan cache memory</td></tr>
+        <tr><td>Resource Governor</td><td class="plain">Cap CPU, memory or I/O for a workload group (SQL Server, Managed Instance)</td></tr>
+        <tr><td>tempdb files</td><td class="plain">On VMs, use several equal-sized data files on the local SSD</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Automatic index creation and dropping is SQL Database only, not Managed Instance.</li><li>Rebuilding an index also updates its statistics; reorganizing doesn't.</li><li>Accelerated database recovery is always on in Azure SQL Database and speeds up rollback and recovery.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-3-3" data-obj="3.3"> I can explain this objective</label>
+  </div>
+</section>
+
+<!-- ===================== DOMAIN 4 ===================== -->
+<section class="domain" data-d="4">
+  <header class="dhead" id="d4">
+    <div class="dmeta"><span class="dchip">Domain 4</span><span class="dweight">15–20% of the exam</span></div>
+    <h2>Configure and manage automation of tasks</h2>
+    <p class="dsum">Scheduling database work with SQL Server Agent or elastic jobs, and deploying Azure SQL resources from code instead of by hand.</p>
+  </header>
+
+  <div class="obj" id="o-4-1" data-short="SQL Server Agent jobs">
+    <div class="ohead"><span class="onum">4.1</span><h3>Create and manage SQL Server Agent jobs</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>SQL Server Agent</strong> runs on SQL Server VMs and Managed Instance, <strong>not</strong> Azure SQL Database.</li>
+      <li>A <strong>job</strong> has steps, schedules, notifications and history, all stored in <strong>msdb</strong>.</li>
+      <li><strong>Alerts</strong> fire on errors, severity levels or performance conditions; <strong>operators</strong> receive notifications through <strong>Database Mail</strong>.</li>
+      <li>Steps that need other permissions run under a <strong>proxy</strong> backed by a <strong>credential</strong>.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> manage job schedules and steps, configure notifications, alerts and operators, and troubleshoot job failures.</p>
+<pre><code><span class="lang">T-SQL</span>USE msdb;
+EXEC sp_add_job         @job_name = N'Nightly index maintenance';
+EXEC sp_add_jobstep     @job_name = N'Nightly index maintenance', @step_name = N'Rebuild',
+     @subsystem = N'TSQL', @database_name = N'Sales',
+     @command = N'EXEC dbo.usp_IndexMaintenance;', @retry_attempts = 2;
+EXEC sp_add_schedule    @schedule_name = N'Daily 01:00', @freq_type = 4,
+     @freq_interval = 1, @active_start_time = 010000;
+EXEC sp_attach_schedule @job_name = N'Nightly index maintenance', @schedule_name = N'Daily 01:00';
+EXEC sp_add_jobserver   @job_name = N'Nightly index maintenance';
+EXEC sp_update_job      @job_name = N'Nightly index maintenance',
+     @notify_level_email = 2, @notify_email_operator_name = N'DBA Team';  <span class="c">-- 2 = on failure</span></code></pre>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Platform</th><th>Agent support</th></tr></thead>
+      <tbody>
+        <tr><td>SQL Server on Azure VM</td><td class="plain">Full Agent: all step types, proxies, alerts, multi-server</td></tr>
+        <tr><td>Managed Instance</td><td class="plain">Agent always running; T-SQL and SSIS steps; Database Mail via the AzureManagedInstance_dbmail_profile profile</td></tr>
+        <tr><td>SQL Database</td><td class="plain">No Agent; use elastic jobs or Azure Automation</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout tip"><span class="lbl">Remember</span><p>When a job fails, check <strong>job history</strong> (<code>msdb.dbo.sysjobhistory</code> or the Job Activity Monitor) and the step's output; most failures are permissions or a missing object.</p></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>“Schedule a T-SQL job against SQL Database” → elastic jobs, not SQL Agent.</li><li>Operators need Database Mail configured before email notifications work.</li><li>Managed Instance doesn't support CmdExec or PowerShell job steps.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-4-1" data-obj="4.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-4-2" data-short="Automate deployment">
+    <div class="ohead"><span class="onum">4.2</span><h3>Automate deployment of database resources</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Deploy servers and databases as <strong>infrastructure as code</strong>: <strong>ARM templates</strong> or <strong>Bicep</strong>, run repeatably from pipelines.</li>
+      <li>Script with <strong>Azure CLI</strong> (<code>az sql …</code>) or <strong>PowerShell</strong> (<code>New-AzSqlServer</code>, <code>New-AzSqlDatabase</code>).</li>
+      <li>Deploy schema with a <strong>DACPAC</strong> and <strong>SqlPackage</strong>, from GitHub Actions or Azure DevOps.</li>
+      <li>Templates are <strong>idempotent</strong>: running them again brings resources to the declared state.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> automate deployment with ARM templates, Bicep, PowerShell and Azure CLI, and deploy database changes through source control and pipelines.</p>
+<pre><code><span class="lang">Bicep</span>param location string = resourceGroup().location
+resource sqlServer 'Microsoft.Sql/servers@2023-08-01-preview' existing = {
+  name: 'sql-contoso'
+}
+resource db 'Microsoft.Sql/servers/databases@2023-08-01-preview' = {
+  parent: sqlServer
+  name: 'SalesDb'
+  location: location
+  sku: { name: 'GP_Gen5', tier: 'GeneralPurpose', family: 'Gen5', capacity: 2 }
+  properties: { zoneRedundant: true, requestedBackupStorageRedundancy: 'Geo' }
+}</code></pre>
+<pre><code><span class="lang">PowerShell</span>New-AzResourceGroupDeployment -ResourceGroupName rg-data -TemplateFile ./sql.bicep -WhatIf
+SqlPackage /Action:Publish /SourceFile:Sales.dacpac `
+  /TargetConnectionString:"Server=sql-contoso.database.windows.net;Database=SalesDb;Authentication=Active Directory Default"</code></pre>
+    <div class="callout tip"><span class="lbl">Remember</span><p>Use <code>-WhatIf</code> or <code>az deployment group what-if</code> to preview changes before deploying.</p></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>ARM templates and Bicep create Azure resources; a DACPAC deploys schema inside a database.</li><li>Don't hard-code passwords in templates; use Key Vault references or Entra authentication.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-4-2" data-obj="4.2"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-4-3" data-short="Database tasks in Azure">
+    <div class="ohead"><span class="onum">4.3</span><h3>Create and manage database tasks in Azure</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Elastic jobs</strong> run T-SQL on a schedule across many Azure SQL databases: an <strong>elastic job agent</strong>, a <strong>job database</strong>, <strong>target groups</strong> and credentials.</li>
+      <li>Authenticate elastic jobs with a <strong>user-assigned managed identity</strong> (recommended) or database-scoped credentials.</li>
+      <li><strong>Azure Automation</strong> runbooks, <strong>Logic Apps</strong> and <strong>Azure Functions</strong> automate tasks beyond T-SQL.</li>
+      <li>Use <strong>Azure Monitor alerts</strong> with <strong>action groups</strong> to notify or trigger automation.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> create and configure elastic jobs, target groups and credentials, configure alerts and notifications, and automate maintenance on Azure SQL.</p>
+<pre><code><span class="lang">T-SQL</span><span class="c">-- In the job database</span>
+EXEC jobs.sp_add_target_group @target_group_name = N'AllSales';
+EXEC jobs.sp_add_target_group_member @target_group_name = N'AllSales',
+     @target_type = N'SqlServer', @server_name = N'sql-contoso.database.windows.net';
+EXEC jobs.sp_add_job @job_name = N'UpdateStats', @description = N'Nightly statistics';
+EXEC jobs.sp_add_jobstep @job_name = N'UpdateStats',
+     @command = N'EXEC sp_updatestats;', @target_group_name = N'AllSales';
+EXEC jobs.sp_update_job @job_name = N'UpdateStats', @enabled = 1,
+     @schedule_interval_type = N'Days', @schedule_interval_count = 1;</code></pre>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Task</th><th>Tool</th></tr></thead>
+      <tbody>
+        <tr><td>Same T-SQL across all databases on a server or pool</td><td class="plain">Elastic jobs</td></tr>
+        <tr><td>Scale a database up at 8 AM and down at 6 PM</td><td class="plain">Azure Automation runbook (PowerShell) on a schedule</td></tr>
+        <tr><td>Email the team when CPU is high</td><td class="plain">Azure Monitor alert rule + action group</td></tr>
+        <tr><td>Patch SQL Server VMs</td><td class="plain">Azure Update Manager</td></tr>
+        <tr><td>Choose when Azure applies planned maintenance</td><td class="plain">Maintenance window setting</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>A target group that names a server includes databases added later; it re-evaluates at run time.</li><li>Steps should be idempotent: elastic jobs retry on failure.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-4-3" data-obj="4.3"> I can explain this objective</label>
+  </div>
+</section>
+
+<!-- ===================== DOMAIN 5 ===================== -->
+<section class="domain" data-d="5">
+  <header class="dhead" id="d5">
+    <div class="dmeta"><span class="dchip">Domain 5</span><span class="dweight">20–25% of the exam</span></div>
+    <h2>Plan and configure a high availability and disaster recovery (HA/DR) environment</h2>
+    <p class="dsum">Matching recovery targets to the right features, backing up and restoring databases, and configuring replicas and failover across zones and regions.</p>
+  </header>
+
+  <div class="obj" id="o-5-1" data-short="HA/DR strategy">
+    <div class="ohead"><span class="onum">5.1</span><h3>Plan an HA/DR strategy for database solutions</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>RPO</strong> is how much data you can lose; <strong>RTO</strong> is how long you can be down. They drive every choice.</li>
+      <li><strong>High availability</strong> is built into Azure SQL; add <strong>zone redundancy</strong> to survive a datacenter failure.</li>
+      <li>For a regional disaster: <strong>failover groups</strong> (SQL Database and Managed Instance) or <strong>active geo-replication</strong> (SQL Database), or <strong>geo-restore</strong> from backups.</li>
+      <li>On VMs: <strong>Always On availability groups</strong>, <strong>failover cluster instances</strong> and <strong>log shipping</strong>.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> recommend HA/DR options based on RPO, RTO and cost for Azure SQL Database, Managed Instance, SQL Server on VMs and hybrid deployments.</p>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Option</th><th>Platform</th><th>What it gives you</th></tr></thead>
+      <tbody>
+        <tr><td>Built-in HA + zone redundancy</td><td class="plain">SQL Database, Managed Instance</td><td class="plain">Automatic failover within a region, across zones if enabled</td></tr>
+        <tr><td>Active geo-replication</td><td class="plain">SQL Database</td><td class="plain">Up to four readable secondaries in any region; per-database; each has its own endpoint</td></tr>
+        <tr><td>Failover group</td><td class="plain">SQL Database, Managed Instance</td><td class="plain">Group of databases failing over together; read-write and read-only listener endpoints that don't change</td></tr>
+        <tr><td>Geo-restore</td><td class="plain">SQL Database, Managed Instance</td><td class="plain">Restore from geo-redundant backups; cheapest, highest RPO and RTO</td></tr>
+        <tr><td>Always On availability group</td><td class="plain">SQL Server VMs (and to Managed Instance via the link)</td><td class="plain">Database-level replicas with readable secondaries and automatic failover</td></tr>
+        <tr><td>Failover cluster instance</td><td class="plain">SQL Server VMs</td><td class="plain">Instance-level protection on shared storage (Azure shared disks, premium file shares)</td></tr>
+        <tr><td>Log shipping</td><td class="plain">SQL Server VMs</td><td class="plain">Simple warm standby by restoring log backups; manual failover</td></tr>
+        <tr><td>Managed Instance link</td><td class="plain">SQL Server to Managed Instance</td><td class="plain">Hybrid DR in Azure; SQL Server 2022 can fail over and back</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout tip"><span class="lbl">Remember</span><p>Failover group listeners: <code>&lt;fog&gt;.database.windows.net</code> always points to the primary; <code>&lt;fog&gt;.secondary.database.windows.net</code> points to the readable secondary. Apps don't change connection strings after failover.</p></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Active geo-replication isn't available for Managed Instance; use a failover group.</li><li>“Several databases must fail over together with the same connection string” → failover group.</li><li>Zone redundancy protects against a zone outage, not a region outage.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-5-1" data-obj="5.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-5-2" data-short="Backup and restore">
+    <div class="ohead"><span class="onum">5.2</span><h3>Plan and perform backup and restore of a database</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Azure SQL takes <strong>automatic backups</strong>: full weekly, differential every 12 or 24 hours, and log about every 10 minutes.</li>
+      <li><strong>Point-in-time restore (PITR)</strong> retention is 1–35 days (default 7). <strong>Long-term retention (LTR)</strong> keeps weekly, monthly or yearly fulls for up to 10 years.</li>
+      <li>Restores always create a <strong>new database</strong>; you can also restore a deleted database.</li>
+      <li>On VMs, use native backups to URL, <strong>Automated Backup</strong> in the SQL IaaS Agent extension, or <strong>Azure Backup</strong> for SQL Server.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> recommend a backup and restore solution, perform backups and restores with tools and T-SQL, configure LTR, backup storage redundancy, and back up to URL.</p>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Need</th><th>Solution</th></tr></thead>
+      <tbody>
+        <tr><td>Undo a bad update from 20 minutes ago</td><td class="plain">Point-in-time restore to a new database, then copy the rows back</td></tr>
+        <tr><td>Keep monthly backups for seven years</td><td class="plain">Long-term retention policy</td></tr>
+        <tr><td>Recover after a region outage without geo-replication</td><td class="plain">Geo-restore (needs geo-redundant backup storage)</td></tr>
+        <tr><td>Keep backups inside one region for data residency</td><td class="plain">Locally or zone-redundant backup storage</td></tr>
+        <tr><td>Take an ad hoc backup on Managed Instance</td><td class="plain"><code>BACKUP … TO URL WITH COPY_ONLY</code></td></tr>
+        <tr><td>Central backup reporting for SQL VMs, 15-minute log backups</td><td class="plain">Azure Backup for SQL Server in Azure VMs</td></tr>
+      </tbody>
+    </table></div>
+<pre><code><span class="lang">T-SQL</span><span class="c">-- SQL Server on a VM: back up to Blob Storage with a SAS credential</span>
+CREATE CREDENTIAL [https://stbackups.blob.core.windows.net/sql]
+    WITH IDENTITY = 'SHARED ACCESS SIGNATURE', SECRET = '&lt;sas-token&gt;';
+BACKUP DATABASE Sales TO URL = 'https://stbackups.blob.core.windows.net/sql/Sales.bak'
+    WITH COMPRESSION, CHECKSUM;
+
+<span class="c">-- Restore to a point in time</span>
+RESTORE DATABASE Sales FROM URL = '…/Sales.bak' WITH NORECOVERY;
+RESTORE LOG Sales FROM URL = '…/Sales_log.trn'
+    WITH STOPAT = '2026-11-20T14:05:00', RECOVERY;</code></pre>
+    <div class="grid">
+      <div class="box"><span class="k">FULL recovery</span><p>Log backups allow point-in-time restore. Required for availability groups and log shipping.</p></div>
+      <div class="box"><span class="k">SIMPLE recovery</span><p>Log truncates automatically; restore only to the last full or differential.</p></div>
+      <div class="box"><span class="k">Tail-log backup</span><p>Back up the remaining log before restoring a damaged database to avoid losing recent work.</p></div>
+    </div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>You can't overwrite an existing Azure SQL database with a restore; restore to a new name and swap.</li><li>Basic tier keeps PITR backups for at most seven days.</li><li>Hyperscale uses storage snapshots, so restores are fast regardless of size.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-5-2" data-obj="5.2"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-5-3" data-short="Configure HA/DR">
+    <div class="ohead"><span class="onum">5.3</span><h3>Configure HA/DR for database solutions</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Create <strong>failover groups</strong> and <strong>geo-replicas</strong> in the portal, CLI, PowerShell or templates; test with a <strong>planned failover</strong>.</li>
+      <li><strong>Planned failover</strong> syncs first (no data loss); <strong>forced failover</strong> switches immediately and may lose recent data.</li>
+      <li>Availability groups on Azure VMs need a <strong>Windows Server failover cluster</strong>, a <strong>cloud witness</strong> for quorum, and a listener through an <strong>Azure Load Balancer</strong>, a <strong>distributed network name (DNN)</strong>, or a multi-subnet design.</li>
+      <li>Spread replicas across <strong>availability zones</strong> or availability sets.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> configure active geo-replication, failover groups, Always On availability groups and failover cluster instances on VMs, quorum options, and test and monitor failover.</p>
+<pre><code><span class="lang">Azure CLI</span>az sql failover-group create -g rg-data -s sql-contoso-weu -n fog-sales \
+  --partner-server sql-contoso-neu --add-db SalesDb CustomersDb \
+  --failover-policy Manual
+
+<span class="c"># Planned failover (no data loss), run against the secondary server</span>
+az sql failover-group set-primary -g rg-data -s sql-contoso-neu -n fog-sales</code></pre>
+    <div class="flow" aria-label="Availability group on Azure VMs">
+      <div class="step"><b>VMs in zones</b><span>Two or more SQL Server VMs</span></div>
+      <div class="step"><b>Cluster</b><span>Windows Server failover cluster + cloud witness</span></div>
+      <div class="step"><b>Availability group</b><span>Primary + synchronous secondary</span></div>
+      <div class="step"><b>Listener</b><span>Load balancer, DNN or multi-subnet</span></div>
+      <div class="step"><b>Test</b><span>Planned failover and back</span></div>
+    </div>
+    <ul class="list">
+      <li><strong>Synchronous commit</strong> replicas allow automatic failover with no data loss; <strong>asynchronous commit</strong> suits distant DR replicas.</li>
+      <li>Readable secondaries take read-only traffic with <code>ApplicationIntent=ReadOnly</code>.</li>
+      <li>Monitor replication lag with <code>sys.dm_geo_replication_link_status</code> (SQL Database) or the availability group dashboard.</li>
+    </ul>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>A cloud witness (a storage account) is the usual quorum witness in Azure.</li><li>Multi-subnet availability groups don't need a load balancer for the listener.</li><li>Forced failover is for when the primary is unavailable; expect possible data loss.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-5-3" data-obj="5.3"> I can explain this objective</label>
+  </div>
+</section>

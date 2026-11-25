@@ -1,0 +1,305 @@
+<!-- ===================== DOMAIN 1 ===================== -->
+<section class="domain" data-d="1">
+  <header class="dhead" id="d1">
+    <div class="dmeta"><span class="dchip">Domain 1</span><span class="dweight">40–45% of the exam</span></div>
+    <h2>Identify AI concepts and capabilities</h2>
+    <p class="dsum">The ideas behind AI solutions: the six responsible AI principles, how generative models work and are configured, and which workload fits which problem.</p>
+  </header>
+
+  <div class="obj" id="o-1-1" data-short="Responsible AI">
+    <div class="ohead"><span class="onum">1.1</span><h3>Describe principles of responsible AI</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Microsoft's six principles: <strong>fairness</strong>, <strong>reliability and safety</strong>, <strong>privacy and security</strong>, <strong>inclusiveness</strong>, <strong>transparency</strong> and <strong>accountability</strong>.</li>
+      <li>Generative AI adds risks such as harmful content, ungrounded answers (hallucinations), jailbreaks and prompt injection.</li>
+      <li>Mitigate in layers: the model, the safety system (content filters and guardrails), the system message and grounding, and the user experience.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Principle</th><th>Means</th><th>Example consideration</th></tr></thead>
+      <tbody>
+        <tr><td>Fairness</td><td class="plain">AI treats all people fairly</td><td class="plain">A loan model mustn't favor or penalize groups based on gender or ethnicity</td></tr>
+        <tr><td>Reliability and safety</td><td class="plain">AI performs consistently and safely, including in unexpected conditions</td><td class="plain">Rigorous testing before a medical or self-driving system is released</td></tr>
+        <tr><td>Privacy and security</td><td class="plain">AI respects privacy and protects personal data</td><td class="plain">Controlling what training and prompt data is stored and who can see it</td></tr>
+        <tr><td>Inclusiveness</td><td class="plain">AI empowers everyone, including people with disabilities</td><td class="plain">Speech and vision features that work for different accents and abilities</td></tr>
+        <tr><td>Transparency</td><td class="plain">People understand how and why the AI behaves as it does</td><td class="plain">Telling users they're talking to AI and explaining its limits</td></tr>
+        <tr><td>Accountability</td><td class="plain">People remain responsible for AI systems</td><td class="plain">Governance, review and human oversight of decisions</td></tr>
+      </tbody>
+    </table></div>
+    <div class="flow" aria-label="Responsible generative AI process">
+      <div class="step"><b>Identify</b><span>Find potential harms, for example with red teaming</span></div>
+      <div class="step"><b>Measure</b><span>Evaluate how often harms occur</span></div>
+      <div class="step"><b>Mitigate</b><span>Model choice, content filters, system message, UX</span></div>
+      <div class="step"><b>Operate</b><span>Monitor, respond, update</span></div>
+    </div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Fairness is about not discriminating between groups; inclusiveness is about designing for everyone's abilities.</li><li>Transparency is explaining the system; accountability is people owning its outcomes.</li><li>Content filters reduce harmful output; they don't make answers factually correct. Grounding helps with that.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-1-1" data-obj="1.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-1-2" data-short="Models and configuration">
+    <div class="ohead"><span class="onum">1.2</span><h3>Identify AI model components and configurations</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Generative models split text into <strong>tokens</strong>, represent them as <strong>embeddings</strong>, and use the <strong>transformer</strong> architecture to predict the next token.</li>
+      <li>Choose a model by capability (chat, reasoning, embeddings, images, speech), modality, quality, cost, latency, context window and regional availability.</li>
+      <li>Deployment types include <strong>Global Standard</strong>, <strong>Standard</strong>, <strong>Data Zone</strong>, <strong>Provisioned</strong> and <strong>Batch</strong>.</li>
+      <li>Tune behavior with the <strong>system message</strong>, <strong>temperature</strong>, <strong>top_p</strong> and <strong>max tokens</strong>.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Concept</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Token</td><td class="plain">A chunk of text (roughly four characters of English); input and output are measured and billed in tokens</td></tr>
+        <tr><td>Embedding</td><td class="plain">A vector of numbers representing meaning; similar meanings are close together</td></tr>
+        <tr><td>Transformer and attention</td><td class="plain">The architecture that weighs how each token relates to the others in context</td></tr>
+        <tr><td>Context window</td><td class="plain">The maximum tokens a model can consider in one request (prompt plus response)</td></tr>
+        <tr><td>Large vs small language model</td><td class="plain">LLMs are broadly capable; SLMs (such as Phi) are cheaper and faster for focused tasks</td></tr>
+        <tr><td>Multimodal model</td><td class="plain">Accepts or produces more than text: images, audio</td></tr>
+        <tr><td>Reasoning model</td><td class="plain">Spends extra computation working through steps before answering</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Deployment options</h4>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Deployment type</th><th>How it works</th><th>Choose it when</th></tr></thead>
+      <tbody>
+        <tr><td>Global Standard</td><td class="plain">Pay per token; requests routed to available capacity worldwide</td><td class="plain">General use with the best availability</td></tr>
+        <tr><td>Standard (regional)</td><td class="plain">Pay per token; processing stays in one region</td><td class="plain">Data must be processed in a specific region</td></tr>
+        <tr><td>Data Zone</td><td class="plain">Processing stays within a geographic zone such as the EU or US</td><td class="plain">Data residency across a zone with more capacity than one region</td></tr>
+        <tr><td>Provisioned throughput</td><td class="plain">Reserved capacity in provisioned throughput units</td><td class="plain">Predictable high volume and consistent latency</td></tr>
+        <tr><td>Batch</td><td class="plain">Asynchronous jobs at lower cost</td><td class="plain">Large offline workloads that don't need instant answers</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Configuration parameters</h4>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>Parameter</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td>System message</td><td class="plain">Sets the role, rules, tone and output format</td></tr>
+        <tr><td>Temperature</td><td class="plain">Randomness: low for factual, consistent answers; high for creative ones</td></tr>
+        <tr><td>Top P</td><td class="plain">Limits choices to the most likely tokens; adjust this or temperature, not both</td></tr>
+        <tr><td>Max tokens</td><td class="plain">Caps the length of the response</td></tr>
+        <tr><td>Stop sequences</td><td class="plain">Text that ends the response</td></tr>
+        <tr><td>Rate limits (TPM/RPM)</td><td class="plain">Tokens and requests per minute allowed for a deployment</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Low temperature doesn't make a model accurate; it makes it consistent. Grounding improves accuracy.</li><li>Both prompt and completion tokens count toward cost and the context window.</li><li>An embedding model returns vectors, not text answers.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-1-2" data-obj="1.2"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-1-3" data-short="AI workloads">
+    <div class="ohead"><span class="onum">1.3</span><h3>Identify AI workloads</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Workloads: <strong>generative AI</strong>, <strong>agentic AI</strong>, <strong>text analysis</strong>, <strong>speech</strong>, <strong>computer vision</strong> and <strong>information extraction</strong>.</li>
+      <li>Text analysis: key phrase extraction, entity detection, sentiment analysis, summarization (plus language and PII detection).</li>
+      <li>Speech: <strong>recognition</strong> (speech to text) and <strong>synthesis</strong> (text to speech).</li>
+      <li>Information extraction pulls structured fields from text, images, audio and video.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Scenario</th><th>Workload</th></tr></thead>
+      <tbody>
+        <tr><td class="plain">Draft marketing copy or answer questions in natural language</td><td>Generative AI</td></tr>
+        <tr><td class="plain">An assistant that plans steps, calls tools and completes tasks</td><td>Agentic AI</td></tr>
+        <tr><td class="plain">Find whether reviews are positive or negative</td><td>Text analysis: sentiment</td></tr>
+        <tr><td class="plain">Pull people, places and organizations from emails</td><td>Text analysis: entity detection</td></tr>
+        <tr><td class="plain">Turn call recordings into transcripts</td><td>Speech recognition</td></tr>
+        <tr><td class="plain">Read text aloud with a natural voice</td><td>Speech synthesis</td></tr>
+        <tr><td class="plain">Identify and locate products on shelf photos</td><td>Computer vision: object detection</td></tr>
+        <tr><td class="plain">Create an image from a text description</td><td>Image generation</td></tr>
+        <tr><td class="plain">Capture invoice number, total and date from scanned invoices</td><td>Information extraction</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>Text technique</th><th>Returns</th></tr></thead>
+      <tbody>
+        <tr><td>Key phrase extraction</td><td class="plain">The main talking points of a text</td></tr>
+        <tr><td>Entity detection (NER)</td><td class="plain">Named items with categories: person, location, date, organization</td></tr>
+        <tr><td>Sentiment analysis</td><td class="plain">Positive, negative, neutral or mixed, with confidence scores</td></tr>
+        <tr><td>Summarization</td><td class="plain">Extractive (key sentences) or abstractive (new wording)</td></tr>
+        <tr><td>Language detection</td><td class="plain">The language a text is written in</td></tr>
+        <tr><td>PII detection</td><td class="plain">Personal data such as phone numbers and emails, optionally redacted</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Image classification labels the whole image; object detection also returns where each object is (bounding boxes).</li><li>OCR reads text from images; information extraction maps it into named fields.</li><li>An agent is more than a chat: it can take actions with tools.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-1-3" data-obj="1.3"> I can explain this objective</label>
+  </div>
+</section>
+
+<!-- ===================== DOMAIN 2 ===================== -->
+<section class="domain" data-d="2">
+  <header class="dhead" id="d2">
+    <div class="dmeta"><span class="dchip">Domain 2</span><span class="dweight">55–60% of the exam</span></div>
+    <h2>Implement AI solutions by using Microsoft Foundry</h2>
+    <p class="dsum">The hands-on majority of the exam: deploying models, writing prompts, building chat clients and agents, and adding text, speech, vision and information extraction to small apps.</p>
+  </header>
+
+  <div class="obj" id="o-2-1" data-short="Generative AI apps and agents">
+    <div class="ohead"><span class="onum">2.1</span><h3>Implement generative AI apps and agents by using Foundry</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Microsoft Foundry</strong> brings models, playgrounds, agents, evaluation and safety together in projects.</li>
+      <li>Write a clear <strong>system prompt</strong> (role, rules, format, grounding) and specific <strong>user prompts</strong>; add examples when format matters.</li>
+      <li>Deploy a model, test it in the <strong>chat playground</strong>, then call it from code with the <strong>Foundry SDK</strong>.</li>
+      <li>An <strong>agent</strong> combines a model, instructions and tools; test it in the agents playground and call it from a client app.</li>
+    </ul></div>
+    <div class="flow" aria-label="From model to app">
+      <div class="step"><b>Create a project</b><span>In the Foundry portal</span></div>
+      <div class="step"><b>Deploy a model</b><span>From the model catalog</span></div>
+      <div class="step"><b>Test prompts</b><span>Chat playground</span></div>
+      <div class="step"><b>Build a client</b><span>Foundry SDK, endpoint, authentication</span></div>
+      <div class="step"><b>Evaluate and guard</b><span>Evaluations, content filters</span></div>
+    </div>
+    <h4>Prompt engineering</h4>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Technique</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Give the model a role</td><td class="plain">“You are a support assistant for Contoso bikes.”</td></tr>
+        <tr><td>Set rules and limits</td><td class="plain">“Only answer questions about our products. If unsure, say so.”</td></tr>
+        <tr><td>Specify the format</td><td class="plain">“Reply in three bullet points” or “Return JSON with fields name and price.”</td></tr>
+        <tr><td>Provide context (grounding)</td><td class="plain">Paste the relevant policy text and say “answer only from this context”</td></tr>
+        <tr><td>Show examples (few-shot)</td><td class="plain">One or two sample inputs with the ideal outputs</td></tr>
+        <tr><td>Break down complex tasks</td><td class="plain">Ask for steps, or chain smaller prompts</td></tr>
+      </tbody>
+    </table></div>
+<pre><code><span class="lang">Python sketch: chat client (method names vary by SDK version; check the Foundry quickstart)</span>from azure.identity import DefaultAzureCredential
+from azure.ai.projects import AIProjectClient
+
+project = AIProjectClient(
+    endpoint="https://contoso-ai.services.ai.azure.com/api/projects/bike-support",
+    credential=DefaultAzureCredential())
+
+client = project.get_openai_client()          <span class="c"># OpenAI-compatible client for the project</span>
+reply = client.chat.completions.create(
+    model="gpt-chat",                          <span class="c"># your deployment name</span>
+    messages=[
+        {"role": "system", "content": "You are a helpful bike-shop assistant. Answer briefly."},
+        {"role": "user", "content": "Which bike suits a 10 km commute?"}],
+    temperature=0.3)
+print(reply.choices[0].message.content)</code></pre>
+    <h4>Agents</h4>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Part</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr><td>Model</td><td class="plain">The deployed model the agent reasons with</td></tr>
+        <tr><td>Instructions</td><td class="plain">The agent's system prompt: goal, behavior, limits</td></tr>
+        <tr><td>Knowledge tools</td><td class="plain">Ground answers in data: uploaded files (file search), web search grounding, Azure AI Search</td></tr>
+        <tr><td>Action tools</td><td class="plain">Do things: code interpreter, functions, OpenAPI tools</td></tr>
+        <tr><td>Thread or conversation</td><td class="plain">The history of messages between the user and the agent</td></tr>
+        <tr><td>Run</td><td class="plain">The agent processing the conversation, calling tools as needed, and replying</td></tr>
+      </tbody>
+    </table></div>
+    <p>Build and test a single agent in the Foundry portal's agents playground, then write a lightweight client that sends the user's message to the agent and prints its reply. The client authenticates with Microsoft Entra ID (for example <code>DefaultAzureCredential</code>) and uses the project endpoint.</p>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>The model name in API calls is your <strong>deployment name</strong>, not necessarily the model's catalog name.</li><li>Grounding (context or knowledge tools) reduces hallucinations; a longer system prompt alone doesn't.</li><li>Agents need tools to act; without tools they're just chat.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-2-1" data-obj="2.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-2-2" data-short="Text and speech">
+    <div class="ohead"><span class="onum">2.2</span><h3>Implement AI solutions for text and speech by using Foundry</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Analyze text with <strong>Azure Language in Foundry Tools</strong> (sentiment, key phrases, entities, PII, summarization) or with a prompt to a generative model.</li>
+      <li>A <strong>multimodal model</strong> with audio input can answer spoken prompts directly.</li>
+      <li><strong>Azure Speech in Foundry Tools</strong> does speech to text, text to speech (neural voices, SSML) and speech translation.</li>
+    </ul></div>
+<pre><code><span class="lang">Python: sentiment and key phrases with Azure Language</span>from azure.ai.textanalytics import TextAnalyticsClient
+from azure.core.credentials import AzureKeyCredential
+
+client = TextAnalyticsClient(endpoint="https://contoso-ai.cognitiveservices.azure.com/",
+                             credential=AzureKeyCredential(key))
+docs = ["The bike was delivered fast, but the seat is uncomfortable."]
+
+for d in client.analyze_sentiment(docs):
+    print(d.sentiment, d.confidence_scores)          <span class="c"># e.g. mixed</span>
+for d in client.extract_key_phrases(docs):
+    print(d.key_phrases)                             <span class="c"># ['bike', 'seat']</span></code></pre>
+<pre><code><span class="lang">Python: speech to text and text to speech with Azure Speech</span>import azure.cognitiveservices.speech as speechsdk
+
+config = speechsdk.SpeechConfig(subscription=key, region="westeurope")
+
+recognizer = speechsdk.SpeechRecognizer(speech_config=config)       <span class="c"># default microphone</span>
+result = recognizer.recognize_once_async().get()
+print("You said:", result.text)
+
+config.speech_synthesis_voice_name = "en-US-AvaMultilingualNeural"
+speechsdk.SpeechSynthesizer(speech_config=config).speak_text_async("Your order has shipped.").get()</code></pre>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Need</th><th>Option</th></tr></thead>
+      <tbody>
+        <tr><td class="plain">Structured sentiment or entities at scale, consistent output</td><td class="plain">Azure Language in Foundry Tools</td></tr>
+        <tr><td class="plain">Flexible analysis described in natural language</td><td class="plain">Prompt a generative model</td></tr>
+        <tr><td class="plain">Transcribe audio, read text aloud, translate speech</td><td class="plain">Azure Speech in Foundry Tools</td></tr>
+        <tr><td class="plain">Conversational assistant that hears a question and answers</td><td class="plain">Multimodal model with audio input (optionally audio output)</td></tr>
+        <tr><td class="plain">Control pronunciation, pauses and speaking style</td><td class="plain">SSML with Azure Speech</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Speech recognition = speech to text; speech synthesis = text to speech.</li><li>Sentiment can be mixed when a text has both positive and negative opinions.</li><li>Keep keys out of code; prefer Microsoft Entra authentication or Key Vault.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-2-2" data-obj="2.2"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-2-3" data-short="Vision and image generation">
+    <div class="ohead"><span class="onum">2.3</span><h3>Implement AI solutions with computer vision and image-generation capabilities by using Foundry</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Send images to a <strong>multimodal model</strong> in the prompt to describe, compare, read or answer questions about them.</li>
+      <li><strong>Image-generation models</strong> create new images from text prompts; content filters apply.</li>
+      <li><strong>Azure Vision in Foundry Tools</strong> analyzes images: captions, tags, objects, people and OCR (Read).</li>
+    </ul></div>
+<pre><code><span class="lang">Python sketch: ask a multimodal model about an image</span>reply = client.chat.completions.create(
+    model="gpt-vision-chat",
+    messages=[{"role": "user", "content": [
+        {"type": "text", "text": "Is this bike damaged? Answer yes or no, then explain."},
+        {"type": "image_url", "image_url": {"url": "https://contoso.example/returns/bike-1042.jpg"}}]}])
+print(reply.choices[0].message.content)
+
+<span class="c"># generate an image from a prompt (image model deployment)</span>
+image = client.images.generate(model="image-gen", prompt="A red city bike on a rainy street, watercolor", size="1024x1024")</code></pre>
+<pre><code><span class="lang">Python: caption and OCR with Azure Vision</span>from azure.ai.vision.imageanalysis import ImageAnalysisClient
+from azure.ai.vision.imageanalysis.models import VisualFeatures
+from azure.core.credentials import AzureKeyCredential
+
+vision = ImageAnalysisClient(endpoint=endpoint, credential=AzureKeyCredential(key))
+result = vision.analyze_from_url(image_url="https://contoso.example/shelf.jpg",
+                                 visual_features=[VisualFeatures.CAPTION, VisualFeatures.READ, VisualFeatures.OBJECTS])
+print(result.caption.text)</code></pre>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Task</th><th>Returns</th></tr></thead>
+      <tbody>
+        <tr><td>Image classification</td><td class="plain">A label for the whole image</td></tr>
+        <tr><td>Object detection</td><td class="plain">Labels plus bounding boxes for each object</td></tr>
+        <tr><td>OCR (Read)</td><td class="plain">Printed and handwritten text with positions</td></tr>
+        <tr><td>Captioning and tagging</td><td class="plain">A sentence describing the image and descriptive tags</td></tr>
+        <tr><td>Face detection</td><td class="plain">Locations of faces; identification features are restricted (Limited Access)</td></tr>
+        <tr><td>Image generation</td><td class="plain">New images from a text prompt</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Interpreting an image (vision input) and creating one (image generation) use different kinds of models.</li><li>Facial recognition (identifying who someone is) is a restricted capability; detection isn't the same as identification.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-2-3" data-obj="2.3"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-2-4" data-short="Information extraction">
+    <div class="ohead"><span class="onum">2.4</span><h3>Implement AI solutions for information extraction by using Foundry</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Azure Content Understanding in Foundry Tools</strong> extracts structured information from documents, forms, images, audio and video.</li>
+      <li>An <strong>analyzer</strong> defines what to extract with a <strong>field schema</strong>: names, types and descriptions; fields can be extracted, generated or classified.</li>
+      <li>Results include text content (such as markdown or transcripts) plus fields with confidence scores; call analyzers from apps through the API.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Input</th><th>Example fields</th><th>Scenario</th></tr></thead>
+      <tbody>
+        <tr><td>Documents and forms</td><td class="plain">Invoice number, vendor, total, due date, line items</td><td class="plain">Accounts payable automation</td></tr>
+        <tr><td>Images</td><td class="plain">Product type, color, visible damage</td><td class="plain">Insurance claims, catalog tagging</td></tr>
+        <tr><td>Audio</td><td class="plain">Transcript, summary, caller sentiment, topics</td><td class="plain">Call center analytics</td></tr>
+        <tr><td>Video</td><td class="plain">Scene descriptions, chapters, key frames, transcript</td><td class="plain">Media search and compliance review</td></tr>
+      </tbody>
+    </table></div>
+    <div class="flow" aria-label="Content Understanding flow">
+      <div class="step"><b>Pick or build an analyzer</b><span>Prebuilt, or define a field schema</span></div>
+      <div class="step"><b>Test in Foundry</b><span>Upload samples, refine field descriptions</span></div>
+      <div class="step"><b>Call the API</b><span>Send a file or URL to analyze</span></div>
+      <div class="step"><b>Poll the result</b><span>Read content and fields</span></div>
+      <div class="step"><b>Use the fields</b><span>Store, route, review low-confidence values</span></div>
+    </div>
+<pre><code><span class="lang">Python sketch: call an analyzer (use the API version from the docs)</span>import requests, time
+
+url = f"{endpoint}/contentunderstanding/analyzers/invoice-analyzer:analyze?api-version={api_version}"
+resp = requests.post(url, headers={"Authorization": f"Bearer {token}"}, json={"url": "https://contoso.example/inv-001.pdf"})
+operation = resp.headers["Operation-Location"]            <span class="c"># long-running operation</span>
+
+while (result := requests.get(operation, headers={"Authorization": f"Bearer {token}"}).json())["status"] in ("Running", "NotStarted"):
+    time.sleep(2)
+print(result["result"]["contents"][0]["fields"])</code></pre>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Clear field descriptions improve extraction; they act like instructions.</li><li>Analysis is asynchronous: you submit, then poll for the result.</li><li>Route low-confidence fields to a person for review rather than trusting them blindly.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-2-4" data-obj="2.4"> I can explain this objective</label>
+  </div>
+</section>

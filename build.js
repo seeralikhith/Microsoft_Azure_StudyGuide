@@ -17,7 +17,7 @@ const read = (...p) => fs.readFileSync(path.join(...p), "utf8");
 fs.mkdirSync(outDir, { recursive: true });
 
 // exam slug -> number of skill domains in the official outline
-const DOMAINS = { "dp-900": 4, "pl-300": 4, "dp-600": 3, "dp-700": 3, "dp-800": 3 };
+const DOMAINS = { "az-900": 3, "dp-900": 4, "ai-901": 2, "pl-300": 4, "dp-600": 3, "dp-700": 3, "dp-750": 4, "dp-300": 5, "dp-800": 3 };
 
 const READY = [], COUNTS = {}, problems = [];
 for (const slug of Object.keys(DOMAINS)) {
@@ -72,7 +72,7 @@ if (problems.length) {
   process.exit(1);
 }
 
-const title = "Data Certification Study Guides";
+const title = "Cloud, Data and AI Study Guides";
 const css = read(src, "base.css") + read(src, "extra.css");
 const engine = read(src, "engine.js")
   .replace('/*@READY@*/["dp-900"]', JSON.stringify(READY))
@@ -85,7 +85,7 @@ const page =
   '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n' +
   '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
   "<title>" + title + "</title>\n" +
-  '<meta name="description" content="Unofficial interactive study guides for Microsoft data exams DP-900, PL-300, DP-600, DP-700 and DP-800.">\n' +
+  '<meta name="description" content="Unofficial interactive study guides for Microsoft exams AZ-900, DP-900, AI-901, PL-300, DP-600, DP-700, DP-750, DP-300 and DP-800.">\n' +
   read(src, "head-links.html").trim() + "\n" +
   "<style>\n:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}\nbody{margin:0}\nimg{max-width:100%}\n[hidden]{display:none!important}\n" +
   css + "</style>\n</head>\n<body>\n" + body + "</body>\n</html>\n";

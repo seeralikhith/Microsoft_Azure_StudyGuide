@@ -1,0 +1,99 @@
+<div class="tool sheet" style="max-width:900px">
+  <div class="tool-head">
+    <p class="eyebrow">Final review · DP-750</p>
+    <h2 style="margin-bottom:0">Cheat sheet</h2>
+    <p class="muted">DP-750 tests whether you pick the right Databricks feature for a scenario and can read PySpark and SQL. Learn these pairings first.</p>
+  </div>
+  <h2>Which one?</h2>
+  <label class="filter" for="cs-filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cs-filter" type="search" placeholder="Filter scenarios, for example files, mask or skew" autocomplete="off"></label>
+  <p class="small muted" id="cs-none" hidden>No scenarios match. Try a shorter word.</p>
+  <div class="tw"><table class="tbl grp" id="cs-table">
+    <thead><tr><th>Scenario</th><th>Answer</th></tr></thead>
+    <tbody>
+      <tr class="sep"><td colspan="2">Environment</td></tr>
+      <tr><td>Production job compute</td><td>Job compute or serverless</td></tr>
+      <tr><td>Many users share a cluster with UC</td><td>Standard access mode</td></tr>
+      <tr><td>SQL dashboards and BI</td><td>Serverless SQL warehouse</td></tr>
+      <tr><td>Limit cluster sizes, enforce tags</td><td>Compute policy</td></tr>
+      <tr><td>Faster classic cluster start</td><td>Instance pool</td></tr>
+      <tr><td>Files kept after drop</td><td>External table</td></tr>
+      <tr><td>Governed raw files</td><td>Volume</td></tr>
+      <tr><td>Access an ADLS path</td><td>Storage credential + external location</td></tr>
+      <tr><td>Prod catalog only in prod workspace</td><td>Workspace-catalog binding</td></tr>
+      <tr><td>Query external DB in place</td><td>Lakehouse Federation</td></tr>
+      <tr class="sep"><td colspan="2">Security and governance</td></tr>
+      <tr><td>SELECT fails despite grant</td><td>Add USE CATALOG and USE SCHEMA</td></tr>
+      <tr><td>Users see only their region</td><td>Row filter</td></tr>
+      <tr><td>Hide emails from most users</td><td>Column mask</td></tr>
+      <tr><td>Job identity that doesn't leave</td><td>Service principal</td></tr>
+      <tr><td>Store passwords</td><td>Key Vault-backed secret scope</td></tr>
+      <tr><td>Downstream impact of a column</td><td>Lineage</td></tr>
+      <tr><td>Who changed permissions</td><td>system.access.audit</td></tr>
+      <tr><td>Cost by job or tag</td><td>system.billing.usage</td></tr>
+      <tr><td>Share live data, no copy</td><td>Delta Sharing</td></tr>
+      <tr class="sep"><td colspan="2">Prepare and process</td></tr>
+      <tr><td>Raw, cleaned, business-ready</td><td>Bronze, silver, gold</td></tr>
+      <tr><td>Keep dimension history</td><td>SCD Type 2</td></tr>
+      <tr><td>Flexible data layout</td><td>Liquid clustering</td></tr>
+      <tr><td>Surrogate keys</td><td>Identity column</td></tr>
+      <tr><td>Incremental file ingestion</td><td>Auto Loader</td></tr>
+      <tr><td>Rerun-safe batch file load</td><td>COPY INTO</td></tr>
+      <tr><td>Process new data then stop</td><td>trigger(availableNow=True)</td></tr>
+      <tr><td>Mismatched fields captured</td><td>_rescued_data</td></tr>
+      <tr><td>Database CDC or SaaS ingestion</td><td>Lakeflow Connect</td></tr>
+      <tr><td>Upsert by key</td><td>MERGE INTO</td></tr>
+      <tr><td>CDC to SCD in a pipeline</td><td>AUTO CDC</td></tr>
+      <tr><td>Read only changed rows</td><td>Change Data Feed</td></tr>
+      <tr><td>Overwrite one day only</td><td>replaceWhere</td></tr>
+      <tr><td>Drop bad rows, keep going</td><td>EXPECT … ON VIOLATION DROP ROW</td></tr>
+      <tr><td>Stop on any bad row</td><td>ON VIOLATION FAIL UPDATE</td></tr>
+      <tr class="sep"><td colspan="2">Deploy and maintain</td></tr>
+      <tr><td>Always-current aggregate</td><td>Materialized view</td></tr>
+      <tr><td>Seconds of latency, always on</td><td>Continuous pipeline</td></tr>
+      <tr><td>Start on new files</td><td>File arrival trigger</td></tr>
+      <tr><td>Rerun only failed tasks</td><td>Repair run</td></tr>
+      <tr><td>Pass a value between tasks</td><td>Task values</td></tr>
+      <tr><td>Loop over a list</td><td>For each task</td></tr>
+      <tr><td>Deploy to dev, test, prod</td><td>Asset Bundles + CLI</td></tr>
+      <tr><td>Branches and PRs in workspace</td><td>Git folders</td></tr>
+      <tr><td>One slow task</td><td>Skew: AQE, salting, clustering</td></tr>
+      <tr><td>Many tiny files</td><td>OPTIMIZE</td></tr>
+      <tr><td>Small lookup join</td><td>Broadcast join</td></tr>
+      <tr><td>Undo a bad write</td><td>RESTORE … VERSION AS OF</td></tr>
+      <tr><td>Automatic table maintenance</td><td>Predictive optimization</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Pairs people mix up</h2>
+  <div class="grid">
+    <div class="box"><span class="k">Tables</span><p><strong>Managed</strong>: drop deletes data.<br><strong>External</strong>: drop keeps files.</p></div>
+    <div class="box"><span class="k">Loading</span><p><strong>Auto Loader</strong>: continuous, scalable.<br><strong>COPY INTO</strong>: batch, idempotent SQL.</p></div>
+    <div class="box"><span class="k">Pipeline objects</span><p><strong>Streaming table</strong>: each row once.<br><strong>Materialized view</strong>: always correct result.</p></div>
+    <div class="box"><span class="k">Quality</span><p><strong>CHECK</strong>: fails the write.<br><strong>Expectation</strong>: warn, drop or fail.</p></div>
+    <div class="box"><span class="k">Hiding data</span><p><strong>Row filter</strong>: which rows.<br><strong>Column mask</strong>: which values.</p></div>
+    <div class="box"><span class="k">Compute</span><p><strong>All-purpose</strong>: interactive.<br><strong>Job compute</strong>: per run, cheaper.</p></div>
+    <div class="box"><span class="k">Access mode</span><p><strong>Standard</strong>: many users.<br><strong>Dedicated</strong>: one user or group.</p></div>
+    <div class="box"><span class="k">Maintenance</span><p><strong>OPTIMIZE</strong>: compact files.<br><strong>VACUUM</strong>: delete old files.</p></div>
+    <div class="box"><span class="k">Pipeline modes</span><p><strong>Triggered</strong>: run then stop.<br><strong>Continuous</strong>: always on.</p></div>
+  </div>
+
+  <h2>New names to know</h2>
+  <dl class="gloss">
+    <div><dt>Lakeflow Spark Declarative Pipelines</dt><dd>Formerly Delta Live Tables (DLT)</dd></div>
+    <div><dt>Lakeflow Jobs</dt><dd>Formerly Workflows</dd></div>
+    <div><dt>AUTO CDC</dt><dd>Formerly APPLY CHANGES</dd></div>
+    <div><dt>Standard access</dt><dd>Formerly shared access mode</dd></div>
+    <div><dt>Dedicated access</dt><dd>Formerly single user access mode</dd></div>
+    <div><dt>Git folders</dt><dd>Formerly Repos</dd></div>
+    <div><dt>Compute policies</dt><dd>Formerly cluster policies</dd></div>
+  </dl>
+
+  <h2>On exam day</h2>
+  <ul class="list">
+    <li>Domains 3 and 4 are 60–70% of the exam: ingestion, transformation, quality, pipelines, jobs and operations.</li>
+    <li>Expect PySpark and SQL snippets; know Auto Loader options, MERGE, expectations, GRANT syntax and bundle commands.</li>
+    <li>Questions may use old or new product names; know both.</li>
+    <li>For “choose two”, both must be right to score. Rule out the clearly wrong options first.</li>
+    <li>Answer every question; there's no penalty for guessing.</li>
+  </ul>
+</div>

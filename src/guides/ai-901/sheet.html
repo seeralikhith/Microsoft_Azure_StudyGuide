@@ -1,0 +1,95 @@
+<div class="tool sheet" style="max-width:900px">
+  <div class="tool-head">
+    <p class="eyebrow">Final review · AI-901</p>
+    <h2 style="margin-bottom:0">Cheat sheet</h2>
+    <p class="muted">AI-901 asks you to match scenarios to principles, workloads, models and Foundry features, and to recognize simple Python code. Learn this table first.</p>
+  </div>
+  <h2>Which one?</h2>
+  <label class="filter" for="cs-filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cs-filter" type="search" placeholder="Filter scenarios, for example speech, agent or fairness" autocomplete="off"></label>
+  <p class="small muted" id="cs-none" hidden>No scenarios match. Try a shorter word.</p>
+  <div class="tw"><table class="tbl grp" id="cs-table">
+    <thead><tr><th>Scenario</th><th>Answer</th></tr></thead>
+    <tbody>
+      <tr class="sep"><td colspan="2">Responsible AI</td></tr>
+      <tr><td>Equal outcomes across groups</td><td>Fairness</td></tr>
+      <tr><td>Works for people with disabilities</td><td>Inclusiveness</td></tr>
+      <tr><td>Users know it's AI and its limits</td><td>Transparency</td></tr>
+      <tr><td>Humans own the outcomes</td><td>Accountability</td></tr>
+      <tr><td>Safe under unusual conditions</td><td>Reliability and safety</td></tr>
+      <tr><td>Protect personal data</td><td>Privacy and security</td></tr>
+      <tr><td>Block harmful output</td><td>Content filters (guardrails)</td></tr>
+      <tr class="sep"><td colspan="2">Models and configuration</td></tr>
+      <tr><td>Consistent, factual answers</td><td>Low temperature</td></tr>
+      <tr><td>Limit response length</td><td>Max tokens</td></tr>
+      <tr><td>Set role, rules and format</td><td>System message</td></tr>
+      <tr><td>Steady volume, consistent latency</td><td>Provisioned throughput</td></tr>
+      <tr><td>Keep processing in the EU</td><td>Data Zone deployment</td></tr>
+      <tr><td>Huge offline job, low cost</td><td>Batch deployment</td></tr>
+      <tr><td>Vectors for semantic search</td><td>Embedding model</td></tr>
+      <tr><td>Complex multi-step problems</td><td>Reasoning model</td></tr>
+      <tr><td>Cheap, fast, focused tasks</td><td>Small language model (Phi)</td></tr>
+      <tr class="sep"><td colspan="2">Workloads</td></tr>
+      <tr><td>Positive or negative reviews</td><td>Sentiment analysis</td></tr>
+      <tr><td>People and places in text</td><td>Entity detection</td></tr>
+      <tr><td>Main talking points</td><td>Key phrase extraction</td></tr>
+      <tr><td>Audio to text</td><td>Speech recognition</td></tr>
+      <tr><td>Text to audio</td><td>Speech synthesis</td></tr>
+      <tr><td>Where objects are in an image</td><td>Object detection</td></tr>
+      <tr><td>Read text in images</td><td>OCR (Read)</td></tr>
+      <tr><td>Create images from text</td><td>Image generation</td></tr>
+      <tr><td>Plan and act with tools</td><td>Agentic AI</td></tr>
+      <tr class="sep"><td colspan="2">Microsoft Foundry</td></tr>
+      <tr><td>Try prompts before coding</td><td>Chat playground</td></tr>
+      <tr><td>Model name in API calls</td><td>Deployment name</td></tr>
+      <tr><td>Stop made-up answers</td><td>Grounding</td></tr>
+      <tr><td>Exact output format</td><td>Format instructions + example</td></tr>
+      <tr><td>Agent answers from uploaded files</td><td>File search (knowledge) tool</td></tr>
+      <tr><td>Agent analyzes a CSV</td><td>Code interpreter</td></tr>
+      <tr><td>Agent calls a REST API</td><td>OpenAPI or function tool</td></tr>
+      <tr><td>Sign in without keys in code</td><td>DefaultAzureCredential (Entra ID)</td></tr>
+      <tr><td>Structured sentiment at scale</td><td>Azure Language</td></tr>
+      <tr><td>Control pronunciation</td><td>SSML</td></tr>
+      <tr><td>Answer spoken questions</td><td>Audio-capable multimodal model</td></tr>
+      <tr><td>Ask about a photo</td><td>Multimodal model with image input</td></tr>
+      <tr><td>Captions and OCR via API</td><td>Azure Vision</td></tr>
+      <tr><td>Fields from invoices, audio, video</td><td>Content Understanding</td></tr>
+      <tr><td>Define fields to extract</td><td>Analyzer field schema</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Pairs people mix up</h2>
+  <div class="grid">
+    <div class="box"><span class="k">Principles</span><p><strong>Fairness</strong>: no group bias.<br><strong>Inclusiveness</strong>: usable by everyone.</p></div>
+    <div class="box"><span class="k">Principles</span><p><strong>Transparency</strong>: explain it.<br><strong>Accountability</strong>: own it.</p></div>
+    <div class="box"><span class="k">Speech</span><p><strong>Recognition</strong>: speech → text.<br><strong>Synthesis</strong>: text → speech.</p></div>
+    <div class="box"><span class="k">Vision</span><p><strong>Classification</strong>: whole image.<br><strong>Detection</strong>: objects + boxes.</p></div>
+    <div class="box"><span class="k">Images</span><p><strong>Vision input</strong>: understand an image.<br><strong>Image generation</strong>: create one.</p></div>
+    <div class="box"><span class="k">Text out</span><p><strong>OCR</strong>: raw text.<br><strong>Extraction</strong>: named fields.</p></div>
+    <div class="box"><span class="k">Models</span><p><strong>Chat model</strong>: writes answers.<br><strong>Embedding model</strong>: returns vectors.</p></div>
+    <div class="box"><span class="k">Apps</span><p><strong>Chat app</strong>: answers.<br><strong>Agent</strong>: answers and acts with tools.</p></div>
+    <div class="box"><span class="k">Faces</span><p><strong>Detection</strong>: where faces are.<br><strong>Identification</strong>: who; restricted.</p></div>
+  </div>
+
+  <h2>Acronyms</h2>
+  <dl class="gloss">
+    <div><dt>LLM</dt><dd>Large language model</dd></div>
+    <div><dt>SLM</dt><dd>Small language model</dd></div>
+    <div><dt>NER</dt><dd>Named entity recognition</dd></div>
+    <div><dt>OCR</dt><dd>Optical character recognition</dd></div>
+    <div><dt>PII</dt><dd>Personally identifiable information</dd></div>
+    <div><dt>SSML</dt><dd>Speech Synthesis Markup Language</dd></div>
+    <div><dt>PTU</dt><dd>Provisioned throughput unit</dd></div>
+    <div><dt>TPM</dt><dd>Tokens per minute</dd></div>
+    <div><dt>SDK</dt><dd>Software development kit</dd></div>
+    <div><dt>RAI</dt><dd>Responsible AI</dd></div>
+  </dl>
+
+  <h2>On exam day</h2>
+  <ul class="list">
+    <li>Implementing with Foundry is 55–60% of the exam; expect scenario and short code questions about deployments, prompts, agents and Foundry Tools.</li>
+    <li>Read Python snippets for the key call: analyze_sentiment, recognize_once_async, speak_text_async, analyze_from_url, chat.completions.create.</li>
+    <li>Responsible AI questions hinge on one word: bias → fairness; explain → transparency; owner → accountability.</li>
+    <li>For “choose two”, both must be right to score. Rule out the clearly wrong options first.</li>
+    <li>Answer every question; there's no penalty for guessing.</li>
+  </ul>
+</div>

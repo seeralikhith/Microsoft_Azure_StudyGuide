@@ -24,25 +24,29 @@
 <!-- ============ LANDING ============ -->
 <section class="view wrap" data-view="guides" aria-label="All study guides">
   <div class="hub-hero">
-    <p class="eyebrow">Unofficial study guides · Microsoft data certifications</p>
+    <p class="eyebrow">Unofficial study guides · Microsoft cloud, data and AI certifications</p>
     <h1>Pick your exam</h1>
-    <p class="lead">Five data exams in one place. Each guide follows Microsoft's current skills outline with plain-language notes, flashcards and practice questions, and saves your progress in this browser.</p>
+    <p class="lead">Nine exams in one place, from cloud and AI fundamentals to data and database roles. Each guide follows Microsoft's current skills outline with plain-language notes, flashcards and practice questions, and saves your progress in this browser.</p>
   </div>
   <div class="hub-top">
     <div class="cont" aria-live="polite">
       <span class="eyebrow next-eyebrow">Pick up where you left off</span>
-      <h2 id="g-cont-title">New here? Start with DP-900</h2>
-      <p id="g-cont-text">It covers the data basics the other four exams build on.</p>
-      <div class="row"><a class="btn primary" id="g-cont-btn" href="#dp-900">Start DP-900</a></div>
+      <h2 id="g-cont-title">New here? Start with AZ-900</h2>
+      <p id="g-cont-text">It covers the cloud basics behind every Azure exam. Prefer data or AI? DP-900 and AI-901 are Fundamentals exams too.</p>
+      <div class="row"><a class="btn primary" id="g-cont-btn" href="#az-900">Start AZ-900</a></div>
     </div>
     <div class="chooser">
       <h2>Not sure which exam?</h2>
       <p class="small muted">Choose what you want to do to see which guide fits.</p>
       <div class="chips" id="pick" role="group" aria-label="What do you want to do?">
+        <button class="chip" type="button" data-pick="az-900" aria-pressed="false">I'm new to the cloud</button>
         <button class="chip" type="button" data-pick="dp-900" aria-pressed="false">I'm new to data</button>
+        <button class="chip" type="button" data-pick="ai-901" aria-pressed="false">I'm new to AI</button>
         <button class="chip" type="button" data-pick="pl-300" aria-pressed="false">I build Power BI reports</button>
         <button class="chip" type="button" data-pick="dp-600" aria-pressed="false">I model data in Fabric</button>
-        <button class="chip" type="button" data-pick="dp-700" aria-pressed="false">I build data pipelines</button>
+        <button class="chip" type="button" data-pick="dp-700" aria-pressed="false">I build pipelines in Fabric</button>
+        <button class="chip" type="button" data-pick="dp-750" aria-pressed="false">I build pipelines in Databricks</button>
+        <button class="chip" type="button" data-pick="dp-300" aria-pressed="false">I run SQL databases</button>
         <button class="chip" type="button" data-pick="dp-800" aria-pressed="false">I build AI apps on SQL</button>
       </div>
       <p class="pick-why" id="pick-why" aria-live="polite"></p>
@@ -85,7 +89,7 @@
             <a href="https://aka.ms/examdemo" target="_blank" rel="noopener"><b>Exam sandbox</b><span>Try the exam interface and question types</span></a>
           </div>
         </div>
-        <div class="panel"><h3>New to data?</h3><p class="small muted">DP-900 covers the core concepts this exam assumes, and its guide is ready now.</p><a class="btn sm" href="#dp-900">Open the DP-900 guide</a></div>
+        <div class="panel"><h3>New to Azure?</h3><p class="small muted">Start with a Fundamentals guide: AZ-900 for the cloud, DP-900 for data, AI-901 for AI.</p><a class="btn sm" href="#guides">See all study guides</a></div>
       </aside>
     </div>
     <nav class="exam-nav" id="ex-nav" aria-label="Other exams"></nav>

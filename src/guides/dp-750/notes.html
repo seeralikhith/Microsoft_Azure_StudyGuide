@@ -1,0 +1,466 @@
+<!-- ===================== DOMAIN 1 ===================== -->
+<section class="domain" data-d="1">
+  <header class="dhead" id="d1">
+    <div class="dmeta"><span class="dchip">Domain 1</span><span class="dweight">15–20% of the exam</span></div>
+    <h2>Set up and configure an Azure Databricks environment</h2>
+    <p class="dsum">Choosing and configuring the right compute for each workload, and laying out catalogs, schemas, tables and volumes in Unity Catalog.</p>
+  </header>
+
+  <div class="obj" id="o-1-1" data-short="Compute">
+    <div class="ohead"><span class="onum">1.1</span><h3>Select and configure compute in a workspace</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Serverless compute</strong> for notebooks, jobs and pipelines starts in seconds and is managed by Databricks; it's the default choice when available.</li>
+      <li><strong>All-purpose (interactive) compute</strong> is for development; <strong>job compute</strong> is created for a run and ends with it, at a lower rate.</li>
+      <li><strong>SQL warehouses</strong> (serverless, pro, classic) run SQL queries and BI dashboards.</li>
+      <li><strong>Access modes</strong>: <strong>Standard</strong> (shared by many users with Unity Catalog isolation) and <strong>Dedicated</strong> (one user or group).</li>
+      <li>Control cost and settings with <strong>compute policies</strong>, <strong>autoscaling</strong>, <strong>auto-termination</strong> and <strong>pools</strong>.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> choose a compute type and access mode, configure runtime version, Photon, autoscaling, termination and policies, and install libraries.</p>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Compute</th><th>Use it for</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Serverless (notebooks, jobs, pipelines)</td><td class="plain">Most new workloads</td><td class="plain">Fast start, no cluster config, automatic scaling and updates</td></tr>
+        <tr><td>All-purpose compute</td><td class="plain">Interactive development and exploration</td><td class="plain">Shared by users; set auto-termination to avoid idle cost</td></tr>
+        <tr><td>Job compute</td><td class="plain">Scheduled production jobs on classic compute</td><td class="plain">Created per run, terminated after; cheaper rate than all-purpose</td></tr>
+        <tr><td>SQL warehouse</td><td class="plain">SQL analytics, dashboards, BI tools</td><td class="plain">Serverless recommended; scales clusters for concurrency</td></tr>
+        <tr><td>Instance pool</td><td class="plain">Faster start for classic compute</td><td class="plain">Keeps idle VMs ready to attach</td></tr>
+      </tbody>
+    </table></div>
+    <div class="grid">
+      <div class="box"><span class="k">Standard access</span><p>Many users share compute safely; Unity Catalog enforced. Formerly “shared”.</p></div>
+      <div class="box"><span class="k">Dedicated access</span><p>Assigned to one user or group; supports features standard mode limits. Formerly “single user”.</p></div>
+      <div class="box"><span class="k">Runtime</span><p>Pick a Databricks Runtime <strong>LTS</strong> version for stability; ML runtimes add ML libraries.</p></div>
+      <div class="box"><span class="k">Photon</span><p>Vectorized engine that speeds up SQL and DataFrame workloads.</p></div>
+      <div class="box"><span class="k">Policies</span><p>Limit node types, sizes and settings, and enforce tags for cost tracking.</p></div>
+      <div class="box"><span class="k">Libraries</span><p>Install at compute level, notebook-scoped with <code>%pip</code>, or in serverless environments.</p></div>
+    </div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Production jobs shouldn't run on all-purpose compute; use job compute or serverless.</li><li>Unity Catalog needs Standard or Dedicated access mode; “no isolation” compute can't access it.</li><li>Auto-termination applies to all-purpose compute; job compute stops on its own.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-1-1" data-obj="1.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-1-2" data-short="Unity Catalog objects">
+    <div class="ohead"><span class="onum">1.2</span><h3>Create and organize objects in Unity Catalog</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Hierarchy: <strong>metastore → catalog → schema → tables, views, volumes, functions and models</strong>. Address objects as <code>catalog.schema.object</code>.</li>
+      <li><strong>Managed tables</strong> store data in Unity Catalog-managed storage; dropping them deletes the data. <strong>External tables</strong> point at your path; dropping removes only metadata.</li>
+      <li><strong>Volumes</strong> hold non-tabular files at <code>/Volumes/catalog/schema/volume/</code>.</li>
+      <li><strong>Storage credentials</strong> (an Access Connector managed identity) and <strong>external locations</strong> govern access to ADLS Gen2 paths.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> create catalogs, schemas, tables, views, volumes and functions; configure managed storage, storage credentials and external locations; use Lakehouse Federation.</p>
+<pre><code><span class="lang">SQL</span>CREATE CATALOG IF NOT EXISTS sales MANAGED LOCATION 'abfss://uc@stsales.dfs.core.windows.net/sales';
+CREATE SCHEMA IF NOT EXISTS sales.bronze;
+CREATE TABLE sales.silver.orders (
+  order_id BIGINT NOT NULL, customer_id BIGINT, order_ts TIMESTAMP, amount DECIMAL(12,2)
+) CLUSTER BY (customer_id);                           <span class="c">-- managed Delta table</span>
+CREATE VOLUME sales.bronze.landing;                   <span class="c">-- managed volume for raw files</span>
+CREATE EXTERNAL LOCATION raw_zone
+  URL 'abfss://raw@stsales.dfs.core.windows.net/'
+  WITH (STORAGE CREDENTIAL sales_access_connector);</code></pre>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Object</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr><td>Metastore</td><td class="plain">Top-level container; one per region, attached to workspaces</td></tr>
+        <tr><td>Catalog</td><td class="plain">First level of organization, often per environment or business unit; can be bound to specific workspaces</td></tr>
+        <tr><td>Schema</td><td class="plain">Groups tables, views, volumes and functions, often per layer (bronze, silver, gold)</td></tr>
+        <tr><td>View / materialized view</td><td class="plain">Saved query / precomputed, incrementally refreshed results</td></tr>
+        <tr><td>Streaming table</td><td class="plain">Delta table fed incrementally by a streaming source</td></tr>
+        <tr><td>Volume</td><td class="plain">Governed storage for files such as CSV, JSON, images and libraries</td></tr>
+        <tr><td>Foreign catalog</td><td class="plain">Lakehouse Federation mirror of an external database (SQL Server, PostgreSQL, Snowflake) queried in place</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Dropping an external table leaves the files; dropping a managed table removes them (UNDROP works for a limited time).</li><li>Use volumes, not DBFS mounts, for governed file access.</li><li>“Restrict the prod catalog to the prod workspace” → workspace-catalog binding.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-1-2" data-obj="1.2"> I can explain this objective</label>
+  </div>
+</section>
+
+<!-- ===================== DOMAIN 2 ===================== -->
+<section class="domain" data-d="2">
+  <header class="dhead" id="d2">
+    <div class="dmeta"><span class="dchip">Domain 2</span><span class="dweight">15–20% of the exam</span></div>
+    <h2>Secure and govern Unity Catalog objects</h2>
+    <p class="dsum">Granting the right access to the right principals, filtering rows and masking columns, and using lineage, audit logs, tags and sharing to govern data.</p>
+  </header>
+
+  <div class="obj" id="o-2-1" data-short="Secure objects">
+    <div class="ohead"><span class="onum">2.1</span><h3>Secure Unity Catalog objects</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Privileges are granted to <strong>account-level groups</strong>, users and <strong>service principals</strong>, and <strong>inherit downward</strong> (catalog → schema → table).</li>
+      <li>To read a table you need <strong>USE CATALOG</strong>, <strong>USE SCHEMA</strong> and <strong>SELECT</strong>.</li>
+      <li><strong>Row filters</strong> and <strong>column masks</strong> are SQL functions attached to a table; <strong>dynamic views</strong> are the older pattern.</li>
+      <li>Store secrets in <strong>secret scopes</strong> (Azure Key Vault-backed) and read them with <code>dbutils.secrets.get</code>.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> grant privileges, manage ownership, implement row filters, column masks and dynamic views, use service principals and secrets.</p>
+<pre><code><span class="lang">SQL</span>GRANT USE CATALOG ON CATALOG sales TO `analysts`;
+GRANT USE SCHEMA, SELECT ON SCHEMA sales.gold TO `analysts`;
+GRANT MODIFY ON TABLE sales.silver.orders TO `etl-service-principal`;
+
+<span class="c">-- Row filter: non-admins see only EU rows</span>
+CREATE FUNCTION sales.gov.eu_only(region STRING)
+  RETURN is_account_group_member('admins') OR region = 'EU';
+ALTER TABLE sales.gold.orders SET ROW FILTER sales.gov.eu_only ON (region);
+
+<span class="c">-- Column mask: only HR sees full emails</span>
+CREATE FUNCTION sales.gov.mask_email(email STRING)
+  RETURN CASE WHEN is_account_group_member('hr') THEN email ELSE '***@***' END;
+ALTER TABLE sales.gold.customers ALTER COLUMN email SET MASK sales.gov.mask_email;</code></pre>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Privilege</th><th>Allows</th></tr></thead>
+      <tbody>
+        <tr><td>USE CATALOG / USE SCHEMA</td><td class="plain">Access objects inside; needed alongside any object privilege</td></tr>
+        <tr><td>SELECT / MODIFY</td><td class="plain">Read / insert, update and delete table data</td></tr>
+        <tr><td>CREATE TABLE, CREATE SCHEMA, CREATE VOLUME</td><td class="plain">Create objects in the parent container</td></tr>
+        <tr><td>READ VOLUME / WRITE VOLUME</td><td class="plain">Read or write files in a volume</td></tr>
+        <tr><td>EXECUTE</td><td class="plain">Call a function</td></tr>
+        <tr><td>MANAGE / ownership</td><td class="plain">Grant privileges and manage the object</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout tip"><span class="lbl">Remember</span><p>Run production jobs as a <strong>service principal</strong>, not a person, so access doesn't break when someone leaves.</p></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>SELECT on a table is useless without USE CATALOG and USE SCHEMA on its parents.</li><li>Grant to groups, not individuals; groups sync from Microsoft Entra ID.</li><li>Never put keys in notebooks; use secret scopes.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-2-1" data-obj="2.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-2-2" data-short="Govern objects">
+    <div class="ohead"><span class="onum">2.2</span><h3>Govern Unity Catalog objects</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Lineage</strong> is captured automatically for tables and columns across notebooks, jobs, pipelines and dashboards.</li>
+      <li><strong>System tables</strong> (<code>system.access.audit</code>, <code>system.billing.usage</code>, lineage tables) give queryable audit, cost and usage data.</li>
+      <li><strong>Tags</strong> and <strong>comments</strong> make data discoverable; tags can also drive policies.</li>
+      <li><strong>Delta Sharing</strong> shares live data securely with other Databricks workspaces or any platform, without copying.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> use lineage, audit logs and system tables, apply tags and comments, share data with Delta Sharing, and manage data retention.</p>
+<pre><code><span class="lang">SQL</span>COMMENT ON TABLE sales.gold.orders IS 'Cleaned orders, one row per order';
+ALTER TABLE sales.gold.customers ALTER COLUMN email SET TAGS ('pii' = 'email');
+
+CREATE SHARE partner_sales;
+ALTER SHARE partner_sales ADD TABLE sales.gold.orders;
+CREATE RECIPIENT contoso_partner;                   <span class="c">-- open sharing gets an activation link</span>
+GRANT SELECT ON SHARE partner_sales TO RECIPIENT contoso_partner;
+
+SELECT event_time, user_identity.email, action_name
+FROM system.access.audit
+WHERE service_name = 'unityCatalog' AND event_date &gt;= current_date() - 7;</code></pre>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Need</th><th>Feature</th></tr></thead>
+      <tbody>
+        <tr><td>Which jobs and dashboards use this column?</td><td class="plain">Lineage in Catalog Explorer or lineage system tables</td></tr>
+        <tr><td>Who granted or read what?</td><td class="plain">Audit logs (system.access.audit)</td></tr>
+        <tr><td>Which jobs cost the most?</td><td class="plain">system.billing.usage</td></tr>
+        <tr><td>Share live tables with a partner on another platform</td><td class="plain">Delta Sharing open sharing</td></tr>
+        <tr><td>Share with another Databricks account</td><td class="plain">Databricks-to-Databricks Delta Sharing</td></tr>
+        <tr><td>Remove old data files</td><td class="plain">VACUUM (default retention 7 days)</td></tr>
+        <tr><td>Enterprise catalog across Azure</td><td class="plain">Microsoft Purview scanning Unity Catalog</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>VACUUM with a short retention breaks time travel to older versions.</li><li>Delta Sharing doesn't copy data; recipients read the provider's current version.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-2-2" data-obj="2.2"> I can explain this objective</label>
+  </div>
+</section>
+
+<!-- ===================== DOMAIN 3 ===================== -->
+<section class="domain" data-d="3">
+  <header class="dhead" id="d3">
+    <div class="dmeta"><span class="dchip">Domain 3</span><span class="dweight">30–35% of the exam</span></div>
+    <h2>Prepare and process data</h2>
+    <p class="dsum">Designing tables, bringing data in, cleaning and reshaping it with PySpark and SQL, and enforcing quality rules.</p>
+  </header>
+
+  <div class="obj" id="o-3-1" data-short="Data modeling">
+    <div class="ohead"><span class="onum">3.1</span><h3>Design and implement data modeling in Unity Catalog</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Medallion architecture</strong>: <strong>bronze</strong> (raw), <strong>silver</strong> (cleaned, conformed), <strong>gold</strong> (business-ready aggregates and models).</li>
+      <li>Model gold as a <strong>star schema</strong> for BI; track history with <strong>slowly changing dimensions</strong> (Type 1 overwrite, Type 2 new row).</li>
+      <li>Use <strong>liquid clustering</strong> (<code>CLUSTER BY</code>, or <code>CLUSTER BY AUTO</code>) instead of partitioning and Z-ORDER for most new tables.</li>
+      <li>Delta tables support <strong>identity</strong> and <strong>generated columns</strong>, <strong>NOT NULL</strong> and <strong>CHECK</strong> constraints, and informational primary and foreign keys.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> design medallion layers and dimensional models, choose table types, clustering or partitioning, keys and constraints, and implement SCDs.</p>
+    <div class="flow" aria-label="Medallion architecture">
+      <div class="step"><b>Bronze</b><span>Raw data as ingested, append-only</span></div>
+      <div class="step"><b>Silver</b><span>Cleaned, deduplicated, typed, joined</span></div>
+      <div class="step"><b>Gold</b><span>Star schemas and aggregates for BI and ML</span></div>
+    </div>
+<pre><code><span class="lang">SQL</span>CREATE TABLE sales.gold.dim_customer (
+  customer_sk BIGINT GENERATED ALWAYS AS IDENTITY,
+  customer_id BIGINT NOT NULL,
+  name STRING, city STRING,
+  valid_from TIMESTAMP, valid_to TIMESTAMP, is_current BOOLEAN,
+  CONSTRAINT pk_dim_customer PRIMARY KEY (customer_sk)
+) CLUSTER BY AUTO;
+
+CREATE TABLE sales.gold.fact_sales (
+  order_id BIGINT, customer_sk BIGINT, order_date DATE, amount DECIMAL(12,2),
+  order_year INT GENERATED ALWAYS AS (YEAR(order_date))
+) CLUSTER BY (order_date, customer_sk);</code></pre>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Layout choice</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td>Liquid clustering</td><td class="plain">Default for new tables; keys can change later; handles skew and growth</td></tr>
+        <tr><td>CLUSTER BY AUTO</td><td class="plain">Let Databricks choose keys from query patterns (Unity Catalog managed tables)</td></tr>
+        <tr><td>Partitioning</td><td class="plain">Only very large tables with a low-cardinality filter column (such as date); avoid small partitions</td></tr>
+        <tr><td>Z-ORDER</td><td class="plain">Legacy co-location with OPTIMIZE; not combined with liquid clustering</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Primary and foreign keys in Databricks are informational; they aren't enforced. NOT NULL and CHECK are.</li><li>Over-partitioning by a high-cardinality column creates millions of small files.</li><li>SCD Type 2 adds a row with validity dates; Type 1 overwrites.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-3-1" data-obj="3.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-3-2" data-short="Ingest data">
+    <div class="ohead"><span class="onum">3.2</span><h3>Ingest data into Unity Catalog</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Auto Loader</strong> (<code>cloudFiles</code>) incrementally ingests new files from cloud storage with schema inference and evolution; it tracks progress in a <strong>checkpoint</strong>.</li>
+      <li><strong>COPY INTO</strong> is idempotent batch loading of files; already-loaded files are skipped.</li>
+      <li><strong>Lakeflow Connect</strong> offers managed connectors for databases and SaaS apps.</li>
+      <li>Stream from <strong>Event Hubs</strong> with Structured Streaming (Kafka endpoint); query external databases in place with <strong>Lakehouse Federation</strong>.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> ingest batch and streaming data with Auto Loader, COPY INTO, read_files, Lakeflow Connect, Structured Streaming and federation.</p>
+<pre><code><span class="lang">PySpark</span>raw = (spark.readStream.format("cloudFiles")
+       .option("cloudFiles.format", "json")
+       .option("cloudFiles.schemaLocation", "/Volumes/sales/bronze/chk/orders_schema")
+       .option("cloudFiles.schemaEvolutionMode", "addNewColumns")
+       .load("abfss://raw@stsales.dfs.core.windows.net/orders/"))
+
+(raw.writeStream
+    .option("checkpointLocation", "/Volumes/sales/bronze/chk/orders")
+    .trigger(availableNow=True)          <span class="c"># process all new files, then stop</span>
+    .toTable("sales.bronze.orders"))</code></pre>
+<pre><code><span class="lang">SQL</span>COPY INTO sales.bronze.customers
+FROM 'abfss://raw@stsales.dfs.core.windows.net/customers/'
+FILEFORMAT = CSV
+FORMAT_OPTIONS ('header' = 'true', 'inferSchema' = 'true')
+COPY_OPTIONS ('mergeSchema' = 'true');</code></pre>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Scenario</th><th>Method</th></tr></thead>
+      <tbody>
+        <tr><td>Millions of files arriving continuously</td><td class="plain">Auto Loader (file notification mode scales best)</td></tr>
+        <tr><td>Occasional batch of files, rerun-safe</td><td class="plain">COPY INTO</td></tr>
+        <tr><td>Quick exploration of files with SQL</td><td class="plain"><code>read_files()</code></td></tr>
+        <tr><td>CDC from SQL Server or data from Salesforce</td><td class="plain">Lakeflow Connect managed connector</td></tr>
+        <tr><td>Real-time events</td><td class="plain">Structured Streaming from Event Hubs (Kafka protocol)</td></tr>
+        <tr><td>Query an operational database without copying</td><td class="plain">Lakehouse Federation foreign catalog</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Auto Loader puts unexpected fields in the <code>_rescued_data</code> column instead of failing.</li><li>Each stream needs its own checkpoint location; never share them.</li><li><code>trigger(availableNow=True)</code> gives incremental batch processing on a schedule.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-3-2" data-obj="3.2"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-3-3" data-short="Cleanse and transform">
+    <div class="ohead"><span class="onum">3.3</span><h3>Cleanse, transform, and load data into Unity Catalog</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Clean with DataFrame or SQL operations: cast types, trim, handle nulls, <strong>deduplicate</strong>, standardize.</li>
+      <li>Reshape with <strong>joins</strong>, <strong>aggregations</strong>, <strong>window functions</strong>, and flatten JSON with <code>explode</code>, <code>from_json</code> or the <strong>VARIANT</strong> type.</li>
+      <li>Upsert with <strong>MERGE INTO</strong>; in pipelines, use <strong>AUTO CDC</strong> (formerly APPLY CHANGES) for SCD Type 1 and 2.</li>
+      <li>Use the <strong>Change Data Feed</strong> to read only rows that changed in a Delta table.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> profile, cleanse and transform data with PySpark and SQL, handle nested and semi-structured data, implement upserts and CDC, and choose write modes.</p>
+<pre><code><span class="lang">PySpark</span>from pyspark.sql import functions as F, Window
+
+w = Window.partitionBy("order_id").orderBy(F.col("ingest_ts").desc())
+clean = (spark.table("sales.bronze.orders")
+         .withColumn("amount", F.col("amount").cast("decimal(12,2)"))
+         .withColumn("country", F.upper(F.trim("country")))
+         .na.fill({"channel": "unknown"})
+         .withColumn("rn", F.row_number().over(w)).filter("rn = 1").drop("rn"))
+clean.createOrReplaceTempView("updates")</code></pre>
+<pre><code><span class="lang">SQL</span>MERGE INTO sales.silver.orders AS t
+USING updates AS s
+ON t.order_id = s.order_id
+WHEN MATCHED AND s.ingest_ts &gt; t.ingest_ts THEN UPDATE SET *
+WHEN NOT MATCHED THEN INSERT *;
+
+SELECT * FROM table_changes('sales.silver.orders', 12);   <span class="c">-- changes since version 12</span></code></pre>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Write</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td>append</td><td class="plain">Add rows</td></tr>
+        <tr><td>overwrite</td><td class="plain">Replace the table's data (history kept for time travel)</td></tr>
+        <tr><td>replaceWhere / INSERT REPLACE WHERE</td><td class="plain">Overwrite only rows matching a condition, such as one date</td></tr>
+        <tr><td>MERGE</td><td class="plain">Update, insert and delete by key in one atomic operation</td></tr>
+        <tr><td>mergeSchema</td><td class="plain">Allow new columns to be added to the table schema on write</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>MERGE fails if several source rows match one target row; deduplicate the source first.</li><li>Delta enforces the schema by default; extra columns fail unless you enable schema evolution.</li><li><code>dropDuplicates()</code> on a stream needs a watermark to bound state.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-3-3" data-obj="3.3"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-3-4" data-short="Data quality">
+    <div class="ohead"><span class="onum">3.4</span><h3>Implement and manage data quality constraints in Unity Catalog</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Delta <strong>NOT NULL</strong> and <strong>CHECK</strong> constraints reject the whole write when any row violates them.</li>
+      <li>Pipeline <strong>expectations</strong> choose what happens to bad rows: keep and record (default), <strong>DROP ROW</strong>, or <strong>FAIL UPDATE</strong>.</li>
+      <li><strong>Quarantine</strong> bad rows into a separate table for review instead of losing them.</li>
+      <li><strong>Data quality monitoring</strong> profiles tables over time and flags anomalies such as freshness or volume drops.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> implement constraints and expectations, handle invalid records, monitor data quality metrics, and manage schema enforcement and evolution.</p>
+<pre><code><span class="lang">SQL</span>ALTER TABLE sales.silver.orders ADD CONSTRAINT positive_amount CHECK (amount &gt;= 0);
+
+CREATE OR REFRESH STREAMING TABLE silver_orders (
+  CONSTRAINT valid_id     EXPECT (order_id IS NOT NULL) ON VIOLATION DROP ROW,
+  CONSTRAINT valid_amount EXPECT (amount &gt;= 0),                       <span class="c">-- warn: keep and record</span>
+  CONSTRAINT valid_date   EXPECT (order_ts &lt;= current_timestamp()) ON VIOLATION FAIL UPDATE
+) AS SELECT * FROM STREAM(sales.bronze.orders);</code></pre>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Mechanism</th><th>On a bad row</th></tr></thead>
+      <tbody>
+        <tr><td>CHECK / NOT NULL constraint</td><td class="plain">Whole transaction fails</td></tr>
+        <tr><td>Expectation (default)</td><td class="plain">Row kept; violation counted in the event log</td></tr>
+        <tr><td>Expectation ON VIOLATION DROP ROW</td><td class="plain">Row dropped; counted</td></tr>
+        <tr><td>Expectation ON VIOLATION FAIL UPDATE</td><td class="plain">Pipeline update stops</td></tr>
+        <tr><td>Quarantine pattern</td><td class="plain">Bad rows routed to a separate table by an inverted rule</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>“Keep processing but drop invalid rows” → ON VIOLATION DROP ROW.</li><li>“Stop if any row is invalid” → FAIL UPDATE (or a table CHECK constraint).</li><li>Expectation metrics are in the pipeline event log.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-3-4" data-obj="3.4"> I can explain this objective</label>
+  </div>
+</section>
+
+<!-- ===================== DOMAIN 4 ===================== -->
+<section class="domain" data-d="4">
+  <header class="dhead" id="d4">
+    <div class="dmeta"><span class="dchip">Domain 4</span><span class="dweight">30–35% of the exam</span></div>
+    <h2>Deploy and maintain data pipelines and workloads</h2>
+    <p class="dsum">Building declarative pipelines, orchestrating them as jobs, deploying through Git and Asset Bundles, and keeping workloads fast and affordable.</p>
+  </header>
+
+  <div class="obj" id="o-4-1" data-short="Design pipelines">
+    <div class="ohead"><span class="onum">4.1</span><h3>Design and implement data pipelines</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Lakeflow Spark Declarative Pipelines</strong> (formerly Delta Live Tables) let you declare <strong>streaming tables</strong>, <strong>materialized views</strong> and <strong>flows</strong>; the engine handles order, retries, checkpoints and scaling.</li>
+      <li>Pipelines run <strong>triggered</strong> (process available data, then stop) or <strong>continuous</strong> (low latency, always on).</li>
+      <li><strong>Development mode</strong> reuses compute and doesn't retry; <strong>production mode</strong> restarts and retries on failure.</li>
+      <li>Use streaming for incremental, append-heavy sources; materialized views for aggregates that must reflect the latest data.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> choose between notebooks and declarative pipelines, batch and streaming, design streaming tables and materialized views, configure pipeline settings and handle late data.</p>
+<pre><code><span class="lang">SQL</span>CREATE OR REFRESH STREAMING TABLE bronze_orders
+AS SELECT * FROM STREAM read_files('/Volumes/sales/bronze/landing/orders', format =&gt; 'json');
+
+CREATE OR REFRESH MATERIALIZED VIEW gold_daily_sales
+AS SELECT DATE(order_ts) AS day, SUM(amount) AS revenue
+   FROM silver_orders GROUP BY DATE(order_ts);
+
+<span class="c">-- SCD Type 2 dimension from a change feed</span>
+CREATE OR REFRESH STREAMING TABLE dim_customer;
+CREATE FLOW customer_cdc AS AUTO CDC INTO dim_customer
+FROM STREAM(bronze_customer_changes)
+KEYS (customer_id) SEQUENCE BY updated_at
+STORED AS SCD TYPE 2;</code></pre>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Object</th><th>Behavior</th><th>Use for</th></tr></thead>
+      <tbody>
+        <tr><td>Streaming table</td><td class="plain">Processes each input row once, incrementally</td><td class="plain">Ingestion and append-only transforms</td></tr>
+        <tr><td>Materialized view</td><td class="plain">Results always correct for the current inputs; refreshed incrementally where possible</td><td class="plain">Joins, aggregates, gold tables</td></tr>
+        <tr><td>View (temporary)</td><td class="plain">Not persisted; reused inside the pipeline</td><td class="plain">Intermediate logic</td></tr>
+        <tr><td>Flow</td><td class="plain">Writes into a target, e.g. several sources appending to one table</td><td class="plain">Fan-in, AUTO CDC</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout tip"><span class="lbl">Remember</span><p>In Structured Streaming, a <strong>watermark</strong> tells Spark how late data can arrive, so it can finalize windows and drop old state.</p></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>A pipeline that should run every hour is triggered mode on a schedule, not continuous.</li><li>Streaming tables expect append-only sources; changes to existing source rows need a full refresh or a CDC flow.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-4-1" data-obj="4.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-4-2" data-short="Lakeflow Jobs">
+    <div class="ohead"><span class="onum">4.2</span><h3>Implement Lakeflow Jobs</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Lakeflow Jobs</strong> (formerly Workflows) orchestrate <strong>tasks</strong> in a DAG: notebooks, Python scripts and wheels, SQL, pipelines, dbt, other jobs.</li>
+      <li>Control flow: <strong>dependencies</strong>, <strong>Run if</strong> conditions, <strong>If/else</strong> tasks and <strong>For each</strong> loops.</li>
+      <li>Triggers: <strong>schedule</strong>, <strong>file arrival</strong>, <strong>table update</strong> and <strong>continuous</strong>.</li>
+      <li>Pass data with <strong>job parameters</strong> and <strong>task values</strong>; handle failure with <strong>retries</strong>, <strong>timeouts</strong>, <strong>notifications</strong> and <strong>repair runs</strong>.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> create jobs and tasks, configure dependencies, triggers, parameters, compute, retries, alerts and run-as identity, and repair failed runs.</p>
+    <div class="flow" aria-label="Example job">
+      <div class="step"><b>Trigger</b><span>File arrival in a volume</span></div>
+      <div class="step"><b>Ingest</b><span>Pipeline task (bronze, silver)</span></div>
+      <div class="step"><b>Check</b><span>If/else on a task value</span></div>
+      <div class="step"><b>Publish</b><span>SQL task refreshes gold</span></div>
+      <div class="step"><b>Notify</b><span>Email or webhook on failure</span></div>
+    </div>
+<pre><code><span class="lang">PySpark</span><span class="c"># In task "ingest"</span>
+dbutils.jobs.taskValues.set(key="rows_loaded", value=row_count)
+
+<span class="c"># In a later task</span>
+rows = dbutils.jobs.taskValues.get(taskKey="ingest", key="rows_loaded", default=0)
+run_date = dbutils.widgets.get("run_date")     <span class="c"># job parameter</span></code></pre>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Requirement</th><th>Job feature</th></tr></thead>
+      <tbody>
+        <tr><td>Start when new files land</td><td class="plain">File arrival trigger</td></tr>
+        <tr><td>Start when an upstream table changes</td><td class="plain">Table update trigger</td></tr>
+        <tr><td>Run a task for each region</td><td class="plain">For each task</td></tr>
+        <tr><td>Run cleanup even if a task fails</td><td class="plain">Run if: all done</td></tr>
+        <tr><td>Rerun only the failed tasks</td><td class="plain">Repair run</td></tr>
+        <tr><td>Don't depend on a person's account</td><td class="plain">Run as a service principal</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Repair runs rerun failed and skipped tasks only, saving time and cost.</li><li>Set max concurrent runs to 1 to stop overlapping runs of the same job.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-4-2" data-obj="4.2"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-4-3" data-short="Development lifecycle">
+    <div class="ohead"><span class="onum">4.3</span><h3>Implement development lifecycle processes in Azure Databricks</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Git folders</strong> connect the workspace to GitHub or Azure Repos for branching, commits and pull requests.</li>
+      <li><strong>Databricks Asset Bundles</strong> define jobs, pipelines and their code in <code>databricks.yml</code> with per-environment <strong>targets</strong>.</li>
+      <li>Deploy with the <strong>Databricks CLI</strong> (<code>bundle validate</code>, <code>deploy</code>, <code>run</code>) from GitHub Actions or Azure Pipelines, authenticated as a <strong>service principal</strong>.</li>
+      <li>Separate environments with different workspaces or catalogs, and test code with <strong>pytest</strong>.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> use Git folders, structure code for reuse and testing, define Asset Bundles, and build CI/CD pipelines across environments.</p>
+<pre><code><span class="lang">YAML</span>bundle:
+  name: sales_pipeline
+resources:
+  jobs:
+    nightly_sales:
+      name: nightly-sales
+      tasks:
+        - task_key: ingest
+          notebook_task: { notebook_path: ./src/ingest.ipynb }
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace: { host: https://adb-1111.11.azuredatabricks.net }
+  prod:
+    mode: production
+    workspace: { host: https://adb-2222.22.azuredatabricks.net }</code></pre>
+<pre><code><span class="lang">Bash</span>databricks bundle validate
+databricks bundle deploy -t prod
+databricks bundle run nightly_sales -t prod</code></pre>
+    <div class="flow" aria-label="CI/CD flow">
+      <div class="step"><b>Branch</b><span>Feature work in a Git folder</span></div>
+      <div class="step"><b>Pull request</b><span>Review, unit tests, bundle validate</span></div>
+      <div class="step"><b>Merge</b><span>CI deploys to test</span></div>
+      <div class="step"><b>Release</b><span>Deploy target prod as a service principal</span></div>
+    </div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Development mode in a bundle prefixes resource names and pauses schedules, so dev deployments don't clash with prod.</li><li>Put shared logic in Python files or wheels you can import and unit test, rather than chaining notebooks with %run.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-4-3" data-obj="4.3"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-4-4" data-short="Monitor and optimize">
+    <div class="ohead"><span class="onum">4.4</span><h3>Monitor, troubleshoot, and optimize workloads in Azure Databricks</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Use the <strong>Spark UI</strong> (jobs, stages, tasks) and <strong>query profile</strong> to find <strong>skew</strong>, <strong>spill</strong> and heavy <strong>shuffles</strong>.</li>
+      <li>Check job run history, the pipeline <strong>event log</strong>, driver logs and <strong>system tables</strong> for failures and cost.</li>
+      <li>Keep tables healthy: <strong>OPTIMIZE</strong>, liquid clustering, <strong>VACUUM</strong>, statistics, or let <strong>predictive optimization</strong> do it for managed tables.</li>
+      <li>Speed up compute with <strong>Photon</strong>, <strong>adaptive query execution</strong>, broadcast joins and right-sized clusters.</li>
+    </ul></div>
+    <p class="covers"><b>Outline:</b> monitor jobs and pipelines, diagnose failures and slow stages, optimize Delta tables and Spark queries, and manage cost.</p>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td>One task runs far longer than the rest</td><td class="plain">Data skew</td><td class="plain">Adaptive query execution skew join, salting, better clustering keys</td></tr>
+        <tr><td>Spill to disk in stages</td><td class="plain">Not enough memory per task</td><td class="plain">Larger or memory-optimized nodes, more partitions</td></tr>
+        <tr><td>Slow reads of many tiny files</td><td class="plain">Small-file problem</td><td class="plain">OPTIMIZE, auto compaction, optimized writes</td></tr>
+        <tr><td>Large shuffle when joining to a small table</td><td class="plain">Sort-merge join chosen</td><td class="plain">Broadcast the small table</td></tr>
+        <tr><td>Queries scan the whole table</td><td class="plain">No data skipping</td><td class="plain">Liquid clustering on filter columns</td></tr>
+        <tr><td>Storage keeps growing</td><td class="plain">Old files retained</td><td class="plain">VACUUM, or predictive optimization</td></tr>
+        <tr><td>Clusters idle but billed</td><td class="plain">No auto-termination</td><td class="plain">Auto-termination, policies, serverless</td></tr>
+      </tbody>
+    </table></div>
+<pre><code><span class="lang">SQL</span>OPTIMIZE sales.silver.orders;                     <span class="c">-- compacts and applies clustering</span>
+VACUUM sales.silver.orders RETAIN 168 HOURS;
+ANALYZE TABLE sales.silver.orders COMPUTE STATISTICS FOR ALL COLUMNS;
+DESCRIBE HISTORY sales.silver.orders;              <span class="c">-- who changed what, and when</span>
+
+SELECT * FROM event_log(TABLE(sales.silver.silver_orders))
+WHERE event_type = 'flow_progress';                 <span class="c">-- pipeline metrics and expectations</span></code></pre>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Predictive optimization runs OPTIMIZE, VACUUM and ANALYZE automatically on Unity Catalog managed tables only.</li><li>Recover from a bad write with time travel: <code>RESTORE TABLE … TO VERSION AS OF n</code>.</li><li>Use system.billing.usage to attribute cost to jobs and tags.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-4-4" data-obj="4.4"> I can explain this objective</label>
+  </div>
+</section>

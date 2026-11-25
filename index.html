@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Data Certification Study Guides</title>
-<meta name="description" content="Unofficial interactive study guides for Microsoft data exams DP-900, PL-300, DP-600, DP-700 and DP-800.">
+<title>Cloud, Data and AI Study Guides</title>
+<meta name="description" content="Unofficial interactive study guides for Microsoft exams AZ-900, DP-900, AI-901, PL-300, DP-600, DP-700, DP-750, DP-300 and DP-800.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
@@ -70,7 +70,7 @@ a{color:var(--accent)}
 .tab{padding:8px 12px; border-radius:8px; color:var(--ink-2); text-decoration:none; font-weight:500; font-size:.9375rem; white-space:nowrap}
 .tab:hover{background:var(--surface-2); color:var(--ink)}
 .tab[aria-current="page"]{background:var(--accent-soft); color:var(--accent); font-weight:600}
-@media (max-width:760px){
+@media (max-width:47.5em){
   .topbar .wrap{flex-direction:column; align-items:stretch; gap:2px; padding-block:8px 6px; min-height:0}
   .tabs{margin-left:-8px}
 }
@@ -116,7 +116,7 @@ strong{font-weight:600}
 .hero{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:40px; padding-bottom:36px; border-bottom:1px solid var(--line); margin-bottom:36px; align-items:start}
 .hero-text{display:flex; flex-direction:column; gap:16px}
 .hero-side{display:flex; flex-direction:column; gap:18px}
-@media (max-width:900px){.hero{grid-template-columns:1fr; gap:28px}}
+@media (max-width:56.25em){.hero{grid-template-columns:1fr; gap:28px}}
 .meter{display:flex; flex-direction:column; gap:6px; max-width:420px}
 .meter-top{display:flex; justify-content:space-between; font-size:.875rem; color:var(--ink-2); font-variant-numeric:tabular-nums}
 .meter-track{height:8px; border-radius:4px; background:var(--surface-2); overflow:hidden}
@@ -154,7 +154,7 @@ strong{font-weight:600}
 .toc li b{font-family:var(--f-mono); font-weight:500; font-size:.75rem; padding-top:2px; min-width:22px}
 .toc li.done button{color:var(--good)}
 .toc li.done button::after{content:"✓"; margin-left:auto; padding-left:6px}
-@media (max-width:900px){
+@media (max-width:56.25em){
   .notes-grid{grid-template-columns:1fr; gap:24px}
   .toc{position:static; max-height:none; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 16px}
 }
@@ -168,7 +168,7 @@ article{min-width:0; max-width:780px}
 .dweight{font-family:var(--f-mono); font-size:.8125rem; color:var(--ink-2)}
 .dsum{color:var(--ink-2); max-width:64ch}
 .obj{display:flex; flex-direction:column; gap:14px; padding-block:28px; border-top:1px solid var(--line); scroll-margin-top:84px}
-@media (max-width:760px){.obj,.dhead{scroll-margin-top:118px}}
+@media (max-width:47.5em){.obj,.dhead{scroll-margin-top:118px}}
 .ohead{display:flex; align-items:baseline; gap:12px}
 .onum{font-family:var(--f-mono); font-size:.875rem; color:var(--dc); font-weight:500; flex:none}
 .obj h4{margin-top:10px}
@@ -224,7 +224,7 @@ article{min-width:0; max-width:780px}
 .spectrum span.def{border-color:var(--d3); border-width:2px}
 .spectrum em{display:block; font-style:normal; font-family:var(--f-mono); font-size:.66rem; color:var(--ink-2); text-transform:uppercase; letter-spacing:.06em}
 .axis{display:flex; justify-content:space-between; gap:12px; font-size:.78rem; color:var(--ink-2); margin-top:6px}
-@media (max-width:560px){.spectrum{grid-template-columns:1fr}}
+@media (max-width:35em){.spectrum{grid-template-columns:1fr}}
 
 /* tool column */
 .tool{max-width:760px; margin-inline:auto; display:flex; flex-direction:column; gap:20px}
@@ -295,7 +295,7 @@ article{min-width:0; max-width:780px}
 .sheet h2{margin-bottom:-12px}
 .grp td:first-child{font-weight:400}
 .grp td:last-child{font-weight:600; white-space:nowrap}
-@media (max-width:560px){.grp td:last-child{white-space:normal}}
+@media (max-width:35em){.grp td:last-child{white-space:normal}}
 .grp tr.sep td{background:var(--surface-2); font-family:var(--f-mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); font-weight:500; padding-block:6px}
 .gloss{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:0 24px; margin:0}
 .gloss div{display:grid; grid-template-columns:72px minmax(0,1fr); gap:10px; padding:7px 0; border-bottom:1px solid var(--line); font-size:.9rem}
@@ -329,17 +329,17 @@ footer{border-top:1px solid var(--line); padding-block:24px 40px; font-size:.85r
 .search-btn:hover{border-color:var(--ink-2); color:var(--ink)}
 .search-btn svg{width:16px; height:16px; flex:none}
 kbd{font-family:var(--f-mono); font-size:.72rem; border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 5px; background:var(--surface); color:var(--ink-2); line-height:1.5}
-@media (max-width:860px){
+@media (max-width:53.75em){
   .topbar .wrap{grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"brand search" "tabs tabs"; gap:4px 12px; padding-block:8px 6px; min-height:0}
   .tabs{justify-self:stretch; margin-left:-8px}
   .obj,.dhead{scroll-margin-top:112px}
 }
-@media (max-width:560px){.search-btn span,.search-btn kbd{display:none}}
+@media (max-width:35em){.search-btn span,.search-btn kbd{display:none}}
 @media (hover:none){.keyhint{display:none}}
 
 /* home */
 .home-top{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:32px; align-items:stretch; margin-bottom:28px}
-@media (max-width:900px){.home-top{grid-template-columns:1fr; gap:22px}}
+@media (max-width:56.25em){.home-top{grid-template-columns:1fr; gap:22px}}
 .home-intro{display:flex; flex-direction:column; gap:14px; justify-content:center}
 .next{display:flex; flex-direction:column; gap:10px; border:2px solid var(--accent); background:var(--accent-soft); border-radius:14px; padding:20px 22px; justify-content:center}
 .next-eyebrow{color:var(--accent)}
@@ -347,7 +347,7 @@ kbd{font-family:var(--f-mono); font-size:.72rem; border:1px solid var(--line); b
 .next p{color:var(--ink-2)}
 .next .row{margin-top:4px}
 .path{list-style:none; margin:0 0 32px; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
-@media (max-width:820px){.path{grid-template-columns:1fr}}
+@media (max-width:51.25em){.path{grid-template-columns:1fr}}
 .pstep{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:12px}
 .pstep .ph{display:flex; align-items:center; gap:10px}
 .pnum{width:28px; height:28px; border-radius:50%; background:var(--ink); color:var(--bg); display:grid; place-items:center; font-family:var(--f-mono); font-size:.85rem; font-weight:500; flex:none}
@@ -369,9 +369,9 @@ kbd{font-family:var(--f-mono); font-size:.72rem; border:1px solid var(--line); b
 .mini .f{height:100%; background:var(--dc)}
 .area .acts{display:flex; gap:6px; flex-wrap:wrap}
 .btn.sm{padding:6px 11px; font-size:.82rem; border-radius:7px}
-@media (max-width:820px){.area{grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px} .area-name,.area .acts{grid-column:1/-1}}
+@media (max-width:51.25em){.area{grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px} .area-name,.area .acts{grid-column:1/-1}}
 .home-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; align-items:start}
-@media (max-width:820px){.home-grid{grid-template-columns:1fr}}
+@media (max-width:51.25em){.home-grid{grid-template-columns:1fr}}
 .reset-zone{margin-top:28px; font-size:.85rem; color:var(--ink-2); display:flex; flex-wrap:wrap; gap:10px; align-items:center}
 .linkish{all:unset; cursor:pointer; color:var(--accent); text-decoration:underline; text-underline-offset:2px}
 .linkish:focus-visible{outline:2px solid var(--accent)}
@@ -419,7 +419,7 @@ article.quick .obj{gap:12px; padding-block:22px}
 
 /* practice */
 .modes{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
-@media (max-width:620px){.modes{grid-template-columns:1fr}}
+@media (max-width:38.75em){.modes{grid-template-columns:1fr}}
 .mode{all:unset; box-sizing:border-box; cursor:pointer; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:4px; min-width:0}
 .mode:hover{border-color:var(--accent)}
 .mode:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
@@ -484,7 +484,7 @@ body{transition:background-color .25s ease, color .25s ease}
 .theme button:focus-visible{outline:2px solid var(--accent); outline-offset:1px}
 .theme svg{width:16px; height:16px}
 .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap}
-@media (max-width:1000px){
+@media (max-width:62.5em){
   .topbar .wrap{grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"brand search" "tabs tabs"; gap:4px 12px; padding-block:8px 6px; min-height:0}
   .tabs{justify-self:stretch; margin-left:-8px}
   .obj,.dhead{scroll-margin-top:112px}
@@ -499,14 +499,14 @@ body{font-size:1rem; overflow-wrap:break-word}
 .brand .bs{margin-left:.3em}
 
 /* large and ultra-wide monitors */
-@media (min-width:1600px){
+@media (min-width:100em){
   html{font-size:106.25%}
   .wrap{max-width:1320px}
   .notes-grid{grid-template-columns:260px minmax(0,1fr); gap:64px}
   article{max-width:820px}
   .tool{max-width:820px}
 }
-@media (min-width:2200px){
+@media (min-width:137.5em){
   html{font-size:118.75%}
   .wrap{max-width:1480px}
 }
@@ -524,7 +524,7 @@ body{font-size:1rem; overflow-wrap:break-word}
 }
 
 /* phones: compact header and a bottom tab bar */
-@media (max-width:640px){
+@media (max-width:40em){
   .topbar .wrap{grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"brand search"; padding-block:8px; min-height:52px}
   .tabs{position:fixed; left:0; right:0; bottom:0; z-index:9; margin:0; max-width:none; justify-self:auto; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:2px; overflow:visible; background:var(--surface); border-top:1px solid var(--line); padding:4px max(4px, env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(4px, env(safe-area-inset-left,0px))}
   .tab{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:6px 2px; font-size:.7rem; border-radius:8px; min-width:0; text-align:center; min-height:52px}
@@ -545,14 +545,14 @@ body{font-size:1rem; overflow-wrap:break-word}
   .search-res{max-height:calc(100vh - 150px)}
   .home-top h1{font-size:clamp(2rem,9vw,2.6rem)}
 }
-@media (max-width:400px){
+@media (max-width:25em){
   .brand .bs{display:none}
   .score-big{font-size:2.8rem}
   .face .def{font-size:1.02rem}
 }
 
 /* short landscape screens: let the header scroll away */
-@media (max-height:520px) and (min-width:641px){
+@media (max-height:32.5em) and (min-width:40.0625em){
   .topbar{position:static}
   .toc{top:16px; max-height:calc(100vh - 32px)}
   .obj,.dhead{scroll-margin-top:16px}
@@ -561,7 +561,7 @@ body{font-size:1rem; overflow-wrap:break-word}
 }
 
 /* tables become stacked cards on narrow screens */
-@media (max-width:660px){
+@media (max-width:41.25em){
   .tbl.stack{min-width:0}
   .tbl.stack thead{display:none}
   .tbl.stack,.tbl.stack tbody,.tbl.stack tr{display:block; width:auto}
@@ -576,10 +576,10 @@ body{font-size:1rem; overflow-wrap:break-word}
 }
 
 /* diagrams and score rows on small screens */
-@media (max-width:600px){
+@media (max-width:37.5em){
   .star{min-width:0; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-areas:"f f" "n w" "e s"; padding:12px; gap:8px}
 }
-@media (max-width:480px){
+@media (max-width:30em){
   .bd-row{grid-template-columns:minmax(0,1fr) 56px; row-gap:6px}
   .bd-track{grid-column:1/-1; grid-row:2}
   .area .mini{font-size:.74rem}
@@ -594,9 +594,9 @@ body{font-size:1rem; overflow-wrap:break-word}
 .crumb-sep{color:var(--ink-2)}
 .crumb{font-family:var(--f-display); font-stretch:87.5%; font-weight:800; font-size:1.05rem; color:var(--ink); text-decoration:none; white-space:nowrap}
 body.hub .crumb, body.hub .crumb-sep, body.hub .tabs, body.hub .search-btn{display:none!important}
-@media (max-width:640px){body.hub{padding-bottom:0}}
-@media (max-width:400px){body:not(.hub) .brand .bt{display:none}}
-@media (max-width:360px){
+@media (max-width:40em){body.hub{padding-bottom:0}}
+@media (max-width:25em){body:not(.hub) .brand .bt{display:none}}
+@media (max-width:22.5em){
   .crumb-sep{display:none}
   .theme button{width:30px; height:32px}
   .search-btn{padding:7px}
@@ -607,7 +607,7 @@ body.hub .crumb, body.hub .crumb-sep, body.hub .tabs, body.hub .search-btn{displ
 .hub-hero{display:flex; flex-direction:column; gap:14px; max-width:780px; padding-bottom:28px}
 .hub-hero h1{font-size:clamp(2.4rem,6.4vw,4.2rem)}
 .hub-top{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:16px; margin-bottom:40px}
-@media (max-width:900px){.hub-top{grid-template-columns:1fr}}
+@media (max-width:56.25em){.hub-top{grid-template-columns:1fr}}
 .cont{border:2px solid var(--accent); background:var(--accent-soft); border-radius:14px; padding:20px 22px; display:flex; flex-direction:column; gap:10px; justify-content:center}
 .cont h2{font-size:1.45rem}
 .cont p{color:var(--ink-2)}
@@ -621,13 +621,13 @@ body.hub .crumb, body.hub .crumb-sep, body.hub .tabs, body.hub .search-btn{displ
 .tier-h h2{font-size:1.5rem}
 .tier-h span{font-family:var(--f-mono); font-size:.75rem; color:var(--ink-2); text-transform:uppercase; letter-spacing:.06em}
 .gcards{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr)); gap:14px}
-@media (min-width:1100px){.gcards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:68.75em){.gcards{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .gcard{position:relative; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:12px; min-width:0; transition:border-color .2s, box-shadow .2s}
 .gcard:hover{border-color:var(--ink-2)}
 .gcard:has(.stretch:hover){border-color:var(--accent)}
 .gcard.picked{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
 .gcard.feature{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:20px 32px; align-items:center; padding:24px}
-@media (max-width:760px){.gcard.feature{grid-template-columns:1fr; padding:20px}}
+@media (max-width:47.5em){.gcard.feature{grid-template-columns:1fr; padding:20px}}
 .ginfo,.gside{display:flex; flex-direction:column; gap:12px; min-width:0}
 .gtop{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap}
 .gtl{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
@@ -662,7 +662,7 @@ body.hub .crumb, body.hub .crumb-sep, body.hub .tabs, body.hub .search-btn{displ
 .soon-banner{border:1px dashed var(--accent); background:var(--accent-soft); border-radius:12px; padding:14px 18px; display:flex; flex-direction:column; gap:4px; max-width:800px; font-size:.95rem}
 .soon-banner span{color:var(--ink-2)}
 .exam-grid{display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:32px; align-items:start}
-@media (max-width:900px){.exam-grid{grid-template-columns:1fr; gap:24px}}
+@media (max-width:56.25em){.exam-grid{grid-template-columns:1fr; gap:24px}}
 .exam-main{display:flex; flex-direction:column; gap:14px}
 .exam-main h2{font-size:1.4rem}
 .ex-doms{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px}
@@ -693,12 +693,12 @@ body.hub .crumb, body.hub .crumb-sep, body.hub .tabs, body.hub .search-btn{displ
 
 /* ---------- edge-case screens ---------- */
 /* very narrow phones (folded Galaxy Fold, 280–340px): give bottom-bar labels every pixel */
-@media (max-width:340px){
+@media (max-width:21.25em){
   .tabs{gap:0; padding-left:max(2px, env(safe-area-inset-left,0px)); padding-right:max(2px, env(safe-area-inset-right,0px))}
   .tab{font-size:.6rem; padding-left:0; padding-right:0}
 }
 /* small phones held sideways: header scrolls away, bottom bar slims down */
-@media (max-width:640px) and (max-height:480px){
+@media (max-width:40em) and (max-height:30em){
   .topbar{position:static}
   .tab{min-height:40px; padding-block:3px; gap:1px}
   .tab .ti{width:18px; height:18px}
@@ -708,10 +708,67 @@ body.hub .crumb, body.hub .crumb-sep, body.hub .tabs, body.hub .search-btn{displ
   .face{min-height:180px}
 }
 /* 4K and wider at 100% scaling */
-@media (min-width:3000px){
+@media (min-width:187.5em){
   html{font-size:137.5%}
   .wrap{max-width:1800px}
 }
+/* fifth domain colour (DP-300 has five skill areas) */
+:root{--d5:#A85A0C}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--d5:#F2A65A}}
+:root[data-theme="dark"]{--d5:#F2A65A}
+[data-d="5"]{--dc:var(--d5)}
+/* ---------- touch targets (24px minimum, larger on touch screens) and minimum text size ---------- */
+.toc-dh button{min-height:28px}
+.linkish{display:inline-block; padding-block:3px}
+.check-inline{min-height:28px}
+.review-link{padding-block:3px}
+.brand{min-height:32px}
+.lvl,.gstatus,.day .up,.spectrum em{font-size:.72rem}
+@media (max-width:25em){body:not(.hub) .brand{min-width:32px; justify-content:center}}
+@media (pointer:coarse){
+  .toc-dh button,.check-inline{min-height:40px}
+  .review-link{padding-block:8px}
+  .brand{min-height:36px; min-width:36px}
+}
+
+/* ---------- layout that follows the text size ----------
+   Breakpoints are in em, so a larger browser text size switches layouts earlier.
+   The page measures the sticky header (--hdr) and the phone bottom bar (--navh). */
+.obj{scroll-margin-top:calc(var(--hdr, 58px) + 18px)}
+.dhead{scroll-margin-top:calc(var(--hdr, 58px) + 26px)}
+.toc{top:calc(var(--hdr, 58px) + 24px); max-height:calc(100vh - var(--hdr, 58px) - 52px)}
+h1,h2,h3,h4{overflow-wrap:anywhere}
+.pick-why a{white-space:normal}
+@media (max-width:56.25em){.hub-top{grid-template-columns:minmax(0,1fr)}}
+/* stacked header: tabs wrap onto a second line instead of hiding off the edge */
+@media (max-width:62.5em){.tabs{flex-wrap:wrap}}
+body.hdr-stack .topbar .wrap{grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"brand search" "tabs tabs"; gap:4px 12px; padding-block:8px 6px; min-height:0}
+body.hdr-stack .tabs{justify-self:stretch; margin-left:-8px; flex-wrap:wrap}
+/* phone bottom bar: reserve exactly its height; labels shrink with the screen so they always fit */
+@media (max-width:40em){
+  body{padding-bottom:var(--navh, calc(68px + env(safe-area-inset-bottom,0px)))}
+  .totop{bottom:calc(var(--navh, 68px) + 12px)}
+  .tab{font-size:min(.7rem, 3.4vw)}
+}
+@media (max-width:22.5em){.tab{font-size:min(.66rem, 3.4vw)}}
+@media (max-width:21.25em){.tab{font-size:min(.64rem, 3.65vw)}}
+/* notes contents panel: widens with the text (up to 30%), numbers never break, titles wrap */
+.notes-grid{grid-template-columns:clamp(232px, 14.5rem, 30%) minmax(0,1fr)}
+@media (min-width:100em){.notes-grid{grid-template-columns:clamp(260px, 14.5rem, 30%) minmax(0,1fr)}}
+@media (max-width:56.25em){.notes-grid{grid-template-columns:minmax(0,1fr)}}
+.toc li b{flex:none; white-space:nowrap}
+.toc li button,.toc-dh button{overflow-wrap:anywhere}
+.toc li button{box-sizing:border-box}
+/* narrowest phones with very large text: contents summary and flashcards can wrap */
+.toc summary{flex-wrap:wrap; row-gap:2px}
+.fc-inner{grid-template-columns:minmax(0,1fr); min-width:0}
+.face{min-width:0; overflow-wrap:anywhere}
+.face .top{flex-wrap:wrap}
+.fc-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fc-actions .btn{min-width:0; white-space:normal; text-align:center}
+@media (max-width:17em){.fc-actions{grid-template-columns:minmax(0,1fr)}}
+/* header name and guide code shrink with the screen so they never run under the theme and search buttons */
+.brand,.crumb{font-size:min(1.05rem, 5.6vw)}
 </style>
 </head>
 <body>
@@ -745,25 +802,29 @@ body.hub .crumb, body.hub .crumb-sep, body.hub .tabs, body.hub .search-btn{displ
 <!-- ============ LANDING ============ -->
 <section class="view wrap" data-view="guides" aria-label="All study guides">
   <div class="hub-hero">
-    <p class="eyebrow">Unofficial study guides · Microsoft data certifications</p>
+    <p class="eyebrow">Unofficial study guides · Microsoft cloud, data and AI certifications</p>
     <h1>Pick your exam</h1>
-    <p class="lead">Five data exams in one place. Each guide follows Microsoft's current skills outline with plain-language notes, flashcards and practice questions, and saves your progress in this browser.</p>
+    <p class="lead">Nine exams in one place, from cloud and AI fundamentals to data and database roles. Each guide follows Microsoft's current skills outline with plain-language notes, flashcards and practice questions, and saves your progress in this browser.</p>
   </div>
   <div class="hub-top">
     <div class="cont" aria-live="polite">
       <span class="eyebrow next-eyebrow">Pick up where you left off</span>
-      <h2 id="g-cont-title">New here? Start with DP-900</h2>
-      <p id="g-cont-text">It covers the data basics the other four exams build on.</p>
-      <div class="row"><a class="btn primary" id="g-cont-btn" href="#dp-900">Start DP-900</a></div>
+      <h2 id="g-cont-title">New here? Start with AZ-900</h2>
+      <p id="g-cont-text">It covers the cloud basics behind every Azure exam. Prefer data or AI? DP-900 and AI-901 are Fundamentals exams too.</p>
+      <div class="row"><a class="btn primary" id="g-cont-btn" href="#az-900">Start AZ-900</a></div>
     </div>
     <div class="chooser">
       <h2>Not sure which exam?</h2>
       <p class="small muted">Choose what you want to do to see which guide fits.</p>
       <div class="chips" id="pick" role="group" aria-label="What do you want to do?">
+        <button class="chip" type="button" data-pick="az-900" aria-pressed="false">I'm new to the cloud</button>
         <button class="chip" type="button" data-pick="dp-900" aria-pressed="false">I'm new to data</button>
+        <button class="chip" type="button" data-pick="ai-901" aria-pressed="false">I'm new to AI</button>
         <button class="chip" type="button" data-pick="pl-300" aria-pressed="false">I build Power BI reports</button>
         <button class="chip" type="button" data-pick="dp-600" aria-pressed="false">I model data in Fabric</button>
-        <button class="chip" type="button" data-pick="dp-700" aria-pressed="false">I build data pipelines</button>
+        <button class="chip" type="button" data-pick="dp-700" aria-pressed="false">I build pipelines in Fabric</button>
+        <button class="chip" type="button" data-pick="dp-750" aria-pressed="false">I build pipelines in Databricks</button>
+        <button class="chip" type="button" data-pick="dp-300" aria-pressed="false">I run SQL databases</button>
         <button class="chip" type="button" data-pick="dp-800" aria-pressed="false">I build AI apps on SQL</button>
       </div>
       <p class="pick-why" id="pick-why" aria-live="polite"></p>
@@ -806,7 +867,7 @@ body.hub .crumb, body.hub .crumb-sep, body.hub .tabs, body.hub .search-btn{displ
             <a href="https://aka.ms/examdemo" target="_blank" rel="noopener"><b>Exam sandbox</b><span>Try the exam interface and question types</span></a>
           </div>
         </div>
-        <div class="panel"><h3>New to data?</h3><p class="small muted">DP-900 covers the core concepts this exam assumes, and its guide is ready now.</p><a class="btn sm" href="#dp-900">Open the DP-900 guide</a></div>
+        <div class="panel"><h3>New to Azure?</h3><p class="small muted">Start with a Fundamentals guide: AZ-900 for the cloud, DP-900 for data, AI-901 for AI.</p><a class="btn sm" href="#guides">See all study guides</a></div>
       </aside>
     </div>
     <nav class="exam-nav" id="ex-nav" aria-label="Other exams"></nav>
@@ -1050,7 +1111,7 @@ var store = {
 };
 function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var narrow = window.matchMedia ? window.matchMedia("(max-width: 900px)") : { matches: false };
+var narrow = window.matchMedia ? window.matchMedia("(max-width: 56.25em)") : { matches: false };
 function mk(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function smooth(){ return reduceMotion ? "auto" : "smooth"; }
 function has(o, k){ return Object.prototype.hasOwnProperty.call(o, k); }
@@ -1060,16 +1121,33 @@ function toSet(arr){ var o = {}; (Array.isArray(arr) ? arr : []).forEach(functio
 function midW(r){ var m = String(r).match(/(\d+)\D+(\d+)/); return m ? (parseInt(m[1], 10) + parseInt(m[2], 10)) / 2 : 1; }
 
 /* ================= catalogue ================= */
-var READY = ["dp-900","pl-300","dp-600","dp-700","dp-800"];
-var COUNTS = {"dp-900":{"obj":11,"cards":87,"qs":62},"pl-300":{"obj":11,"cards":97,"qs":61},"dp-600":{"obj":7,"cards":73,"qs":54},"dp-700":{"obj":10,"cards":82,"qs":54},"dp-800":{"obj":11,"cards":95,"qs":58}};
+var READY = ["az-900","dp-900","ai-901","pl-300","dp-600","dp-700","dp-750","dp-300","dp-800"];
+var COUNTS = {"az-900":{"obj":11,"cards":104,"qs":67},"dp-900":{"obj":11,"cards":87,"qs":62},"ai-901":{"obj":7,"cards":75,"qs":54},"pl-300":{"obj":11,"cards":97,"qs":61},"dp-600":{"obj":7,"cards":73,"qs":54},"dp-700":{"obj":10,"cards":82,"qs":54},"dp-750":{"obj":12,"cards":110,"qs":71},"dp-300":{"obj":15,"cards":127,"qs":88},"dp-800":{"obj":11,"cards":95,"qs":58}};
 var SG_URL = "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/";
 var ASSOC_FACTS = [["700", "score needed to pass, on a 1–1,000 scale"], ["~100 min", "typical answering time; confirm when you book"], ["Case studies", "associate exams can include scenario-based case studies"], ["Renew yearly", "free online renewal assessment on Microsoft Learn"]];
 var GUIDES = [
+ { slug: "az-900", key: "az900", code: "AZ-900", level: "Fundamentals", title: "Microsoft Azure Fundamentals", cert: "Microsoft Certified: Azure Fundamentals", role: "For anyone starting with cloud concepts and Microsoft Azure.", asOf: "July 20, 2026", tags: ["Cloud concepts", "Azure services", "Governance"],
+   audience: "You're starting an Azure career and want to show foundational knowledge of cloud concepts and Azure: architecture, core compute, networking and storage services, and the tools for securing, governing and managing Azure. Some IT experience helps.",
+   why: "Start with AZ-900. It covers cloud concepts and the core Azure services, security and governance that every other Azure exam assumes.",
+   facts: [["700", "score needed to pass, on a 1–1,000 scale"], ["~45 min", "typical answering time; confirm when you book"], ["No labs", "multiple choice, matching, yes/no and drag-and-drop items"], ["No expiry", "Fundamentals certifications don't need renewing"]],
+   sugg: ["Availability zone", "Resource group", "Management group", "Azure Policy", "RBAC", "Conditional Access", "ExpressRoute", "Storage tiers", "Pricing calculator", "Azure Advisor"],
+   domains: [
+     { n: "Describe cloud concepts", short: "Cloud concepts", w: "25–30%", s: ["Describe cloud computing", "Describe the benefits of using cloud services", "Describe cloud service types"] },
+     { n: "Describe Azure architecture and services", short: "Architecture and services", w: "35–40%", s: ["Describe the core architectural components of Azure", "Describe Azure compute and networking services", "Describe Azure storage services", "Describe Azure identity, access, and security"] },
+     { n: "Describe Azure management and governance", short: "Management and governance", w: "30–35%", s: ["Describe cost management in Azure", "Describe features and tools in Azure for governance and compliance", "Describe features and tools for managing and deploying Azure resources", "Describe monitoring tools in Azure"] } ] },
  { slug: "dp-900", key: "dp900", code: "DP-900", level: "Fundamentals", title: "Microsoft Azure Data Fundamentals", cert: "Microsoft Certified: Azure Data Fundamentals", role: "For anyone starting out with data in the cloud.", asOf: "July 21, 2026", tags: ["Data concepts", "SQL basics", "Azure data services"],
    why: "Start with DP-900. It covers the core data concepts the other four exams assume.",
    facts: [["700", "score needed to pass, on a 1–1,000 scale"], ["~45 min", "typical answering time; confirm when you book"], ["No labs", "multiple choice, matching, yes/no and drag-and-drop items"], ["No expiry", "Fundamentals certifications don't need renewing"]],
    sugg: ["Parquet", "ACID", "Managed Instance", "Cosmos DB", "Archive", "Delta Lake", "Star schema", "Power BI", "KQL", "Normalization"],
    domains: [ { n: "Core data concepts", short: "Core concepts", w: "25–30%" }, { n: "Relational data on Azure", short: "Relational", w: "20–25%" }, { n: "Non-relational data on Azure", short: "Non-relational", w: "15–20%" }, { n: "Analytics workloads on Azure", short: "Analytics", w: "25–30%" } ] },
+ { slug: "ai-901", key: "ai901", code: "AI-901", level: "Fundamentals", title: "Microsoft Azure AI Fundamentals", cert: "Microsoft Certified: Azure AI Fundamentals", role: "For beginners building generative AI, agents and AI apps with Microsoft Foundry.", asOf: "April 15, 2026", tags: ["Generative AI", "Agents", "Python"],
+   audience: "You're at the start of a career in AI solution development. You understand AI concepts and Azure resources, and you can write basic Python and work with REST APIs, SDKs and CLIs to build lightweight AI apps in Microsoft Foundry.",
+   why: "AI-901 fits. It's the Azure AI Fundamentals exam (it replaced AI-900): AI concepts plus hands-on generative AI, agents, speech, vision and information extraction with Microsoft Foundry.",
+   facts: [["700", "score needed to pass, on a 1–1,000 scale"], ["Replaces AI-900", "retired June 30, 2026; same Azure AI Fundamentals certification"], ["Python", "basic Python, REST APIs and SDKs are expected"], ["No expiry", "Fundamentals certifications don't need renewing"]],
+   sugg: ["Responsible AI", "Token", "Temperature", "System prompt", "Agent", "Content Understanding", "Speech", "Multimodal", "Model catalog", "Deployment"],
+   domains: [
+     { n: "Identify AI concepts and capabilities", short: "AI concepts", w: "40–45%", s: ["Describe principles of responsible AI", "Identify AI model components and configurations", "Identify AI workloads"] },
+     { n: "Implement AI solutions by using Microsoft Foundry", short: "Foundry solutions", w: "55–60%", s: ["Implement generative AI apps and agents by using Foundry", "Implement AI solutions for text and speech by using Foundry", "Implement AI solutions with computer vision and image-generation capabilities by using Foundry", "Implement AI solutions for information extraction by using Foundry"] } ] },
  { slug: "pl-300", key: "pl300", code: "PL-300", level: "Associate", title: "Microsoft Power BI Data Analyst", cert: "Microsoft Certified: Power BI Data Analyst Associate", role: "For analysts who turn data into Power BI reports and dashboards.", asOf: "April 20, 2026", tags: ["Power Query", "DAX", "Power BI"],
    audience: "You turn data into business insight with clear visuals and help others analyze data for themselves. You work with business stakeholders, analytics engineers and data engineers, and you're expected to be comfortable with Power Query and DAX.",
    why: "PL-300 fits. It's the Power BI Data Analyst exam: preparing, modeling and visualizing data, then managing and securing Power BI.",
@@ -1095,6 +1173,25 @@ var GUIDES = [
      { n: "Implement and manage an analytics solution", short: "Implement and manage", w: "30–35%", s: ["Configure Microsoft Fabric workspace settings", "Implement lifecycle management in Fabric", "Configure security and governance", "Orchestrate processes"] },
      { n: "Ingest and transform data", short: "Ingest and transform", w: "30–35%", s: ["Design and implement loading patterns", "Ingest and transform batch data", "Ingest and transform streaming data"] },
      { n: "Monitor and optimize an analytics solution", short: "Monitor and optimize", w: "30–35%", s: ["Monitor Fabric items", "Identify and resolve errors", "Optimize performance"] } ] },
+ { slug: "dp-750", key: "dp750", code: "DP-750", level: "Associate", title: "Implementing Data Engineering Solutions Using Azure Databricks", cert: "Microsoft Certified: Azure Databricks Data Engineer Associate", role: "For data engineers building governed pipelines on Azure Databricks and Unity Catalog.", asOf: "March 11, 2026", tags: ["PySpark", "SQL", "Unity Catalog"],
+   audience: "You integrate and model data, build optimized pipelines and troubleshoot workloads on Azure Databricks. You know SQL and Python, use Git and a development lifecycle, and are familiar with Microsoft Entra, Azure Data Factory and Azure Monitor.",
+   why: "DP-750 fits. It's for data engineers on Azure Databricks: Unity Catalog security and governance, ingestion and transformation, Lakeflow pipelines and jobs, and operations.",
+   facts: ASSOC_FACTS, sugg: ["Unity Catalog", "Auto Loader", "Liquid clustering", "Row filter", "Delta Sharing", "Lakeflow Jobs", "Asset Bundles", "Expectations", "Photon", "Serverless"],
+   domains: [
+     { n: "Set up and configure an Azure Databricks environment", short: "Set up", w: "15–20%", s: ["Select and configure compute in a workspace", "Create and organize objects in Unity Catalog"] },
+     { n: "Secure and govern Unity Catalog objects", short: "Secure and govern", w: "15–20%", s: ["Secure Unity Catalog objects", "Govern Unity Catalog objects"] },
+     { n: "Prepare and process data", short: "Prepare and process", w: "30–35%", s: ["Design and implement data modeling in Unity Catalog", "Ingest data into Unity Catalog", "Cleanse, transform, and load data into Unity Catalog", "Implement and manage data quality constraints in Unity Catalog"] },
+     { n: "Deploy and maintain data pipelines and workloads", short: "Deploy and maintain", w: "30–35%", s: ["Design and implement data pipelines", "Implement Lakeflow Jobs", "Implement development lifecycle processes in Azure Databricks", "Monitor, troubleshoot, and optimize workloads in Azure Databricks"] } ] },
+ { slug: "dp-300", key: "dp300", code: "DP-300", level: "Associate", title: "Administering Microsoft Azure SQL Solutions", cert: "Microsoft Certified: Azure Database Administrator Associate", role: "For database administrators running Azure SQL and SQL Server in the cloud and hybrid.", asOf: "October 27, 2026", tags: ["T-SQL", "HA/DR", "Performance tuning"],
+   audience: "You manage cloud and on-premises databases built on Azure SQL services and SQL Server: availability, security and performance, plus migrations between on-premises and Azure. You know Azure SQL Database, Azure SQL Managed Instance, SQL Server on Azure VMs and T-SQL.",
+   why: "DP-300 fits. It's the Azure database administrator exam: deploying, securing, monitoring, automating and protecting Azure SQL and SQL Server.",
+   facts: ASSOC_FACTS, sugg: ["Failover group", "Query Store", "Always Encrypted", "TDE", "Elastic job", "Point-in-time restore", "Log shipping", "DMV", "Index maintenance", "Migration"],
+   domains: [
+     { n: "Plan and implement data platform resources", short: "Platform", w: "15–20%", s: ["Plan and deploy Azure SQL solutions", "Configure resources for scale and performance", "Plan and implement a migration strategy"] },
+     { n: "Implement a secure environment", short: "Security", w: "20–25%", s: ["Configure database authentication and authorization", "Implement security for data at rest and data in transit", "Implement compliance controls for sensitive data"] },
+     { n: "Monitor, configure, and optimize database resources", short: "Monitor and optimize", w: "20–25%", s: ["Monitor resource activity and performance", "Monitor and optimize query performance", "Configure database solutions for optimal performance"] },
+     { n: "Configure and manage automation of tasks", short: "Automation", w: "15–20%", s: ["Create and manage SQL Server Agent jobs", "Automate deployment of database resources", "Create and manage database tasks in Azure"] },
+     { n: "Plan and configure a high availability and disaster recovery (HA/DR) environment", short: "HA/DR", w: "20–25%", s: ["Plan an HA/DR strategy for database solutions", "Plan and perform backup and restore of a database", "Configure HA/DR for database solutions"] } ] },
  { slug: "dp-800", key: "dp800", code: "DP-800", level: "Associate", title: "Developing AI-Enabled Database Solutions", cert: "Microsoft Certified: SQL AI Developer Associate", role: "For developers who build AI features into SQL Server, Azure SQL and Fabric databases.", asOf: "March 12, 2026", tags: ["T-SQL", "Vectors and embeddings", "CI/CD"],
    audience: "You design and build AI-enabled database solutions on SQL Server, Azure SQL and SQL databases in Microsoft Fabric. You write T-SQL, use GitHub CI/CD and AI-assisted development tools, and understand embeddings, vectors and models. You work with app developers, DBAs, architects, AI engineers and security teams.",
    why: "DP-800 fits. It's for developers adding AI to SQL databases with T-SQL, embeddings, intelligent search and retrieval-augmented generation (RAG).",
@@ -1207,7 +1304,7 @@ function route(scrollTop){
     if (pending && pending.slug === G.slug) { var pm = pending.mode; pending = null; qzStartMode(pm); }
     else if (qzScreen === "setup") paintSetup();
   }
-  if (r.target) { var el = document.getElementById(r.target); if (el) instant(function(){ el.scrollIntoView({ block: "start" }); }); }
+  if (r.target) { var el = document.getElementById(r.target); if (el) { fitChrome(); instant(function(){ el.scrollIntoView({ block: "start" }); }); } }
 }
 function go(name){ if (rawHash() === name) route(true); else location.hash = name; }
 window.addEventListener("hashchange", function(){ route(true); });
@@ -1244,7 +1341,7 @@ function progressText(g, p){
 }
 function weightBar(g, cls){
   var bar = mk("div", cls || "gbar"); bar.setAttribute("aria-hidden", "true");
-  g.domains.forEach(function(d, i){ var s = mk("span"); s.setAttribute("data-d", (i % 4) + 1); s.style.flex = String(midW(d.w)); bar.appendChild(s); });
+  g.domains.forEach(function(d, i){ var s = mk("span"); s.setAttribute("data-d", i + 1); s.style.flex = String(midW(d.w)); bar.appendChild(s); });
   return bar;
 }
 function tagList(g){ var t = mk("div", "gtags"); g.tags.forEach(function(x){ t.appendChild(mk("span", null, x)); }); return t; }
@@ -1293,9 +1390,9 @@ function paintGuides(){
     $("#g-cont-text").textContent = progressText(cand, rawProgress(cand));
     var b = $("#g-cont-btn"); b.textContent = "Continue studying"; b.href = "#" + cand.slug;
   } else {
-    $("#g-cont-title").textContent = "New here? Start with DP-900";
-    $("#g-cont-text").textContent = "It covers the data basics the other four exams build on.";
-    var b2 = $("#g-cont-btn"); b2.textContent = "Start DP-900"; b2.href = "#dp-900";
+    $("#g-cont-title").textContent = "New here? Start with AZ-900";
+    $("#g-cont-text").textContent = "It covers the cloud basics behind every Azure exam. Prefer data or AI? DP-900 and AI-901 are Fundamentals exams too.";
+    var b2 = $("#g-cont-btn"); b2.textContent = "Start AZ-900"; b2.href = "#az-900";
   }
   var picked = $("#pick .chip[aria-pressed='true']");
   if (picked) { var gc = document.getElementById("g-" + picked.getAttribute("data-pick")); if (gc) gc.classList.add("picked"); }
@@ -1323,7 +1420,7 @@ function renderExam(slug){
   var bw = $("#ex-bar"); bw.innerHTML = ""; bw.appendChild(weightBar(g, "wbar"));
   var list = $("#ex-doms"); list.innerHTML = "";
   g.domains.forEach(function(d, i){
-    var li = mk("li", "ex-dom"); li.setAttribute("data-d", (i % 4) + 1);
+    var li = mk("li", "ex-dom"); li.setAttribute("data-d", i + 1);
     var h = mk("div", "ex-dom-h"); h.appendChild(mk("b", null, d.n)); h.appendChild(mk("span", null, d.w)); li.appendChild(h);
     if (d.s) { var ul = mk("ul"); d.s.forEach(function(s){ ul.appendChild(mk("li", null, s)); }); li.appendChild(ul); }
     list.appendChild(li);
@@ -1689,6 +1786,18 @@ function qzCheck(){
   fb.hidden = false;
   var btn = $("#qz-check"); btn.textContent = QZ.pos === QZ.order.length - 1 ? "See results" : "Next question"; btn.disabled = false; btn.focus({ preventScroll: true });
   paintSeg(); paintRunning();
+  revealFeedback(fb, btn);
+}
+/* on short screens, bring the explanation and the Next button into view (above a phone's bottom bar),
+   without pushing the start of the explanation under the sticky header */
+function revealFeedback(fb, btn){
+  var nav = $(".tabs"), ncs = getComputedStyle(nav), hdr = $(".topbar");
+  var navH = ncs.position === "fixed" && ncs.display !== "none" ? nav.getBoundingClientRect().height : 0;
+  var hdrB = getComputedStyle(hdr).position === "sticky" ? hdr.getBoundingClientRect().bottom : 0;
+  var need = btn.getBoundingClientRect().bottom - (window.innerHeight - navH - 12);
+  var room = fb.getBoundingClientRect().top - hdrB - 8;
+  var d = Math.min(need, room);
+  if (d > 0) window.scrollBy({ top: d, behavior: smooth() });
 }
 function qzFinish(){
   var res = QZ.results, n = res.length, ok = res.filter(function(r){ return r.ok; }).length, pct = n ? Math.round(ok / n * 100) : 0;
@@ -1907,9 +2016,28 @@ if ("MutationObserver" in window) {
 }
 applyTheme();
 
+/* ================= header and bottom bar follow the text size =================
+   Measures the sticky header and the phone bottom bar into --hdr and --navh (used for
+   deep-link offsets and bottom padding), and stacks the desktop header if its tabs don't fit. */
+var chromeTop = $(".topbar"), chromeNav = $(".tabs"), fitQueued = false;
+function fitChrome(){
+  var b = document.body, ncs = getComputedStyle(chromeNav), navFixed = ncs.position === "fixed", navShown = ncs.display !== "none";
+  b.classList.remove("hdr-stack");
+  if (!navFixed && navShown && chromeNav.scrollWidth > chromeNav.clientWidth + 1) b.classList.add("hdr-stack");
+  var tps = getComputedStyle(chromeTop).position;
+  var hdr = tps === "sticky" || tps === "fixed" ? chromeTop.getBoundingClientRect().height : 0;
+  var navh = navFixed && navShown ? chromeNav.getBoundingClientRect().height : 0;
+  document.documentElement.style.setProperty("--hdr", Math.ceil(hdr) + "px");
+  document.documentElement.style.setProperty("--navh", Math.ceil(navh) + "px");
+}
+function queueFit(){ if (fitQueued) return; fitQueued = true; requestAnimationFrame(function(){ fitQueued = false; fitChrome(); }); }
+if (window.ResizeObserver) { var chromeRO = new ResizeObserver(queueFit); chromeRO.observe(chromeTop); chromeRO.observe(chromeNav); }
+window.addEventListener("resize", queueFit);
+
 /* ================= start ================= */
 paintTop();
 route(false);
+fitChrome();
 })();
 </script>
 </body>

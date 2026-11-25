@@ -1,0 +1,104 @@
+<div class="tool sheet" style="max-width:900px">
+  <div class="tool-head">
+    <p class="eyebrow">Final review · DP-300</p>
+    <h2 style="margin-bottom:0">Cheat sheet</h2>
+    <p class="muted">DP-300 is full of “which option meets the requirement at the lowest cost or effort” questions. Match each requirement to its feature.</p>
+  </div>
+  <h2>Which one?</h2>
+  <label class="filter" for="cs-filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cs-filter" type="search" placeholder="Filter requirements, for example backup, firewall or plan" autocomplete="off"></label>
+  <p class="small muted" id="cs-none" hidden>No requirements match. Try a shorter word.</p>
+  <div class="tw"><table class="tbl grp" id="cs-table">
+    <thead><tr><th>Requirement</th><th>Answer</th></tr></thead>
+    <tbody>
+      <tr class="sep"><td colspan="2">Platform</td></tr>
+      <tr><td>SQL Agent, cross-database queries, no OS</td><td>Managed Instance</td></tr>
+      <tr><td>OS access, SSRS, specific version</td><td>SQL Server on Azure VM</td></tr>
+      <tr><td>Many databases, varied peaks</td><td>Elastic pool</td></tr>
+      <tr><td>Idle often, cut compute cost</td><td>Serverless with auto-pause</td></tr>
+      <tr><td>Lowest latency, free read replica</td><td>Business Critical</td></tr>
+      <tr><td>Up to 128 TB, fast restore</td><td>Hyperscale</td></tr>
+      <tr><td>Offload reporting reads</td><td>Read scale-out (ApplicationIntent=ReadOnly)</td></tr>
+      <tr><td>Migrate to MI with minimal downtime</td><td>Managed Instance link or DMS online</td></tr>
+      <tr><td>Discover and size SQL estate</td><td>Azure Migrate</td></tr>
+      <tr><td>VM log disk caching</td><td>None</td></tr>
+      <tr><td>VM tempdb location</td><td>Local SSD (D:)</td></tr>
+      <tr class="sep"><td colspan="2">Security</td></tr>
+      <tr><td>Only Entra sign-ins</td><td>Microsoft Entra-only authentication</td></tr>
+      <tr><td>App identity access</td><td>CREATE USER … FROM EXTERNAL PROVIDER</td></tr>
+      <tr><td>Hide data from DBAs</td><td>Always Encrypted</td></tr>
+      <tr><td>Encrypt files and backups at rest</td><td>TDE</td></tr>
+      <tr><td>Control the TDE key</td><td>Customer-managed key in Key Vault</td></tr>
+      <tr><td>Firewall rule for one database</td><td>sp_set_database_firewall_rule</td></tr>
+      <tr><td>Private IP, no public access</td><td>Private endpoint</td></tr>
+      <tr><td>Show last four digits only</td><td>Dynamic data masking partial()</td></tr>
+      <tr><td>Users see only their rows</td><td>Row-level security</td></tr>
+      <tr><td>Detect SQL injection</td><td>Defender for SQL</td></tr>
+      <tr><td>Prove no tampering</td><td>Ledger</td></tr>
+      <tr><td>Label sensitive columns</td><td>Data Discovery and Classification</td></tr>
+      <tr class="sep"><td colspan="2">Monitor and tune</td></tr>
+      <tr><td>Last hour, 15-second stats</td><td>sys.dm_db_resource_stats</td></tr>
+      <tr><td>14 days of resource history</td><td>sys.resource_stats (master)</td></tr>
+      <tr><td>Capture deadlocks</td><td>Extended Events</td></tr>
+      <tr><td>Find regressed queries</td><td>Query Store</td></tr>
+      <tr><td>Fix a bad plan, no code change</td><td>Force plan / Query Store hint</td></tr>
+      <tr><td>Find blocking now</td><td>sys.dm_exec_requests</td></tr>
+      <tr><td>Index fragmentation</td><td>sys.dm_db_index_physical_stats</td></tr>
+      <tr><td>Pause a rebuild</td><td>RESUMABLE = ON</td></tr>
+      <tr><td>Per-database MAXDOP or old CE</td><td>Database scoped configuration</td></tr>
+      <tr><td>Cap a workload's CPU</td><td>Resource Governor</td></tr>
+      <tr class="sep"><td colspan="2">Automation</td></tr>
+      <tr><td>Scheduled job on SQL VM or MI</td><td>SQL Server Agent</td></tr>
+      <tr><td>Scheduled T-SQL on SQL Database</td><td>Elastic jobs</td></tr>
+      <tr><td>Email on job failure</td><td>Operator + Database Mail</td></tr>
+      <tr><td>Repeatable resource deployment</td><td>Bicep / ARM templates</td></tr>
+      <tr><td>Deploy schema</td><td>DACPAC + SqlPackage</td></tr>
+      <tr><td>Scale on a timetable</td><td>Azure Automation runbook</td></tr>
+      <tr class="sep"><td colspan="2">HA/DR</td></tr>
+      <tr><td>Group failover, same connection string</td><td>Failover group</td></tr>
+      <tr><td>Up to four readable geo-secondaries</td><td>Active geo-replication</td></tr>
+      <tr><td>Cheapest regional DR</td><td>Geo-restore</td></tr>
+      <tr><td>Survive a zone outage</td><td>Zone redundancy</td></tr>
+      <tr><td>Undo a recent mistake</td><td>Point-in-time restore</td></tr>
+      <tr><td>Keep backups for years</td><td>Long-term retention</td></tr>
+      <tr><td>Ad hoc backup on MI</td><td>COPY_ONLY to URL</td></tr>
+      <tr><td>Protect the whole instance on VMs</td><td>Failover cluster instance</td></tr>
+      <tr><td>Cluster quorum in Azure</td><td>Cloud witness</td></tr>
+      <tr><td>Listener without a load balancer</td><td>DNN or multi-subnet</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Pairs people mix up</h2>
+  <div class="grid">
+    <div class="box"><span class="k">Encryption</span><p><strong>TDE</strong>: files at rest; admins see data.<br><strong>Always Encrypted</strong>: client-side; admins don't.</p></div>
+    <div class="box"><span class="k">Hiding data</span><p><strong>Masking</strong>: changes results only.<br><strong>RLS</strong>: removes rows entirely.</p></div>
+    <div class="box"><span class="k">Geo DR</span><p><strong>Geo-replication</strong>: per database, SQL Database only.<br><strong>Failover group</strong>: group + listener, also MI.</p></div>
+    <div class="box"><span class="k">Failover</span><p><strong>Planned</strong>: syncs first, no loss.<br><strong>Forced</strong>: immediate, possible loss.</p></div>
+    <div class="box"><span class="k">Scheduling</span><p><strong>SQL Agent</strong>: VMs and MI.<br><strong>Elastic jobs</strong>: SQL Database.</p></div>
+    <div class="box"><span class="k">Index care</span><p><strong>Reorganize</strong>: light, online.<br><strong>Rebuild</strong>: full, updates stats.</p></div>
+    <div class="box"><span class="k">Resource stats</span><p><strong>dm_db_resource_stats</strong>: 1 hour.<br><strong>resource_stats</strong>: 14 days.</p></div>
+    <div class="box"><span class="k">Firewall</span><p><strong>Server rule</strong>: all databases.<br><strong>Database rule</strong>: one, T-SQL only.</p></div>
+    <div class="box"><span class="k">VM HA</span><p><strong>Availability group</strong>: databases.<br><strong>FCI</strong>: whole instance.</p></div>
+  </div>
+
+  <h2>Numbers to know</h2>
+  <dl class="gloss">
+    <div><dt>1–35 days</dt><dd>Point-in-time restore retention (default 7)</dd></div>
+    <div><dt>10 years</dt><dd>Maximum long-term retention</dd></div>
+    <div><dt>4</dt><dd>Readable geo-secondaries per SQL database</dd></div>
+    <div><dt>128 TB</dt><dd>Hyperscale maximum size</dd></div>
+    <div><dt>~10 min</dt><dd>Automatic log backup frequency</dd></div>
+    <div><dt>12 or 24 h</dt><dd>Differential backup frequency</dd></div>
+    <div><dt>15 s / 1 h</dt><dd>sys.dm_db_resource_stats interval and window</dd></div>
+    <div><dt>5 min / 14 days</dt><dd>sys.resource_stats interval and window</dd></div>
+    <div><dt>TLS 1.2</dt><dd>Recommended minimum TLS version</dd></div>
+  </dl>
+
+  <h2>On exam day</h2>
+  <ul class="list">
+    <li>Underline the platform in each question: SQL Database, Managed Instance or VM. Many answers change with it.</li>
+    <li>Look for cost words (“minimize cost”, “least effort”) and pick the simplest feature that meets the requirement.</li>
+    <li>Expect T-SQL and CLI snippets; know the key procedures and DMVs by name.</li>
+    <li>For “choose two”, both must be right to score. Rule out the clearly wrong options first.</li>
+    <li>Answer every question; there's no penalty for guessing.</li>
+  </ul>
+</div>

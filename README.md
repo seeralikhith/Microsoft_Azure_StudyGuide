@@ -1,25 +1,31 @@
 # Microsoft_Azure_StudyGuide
 
-Microsoft and Azure certification exams personalized study guide: an interactive, single-page site with study notes, flashcards, practice questions, cheat sheets and study plans for five Microsoft data exams.
+Microsoft and Azure certification exams personalized study guide: an interactive, single-page site with study notes, flashcards, practice questions, cheat sheets and study plans for nine Microsoft cloud, data and AI exams.
 
 | Exam | Certification | Objectives | Flashcards | Practice questions |
 |---|---|---|---|---|
+| **AZ-900** | Azure Fundamentals | 11 | 104 | 67 |
 | **DP-900** | Azure Data Fundamentals | 11 | 87 | 62 |
+| **AI-901** | Azure AI Fundamentals | 7 | 75 | 54 |
 | **PL-300** | Power BI Data Analyst Associate | 11 | 97 | 61 |
 | **DP-600** | Fabric Analytics Engineer Associate | 7 | 73 | 54 |
 | **DP-700** | Fabric Data Engineer Associate | 10 | 82 | 54 |
+| **DP-750** | Azure Databricks Data Engineer Associate | 12 | 110 | 71 |
+| **DP-300** | Azure Database Administrator Associate | 15 | 127 | 88 |
 | **DP-800** | SQL AI Developer Associate | 11 | 95 | 58 |
+
+AI-901 replaces the retired AI-900 exam for the Azure AI Fundamentals certification.
 
 Each guide follows that exam's official Microsoft skills outline (dates are shown on each guide's overview page).
 
 ## Features
 
 - **Landing page** with an exam picker ("Not sure which exam?") and your progress in every guide.
-- **Study notes** for every objective: key points, comparison tables, worked code (T-SQL, DAX, Power Query M, KQL, PySpark), and exam traps. A *Quick review* switch shows only key points and traps.
+- **Study notes** for every objective: key points, comparison tables, worked code (T-SQL, DAX, Power Query M, KQL, PySpark, Python, Bicep, Azure CLI), and exam traps. A *Quick review* switch shows only key points and traps.
 - **Flashcards** with an honest-recall flow: *Still learning* cards come back in the next round.
 - **Practice questions** in exam style, with answer order shuffled every time, explanations, links back to the notes, and modes for Quick 10, full practice, one exam area, or your past mistakes. Unfinished sets can be resumed.
 - **Cheat sheet** with a filterable "which feature fits?" table, plus a **day-by-day study plan** with official resources.
-- **Search** across terms and objectives (press `/`), **light / dark / auto** theme, and a layout tested from 280px folding phones to 4K screens.
+- **Search** across terms and objectives (press `/`), **light / dark / auto** theme, and a layout tested from 280px folding phones to 8K and ultra-wide monitors, in portrait and landscape, with browser text enlarged up to 200%.
 - Progress is saved in your own browser (`localStorage`); nothing is sent anywhere.
 
 ## Use it

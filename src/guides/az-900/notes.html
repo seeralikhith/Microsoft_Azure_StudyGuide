@@ -1,0 +1,413 @@
+<!-- ===================== DOMAIN 1 ===================== -->
+<section class="domain" data-d="1">
+  <header class="dhead" id="d1">
+    <div class="dmeta"><span class="dchip">Domain 1</span><span class="dweight">25–30% of the exam</span></div>
+    <h2>Describe cloud concepts</h2>
+    <p class="dsum">What the cloud is, who is responsible for what, the deployment and pricing models, and the difference between IaaS, PaaS and SaaS.</p>
+  </header>
+
+  <div class="obj" id="o-1-1" data-short="Cloud computing">
+    <div class="ohead"><span class="onum">1.1</span><h3>Describe cloud computing</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Cloud computing</strong> is renting compute, storage, networking and services over the internet and paying for what you use.</li>
+      <li><strong>Shared responsibility</strong>: the provider always owns the physical datacenter; you always own your data, devices, accounts and identities. Everything in between depends on IaaS, PaaS or SaaS.</li>
+      <li><strong>Cloud models</strong>: public, private and hybrid (plus multi-cloud).</li>
+      <li><strong>Consumption-based</strong> pricing turns capital expense (CapEx) into operating expense (OpEx). <strong>Serverless</strong> means no servers to manage and paying per execution.</li>
+    </ul></div>
+    <h4>Shared responsibility model</h4>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Responsibility</th><th>On-premises</th><th>IaaS</th><th>PaaS</th><th>SaaS</th></tr></thead>
+      <tbody>
+        <tr><td>Data, devices, accounts and identities</td><td class="plain">You</td><td class="plain">You</td><td class="plain">You</td><td class="plain">You</td></tr>
+        <tr><td>Applications</td><td class="plain">You</td><td class="plain">You</td><td class="plain">Shared</td><td class="plain">Microsoft</td></tr>
+        <tr><td>Network controls</td><td class="plain">You</td><td class="plain">You</td><td class="plain">Shared</td><td class="plain">Microsoft</td></tr>
+        <tr><td>Operating system</td><td class="plain">You</td><td class="plain">You</td><td class="plain">Microsoft</td><td class="plain">Microsoft</td></tr>
+        <tr><td>Physical hosts, network, datacenter</td><td class="plain">You</td><td class="plain">Microsoft</td><td class="plain">Microsoft</td><td class="plain">Microsoft</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Cloud models</h4>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Model</th><th>What it is</th><th>Good for</th></tr></thead>
+      <tbody>
+        <tr><td>Public cloud</td><td class="plain">Built and run by a provider, shared by many customers</td><td class="plain">No up-front cost, fast scaling, pay as you go</td></tr>
+        <tr><td>Private cloud</td><td class="plain">Used by one organization, on-premises or hosted</td><td class="plain">Full control, strict compliance needs; you buy and maintain the hardware</td></tr>
+        <tr><td>Hybrid cloud</td><td class="plain">Public and private clouds connected and working together</td><td class="plain">Keeping some workloads on-premises while using the cloud for others or for bursts</td></tr>
+        <tr><td>Multi-cloud</td><td class="plain">Using more than one public cloud provider</td><td class="plain">Avoiding lock-in or using each provider's strengths; Azure Arc helps manage it</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Paying for the cloud</h4>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Option</th><th>How it works</th><th>Use it when</th></tr></thead>
+      <tbody>
+        <tr><td>Pay-as-you-go</td><td class="plain">Pay per second, hour or unit used; no commitment</td><td class="plain">Unpredictable or short-term workloads</td></tr>
+        <tr><td>Azure Reservations</td><td class="plain">Commit to specific resources for 1 or 3 years for a large discount</td><td class="plain">Steady, predictable workloads</td></tr>
+        <tr><td>Azure savings plan for compute</td><td class="plain">Commit to an hourly spend for 1 or 3 years across compute services</td><td class="plain">Steady spend that moves between VM types or regions</td></tr>
+        <tr><td>Spot VMs</td><td class="plain">Unused capacity at deep discounts; can be evicted</td><td class="plain">Interruptible batch jobs and testing</td></tr>
+        <tr><td>Azure Hybrid Benefit</td><td class="plain">Reuse existing Windows Server and SQL Server licences</td><td class="plain">Organizations with Software Assurance</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>Serverless</strong> services such as Azure Functions and Logic Apps run your code or workflow on demand. The provider manages servers and scaling, and you pay only while it runs.</p>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Even in SaaS, you remain responsible for your data, devices, accounts and identities.</li><li>A private cloud can be hosted by a third party; what makes it private is a single organization using it.</li><li>Hybrid means public plus private working together; multi-cloud means several public providers.</li><li>CapEx is buying up front; OpEx is paying as you use.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-1-1" data-obj="1.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-1-2" data-short="Benefits of the cloud">
+    <div class="ohead"><span class="onum">1.2</span><h3>Describe the benefits of using cloud services</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>High availability</strong>: services stay up, backed by a service-level agreement (SLA) such as 99.99%.</li>
+      <li><strong>Scalability</strong>: scale <strong>up</strong> (bigger) or <strong>out</strong> (more); <strong>elasticity</strong> does it automatically with demand.</li>
+      <li><strong>Reliability</strong>: recover from failures with redundancy across zones and regions. <strong>Predictability</strong>: of performance and of cost.</li>
+      <li><strong>Security and governance</strong>: built-in policies, compliance and patching. <strong>Manageability</strong>: of the cloud (autoscale, monitoring) and in the cloud (portal, CLI, APIs).</li>
+    </ul></div>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>SLA</th><th>Maximum downtime per month (about)</th></tr></thead>
+      <tbody>
+        <tr><td>99%</td><td class="plain">7.3 hours</td></tr>
+        <tr><td>99.9%</td><td class="plain">43.8 minutes</td></tr>
+        <tr><td>99.95%</td><td class="plain">21.9 minutes</td></tr>
+        <tr><td>99.99%</td><td class="plain">4.4 minutes</td></tr>
+        <tr><td>99.999%</td><td class="plain">26 seconds</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Benefit</th><th>Meaning</th><th>Azure example</th></tr></thead>
+      <tbody>
+        <tr><td>Vertical scaling</td><td class="plain">Add CPU or memory to one resource (scale up/down)</td><td class="plain">Resize a VM to a bigger size</td></tr>
+        <tr><td>Horizontal scaling</td><td class="plain">Add or remove instances (scale out/in)</td><td class="plain">Virtual Machine Scale Sets, App Service instances</td></tr>
+        <tr><td>Elasticity</td><td class="plain">Scaling automatically as demand changes</td><td class="plain">Autoscale rules</td></tr>
+        <tr><td>Reliability</td><td class="plain">Recovering from failure and continuing to work</td><td class="plain">Availability zones, region pairs</td></tr>
+        <tr><td>Performance predictability</td><td class="plain">Consistent performance under load</td><td class="plain">Autoscale, load balancing</td></tr>
+        <tr><td>Cost predictability</td><td class="plain">Forecasting and controlling spend</td><td class="plain">Pricing calculator, budgets, Cost Management</td></tr>
+        <tr><td>Governance</td><td class="plain">Keeping deployments compliant with company standards</td><td class="plain">Azure Policy, templates</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout tip"><span class="lbl">Remember</span><p>A solution that chains services has a <strong>composite SLA</strong>: multiply them. Two services at 99.95% and 99.9% give about 99.85%.</p></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Scaling up = a bigger machine; scaling out = more machines.</li><li>Scalability is the ability to grow; elasticity is growing and shrinking automatically.</li><li>A higher SLA percentage means less allowed downtime.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-1-2" data-obj="1.2"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-1-3" data-short="Cloud service types">
+    <div class="ohead"><span class="onum">1.3</span><h3>Describe cloud service types</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>IaaS</strong>: you rent virtual infrastructure and manage the OS and everything above it. Most control.</li>
+      <li><strong>PaaS</strong>: the provider manages the OS and runtime; you bring code and data. Fastest for developers.</li>
+      <li><strong>SaaS</strong>: a finished application you simply use. Least management.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Type</th><th>You manage</th><th>Azure examples</th><th>Typical use</th></tr></thead>
+      <tbody>
+        <tr><td>IaaS</td><td class="plain">OS, middleware, runtime, apps, data</td><td class="plain">Azure Virtual Machines, virtual networks, managed disks</td><td class="plain">Lift-and-shift migration, test and dev, full control of the OS</td></tr>
+        <tr><td>PaaS</td><td class="plain">Apps and data</td><td class="plain">Azure App Service, Azure SQL Database, Azure Functions</td><td class="plain">Building web apps and APIs without managing servers</td></tr>
+        <tr><td>SaaS</td><td class="plain">Data, users and settings</td><td class="plain">Microsoft 365, Dynamics 365, Outlook</td><td class="plain">Email, office apps, CRM</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>“Needs control of the operating system” points to IaaS.</li><li>“Developers focus on code, no OS patching” points to PaaS.</li><li>“Ready-made application, configure and use” points to SaaS.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-1-3" data-obj="1.3"> I can explain this objective</label>
+  </div>
+</section>
+
+<!-- ===================== DOMAIN 2 ===================== -->
+<section class="domain" data-d="2">
+  <header class="dhead" id="d2">
+    <div class="dmeta"><span class="dchip">Domain 2</span><span class="dweight">35–40% of the exam</span></div>
+    <h2>Describe Azure architecture and services</h2>
+    <p class="dsum">The biggest domain: how Azure is organized physically and logically, and its core compute, networking, storage and identity services.</p>
+  </header>
+
+  <div class="obj" id="o-2-1" data-short="Core architecture">
+    <div class="ohead"><span class="onum">2.1</span><h3>Describe the core architectural components of Azure</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Regions</strong> are geographic areas of datacenters; <strong>region pairs</strong> back each other up; <strong>sovereign regions</strong> are isolated for government or legal reasons.</li>
+      <li><strong>Availability zones</strong> are separate datacenters within one region, with their own power, cooling and networking.</li>
+      <li>Logical hierarchy: <strong>management groups → subscriptions → resource groups → resources</strong>.</li>
+      <li>Policies and access set at a higher level are <strong>inherited</strong> by everything below.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Component</th><th>What it is</th><th>Remember</th></tr></thead>
+      <tbody>
+        <tr><td>Datacenter</td><td class="plain">A facility of servers, networking and power</td><td class="plain">You don't choose datacenters directly</td></tr>
+        <tr><td>Availability zone</td><td class="plain">One or more datacenters with independent power, cooling and networking</td><td class="plain">At least three zones in enabled regions; protects against a datacenter failure</td></tr>
+        <tr><td>Region</td><td class="plain">A geographic area with datacenters connected by a low-latency network</td><td class="plain">Choose regions for latency, compliance and service availability</td></tr>
+        <tr><td>Region pair</td><td class="plain">Two regions in the same geography that back each other up</td><td class="plain">Updates roll out to one region of a pair at a time; one is prioritized for recovery in an outage</td></tr>
+        <tr><td>Sovereign region</td><td class="plain">Isolated instances of Azure</td><td class="plain">Azure Government (US) and Azure operated by 21Vianet (China)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="flow" aria-label="Azure resource hierarchy">
+      <div class="step"><b>Management groups</b><span>Organize subscriptions; up to six levels below the root</span></div>
+      <div class="step"><b>Subscriptions</b><span>Billing and access boundary</span></div>
+      <div class="step"><b>Resource groups</b><span>Logical containers for related resources</span></div>
+      <div class="step"><b>Resources</b><span>VMs, databases, storage accounts…</span></div>
+    </div>
+    <ul class="list">
+      <li>Every resource lives in exactly <strong>one</strong> resource group; resource groups can't be nested. Deleting a resource group deletes everything in it.</li>
+      <li>Resources in a group can be in different regions from the group itself.</li>
+      <li>Use several <strong>subscriptions</strong> to separate billing, environments (dev, test, prod) or departments, or to stay within limits.</li>
+      <li>A subscription trusts one <strong>Microsoft Entra tenant</strong> for identities.</li>
+    </ul>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Availability zones are inside one region; region pairs are two regions.</li><li>Resource groups can't contain other resource groups.</li><li>A policy assigned to a management group applies to every subscription under it.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-2-1" data-obj="2.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-2-2" data-short="Compute and networking">
+    <div class="ohead"><span class="onum">2.2</span><h3>Describe Azure compute and networking services</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Compute ranges from <strong>VMs</strong> (most control) through <strong>containers</strong> to <strong>Functions</strong> (serverless, event-driven).</li>
+      <li><strong>Scale Sets</strong> run identical, autoscaling VMs; <strong>availability sets</strong> spread VMs across fault and update domains; <strong>Azure Virtual Desktop</strong> delivers cloud desktops.</li>
+      <li>Host web apps on <strong>App Service</strong> (PaaS), containers or VMs.</li>
+      <li>Networking: <strong>VNets</strong> and <strong>subnets</strong>, <strong>peering</strong>, <strong>Azure DNS</strong>, <strong>VPN Gateway</strong> (encrypted over the internet) and <strong>ExpressRoute</strong> (private connection).</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Compute option</th><th>Best for</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Azure Virtual Machines</td><td class="plain">Full control of the OS, custom software, lift-and-shift</td><td class="plain">IaaS; you patch the OS</td></tr>
+        <tr><td>Virtual Machine Scale Sets</td><td class="plain">Many identical VMs that scale automatically</td><td class="plain">Built-in load balancing and autoscale</td></tr>
+        <tr><td>Availability sets</td><td class="plain">Keeping VMs available during hardware faults and updates</td><td class="plain">Fault domains (separate racks) and update domains (rebooted separately)</td></tr>
+        <tr><td>Azure Virtual Desktop</td><td class="plain">Windows desktops and apps delivered from the cloud</td><td class="plain">Supports multi-session Windows</td></tr>
+        <tr><td>Azure Container Instances</td><td class="plain">Running a container quickly with no orchestration</td><td class="plain">Simplest container option</td></tr>
+        <tr><td>Azure Container Apps</td><td class="plain">Serverless containers and microservices</td><td class="plain">Scales to zero</td></tr>
+        <tr><td>Azure Kubernetes Service</td><td class="plain">Orchestrating many containers</td><td class="plain">Managed Kubernetes</td></tr>
+        <tr><td>Azure Functions</td><td class="plain">Event-driven code that runs on demand</td><td class="plain">Serverless; pay per execution</td></tr>
+        <tr><td>Azure App Service</td><td class="plain">Web apps, APIs and mobile back ends</td><td class="plain">PaaS with deployment slots and autoscale</td></tr>
+      </tbody>
+    </table></div>
+    <p>A VM needs: a <strong>size</strong> (CPU and memory), an <strong>OS disk</strong> and optional data disks, a <strong>virtual network and subnet</strong>, a <strong>network interface</strong>, and optionally a <strong>public IP address</strong> and a <strong>network security group</strong>.</p>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Networking service</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>Virtual network (VNet)</td><td class="plain">Private network in Azure: isolation, subnets, internet and on-premises connectivity, routing and filtering</td></tr>
+        <tr><td>Subnet</td><td class="plain">A segment of a VNet's address space for grouping resources</td></tr>
+        <tr><td>Network security group</td><td class="plain">Allow/deny rules for traffic to and from subnets or NICs</td></tr>
+        <tr><td>VNet peering</td><td class="plain">Connects VNets privately over Microsoft's backbone, even across regions (global peering)</td></tr>
+        <tr><td>Azure DNS</td><td class="plain">Hosts DNS domains in Azure; private DNS zones resolve names inside VNets</td></tr>
+        <tr><td>VPN Gateway</td><td class="plain">Encrypted tunnels over the public internet: site-to-site, point-to-site, VNet-to-VNet</td></tr>
+        <tr><td>ExpressRoute</td><td class="plain">Private connection to Azure through a connectivity provider; doesn't cross the public internet; higher reliability and bandwidth</td></tr>
+      </tbody>
+    </table></div>
+    <p>A <strong>public endpoint</strong> is reachable over the internet through a public IP. A <strong>private endpoint</strong> (Azure Private Link) gives a PaaS service a private IP address inside your VNet, so traffic stays on the Microsoft network.</p>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>VPN Gateway uses the internet with encryption; ExpressRoute is private and doesn't use the internet.</li><li>Availability sets protect within a datacenter; availability zones protect across datacenters.</li><li>Functions are serverless compute; App Service hosts always-on web apps.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-2-2" data-obj="2.2"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-2-3" data-short="Storage">
+    <div class="ohead"><span class="onum">2.3</span><h3>Describe Azure storage services</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>A <strong>storage account</strong> holds Blob, Files, Queue and Table storage; managed disks back VMs.</li>
+      <li>Blob <strong>access tiers</strong>: Hot, Cool, Cold and Archive (offline; must be rehydrated).</li>
+      <li><strong>Redundancy</strong>: LRS, ZRS, GRS, GZRS, with read-access variants for the secondary region.</li>
+      <li>Move data with <strong>AzCopy</strong>, <strong>Storage Explorer</strong> or <strong>Azure File Sync</strong>; migrate with <strong>Azure Migrate</strong> or <strong>Azure Data Box</strong>.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Service</th><th>Stores</th><th>Use it for</th></tr></thead>
+      <tbody>
+        <tr><td>Blob Storage</td><td class="plain">Unstructured objects</td><td class="plain">Images, video, backups, data lakes</td></tr>
+        <tr><td>Azure Files</td><td class="plain">Managed file shares (SMB and NFS)</td><td class="plain">Replacing file servers, shared files for apps</td></tr>
+        <tr><td>Queue Storage</td><td class="plain">Messages</td><td class="plain">Decoupling app components</td></tr>
+        <tr><td>Table Storage</td><td class="plain">NoSQL key-value entities</td><td class="plain">Simple structured data</td></tr>
+        <tr><td>Azure Disk Storage</td><td class="plain">Block-level managed disks</td><td class="plain">VM operating system and data disks</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Redundancy</th><th>Copies</th><th>Protects against</th></tr></thead>
+      <tbody>
+        <tr><td>LRS</td><td class="plain">3 copies in one datacenter</td><td class="plain">Drive and rack failure</td></tr>
+        <tr><td>ZRS</td><td class="plain">3 copies across availability zones in one region</td><td class="plain">A datacenter (zone) failure</td></tr>
+        <tr><td>GRS</td><td class="plain">LRS in the primary region + 3 copies in the paired region</td><td class="plain">A regional outage</td></tr>
+        <tr><td>GZRS</td><td class="plain">ZRS in the primary region + 3 copies in the paired region</td><td class="plain">Zone and regional failures</td></tr>
+        <tr><td>RA-GRS / RA-GZRS</td><td class="plain">As above, with read access to the secondary region</td><td class="plain">Reading data during a primary outage</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Access tier</th><th>For</th><th>Minimum stay</th></tr></thead>
+      <tbody>
+        <tr><td>Hot</td><td class="plain">Frequently accessed data</td><td class="plain">None</td></tr>
+        <tr><td>Cool</td><td class="plain">Infrequently accessed data</td><td class="plain">30 days</td></tr>
+        <tr><td>Cold</td><td class="plain">Rarely accessed data, still online</td><td class="plain">90 days</td></tr>
+        <tr><td>Archive</td><td class="plain">Long-term retention; offline, hours to rehydrate</td><td class="plain">180 days</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="list">
+      <li><strong>Standard general-purpose v2</strong> is the default account type for most scenarios; premium types (block blobs, file shares, page blobs) use SSDs for low latency.</li>
+      <li>Storage account names are globally unique (3–24 lowercase letters and numbers), giving endpoints like <code>https://contosodata.blob.core.windows.net</code>.</li>
+    </ul>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>AzCopy</td><td class="plain">Command-line tool to copy or sync blobs and files</td></tr>
+        <tr><td>Azure Storage Explorer</td><td class="plain">Desktop app with a graphical interface for storage accounts</td></tr>
+        <tr><td>Azure File Sync</td><td class="plain">Syncs Windows file servers with Azure Files, with cloud tiering</td></tr>
+        <tr><td>Azure Migrate</td><td class="plain">Hub to discover, assess and migrate servers, databases and web apps</td></tr>
+        <tr><td>Azure Data Box</td><td class="plain">Physical device shipped to you for moving large amounts of data offline</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Only the RA- options let you read from the secondary region before a failover.</li><li>Archive data can't be read until it's rehydrated.</li><li>Huge data plus slow or no network points to Data Box, not AzCopy.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-2-3" data-obj="2.3"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-2-4" data-short="Identity, access and security">
+    <div class="ohead"><span class="onum">2.4</span><h3>Describe Azure identity, access, and security</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Microsoft Entra ID</strong> is Azure's cloud identity service; <strong>Entra Domain Services</strong> adds managed domain join, Group Policy, LDAP and Kerberos for legacy apps.</li>
+      <li>Authenticate with <strong>SSO</strong>, <strong>MFA</strong> and <strong>passwordless</strong> methods; invite partners as <strong>external identities</strong>.</li>
+      <li><strong>Conditional Access</strong> applies if-then policies to sign-ins; <strong>RBAC</strong> controls what people can do on which resources.</li>
+      <li><strong>Zero Trust</strong> and <strong>defense in depth</strong> are the security models; <strong>Microsoft Defender for Cloud</strong> monitors posture and threats.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Concept</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Single sign-on (SSO)</td><td class="plain">One sign-in gives access to many apps</td></tr>
+        <tr><td>Multifactor authentication (MFA)</td><td class="plain">Two or more of: something you know, have, or are</td></tr>
+        <tr><td>Passwordless</td><td class="plain">Windows Hello for Business, Microsoft Authenticator, FIDO2 security keys</td></tr>
+        <tr><td>External identities</td><td class="plain">B2B collaboration with guest users; customer identities for consumer-facing apps</td></tr>
+        <tr><td>Conditional Access</td><td class="plain">Signals (user, location, device, app, risk) → decision (allow, require MFA, block)</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Azure role-based access control</h4>
+    <p>A <strong>role assignment</strong> combines a <strong>security principal</strong> (user, group, service principal or managed identity), a <strong>role definition</strong> and a <strong>scope</strong> (management group, subscription, resource group or resource). Assignments are inherited downward.</p>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>Built-in role</th><th>Can</th></tr></thead>
+      <tbody>
+        <tr><td>Owner</td><td class="plain">Do everything, including granting access</td></tr>
+        <tr><td>Contributor</td><td class="plain">Create and manage resources, but not grant access</td></tr>
+        <tr><td>Reader</td><td class="plain">View resources only</td></tr>
+        <tr><td>User Access Administrator</td><td class="plain">Manage access only</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Security models</h4>
+    <ul class="list">
+      <li><strong>Zero Trust</strong>: verify explicitly, use least-privilege access, assume breach.</li>
+      <li><strong>Defense in depth</strong> layers: physical security → identity and access → perimeter → network → compute → application → data. Each layer slows an attacker if the one before fails.</li>
+      <li><strong>Microsoft Defender for Cloud</strong>: security posture management (secure score and recommendations) and threat protection for Azure, on-premises and other clouds.</li>
+    </ul>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Authentication proves who you are; authorization (RBAC) decides what you can do.</li><li>Contributor can't grant access to others; Owner can.</li><li>Conditional Access decides how people sign in; RBAC decides what they can manage.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-2-4" data-obj="2.4"> I can explain this objective</label>
+  </div>
+</section>
+
+<!-- ===================== DOMAIN 3 ===================== -->
+<section class="domain" data-d="3">
+  <header class="dhead" id="d3">
+    <div class="dmeta"><span class="dchip">Domain 3</span><span class="dweight">30–35% of the exam</span></div>
+    <h2>Describe Azure management and governance</h2>
+    <p class="dsum">Keeping Azure under control: what drives cost, the tools that keep deployments compliant, how you manage and deploy resources, and how you monitor them.</p>
+  </header>
+
+  <div class="obj" id="o-3-1" data-short="Cost management">
+    <div class="ohead"><span class="onum">3.1</span><h3>Describe cost management in Azure</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Costs depend on resource type, consumption, region, network egress, subscription type and Marketplace purchases.</li>
+      <li>The <strong>pricing calculator</strong> estimates costs before you deploy; the <strong>TCO calculator</strong> compares on-premises with Azure.</li>
+      <li><strong>Microsoft Cost Management</strong> analyzes spend and sets <strong>budgets</strong> and <strong>alerts</strong>.</li>
+      <li><strong>Tags</strong> are name-value labels for grouping costs, owners and environments.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Cost factor</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td>Resource type and size</td><td class="plain">Bigger, premium resources cost more</td></tr>
+        <tr><td>Consumption</td><td class="plain">Pay for what you use; reservations and savings plans lower steady costs</td></tr>
+        <tr><td>Region</td><td class="plain">Prices differ between regions</td></tr>
+        <tr><td>Network traffic</td><td class="plain">Data into Azure (ingress) is mostly free; data out (egress) and between regions is charged</td></tr>
+        <tr><td>Maintenance</td><td class="plain">Unused resources keep costing until removed</td></tr>
+        <tr><td>Subscription type</td><td class="plain">Free trials, credits and agreements change what you pay</td></tr>
+        <tr><td>Azure Marketplace</td><td class="plain">Third-party solutions bill on top of Azure resources</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>Tool</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Pricing calculator</td><td class="plain">Estimate the cost of resources you plan to deploy</td></tr>
+        <tr><td>TCO calculator</td><td class="plain">Compare the total cost of on-premises infrastructure with Azure</td></tr>
+        <tr><td>Cost analysis</td><td class="plain">Explore current and forecast spend by service, tag, resource group</td></tr>
+        <tr><td>Budgets and alerts</td><td class="plain">Notify (or trigger actions) when spending nears a threshold</td></tr>
+        <tr><td>Tags</td><td class="plain">Label resources (Environment = Prod, CostCenter = 1234) for reporting</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Pricing calculator = new deployment estimate; TCO calculator = on-premises vs Azure comparison.</li><li>Tags aren't automatically inherited from resource groups; use Azure Policy to enforce or inherit them.</li><li>Budgets alert you; they don't stop resources on their own.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-3-1" data-obj="3.1"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-3-2" data-short="Governance and compliance">
+    <div class="ohead"><span class="onum">3.2</span><h3>Describe features and tools in Azure for governance and compliance</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Microsoft Purview</strong> discovers, classifies and governs data across Azure, on-premises and SaaS.</li>
+      <li><strong>Azure Policy</strong> evaluates resources against rules (allowed regions, required tags, allowed VM sizes) and can deny, audit or fix them. <strong>Initiatives</strong> group policies.</li>
+      <li><strong>Resource locks</strong> (Delete or ReadOnly) prevent accidental deletion or changes, even by Owners.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Tool</th><th>Controls</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Azure Policy</td><td class="plain">Which resources and settings are allowed</td><td class="plain">Only allow deployments in West Europe; require a CostCenter tag</td></tr>
+        <tr><td>Azure RBAC</td><td class="plain">Who can do what</td><td class="plain">Give the network team Contributor on the network resource group</td></tr>
+        <tr><td>Resource lock</td><td class="plain">Whether a resource can be deleted or changed</td><td class="plain">A Delete lock on a production database</td></tr>
+        <tr><td>Microsoft Purview</td><td class="plain">Data governance, classification and lineage</td><td class="plain">Finding where customer personal data is stored</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="list">
+      <li>Policy effects include <strong>Deny</strong>, <strong>Audit</strong>, <strong>Modify</strong> and <strong>DeployIfNotExists</strong>; existing resources show as compliant or non-compliant, and many can be remediated.</li>
+      <li>Locks apply at subscription, resource group or resource level and are inherited. A <strong>CanNotDelete</strong> (Delete) lock allows changes but not deletion; <strong>ReadOnly</strong> blocks changes too.</li>
+    </ul>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Policy is about resource properties; RBAC is about user actions.</li><li>An Owner still can't delete a locked resource until the lock is removed.</li><li>Policies assigned at a higher scope apply to everything below.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-3-2" data-obj="3.2"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-3-3" data-short="Managing and deploying resources">
+    <div class="ohead"><span class="onum">3.3</span><h3>Describe features and tools for managing and deploying Azure resources</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li>Manage Azure with the <strong>portal</strong> (web), <strong>Cloud Shell</strong> (browser shell), <strong>Azure CLI</strong> and <strong>Azure PowerShell</strong>.</li>
+      <li><strong>Azure Arc</strong> extends Azure management to servers, Kubernetes and SQL Server outside Azure.</li>
+      <li><strong>Infrastructure as code</strong> describes resources in files you can version and repeat.</li>
+      <li><strong>Azure Resource Manager (ARM)</strong> handles every request; <strong>ARM templates</strong> (JSON) and <strong>Bicep</strong> deploy resources declaratively.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Tool</th><th>What it is</th><th>Use it when</th></tr></thead>
+      <tbody>
+        <tr><td>Azure portal</td><td class="plain">Web-based graphical console with dashboards</td><td class="plain">Exploring, one-off changes, visual monitoring</td></tr>
+        <tr><td>Azure Cloud Shell</td><td class="plain">Browser-based Bash or PowerShell, already signed in</td><td class="plain">Running commands without installing anything</td></tr>
+        <tr><td>Azure CLI</td><td class="plain">Cross-platform commands such as <code>az vm create</code></td><td class="plain">Scripting in Bash-style shells</td></tr>
+        <tr><td>Azure PowerShell</td><td class="plain">Az module cmdlets such as <code>New-AzVM</code></td><td class="plain">Scripting in PowerShell</td></tr>
+        <tr><td>Azure Arc</td><td class="plain">Projects non-Azure resources into Azure Resource Manager</td><td class="plain">Applying Azure Policy, RBAC and monitoring to on-premises or other clouds</td></tr>
+        <tr><td>ARM templates / Bicep</td><td class="plain">Declarative infrastructure-as-code files</td><td class="plain">Repeatable, consistent deployments</td></tr>
+      </tbody>
+    </table></div>
+<pre><code><span class="lang">Azure CLI and Bicep</span><span class="c"># create a resource group and a storage account</span>
+az group create --name rg-demo --location westeurope
+az storage account create --name contosodemo01 --resource-group rg-demo --sku Standard_LRS
+
+<span class="c">// the same storage account in Bicep</span>
+resource sa 'Microsoft.Storage/storageAccounts@2023-01-01' = {
+  name: 'contosodemo01'
+  location: 'westeurope'
+  sku: { name: 'Standard_LRS' }
+  kind: 'StorageV2'
+}</code></pre>
+    <ul class="list">
+      <li>ARM templates are <strong>declarative</strong> (you describe the end state), <strong>idempotent</strong> (redeploying gives the same result) and handle dependency ordering.</li>
+      <li>Bicep is a simpler language that compiles to ARM JSON.</li>
+    </ul>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Cloud Shell runs in the browser; you don't install the CLI to use it.</li><li>Azure Arc manages resources outside Azure; it doesn't migrate them.</li><li>Every portal, CLI, PowerShell and API request goes through Azure Resource Manager.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-3-3" data-obj="3.3"> I can explain this objective</label>
+  </div>
+
+  <div class="obj" id="o-3-4" data-short="Monitoring tools">
+    <div class="ohead"><span class="onum">3.4</span><h3>Describe monitoring tools in Azure</h3></div>
+    <div class="keys"><span class="lbl">Key points</span><ul>
+      <li><strong>Azure Advisor</strong> gives personalized recommendations for reliability, security, performance, cost and operational excellence.</li>
+      <li><strong>Azure Service Health</strong> tells you about Azure incidents and maintenance that affect your services and regions.</li>
+      <li><strong>Azure Monitor</strong> collects metrics and logs; <strong>Log Analytics</strong> queries them, <strong>alerts</strong> notify you, and <strong>Application Insights</strong> monitors applications.</li>
+    </ul></div>
+    <div class="tw"><table class="tbl wide">
+      <thead><tr><th>Tool</th><th>Answers the question</th></tr></thead>
+      <tbody>
+        <tr><td>Azure Advisor</td><td class="plain">How can I improve my deployment (cost, security, reliability, performance, operations)?</td></tr>
+        <tr><td>Azure status</td><td class="plain">Is any Azure service down anywhere in the world?</td></tr>
+        <tr><td>Service Health</td><td class="plain">Are incidents or planned maintenance affecting the services and regions I use?</td></tr>
+        <tr><td>Resource Health</td><td class="plain">Is this specific resource of mine healthy?</td></tr>
+        <tr><td>Azure Monitor metrics</td><td class="plain">What are the numbers (CPU, requests) over time?</td></tr>
+        <tr><td>Log Analytics</td><td class="plain">What do the logs say? (queried with KQL)</td></tr>
+        <tr><td>Azure Monitor alerts</td><td class="plain">Tell me when a metric or log condition is met (through action groups)</td></tr>
+        <tr><td>Application Insights</td><td class="plain">How is my app performing: requests, failures, dependencies, availability tests?</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Advisor recommends; Monitor measures; Service Health reports on Azure itself.</li><li>Application Insights is part of Azure Monitor and focuses on applications.</li></ul></div>
+    <label class="gotit"><input type="checkbox" id="got-3-4" data-obj="3.4"> I can explain this objective</label>
+  </div>
+</section>
