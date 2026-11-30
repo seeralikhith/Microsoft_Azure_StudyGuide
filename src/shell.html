@@ -2,9 +2,10 @@
   <div class="wrap">
     <div class="brandwrap"><a class="brand" href="#guides" aria-label="All study guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg><span class="bt">Study Guides</span></a><span class="crumb-sep" aria-hidden="true">/</span><a class="crumb" href="#dp-900">DP-900</a></div>
     <nav class="tabs" aria-label="Sections">
-      <a class="tab" href="#dp-900" data-view="home"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tl">Overview</span><span class="ts">Overview</span></a>
+      <a class="tab" href="#dp-900" data-view="home"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tl">Overview</span><span class="ts">Home</span></a>
       <a class="tab" href="#dp-900-notes" data-view="notes"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span class="tl">Notes</span><span class="ts">Notes</span></a>
       <a class="tab" href="#dp-900-flashcards" data-view="flashcards"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg><span class="tl">Flashcards</span><span class="ts">Cards</span></a>
+      <a class="tab" href="#dp-900-memory" data-view="memory" hidden><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl">Memory aids</span><span class="ts">Memory</span></a>
       <a class="tab" href="#dp-900-practice" data-view="practice"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span class="tl">Practice</span><span class="ts">Quiz</span></a>
       <a class="tab" href="#dp-900-cheatsheet" data-view="cheatsheet"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="tl">Cheat sheet</span><span class="ts">Sheet</span></a>
       <a class="tab" href="#dp-900-plan" data-view="plan"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="tl">Plan</span><span class="ts">Plan</span></a>
@@ -141,6 +142,11 @@
       <a class="btn" id="h-pr" href="#guides">Practice questions</a>
     </li>
   </ol>
+  <a class="mem-promo" id="h-mem" href="#dp-900-memory" hidden>
+    <span class="mp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg></span>
+    <span class="mp-t"><b>Memory aids and scenario drill</b><span>Tap-to-reveal hooks, sorting games, a “pick the service” path and exam-style scenarios.</span></span>
+    <span class="mp-go" aria-hidden="true">→</span>
+  </a>
   <h2 class="sect-h">Progress by exam area</h2>
   <div class="areas" id="areas"></div>
   <h2 class="sect-h">About the exam</h2>
@@ -297,6 +303,9 @@
     </div>
   </div>
 </section>
+
+<!-- ============ MEMORY AIDS ============ -->
+<section class="view wrap" data-view="memory" aria-label="Memory aids" hidden><div id="memory-box"></div></section>
 
 <!-- ============ CHEAT SHEET ============ -->
 <section class="view wrap" data-view="cheatsheet" aria-label="Cheat sheet" hidden><div id="sheet-box"></div></section>

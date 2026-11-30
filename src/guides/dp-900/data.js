@@ -1457,5 +1457,531 @@ module.exports = {
    ],
    "x": "Measures are aggregated numeric calculations, written in DAX, evaluated in whatever context the visual applies."
   }
+ ],
+ scen: [
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "A retailer's product records have [[different attributes per item]] (shoes have sizes, TVs have screen types) and are exported as [[JSON]]. What kind of data is this?",
+   "o": [
+    "Structured",
+    "Semi-structured",
+    "Unstructured"
+   ],
+   "a": 1,
+   "x": "Field names travel with each record and vary between items: semi-structured."
+  },
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "A hospital stores [[scanned X-ray images]] and [[doctors' voice notes]]. What kind of data is this?",
+   "o": [
+    "Structured",
+    "Semi-structured",
+    "Unstructured"
+   ],
+   "a": 2,
+   "x": "Images and audio have no schema: unstructured."
+  },
+  {
+   "d": 1,
+   "s": "1.2",
+   "t": "Analysts query [[only a few columns]] from [[billions of rows]] in the data lake. Which file format reads fastest?",
+   "o": [
+    "CSV",
+    "Parquet",
+    "JSON",
+    "XML"
+   ],
+   "a": 1,
+   "x": "Parquet is columnar and compressed, so queries read only the columns they need."
+  },
+  {
+   "d": 1,
+   "s": "1.2",
+   "t": "A streaming job writes events [[row by row]] and needs the [[schema stored with the data]]. Which format fits?",
+   "o": [
+    "Avro",
+    "Parquet",
+    "CSV",
+    "XML"
+   ],
+   "a": 0,
+   "x": "Avro is a row-based binary format that embeds its schema."
+  },
+  {
+   "d": 1,
+   "s": "1.3",
+   "t": "An online shop records [[thousands of small orders per minute]] and each payment must be [[all or nothing]]. Which workload is this?",
+   "o": [
+    "Transactional (OLTP)",
+    "Analytical (OLAP)",
+    "Batch analytics"
+   ],
+   "a": 0,
+   "x": "Many small ACID writes of current data is OLTP."
+  },
+  {
+   "d": 1,
+   "s": "1.3",
+   "t": "Managers want [[five years of history]] [[aggregated by region and month]] for a dashboard. Which workload is this?",
+   "o": [
+    "Transactional (OLTP)",
+    "Analytical (OLAP)",
+    "Streaming"
+   ],
+   "a": 1,
+   "x": "Large aggregations over history are analytical."
+  },
+  {
+   "d": 1,
+   "s": "1.3",
+   "t": "Logs, images and CSV files are kept in their [[raw, original format]] [[for later exploration]]. Where do they live?",
+   "o": [
+    "Data warehouse",
+    "Data lake",
+    "OLTP database"
+   ],
+   "a": 1,
+   "x": "A data lake stores raw files of any format; a warehouse holds modeled tables."
+  },
+  {
+   "d": 1,
+   "s": "1.4",
+   "t": "Someone must [[schedule backups]], [[patch the database]] and control who can sign in. Which role?",
+   "o": [
+    "Data engineer",
+    "Database administrator",
+    "Data analyst"
+   ],
+   "a": 1,
+   "x": "Database administrators guard availability, security and recovery."
+  },
+  {
+   "d": 1,
+   "s": "1.4",
+   "t": "A team member [[builds pipelines]] that [[move and transform]] data into a lakehouse. Which role?",
+   "o": [
+    "Data engineer",
+    "Database administrator",
+    "Data analyst"
+   ],
+   "a": 0,
+   "x": "Data engineers build data movement and storage."
+  },
+  {
+   "d": 1,
+   "s": "1.4",
+   "t": "A colleague [[creates Power BI reports]] and [[explains trends]] to the sales director. Which role?",
+   "o": [
+    "Data engineer",
+    "Database administrator",
+    "Data analyst"
+   ],
+   "a": 2,
+   "x": "Data analysts model, visualize and explain data."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "In a bank transfer, the debit and the credit must [[both happen or neither does]]. Which ACID property?",
+   "o": [
+    "Atomicity",
+    "Consistency",
+    "Isolation",
+    "Durability"
+   ],
+   "a": 0,
+   "x": "Atomicity: the transaction is all or nothing."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "Once an order is [[committed]], it must [[survive a power failure]]. Which ACID property?",
+   "o": [
+    "Atomicity",
+    "Consistency",
+    "Isolation",
+    "Durability"
+   ],
+   "a": 3,
+   "x": "Durability: committed changes persist."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "Two people booking the [[same seat at the same time]] must [[not see each other's unfinished changes]]. Which ACID property?",
+   "o": [
+    "Atomicity",
+    "Consistency",
+    "Isolation",
+    "Durability"
+   ],
+   "a": 2,
+   "x": "Isolation keeps concurrent transactions apart."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "Customer addresses repeat in every order row, so updates miss copies. Designers [[split the data into related tables]] to [[remove duplication]]. What is this?",
+   "o": [
+    "Normalization",
+    "Denormalization",
+    "Indexing",
+    "Partitioning"
+   ],
+   "a": 0,
+   "x": "Normalization stores each fact once in related tables."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "Users need a [[saved query]] they can select from [[like a table]], without storing data twice. What should you create?",
+   "o": [
+    "View",
+    "Index",
+    "Stored procedure",
+    "Table"
+   ],
+   "a": 0,
+   "x": "A view is a virtual table defined by a query."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "Searches by last name are slow on a large table. What [[speeds up lookups]] like the [[index of a book]]?",
+   "o": [
+    "Index",
+    "View",
+    "Stored procedure",
+    "Trigger"
+   ],
+   "a": 0,
+   "x": "An index finds rows without scanning the whole table."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "An admin runs a statement to [[give a user permission]] to read a table. Which statement family is it?",
+   "o": [
+    "DDL",
+    "DML",
+    "DCL"
+   ],
+   "a": 2,
+   "x": "GRANT, DENY and REVOKE are data control language."
+  },
+  {
+   "d": 2,
+   "s": "2.2",
+   "t": "A company wants to [[lift and shift]] SQL Server databases that use [[SQL Server Agent]] and [[cross-database queries]], [[without managing the OS]].",
+   "o": [
+    "Azure SQL Database",
+    "Azure SQL Managed Instance",
+    "SQL Server on Azure VMs",
+    "Azure Database for PostgreSQL"
+   ],
+   "a": 1,
+   "x": "Managed Instance has near-100% compatibility, including instance-level features, as a managed service."
+  },
+  {
+   "d": 2,
+   "s": "2.2",
+   "t": "A vendor app needs [[full control of the operating system]] and a specific SQL Server version.",
+   "o": [
+    "Azure SQL Database",
+    "Azure SQL Managed Instance",
+    "SQL Server on Azure VMs",
+    "Azure Database for MySQL"
+   ],
+   "a": 2,
+   "x": "Only a VM (IaaS) gives OS-level control."
+  },
+  {
+   "d": 2,
+   "s": "2.2",
+   "t": "A new cloud app needs a [[fully managed]] relational database that [[scales automatically]] with minimal admin.",
+   "o": [
+    "Azure SQL Database",
+    "SQL Server on Azure VMs",
+    "Azure Files",
+    "Azure Table storage"
+   ],
+   "a": 0,
+   "x": "Azure SQL Database is PaaS, with serverless auto-scaling."
+  },
+  {
+   "d": 2,
+   "s": "2.2",
+   "t": "A team runs an open-source app on [[PostgreSQL]] and wants a [[managed service]] in Azure.",
+   "o": [
+    "Azure Database for PostgreSQL",
+    "Azure SQL Managed Instance",
+    "Azure Cosmos DB for MongoDB",
+    "Azure Database for MySQL"
+   ],
+   "a": 0,
+   "x": "Azure Database for PostgreSQL is managed community PostgreSQL."
+  },
+  {
+   "d": 3,
+   "s": "3.1",
+   "t": "A website serves [[millions of images and videos]] and keeps [[old backups at the lowest cost]].",
+   "o": [
+    "Azure Blob Storage",
+    "Azure Files",
+    "Azure Table storage",
+    "Azure SQL Database"
+   ],
+   "a": 0,
+   "x": "Blob Storage holds objects, with cool, cold and archive tiers for backups."
+  },
+  {
+   "d": 3,
+   "s": "3.1",
+   "t": "An on-premises Windows [[file share]] moves to Azure and must still be [[mounted over SMB]] by existing servers.",
+   "o": [
+    "Azure Blob Storage",
+    "Azure Files",
+    "Azure Data Lake Storage Gen2",
+    "Azure Table storage"
+   ],
+   "a": 1,
+   "x": "Azure Files provides managed SMB and NFS shares."
+  },
+  {
+   "d": 3,
+   "s": "3.1",
+   "t": "Big-data jobs need storage with [[real folders and file-level permissions]] (a [[hierarchical namespace]]).",
+   "o": [
+    "Azure Blob Storage (flat)",
+    "Azure Data Lake Storage Gen2",
+    "Azure Files",
+    "Azure Table storage"
+   ],
+   "a": 1,
+   "x": "Data Lake Gen2 adds a hierarchical namespace to Blob Storage."
+  },
+  {
+   "d": 3,
+   "s": "3.1",
+   "t": "Compliance backups are [[rarely read]], and [[retrieval can take hours]]. Which access tier?",
+   "o": [
+    "Hot",
+    "Cool",
+    "Cold",
+    "Archive"
+   ],
+   "a": 3,
+   "x": "Archive is the cheapest tier; blobs must be rehydrated before reading."
+  },
+  {
+   "d": 3,
+   "s": "3.1",
+   "t": "An app needs a [[cheap key-value store]] where rows are found by [[PartitionKey and RowKey]].",
+   "o": [
+    "Azure Table storage",
+    "Azure Files",
+    "Azure SQL Database",
+    "Azure Blob Storage"
+   ],
+   "a": 0,
+   "x": "Table storage is NoSQL key-value addressed by PartitionKey + RowKey."
+  },
+  {
+   "d": 3,
+   "s": "3.2",
+   "t": "A social app must find [[friends of friends]] and follow [[relationships]] quickly.",
+   "o": [
+    "Azure Cosmos DB for Apache Gremlin",
+    "Azure Cosmos DB for Apache Cassandra",
+    "Azure Cosmos DB for Table",
+    "Azure SQL Database"
+   ],
+   "a": 0,
+   "x": "Gremlin is the graph API: vertices and edges."
+  },
+  {
+   "d": 3,
+   "s": "3.2",
+   "t": "An existing app uses [[MongoDB drivers]] and must move to Azure [[with minimal code changes]].",
+   "o": [
+    "Azure Cosmos DB for MongoDB",
+    "Azure Cosmos DB for NoSQL",
+    "Azure Database for PostgreSQL",
+    "Azure Table storage"
+   ],
+   "a": 0,
+   "x": "The MongoDB API is wire-compatible with existing MongoDB apps."
+  },
+  {
+   "d": 3,
+   "s": "3.2",
+   "t": "A global app needs [[single-digit millisecond]] reads and [[multi-region writes]] for JSON documents.",
+   "o": [
+    "Azure Cosmos DB",
+    "Azure SQL Database",
+    "Azure Table storage",
+    "Azure Files"
+   ],
+   "a": 0,
+   "x": "Cosmos DB is globally distributed with low latency and multi-region writes."
+  },
+  {
+   "d": 3,
+   "s": "3.2",
+   "t": "Users must always [[read their own writes]] within their session, at good performance; it's Cosmos DB's [[default]] level.",
+   "o": [
+    "Strong",
+    "Session",
+    "Eventual",
+    "Bounded staleness"
+   ],
+   "a": 1,
+   "x": "Session consistency is the default and guarantees read-your-writes per session."
+  },
+  {
+   "d": 4,
+   "s": "4.1",
+   "t": "A company wants [[one SaaS platform]] for data engineering, warehousing, real-time analytics and [[Power BI]], with all data in [[OneLake]].",
+   "o": [
+    "Microsoft Fabric",
+    "Azure Databricks",
+    "Azure SQL Database",
+    "Azure Event Hubs"
+   ],
+   "a": 0,
+   "x": "Microsoft Fabric unifies these workloads on OneLake."
+  },
+  {
+   "d": 4,
+   "s": "4.1",
+   "t": "Data scientists and engineers want a [[Spark-based]] platform with [[notebooks]] for big data and machine learning.",
+   "o": [
+    "Azure Databricks",
+    "Azure Stream Analytics",
+    "Azure SQL Managed Instance",
+    "Power BI"
+   ],
+   "a": 0,
+   "x": "Azure Databricks is a managed Apache Spark platform."
+  },
+  {
+   "d": 4,
+   "s": "4.1",
+   "t": "Data must be copied [[on a schedule]] from many sources and [[orchestrated]] into a data lake (ETL/ELT).",
+   "o": [
+    "Azure Data Factory",
+    "Azure Files",
+    "Azure Cosmos DB",
+    "Power BI"
+   ],
+   "a": 0,
+   "x": "Data Factory pipelines move and orchestrate data."
+  },
+  {
+   "d": 4,
+   "s": "4.1",
+   "t": "Analysts query cleaned history in a [[relational, modeled store]] using [[SQL]] and a star schema.",
+   "o": [
+    "Data warehouse",
+    "Data lake",
+    "OLTP database",
+    "Blob container"
+   ],
+   "a": 0,
+   "x": "A data warehouse holds modeled, relational data for analytics."
+  },
+  {
+   "d": 4,
+   "s": "4.2",
+   "t": "A factory needs [[alerts within seconds]] when a [[sensor temperature]] gets too high.",
+   "o": [
+    "Stream processing",
+    "Batch processing",
+    "Nightly ETL",
+    "Archive storage"
+   ],
+   "a": 0,
+   "x": "Low-latency, per-event processing is streaming."
+  },
+  {
+   "d": 4,
+   "s": "4.2",
+   "t": "An app must [[ingest millions of events per second]] from devices before they're processed.",
+   "o": [
+    "Azure Event Hubs",
+    "Azure Stream Analytics",
+    "Power BI",
+    "Azure SQL Database"
+   ],
+   "a": 0,
+   "x": "Event Hubs is the big-data ingestion service."
+  },
+  {
+   "d": 4,
+   "s": "4.2",
+   "t": "A team wants [[SQL-like queries]] over a [[live stream]], such as an average every five minutes.",
+   "o": [
+    "Azure Stream Analytics",
+    "Azure Event Hubs",
+    "Azure Data Factory",
+    "Azure Files"
+   ],
+   "a": 0,
+   "x": "Stream Analytics runs SQL-like queries with time windows over streams."
+  },
+  {
+   "d": 4,
+   "s": "4.3",
+   "t": "A report must show [[monthly revenue over two years]] to reveal a [[trend]].",
+   "o": [
+    "Line chart",
+    "Pie chart",
+    "Card",
+    "Scatter chart"
+   ],
+   "a": 0,
+   "x": "Line charts show change over time."
+  },
+  {
+   "d": 4,
+   "s": "4.3",
+   "t": "Executives want [[one big number]]: total sales this year.",
+   "o": [
+    "Card",
+    "Line chart",
+    "Matrix",
+    "Map"
+   ],
+   "a": 0,
+   "x": "A card displays a single value."
+  },
+  {
+   "d": 4,
+   "s": "4.3",
+   "t": "In a star schema, the table with [[sales amounts and quantities]] ([[numeric, many rows]]) is a…",
+   "o": [
+    "Fact table",
+    "Dimension table",
+    "Lookup view",
+    "Index"
+   ],
+   "a": 0,
+   "x": "Fact tables hold measures; dimensions describe them."
+  },
+  {
+   "d": 4,
+   "s": "4.3",
+   "t": "Business users want a [[single page]] of [[pinned tiles]] from several reports in the Power BI service.",
+   "o": [
+    "Dashboard",
+    "Report",
+    "Semantic model",
+    "Dataflow"
+   ],
+   "a": 0,
+   "x": "A dashboard is one page of pinned tiles, in the Power BI service only."
+  }
  ]
 };

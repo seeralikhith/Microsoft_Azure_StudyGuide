@@ -141,6 +141,8 @@ function activate(slug){
   $("#notes-eyebrow").textContent = "Step 1 · Learn · " + g.code;
   article.innerHTML = d.notes; buildNotes();
   sheetBox.innerHTML = d.sheet; stackTables(sheetBox); planBox.innerHTML = d.plan; paintPlan();
+  $(".tab[data-view=\"memory\"]").hidden = !d.memory; document.body.classList.toggle("has-memory", !!d.memory); buildMemory(d);
+  var hm = $("#h-mem"); hm.hidden = !d.memory; hm.href = vHref("memory");
   buildChips();
   FC.d = 0; FC.hide = false; $("#fc-hide").checked = false; fcChips(); fcNewRound();
   $("#full-text").textContent = "All " + QS.length + " questions, shuffled. About " + Math.max(10, Math.round(QS.length / 2)) + " minutes. Your best score is saved.";
@@ -152,7 +154,7 @@ function activate(slug){
 }
 
 /* ================= routing ================= */
-var GVIEWS = ["notes", "flashcards", "practice", "cheatsheet", "plan"];
+var GVIEWS = ["notes", "flashcards", "memory", "practice", "cheatsheet", "plan"];
 var LEGACY = { home: "home", notes: "notes", flashcards: "flashcards", practice: "practice", cheatsheet: "cheatsheet", plan: "plan" };
 var TARGET_RE = /^(o-\d+-\d+|d\d+)$/;
 function parseHash(h){
@@ -196,6 +198,7 @@ function route(scrollTop){
     }
     activate(g.slug);
   }
+  if (r.view === "memory" && !DATA[G.slug].memory) r.view = "home";
   show(r.view, scrollTop, G.slug + ":" + r.view);
   if (r.view === "home") paintHome();
   if (r.view === "practice") {
@@ -759,7 +762,8 @@ function resetAsk(){
 }
 function resetAll(){
   got = {}; known = {}; planDone = {}; qlast = {}; best = null; QZ = null;
-  ["got", "known", "plan", "qlast", "best", "attempt", "last"].forEach(function(k){ gset(k, null); });
+  ["got", "known", "plan", "qlast", "best", "attempt", "last", "scen", "scenmiss"].forEach(function(k){ gset(k, null); });
+  buildMemory(DATA[G.slug]);
   paintObjectives(); paintPlan(); fcNewRound(); qzView("setup"); paintSetup(); paintHome(); resetIdle();
 }
 
@@ -913,6 +917,194 @@ if ("MutationObserver" in window) {
   }).observe(rootEl, { attributes: true, attributeFilter: ["data-theme"] });
 }
 applyTheme();
+
+/* ================= memory aids (guides with memory.html) =================
+   Flip tiles, a slider (steps), sorting games (sorts), a decision path (path) and a scenario drill.
+   Widget data sits in <script type="application/json" data-widget="..."> blocks inside the page. */
+var memBox = $("#memory-box");
+function memJSON(name){
+  var el = memBox.querySelector('script[data-widget="' + name + '"]');
+  if (!el) return null;
+  try { return { el: el, v: JSON.parse(el.textContent) }; } catch (e) { return null; }
+}
+function memBtn(cls, text, fn){ var b = mk("button", cls, text); b.type = "button"; if (fn) b.addEventListener("click", fn); return b; }
+memBox.addEventListener("click", function(e){
+  var t = e.target, f = t.closest && t.closest(".flip");
+  if (f) { var on = f.classList.toggle("on"); f.setAttribute("aria-pressed", on ? "true" : "false"); return; }
+  var fa = t.closest && t.closest("[data-flip-all]");
+  if (fa) {
+    var tiles = $$(".flip", memBox), show = tiles.some(function(x){ return !x.classList.contains("on"); });
+    tiles.forEach(function(x){ x.classList.toggle("on", show); x.setAttribute("aria-pressed", show ? "true" : "false"); });
+    fa.textContent = show ? "Hide all" : "Flip all"; return;
+  }
+  var j = t.closest && t.closest("[data-mem-jump]");
+  if (j) { var tg = document.getElementById(j.getAttribute("data-mem-jump")); if (tg) { fitChrome(); tg.scrollIntoView({ behavior: smooth(), block: "start" }); } }
+});
+function buildSteps(){
+  var w = memJSON("steps"); if (!w) return;
+  var v = w.v, box = mk("div", "steps-w"), stops = mk("div", "sw-stops"), det = mk("div", "sw-detail");
+  var range = mk("input", "sw-range"); range.type = "range"; range.min = 0; range.max = v.steps.length - 1; range.step = 1; range.value = v.start || 0;
+  range.setAttribute("aria-label", "Level");
+  v.steps.forEach(function(s, i){ var b = memBtn("sw-stop", s.t, function(){ range.value = i; paint(); }); stops.appendChild(b); });
+  function paint(){
+    var i = +range.value, s = v.steps[i];
+    det.innerHTML = ""; det.appendChild(mk("b", "sw-name", s.t)); det.appendChild(mk("p", null, s.d));
+    v.metrics.forEach(function(m, k){
+      var row = mk("div", "sw-meter"), bar = mk("span", "sw-bar");
+      row.appendChild(mk("span", "sw-ml", m));
+      for (var n = 0; n < 5; n++) bar.appendChild(mk("i", n < s.m[k] ? "on" : null));
+      bar.setAttribute("role", "img"); bar.setAttribute("aria-label", m + ": " + s.m[k] + " of 5");
+      row.appendChild(bar); det.appendChild(row);
+    });
+    $$(".sw-stop", stops).forEach(function(b, k){ b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+    range.setAttribute("aria-valuetext", s.t);
+    range.style.setProperty("--p", (i / (v.steps.length - 1) * 100) + "%");
+  }
+  range.addEventListener("input", paint);
+  box.appendChild(range); box.appendChild(stops); box.appendChild(det);
+  w.el.parentNode.insertBefore(box, w.el); paint();
+}
+function buildSorts(){
+  var w = memJSON("sorts"); if (!w) return;
+  var sorts = w.v, box = mk("div", "sorter"), pick = mk("div", "chips srt-pick"), card = mk("div", "srt-card");
+  var st = { k: 0, order: [], pos: 0, ok: 0, answered: false };
+  sorts.forEach(function(t, i){ var b = memBtn("chip", null, function(){ start(i); }); b.setAttribute("data-d", t.d); b.appendChild(mk("i")); b.appendChild(document.createTextNode(t.name)); pick.appendChild(b); });
+  function start(i){
+    st.k = i; st.order = shuffle(sorts[i].items.map(function(_, n){ return n; })); st.pos = 0; st.ok = 0; st.answered = false;
+    $$(".chip", pick).forEach(function(c, n){ c.setAttribute("aria-pressed", n === i ? "true" : "false"); });
+    render();
+  }
+  function render(){
+    var t = sorts[st.k], n = st.order.length; card.innerHTML = ""; card.setAttribute("data-d", t.d);
+    var top = mk("div", "srt-top");
+    top.appendChild(mk("span", "srt-count", st.pos < n ? t.name + " · item " + (st.pos + 1) + " of " + n : t.name));
+    top.appendChild(mk("span", "srt-score", st.ok + " right")); card.appendChild(top);
+    var prog = mk("div", "srt-prog"), fill = mk("span"); fill.style.width = (st.pos / n * 100) + "%"; prog.appendChild(fill); card.appendChild(prog);
+    if (st.pos >= n) {
+      var end = mk("div", "srt-end"), row = mk("div", "row");
+      end.appendChild(mk("b", null, st.ok + " of " + n + " sorted correctly"));
+      end.appendChild(mk("p", "muted", st.ok === n ? "Perfect. Try another sorter, or move on to the scenario drill." : "Run it again until every item lands first time."));
+      row.appendChild(memBtn("btn primary", "Sort again", function(){ start(st.k); }));
+      row.appendChild(memBtn("btn", "Next sorter →", function(){ start((st.k + 1) % sorts.length); }));
+      end.appendChild(row);
+      var rv = mk("a", "review-link", "Review " + objName(t.s) + " in the notes →"); rv.href = objHash(t.s); end.appendChild(rv);
+      card.appendChild(end); return;
+    }
+    var it = t.items[st.order[st.pos]];
+    card.appendChild(mk("p", "srt-q", "Where does this belong?"));
+    card.appendChild(mk("div", "srt-item", it[0]));
+    var bk = mk("div", "srt-buckets"); bk.setAttribute("data-n", t.buckets.length);
+    t.buckets.forEach(function(name, bi){ bk.appendChild(memBtn("srt-b", name, function(){ answer(bi); })); });
+    card.appendChild(bk);
+    var fb = mk("p", "srt-fb"); fb.setAttribute("aria-live", "polite"); card.appendChild(fb);
+  }
+  function answer(bi){
+    if (st.answered) return;
+    var t = sorts[st.k], it = t.items[st.order[st.pos]], right = bi === it[1];
+    st.answered = true; if (right) st.ok++;
+    $$(".srt-b", card).forEach(function(b, n){ b.disabled = true; if (n === it[1]) b.classList.add("is-correct"); else if (n === bi) b.classList.add("is-wrong"); });
+    var fb = $(".srt-fb", card); fb.className = "srt-fb " + (right ? "ok" : "no");
+    fb.textContent = (right ? "✓ Right. " : "✗ It's " + t.buckets[it[1]] + ". ") + it[2];
+    $(".srt-score", card).textContent = st.ok + " right";
+    var nx = memBtn("btn primary srt-next", st.pos === st.order.length - 1 ? "See result" : "Next item →", function(){
+      st.pos++; st.answered = false; render(); var f = card.querySelector(".srt-b, .srt-end .btn"); if (f) f.focus({ preventScroll: true });
+    });
+    card.appendChild(nx); nx.focus({ preventScroll: true });
+  }
+  box.appendChild(pick); box.appendChild(card); w.el.parentNode.insertBefore(box, w.el); start(0);
+}
+function buildPath(){
+  var w = memJSON("path"); if (!w) return;
+  var v = w.v, box = mk("div", "path-w"), trail = [];
+  function render(node){
+    box.innerHTML = "";
+    if (trail.length) {
+      var crumbs = mk("ol", "pw-trail");
+      trail.forEach(function(t, i){ var li = mk("li"); li.appendChild(memBtn("linkish", t.label, function(){ var back = trail[i].node; trail = trail.slice(0, i); render(back); })); crumbs.appendChild(li); });
+      box.appendChild(crumbs);
+    }
+    if (node.indexOf("r:") === 0) {
+      var r = v.results[node.slice(2)], res = mk("div", "pw-result"), row = mk("div", "row");
+      res.setAttribute("data-d", String(r.s).split(".")[0]);
+      res.appendChild(mk("span", "pw-k", "The exam answer")); res.appendChild(mk("b", "pw-t", r.t)); res.appendChild(mk("p", null, r.x));
+      row.appendChild(memBtn("btn primary", "Start over", function(){ trail = []; render(v.start); var f = box.querySelector(".pw-o"); if (f) f.focus({ preventScroll: true }); }));
+      var rv = mk("a", "btn", "Read " + objName(r.s) + " →"); rv.href = objHash(r.s); row.appendChild(rv);
+      res.appendChild(row); box.appendChild(res); return;
+    }
+    var nd = v.nodes[node], q = mk("div", "pw-q"), opts = mk("div", "pw-opts");
+    q.appendChild(mk("span", "pw-k", "Question " + (trail.length + 1))); q.appendChild(mk("b", "pw-qt", nd.q)); box.appendChild(q);
+    nd.o.forEach(function(o){ opts.appendChild(memBtn("pw-o", o[0], function(){ trail.push({ label: o[0], node: node }); render(o[1]); var f = box.querySelector(".pw-o, .pw-result .btn"); if (f) f.focus({ preventScroll: true }); })); });
+    box.appendChild(opts);
+  }
+  w.el.parentNode.insertBefore(box, w.el); render(v.start);
+}
+function buildScen(d){
+  var app = $("#scen-app", memBox); if (!app || !d.scen || !d.scen.length) return;
+  var list = d.scen, mastered = toSet(gget("scen", [])), missed = toSet(gget("scenmiss", []));
+  var S = { dom: 0, missedOnly: false, order: [], pos: 0, ok: 0, answered: false };
+  var bar = mk("div", "sc-bar"), chips = mk("div", "chips"), stat = mk("span", "sc-stat"), card = mk("div", "sc-card");
+  var defs = [["All", 0]].concat(G.domains.map(function(dm, i){ return [dm.short, i + 1]; }));
+  defs.forEach(function(df){ var b = memBtn("chip", null, function(){ S.dom = df[1]; S.missedOnly = false; start(); }); if (df[1]) { b.setAttribute("data-d", df[1]); b.appendChild(mk("i")); } b.appendChild(document.createTextNode(df[0])); b.setAttribute("data-sd", df[1]); chips.appendChild(b); });
+  var mb = memBtn("chip sc-missed", "My misses", function(){ S.missedOnly = true; start(); }); chips.appendChild(mb);
+  bar.appendChild(chips); bar.appendChild(stat); app.innerHTML = ""; app.appendChild(bar); app.appendChild(card);
+  function save(){ gset("scen", Object.keys(mastered)); gset("scenmiss", Object.keys(missed)); }
+  function paintBar(){
+    $$(".chip", chips).forEach(function(c){ var on = c === mb ? S.missedOnly : (!S.missedOnly && +c.getAttribute("data-sd") === S.dom); c.setAttribute("aria-pressed", on ? "true" : "false"); });
+    var nm = Object.keys(missed).length; mb.textContent = "My misses" + (nm ? " (" + nm + ")" : "");
+    stat.textContent = Object.keys(mastered).length + " of " + list.length + " mastered";
+  }
+  function start(){
+    S.order = shuffle(list.map(function(_, i){ return i; }).filter(function(i){ return S.missedOnly ? missed[i] : (!S.dom || list[i].d === S.dom); }));
+    S.pos = 0; S.ok = 0; S.answered = false; paintBar(); render();
+  }
+  function tellText(t, into){
+    var parts = t.split(/(\[\[|\]\])/), inTell = false, tells = [];
+    parts.forEach(function(p){ if (p === "[[") { inTell = true; return; } if (p === "]]") { inTell = false; return; } if (!p) return; if (inTell) { into.appendChild(mk("mark", "tell", p)); tells.push(p); } else into.appendChild(document.createTextNode(p)); });
+    return tells;
+  }
+  function render(){
+    card.innerHTML = ""; card.classList.remove("revealed"); var n = S.order.length;
+    if (!n) { card.appendChild(mk("p", "muted sc-empty", S.missedOnly ? "No misses saved. Scenarios you get wrong collect here." : "No scenarios in this area.")); return; }
+    if (S.pos >= n) {
+      var end = mk("div", "srt-end"), row = mk("div", "row");
+      end.appendChild(mk("b", null, S.ok + " of " + n + " right"));
+      end.appendChild(mk("p", "muted", S.ok === n ? "Every giveaway spotted. Try another area or a full practice test." : "Retry your misses until the keywords feel obvious."));
+      row.appendChild(memBtn("btn primary", "Drill again", start));
+      if (Object.keys(missed).length) row.appendChild(memBtn("btn", "Retry my misses", function(){ S.missedOnly = true; start(); }));
+      end.appendChild(row); card.appendChild(end); return;
+    }
+    var i = S.order[S.pos], sc = list[i], top = mk("div", "srt-top");
+    card.setAttribute("data-d", sc.d);
+    var tag = mk("span", "sc-tag"); tag.appendChild(mk("i")); tag.appendChild(document.createTextNode(objName(sc.s))); top.appendChild(tag);
+    top.appendChild(mk("span", "srt-score", "Scenario " + (S.pos + 1) + " of " + n + " · " + S.ok + " right")); card.appendChild(top);
+    var prog = mk("div", "srt-prog"), fill = mk("span"); fill.style.width = (S.pos / n * 100) + "%"; prog.appendChild(fill); card.appendChild(prog);
+    var txt = mk("p", "sc-text"), tells = tellText(sc.t, txt); card.appendChild(txt);
+    var opts = mk("div", "sc-opts"), perm = shuffle(sc.o.map(function(_, k){ return k; }));
+    perm.forEach(function(k){ opts.appendChild(memBtn("sc-o", sc.o[k], function(){ answer(i, k, tells); })).setAttribute("data-k", k); });
+    card.appendChild(opts);
+  }
+  function answer(i, k, tells){
+    if (S.answered) return; S.answered = true;
+    var sc = list[i], right = k === sc.a; if (right) { S.ok++; mastered[i] = true; delete missed[i]; } else { missed[i] = true; delete mastered[i]; }
+    save(); paintBar(); card.classList.add("revealed");
+    $(".srt-score", card).textContent = "Scenario " + (S.pos + 1) + " of " + S.order.length + " · " + S.ok + " right";
+    $$(".sc-o", card).forEach(function(b){ var kk = +b.getAttribute("data-k"); b.disabled = true; if (kk === sc.a) b.classList.add("is-correct"); else if (kk === k) b.classList.add("is-wrong"); });
+    var fb = mk("div", "feedback " + (right ? "ok" : "no"));
+    fb.appendChild(mk("b", null, right ? "Correct." : "Not quite: " + sc.o[sc.a] + "."));
+    var give = mk("span", "sc-give"); give.appendChild(mk("span", "sc-give-k", "Giveaway")); tells.forEach(function(t){ give.appendChild(mk("mark", "tell", t)); }); fb.appendChild(give);
+    fb.appendChild(mk("span", null, sc.x));
+    var rv = mk("a", "review-link", "Review " + objName(sc.s) + " in the notes →"); rv.href = objHash(sc.s); fb.appendChild(rv);
+    card.appendChild(fb);
+    var nx = memBtn("btn primary srt-next", S.pos === S.order.length - 1 ? "See result" : "Next scenario →", function(){ S.pos++; S.answered = false; render(); var f = card.querySelector(".sc-o, .srt-end .btn"); if (f) f.focus({ preventScroll: true }); });
+    card.appendChild(nx); nx.focus({ preventScroll: true }); revealFeedback(fb, nx);
+  }
+  start();
+}
+function buildMemory(d){
+  memBox.innerHTML = d.memory || "";
+  if (!d.memory) return;
+  buildSteps(); buildSorts(); buildPath(); buildScen(d);
+}
 
 /* ================= header and bottom bar follow the text size =================
    Measures the sticky header and the phone bottom bar into --hdr and --navh (used for

@@ -1,0 +1,238 @@
+<div class="tool mem">
+  <div class="tool-head">
+    <p class="eyebrow">Memory aids · DP-900</p>
+    <h2 style="margin-bottom:0">Remember it, then spot it</h2>
+    <p class="muted">DP-900 is mostly vocabulary plus “which service fits?” scenarios. Learn the hooks, sort a few rounds, then drill scenarios until the keywords jump out at you.</p>
+  </div>
+  <div class="mem-jump" role="navigation" aria-label="Memory aids sections">
+    <button type="button" class="chip" data-mem-jump="m-hooks"><span class="mj-n">1</span>Memory hooks</button>
+    <button type="button" class="chip" data-mem-jump="m-sort"><span class="mj-n">2</span>Sort it</button>
+    <button type="button" class="chip" data-mem-jump="m-path"><span class="mj-n">3</span>Pick the service</button>
+    <button type="button" class="chip" data-mem-jump="m-scen"><span class="mj-n">4</span>Scenario drill</button>
+  </div>
+
+  <!-- ===================== 1. HOOKS ===================== -->
+  <section class="mem-sec" id="m-hooks">
+    <div class="ms-head"><span class="ms-n">1</span><div><h2>Memory hooks</h2><p class="muted">Tap a tile to flip it. Say the answer before you look.</p></div><button type="button" class="btn ghost sm" data-flip-all>Flip all</button></div>
+    <div class="hooks">
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.1 · Data shapes</span><h3>Fixed · Flexible · Free</h3><p class="hc-line">How strict is the schema?</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Fixed</b><small>Structured</small></span><span class="f-back">Same columns for every row: SQL tables, CSV, spreadsheets.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Flexible</b><small>Semi-structured</small></span><span class="f-back">Field names travel with each record and can differ: JSON, XML.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Free</b><small>Unstructured</small></span><span class="f-back">No schema at all: images, video, audio, PDFs.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-900-o-1-1">Notes 1.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.2 · File formats</span><h3>Rows to write, columns to read</h3><p class="hc-line">Pick the format by how the data is used.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>CSV · JSON · XML</b><small>Text formats</small></span><span class="f-back">Human-readable text. Easy to share; big and slow at scale.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Avro</b><small>Row-based binary</small></span><span class="f-back">Writes whole rows and stores the schema with the data. Good for streaming writes.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Parquet · ORC</b><small>Columnar binary</small></span><span class="f-back">Stores columns together, compressed. Fast analytic reads of a few columns.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-900-o-1-2">Notes 1.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.3 · Workloads</span><h3>T is for Transactions, A is for Analysis</h3><p class="hc-line">OLTP runs the business; OLAP studies it.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>OLTP</b><small>Transactional</small></span><span class="f-back">Many small reads and writes of current data. Normalized, ACID. Checkout, bookings, banking.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>OLAP</b><small>Analytical</small></span><span class="f-back">Big aggregations over history. Read-heavy, denormalized star schemas. Dashboards, trends.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Warehouse vs lake</b><small>Where analytics data lives</small></span><span class="f-back">Warehouse: cleaned, modeled tables queried with SQL. Lake: raw files in any format. Lakehouse: both, on open table files.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-900-o-1-3">Notes 1.3 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.4 · Roles</span><h3>Guard · Build · Explain</h3><p class="hc-line">Three jobs, one verb each.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Guard</b><small>Database administrator</small></span><span class="f-back">Backups, security, availability, patching and performance of databases.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Build</b><small>Data engineer</small></span><span class="f-back">Pipelines and data stores: ingest, clean and transform data at scale.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Explain</b><small>Data analyst</small></span><span class="f-back">Models, reports and dashboards that turn data into insight.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-900-o-1-4">Notes 1.4 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.1 · Transactions</span><h3>ACID</h3><p class="hc-line">What a transaction promises.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b class="big">A</b><small>Atomicity</small></span><span class="f-back">All or nothing: the debit and the credit both happen, or neither does.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b class="big">C</b><small>Consistency</small></span><span class="f-back">Moves the database from one valid state to another; rules are never broken.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b class="big">I</b><small>Isolation</small></span><span class="f-back">Concurrent transactions don't see each other's half-finished work.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b class="big">D</b><small>Durability</small></span><span class="f-back">Once committed, it survives crashes and power loss.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-900-o-2-1">Notes 2.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.1 · SQL statements</span><h3>Define · Manipulate · Control</h3><p class="hc-line">DDL, DML, DCL: the middle letter tells you.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>DDL</b><small>Define</small></span><span class="f-back">CREATE, ALTER, DROP: the structure of tables, views and indexes.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>DML</b><small>Manipulate</small></span><span class="f-back">SELECT, INSERT, UPDATE, DELETE: the rows themselves.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>DCL</b><small>Control</small></span><span class="f-back">GRANT, DENY, REVOKE: who may do what.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-900-o-2-1">Notes 2.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.1 · Database objects</span><h3>Window · Recipe · Book index</h3><p class="hc-line">View, stored procedure, index.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Window</b><small>View</small></span><span class="f-back">A saved query you select from like a table; it stores no data of its own.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Recipe</b><small>Stored procedure</small></span><span class="f-back">Saved, reusable code that runs with parameters.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Book index</b><small>Index</small></span><span class="f-back">Finds rows fast without scanning the whole table; costs some write speed and space.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Say it once</b><small>Normalization</small></span><span class="f-back">Split data into related tables so each fact is stored once. Fewer duplicates, safer updates.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-900-o-2-1">Notes 2.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.2 · Azure SQL family</span><h3>More control ↔ less management</h3><p class="hc-line">VM → Managed Instance → Database.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>SQL Server on VM</b><small>IaaS</small></span><span class="f-back">You manage the OS and SQL Server. Full control; any version or feature.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Managed Instance</b><small>PaaS instance</small></span><span class="f-back">Near-100% SQL Server compatibility: SQL Agent, cross-database queries. Best for lift-and-shift.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>SQL Database</b><small>PaaS database</small></span><span class="f-back">Fully managed single database or elastic pool; serverless and Hyperscale options. Best for new apps.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Open source</b><small>PostgreSQL · MySQL</small></span><span class="f-back">Azure Database for PostgreSQL and for MySQL: managed community engines.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-900-o-2-2">Notes 2.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="3">
+        <div class="hc-head"><span class="hc-tag">3.1 · Azure Storage</span><h3>Bags · Shares · Keys · Lake</h3><p class="hc-line">Blob, Files, Table, Data Lake Gen2.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Bags</b><small>Blob Storage</small></span><span class="f-back">Objects of any kind: images, video, backups. Tiers: hot, cool, cold, archive.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Shares</b><small>Azure Files</small></span><span class="f-back">File shares mounted over SMB or NFS. Lift-and-shift for file servers.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Keys</b><small>Table storage</small></span><span class="f-back">Cheap NoSQL key-value rows found by PartitionKey + RowKey.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Lake</b><small>Data Lake Gen2</small></span><span class="f-back">Blob storage plus a hierarchical namespace (real folders, ACLs) for analytics.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-900-o-3-1">Notes 3.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="3">
+        <div class="hc-head"><span class="hc-tag">3.2 · Cosmos DB APIs</span><h3>Match the shape to the API</h3><p class="hc-line">Docs → NoSQL or Mongo · Graphs → Gremlin · Columns → Cassandra · Keys → Table</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Documents</b><small>JSON</small></span><span class="f-back">API for NoSQL (native, SQL-like queries) or API for MongoDB (existing Mongo apps).</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Graph</b><small>Relationships</small></span><span class="f-back">API for Apache Gremlin: friends-of-friends, recommendations.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Wide column</b><small>Column families</small></span><span class="f-back">API for Apache Cassandra.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Key-value</b><small>Simple lookups</small></span><span class="f-back">API for Table: an upgrade path from Table storage with global distribution.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Distributed SQL</b><small>Relational at scale</small></span><span class="f-back">Azure Cosmos DB for PostgreSQL (Citus) for scaling relational data out.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-900-o-3-2">Notes 3.2 →</a>
+      </div>
+
+      <div class="hook-card wide" data-d="3">
+        <div class="hc-head"><span class="hc-tag">3.2 · Consistency levels</span><h3>“Strict Bosses Seldom Change Everything”</h3><p class="hc-line">Strong → Bounded staleness → Session → Consistent prefix → Eventual. Slide to compare.</p></div>
+        <script type="application/json" data-widget="steps">{"metrics":["Consistency","Speed and availability"],"steps":[
+          {"t":"Strong","d":"Every read sees the latest committed write. Highest latency; multi-region writes aren't available.","m":[5,1]},
+          {"t":"Bounded staleness","d":"Reads can lag behind writes by at most K versions or T seconds: a predictable delay.","m":[4,2]},
+          {"t":"Session","d":"The default. You always read your own writes in your session; other users may see slightly older data.","m":[3,3]},
+          {"t":"Consistent prefix","d":"Reads may be behind but never out of order: you never see B without A.","m":[2,4]},
+          {"t":"Eventual","d":"Fastest and cheapest. Replicas catch up over time; reads can arrive out of order.","m":[1,5]}],"start":2}</script>
+        <a class="hc-more" href="#dp-900-o-3-2">Notes 3.2 →</a>
+      </div>
+
+      <div class="hook-card wide" data-d="4">
+        <div class="hc-head"><span class="hc-tag">4.1 · Analytics pipeline</span><h3>Ingest → Store → Process → Model → Show</h3><p class="hc-line">Every analytics question fits somewhere on this line.</p></div>
+        <div class="flips pipe">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Ingest</b><small>Bring data in</small></span><span class="f-back">Azure Data Factory or Fabric pipelines; Event Hubs for streams.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Store</b><small>Keep it</small></span><span class="f-back">Data Lake Storage Gen2 or OneLake (Fabric's single lake).</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Process</b><small>Clean and shape</small></span><span class="f-back">Spark in Azure Databricks or Fabric; SQL; Stream Analytics for live data.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Model</b><small>Make it queryable</small></span><span class="f-back">Warehouse or lakehouse tables in a star schema; Power BI semantic model.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Show</b><small>Visualize</small></span><span class="f-back">Power BI reports and dashboards.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-900-o-4-1">Notes 4.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="4">
+        <div class="hc-head"><span class="hc-tag">4.2 · Real-time</span><h3>Batch waits, stream reacts</h3><p class="hc-line">Event Hubs catches · Stream Analytics queries.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Batch</b><small>Scheduled</small></span><span class="f-back">Large volumes on a schedule (nightly, hourly). Higher latency, efficient.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Stream</b><small>Continuous</small></span><span class="f-back">Each event processed as it arrives, in seconds. Alerts, live dashboards.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Event Hubs</b><small>Catches</small></span><span class="f-back">Ingests millions of events per second from apps and devices.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Stream Analytics</b><small>Queries</small></span><span class="f-back">SQL-like queries over live streams, such as averages per time window. In Fabric: Real-Time Intelligence (Eventstreams, KQL).</span></button>
+        </div>
+        <a class="hc-more" href="#dp-900-o-4-2">Notes 4.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="4">
+        <div class="hc-head"><span class="hc-tag">4.3 · Power BI</span><h3>Facts count, dimensions describe</h3><p class="hc-line">Star schema, then pick the visual by the question.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Fact</b><small>How much?</small></span><span class="f-back">Numeric measures, many rows: sales amount, quantity.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Dimension</b><small>Who, what, where, when?</small></span><span class="f-back">Descriptions to slice by: customer, product, store, date.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Report vs dashboard</b><small>Pages vs pins</small></span><span class="f-back">Report: interactive pages from one semantic model. Dashboard: one page of pinned tiles, Power BI service only.</span></button>
+        </div>
+        <div class="vis-grid" aria-label="Which visual?">
+          <span><b>Trend over time</b>Line</span><span><b>Compare items</b>Bar / column</span><span><b>Part of a whole</b>Pie / donut</span><span><b>One number</b>Card</span><span><b>Where</b>Map</span><span><b>Two numbers related</b>Scatter</span>
+        </div>
+        <a class="hc-more" href="#dp-900-o-4-3">Notes 4.3 →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== 2. SORT ===================== -->
+  <section class="mem-sec" id="m-sort">
+    <div class="ms-head"><span class="ms-n">2</span><div><h2>Sort it</h2><p class="muted">One item at a time: tap the bucket it belongs in. Wrong answers show why.</p></div></div>
+    <script type="application/json" data-widget="sorts">[
+      {"name":"Data shape","d":1,"s":"1.1","buckets":["Structured","Semi-structured","Unstructured"],"items":[
+        ["Customer table in Azure SQL",0,"Fixed columns for every row."],["CSV export with the same columns in every row",0,"Fixed, tabular schema."],["JSON order documents",1,"Field names travel with each record."],["XML invoice feed",1,"Tagged fields, flexible structure."],["Photos uploaded from a phone app",2,"No schema at all."],["Recorded support calls",2,"Audio has no schema."],["Scanned PDF contracts",2,"No schema at all."],["IoT messages where each device sends different fields",1,"Each record describes its own fields."]]},
+      {"name":"OLTP or OLAP","d":1,"s":"1.3","buckets":["Transactional (OLTP)","Analytical (OLAP)"],"items":[
+        ["Recording a sale at the checkout",0,"Small, fast write of current data."],["Five-year sales trend by region",1,"Aggregates history."],["Updating a customer's address",0,"Single-row change."],["Data warehouse that feeds Power BI",1,"Read-heavy analytics store."],["Booking a seat on a flight",0,"Concurrent ACID transaction."],["Monthly KPI dashboard",1,"Summarizes over time."],["Transferring money between accounts",0,"All-or-nothing transaction."],["Totals over billions of rows each quarter",1,"Large aggregation."]]},
+      {"name":"Batch or stream","d":4,"s":"4.2","buckets":["Batch","Streaming"],"items":[
+        ["Nightly load of yesterday's orders",0,"On a schedule."],["Fraud alert seconds after a card swipe",1,"Reacts to each event."],["Monthly payroll report",0,"Periodic, large volume."],["Live dashboard of factory sensor temperatures",1,"Continuous data, low latency."],["Weekly refresh of a sales warehouse",0,"On a schedule."],["Spotting traffic jams from vehicle GPS pings",1,"Events as they happen."],["Website clicks counted per minute",1,"Rolling time windows on live data."],["Year-end archive processing",0,"One large scheduled job."]]},
+      {"name":"SQL family","d":2,"s":"2.1","buckets":["DDL · Define","DML · Manipulate","DCL · Control"],"items":[
+        ["CREATE TABLE",0,"Defines structure."],["INSERT",1,"Adds rows."],["GRANT SELECT",2,"Gives a permission."],["ALTER TABLE",0,"Changes structure."],["UPDATE",1,"Changes rows."],["REVOKE",2,"Removes a permission."],["DROP VIEW",0,"Removes an object."],["DELETE",1,"Removes rows."],["SELECT",1,"Reads rows (DML in DP-900 terms)."],["DENY",2,"Blocks a permission."]]},
+      {"name":"Who does it?","d":1,"s":"1.4","buckets":["Database administrator","Data engineer","Data analyst"],"items":[
+        ["Configures backups and restores",0,"Guarding the database."],["Builds a pipeline that loads files into a lakehouse",1,"Building data movement."],["Designs a Power BI report for managers",2,"Explaining with visuals."],["Grants users access to a database",0,"Security is a DBA task."],["Cleans and transforms raw data at scale",1,"Engineering the data."],["Finds trends and presents them to the business",2,"Insight and storytelling."],["Monitors database performance and uptime",0,"Availability and performance."],["Creates a semantic model with measures",2,"Analyst modeling for reports."]]},
+      {"name":"Which storage?","d":3,"s":"3.1","buckets":["Blob Storage","Azure Files","Table storage","Data Lake Gen2"],"items":[
+        ["Videos and images for a website",0,"Unstructured objects."],["Moving a Windows file share mounted over SMB",1,"File shares."],["Cheap key-value store for device settings",2,"PartitionKey + RowKey."],["Big-data files with folders and ACLs",3,"Hierarchical namespace."],["Database backups kept for years",0,"Cool, cold or archive tiers."],["Config files mounted by several VMs",1,"Shared file system."],["Raw files for Spark analytics",3,"Built for analytics."],["User profiles looked up by key",2,"Simple key lookups."]]},
+      {"name":"Cosmos DB API","d":3,"s":"3.2","buckets":["NoSQL","MongoDB","Cassandra","Gremlin","Table"],"items":[
+        ["Friends-of-friends in a social network",3,"Graph traversal."],["Moving an existing MongoDB app",1,"Keep the Mongo drivers."],["New app storing JSON, queried with SQL-like syntax",0,"The native API."],["Wide-column data from an Apache Cassandra cluster",2,"Column families."],["Upgrading from Azure Table storage for global reach",4,"Same key-value model."],["Recommendations from product relationships",3,"Relationships are edges in a graph."],["Product catalog of JSON documents, new build",0,"Documents, native API."]]},
+      {"name":"Pick the visual","d":4,"s":"4.3","buckets":["Line","Bar / column","Pie / donut","Card","Map","Scatter"],"items":[
+        ["Sales trend over 24 months",0,"Trend over time."],["Revenue compared across product categories",1,"Comparing items."],["Each region's share of total sales",2,"Part of a whole."],["Total revenue as one big number",3,"A single value."],["Sales by country",4,"Location."],["Ad spend versus sales",5,"Two measures related."],["Website visits per month",0,"Trend over time."],["Top 10 customers by revenue",1,"Ranked comparison."]]}
+    ]</script>
+  </section>
+
+  <!-- ===================== 3. PATH ===================== -->
+  <section class="mem-sec" id="m-path">
+    <div class="ms-head"><span class="ms-n">3</span><div><h2>Pick the service</h2><p class="muted">Answer two or three questions to land on the Azure service an exam scenario wants.</p></div></div>
+    <script type="application/json" data-widget="path">{"start":"start","nodes":{
+      "start":{"q":"What is the workload?","o":[["App data: orders, users, transactions","rel"],["Files and objects","files"],["Analytics on large data","ana"],["Events arriving in real time","rt"]]},
+      "rel":{"q":"Is the data relational (tables, joins, fixed schema)?","o":[["Yes, relational","relhost"],["No: documents, keys, graphs or columns","nosql"]]},
+      "relhost":{"q":"Which engine, and how much do you want to manage?","o":[["SQL Server engine, fully managed, new app","r:sqldb"],["SQL Server lift-and-shift needing SQL Agent or cross-database queries","r:sqlmi"],["Full control of the OS or an unsupported feature","r:sqlvm"],["Open-source PostgreSQL","r:pg"],["Open-source MySQL (or MariaDB moving over)","r:mysql"]]},
+      "nosql":{"q":"What shape is the data?","o":[["JSON documents","doc"],["Simple key-value, lowest cost","r:table"],["A graph of relationships","r:gremlin"],["Wide columns","r:cassandra"]]},
+      "doc":{"q":"Is there an existing MongoDB app?","o":[["Yes, keep the MongoDB drivers","r:mongo"],["No, it's a new app","r:nosqlapi"]]},
+      "files":{"q":"What are you storing?","o":[["Images, video, backups (objects)","r:blob"],["A file share mounted over SMB or NFS","r:files"],["Raw files for big-data analytics, with folders","r:adls"]]},
+      "ana":{"q":"What do you need most?","o":[["One SaaS platform: lake, warehouse, real-time and Power BI","r:fabric"],["A Spark platform with notebooks for engineering and ML","r:databricks"],["Copy and orchestrate data between sources (ETL/ELT)","r:adf"],["Reports and dashboards for business users","r:pbi"]]},
+      "rt":{"q":"What do you need most?","o":[["Ingest millions of events per second","r:eventhubs"],["SQL-like queries over a live stream","r:asa"],["End-to-end real-time analytics in Fabric with KQL","r:rti"]]}},
+     "results":{
+      "sqldb":{"t":"Azure SQL Database","x":"Fully managed PaaS on the SQL Server engine: single database or elastic pool, serverless and Hyperscale options.","s":"2.2"},
+      "sqlmi":{"t":"Azure SQL Managed Instance","x":"Near-100% SQL Server compatibility, including instance features, without managing the OS.","s":"2.2"},
+      "sqlvm":{"t":"SQL Server on Azure Virtual Machines","x":"IaaS: you manage the OS and SQL Server, so you get full control.","s":"2.2"},
+      "pg":{"t":"Azure Database for PostgreSQL","x":"Managed community PostgreSQL (flexible server).","s":"2.2"},
+      "mysql":{"t":"Azure Database for MySQL","x":"Managed community MySQL; also where MariaDB workloads move.","s":"2.2"},
+      "table":{"t":"Azure Table storage","x":"Cheap key-value rows by PartitionKey and RowKey. Need global distribution? Azure Cosmos DB for Table.","s":"3.1"},
+      "gremlin":{"t":"Azure Cosmos DB for Apache Gremlin","x":"Graph database: vertices and edges for relationship queries.","s":"3.2"},
+      "cassandra":{"t":"Azure Cosmos DB for Apache Cassandra","x":"Wide-column model with Cassandra compatibility.","s":"3.2"},
+      "mongo":{"t":"Azure Cosmos DB for MongoDB","x":"Run MongoDB apps with their existing drivers and tools.","s":"3.2"},
+      "nosqlapi":{"t":"Azure Cosmos DB for NoSQL","x":"The native API: JSON documents queried with SQL-like syntax, global distribution.","s":"3.2"},
+      "blob":{"t":"Azure Blob Storage","x":"Object storage with hot, cool, cold and archive tiers.","s":"3.1"},
+      "files":{"t":"Azure Files","x":"Managed file shares over SMB and NFS.","s":"3.1"},
+      "adls":{"t":"Azure Data Lake Storage Gen2","x":"Blob storage with a hierarchical namespace for analytics.","s":"3.1"},
+      "fabric":{"t":"Microsoft Fabric","x":"All-in-one SaaS analytics on OneLake: Data Factory, lakehouse, warehouse, Real-Time Intelligence, Power BI.","s":"4.1"},
+      "databricks":{"t":"Azure Databricks","x":"Apache Spark platform with notebooks for data engineering, analytics and ML.","s":"4.1"},
+      "adf":{"t":"Azure Data Factory","x":"Pipelines that copy and orchestrate data (Fabric has the same pipelines as Data Factory).","s":"4.1"},
+      "pbi":{"t":"Microsoft Power BI","x":"Semantic models, interactive reports and dashboards.","s":"4.3"},
+      "eventhubs":{"t":"Azure Event Hubs","x":"Big-data event ingestion: millions of events per second.","s":"4.2"},
+      "asa":{"t":"Azure Stream Analytics","x":"SQL-like queries over streams, such as averages per time window.","s":"4.2"},
+      "rti":{"t":"Real-Time Intelligence in Microsoft Fabric","x":"Eventstreams ingest events; an Eventhouse stores them for KQL queries and live dashboards.","s":"4.2"}}}</script>
+  </section>
+
+  <!-- ===================== 4. SCENARIOS ===================== -->
+  <section class="mem-sec" id="m-scen">
+    <div class="ms-head"><span class="ms-n">4</span><div><h2>Scenario drill</h2><p class="muted">Exam questions hide one or two giveaway words. Answer, then see them light up.</p></div></div>
+    <div id="scen-app"></div>
+  </section>
+</div>

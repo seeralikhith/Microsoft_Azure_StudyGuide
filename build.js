@@ -24,8 +24,10 @@ for (const slug of Object.keys(DOMAINS)) {
   const dir = path.join(src, "guides", slug);
   if (!fs.existsSync(path.join(dir, "data.js"))) continue;
   const notes = read(dir, "notes.html"), sheet = read(dir, "sheet.html"), plan = read(dir, "plan.html");
+  // optional: memory aids page (memory.html) and scenario drill (data.js scen)
+  const memory = fs.existsSync(path.join(dir, "memory.html")) ? read(dir, "memory.html") : null;
   delete require.cache[require.resolve(path.join(dir, "data.js"))];
-  const { cards, qs } = require(path.join(dir, "data.js"));
+  const { cards, qs, scen } = require(path.join(dir, "data.js"));
   const p = (msg) => problems.push(slug + ": " + msg);
   const nd = DOMAINS[slug];
 
@@ -56,14 +58,29 @@ for (const slug of Object.keys(DOMAINS)) {
     if (!objSet.has(q.s)) p("question " + i + " -> unknown objective " + q.s);
     if (!(q.d >= 1 && q.d <= nd) || String(q.s).split(".")[0] !== String(q.d)) p("question " + i + " domain mismatch");
   });
-  for (const [name, html] of [["notes", notes], ["sheet", sheet], ["plan", plan]]) {
+  (scen || []).forEach((c, i) => {
+    if (!objSet.has(c.s)) p("scenario " + i + " -> unknown objective " + c.s);
+    if (String(c.s).split(".")[0] !== String(c.d)) p("scenario " + i + " domain mismatch");
+    if (!Array.isArray(c.o) || c.o.length < 2 || !(c.a >= 0 && c.a < c.o.length)) p("scenario " + i + " options or answer");
+    if (!c.x) p("scenario " + i + " explanation missing");
+    const opens = c.t.split("[[").length - 1, closes = c.t.split("]]").length - 1;
+    if (!opens || opens !== closes) p("scenario " + i + " needs balanced [[keyword]] marks");
+  });
+  if (memory) {
+    for (const m of memory.matchAll(/<script type="application\/json" data-widget="([a-z]+)">([\s\S]*?)<\/script>/g)) {
+      let w; try { w = JSON.parse(m[2]); } catch (e) { p("memory: " + m[1] + " widget JSON: " + e.message); continue; }
+      if (m[1] === "sorts") w.forEach(t => { if (!objSet.has(t.s)) p("memory: sorter " + t.name + " -> unknown objective " + t.s); t.items.forEach(it => { if (!(it[1] >= 0 && it[1] < t.buckets.length)) p("memory: sorter " + t.name + " bad bucket for " + it[0]); }); });
+      if (m[1] === "path") { const ids = new Set(Object.keys(w.nodes)); Object.values(w.nodes).forEach(nd => nd.o.forEach(o => { const t = o[1]; if (t.startsWith("r:") ? !w.results[t.slice(2)] : !ids.has(t)) p("memory: path option leads nowhere: " + t); })); Object.values(w.results).forEach(r => { if (!objSet.has(r.s)) p("memory: path result " + r.t + " -> unknown objective " + r.s); }); }
+    }
+  }
+  for (const [name, html] of [["notes", notes], ["sheet", sheet], ["plan", plan]].concat(memory ? [["memory", memory]] : [])) {
     for (const tag of ["div", "section", "table", "ul", "ol", "pre", "p", "header", "label", "dl"]) {
       const open = (html.match(new RegExp("<" + tag + "[\\s>]", "g")) || []).length;
       const close = (html.match(new RegExp("</" + tag + ">", "g")) || []).length;
       if (open !== close) p(name + ": <" + tag + "> " + open + " open vs " + close + " closed");
     }
   }
-  fs.writeFileSync(path.join(outDir, slug + ".json"), JSON.stringify({ notes, sheet, plan, cards, qs }));
+  fs.writeFileSync(path.join(outDir, slug + ".json"), JSON.stringify(Object.assign({ notes, sheet, plan, cards, qs }, memory ? { memory, scen: scen || [] } : {})));
   READY.push(slug);
   COUNTS[slug] = { obj: objIds.length, cards: cards.length, qs: qs.length };
 }

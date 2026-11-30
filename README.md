@@ -24,6 +24,7 @@ Each guide follows that exam's official Microsoft skills outline (dates are show
 - **Study notes** for every objective: key points, comparison tables, worked code (T-SQL, DAX, Power Query M, KQL, PySpark, Python, Bicep, Azure CLI), and exam traps. A *Quick review* switch shows only key points and traps.
 - **Flashcards** with an honest-recall flow: *Still learning* cards come back in the next round.
 - **Practice questions** in exam style, with answer order shuffled every time, explanations, links back to the notes, and modes for Quick 10, full practice, one exam area, or your past mistakes. Unfinished sets can be resumed.
+- **Memory aids** (DP-900): tap-to-reveal memory hooks, sorting games, a "pick the service" decision path and a scenario drill that highlights the giveaway keywords after each answer. Any guide can add one with an optional `memory.html` and a `scen` list in `data.js`.
 - **Cheat sheet** with a filterable "which feature fits?" table, plus a **day-by-day study plan** with official resources.
 - **Search** across terms and objectives (press `/`), **light / dark / auto** theme, and a layout tested from 280px folding phones to 8K and ultra-wide monitors, in portrait and landscape, with browser text enlarged up to 200%.
 - Progress is saved in your own browser (`localStorage`); nothing is sent anywhere.
