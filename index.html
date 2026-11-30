@@ -879,7 +879,7 @@ body.hdr-stack .tabs{justify-self:stretch; margin-left:-8px; flex-wrap:wrap}
 .sc-give-k{font-family:var(--f-mono); font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-2)}
 .sc-empty{margin:0}
 /* overview link to the memory aids */
-.mem-promo{display:flex; align-items:center; gap:14px; padding:16px 18px; margin-top:20px; border-radius:14px; border:1px solid var(--line); background:linear-gradient(90deg, var(--accent-soft), var(--surface)); color:var(--ink); text-decoration:none}
+.mem-promo{display:flex; align-items:center; gap:14px; padding:16px 18px; margin:0 0 40px; border-radius:14px; border:1px solid var(--line); background:linear-gradient(90deg, var(--accent-soft), var(--surface)); color:var(--ink); text-decoration:none}
 .mem-promo:hover{border-color:var(--accent)}
 .mp-ic{flex:none; width:44px; height:44px; border-radius:12px; display:grid; place-items:center; background:var(--accent); color:var(--accent-ink)}
 .mp-ic svg{width:24px; height:24px}
@@ -893,11 +893,124 @@ body.hdr-stack .tabs{justify-self:stretch; margin-left:-8px; flex-wrap:wrap}
   body.has-memory .tab{font-size:min(.66rem, 3.3vw)}
 }
 @media (max-width:21.25em){body.has-memory .tab{font-size:min(.64rem, 3.6vw)}}
+
+/* ---------- Azure services atlas ---------- */
+.atlas-promo{display:grid; grid-template-columns:auto minmax(0, 1fr) auto; align-items:center; gap:18px; margin:0 0 40px; padding:20px 22px; border-radius:16px; border:1px solid var(--line); background:linear-gradient(110deg, var(--accent-soft), var(--surface) 70%); color:var(--ink); text-decoration:none}
+.atlas-promo:hover{border-color:var(--accent)}
+.ap-grid{display:grid; grid-template-columns:repeat(3, 14px); gap:4px}
+.ap-grid i{width:14px; height:14px; border-radius:4px; background:var(--d1)}
+.ap-grid i:nth-child(2){background:var(--d2)} .ap-grid i:nth-child(3){background:var(--d3)} .ap-grid i:nth-child(4){background:var(--d4)} .ap-grid i:nth-child(5){background:var(--accent)} .ap-grid i:nth-child(6){background:var(--d5)} .ap-grid i:nth-child(7){background:var(--tip)} .ap-grid i:nth-child(8){background:var(--trap)} .ap-grid i:nth-child(9){background:var(--bad)}
+.ap-t{display:flex; flex-direction:column; gap:3px; min-width:0}
+.ap-t b{font-family:var(--f-display); font-size:1.35rem; line-height:1.2}
+.ap-t > span:last-child{color:var(--ink-2); font-size:.95rem}
+@media (max-width:47.5em){.atlas-promo{grid-template-columns:auto minmax(0, 1fr)} .ap-go{grid-column:1/-1; justify-self:start}}
+.atlas{display:flex; flex-direction:column; gap:18px}
+.at-head{display:flex; flex-direction:column; gap:10px; max-width:820px}
+.at-head h1{font-size:clamp(2rem, 5.4vw, 3.4rem)}
+.at-head p{margin:0}
+.at-stats{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px}
+@media (max-width:47.5em){.at-stats{grid-template-columns:repeat(2, minmax(0, 1fr))}}
+.at-stat{font:inherit; text-align:left; cursor:pointer; display:flex; flex-direction:column; gap:2px; padding:14px 16px; border-radius:12px; border:1px solid var(--line); background:var(--surface); color:var(--ink); min-width:0; overflow-wrap:anywhere}
+.at-stat b{font-family:var(--f-display); font-size:2rem; line-height:1}
+.at-stat .at-sl{font-weight:600}
+.at-stat .at-sh{font-size:.8rem; color:var(--ink-2)}
+.at-stat:hover{border-color:var(--sc)}
+.at-stat[aria-pressed="true"]{border-color:var(--sc); box-shadow:inset 0 0 0 1px var(--sc); background:var(--surface-2)}
+.st-ga{--sc:var(--good)} .st-preview{--sc:var(--accent)} .st-retiring{--sc:var(--trap)} .st-retired{--sc:var(--bad)}
+.at-stat b{color:var(--sc)}
+.at-tools{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.at-tools .filter{flex:1 1 18rem; min-width:0}
+.at-views{flex:0 0 auto; flex-wrap:wrap; max-width:100%}
+.at-views button{min-width:0; overflow-wrap:anywhere}
+@media (max-width:40em){.at-views{flex:1 1 100%}}
+.at-cats{gap:6px}
+.at-cats .chip i{width:8px; height:8px; border-radius:2px; flex:none}
+.at-n{font-family:var(--f-mono); font-size:.72rem; color:var(--ink-2); background:var(--surface-2); border-radius:99px; padding:1px 7px; margin-left:2px}
+.at-count{margin:0; font-size:.88rem; color:var(--ink-2)}
+.at-sec{display:flex; flex-direction:column; gap:10px; margin-top:6px}
+.at-sec-h{display:flex; align-items:center; gap:8px; font-size:1.2rem; margin:8px 0 0}
+.at-sec-h i{width:12px; height:12px; border-radius:3px; background:var(--cc); flex:none}
+.at-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); gap:10px}
+.svc{font:inherit; text-align:left; cursor:pointer; display:flex; flex-direction:column; gap:6px; padding:14px 16px 14px 18px; border-radius:12px; border:1px solid var(--line); border-left:4px solid var(--cc); background:var(--surface); color:var(--ink); min-width:0; overflow-wrap:break-word; transition:border-color .15s, transform .12s, box-shadow .15s}
+.svc:hover{transform:translateY(-1px); box-shadow:var(--shadow); border-color:var(--cc)}
+.svc:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.svc.is-retired{background:var(--surface-2); border-style:dashed; border-left-style:solid}
+.svc.is-retired .svc-n{color:var(--ink-2)}
+.svc-top{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap}
+.svc-st{font-family:var(--f-mono); font-size:.72rem; font-weight:500; letter-spacing:.04em; text-transform:uppercase; padding:2px 8px; border-radius:99px; color:var(--sc); border:1px solid var(--sc); white-space:nowrap}
+.svc-cat{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.04em; text-transform:uppercase; color:var(--cc); min-width:0; overflow-wrap:anywhere}
+.svc-n{font-family:var(--f-display); font-size:1.08rem; line-height:1.25}
+.svc-d{font-size:.875rem; color:var(--ink-2); line-height:1.45}
+.svc-lin{font-size:.8rem; font-weight:500; color:var(--ink); border-top:1px dashed var(--line); padding-top:6px; margin-top:auto}
+.at-empty{display:flex; flex-direction:column; gap:10px; align-items:flex-start; padding:20px 0}
+.at-empty p{margin:0}
+/* timeline */
+.tl-legend{display:flex; flex-wrap:wrap; gap:14px; font-size:.85rem; color:var(--ink-2)}
+.tl-k{display:inline-flex; align-items:center; gap:6px}
+.tl-k i{width:10px; height:10px; border-radius:50%; background:var(--kc)}
+.k-renamed{--kc:var(--accent)} .k-retired{--kc:var(--bad)} .k-retiring{--kc:var(--trap)}
+.at-tl{position:relative; display:flex; flex-direction:column; gap:18px; padding-left:22px}
+.at-tl::before{content:""; position:absolute; left:6px; top:4px; bottom:4px; width:2px; background:var(--line)}
+.tl-year h3{font-family:var(--f-display); font-size:1.4rem; margin:0 0 8px; position:relative}
+.tl-year h3::before{content:""; position:absolute; left:-21px; top:.45em; width:12px; height:12px; border-radius:50%; background:var(--ink); border:2px solid var(--bg)}
+.tl-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px}
+.tl-ev{position:relative}
+.tl-ev::before{content:""; position:absolute; left:-19px; top:16px; width:8px; height:8px; border-radius:50%; background:var(--kc)}
+.tl-btn{font:inherit; width:100%; cursor:pointer; text-align:left; display:grid; grid-template-columns:minmax(0, 8rem) minmax(0, 6.5rem) minmax(0, 1fr); gap:4px 12px; align-items:baseline; padding:10px 14px; border-radius:10px; border:1px solid var(--line); border-left:3px solid var(--kc); background:var(--surface); color:var(--ink)}
+.tl-btn:hover{border-color:var(--kc)}
+.tl-btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.tl-when{font-family:var(--f-mono); font-size:.8rem; color:var(--ink-2)}
+.tl-kind{font-size:.78rem; font-weight:600; color:var(--kc); text-transform:uppercase; letter-spacing:.04em}
+.tl-txt{font-weight:500; overflow-wrap:break-word; min-width:0}
+@media (max-width:40em){.tl-btn{grid-template-columns:minmax(0, auto) minmax(0, 1fr)} .tl-txt{grid-column:1/-1}}
+.tl-today{position:relative; border-top:2px dashed var(--accent); margin:6px 0 2px -22px; padding-left:22px}
+.tl-today span{position:relative; top:-0.8em; background:var(--bg); color:var(--accent); font-family:var(--f-mono); font-size:.78rem; font-weight:600; padding:0 8px; text-transform:uppercase; letter-spacing:.05em}
+/* family trees and lineage chains (vertical: older at the top) */
+.fam-list{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap:12px; align-items:start}
+.fam{background:var(--surface); border:1px solid var(--line); border-top:4px solid var(--cc); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:10px; min-width:0}
+.fam-h{display:flex; flex-direction:column; gap:2px}
+.fam-h b{font-family:var(--f-display); font-size:1.1rem}
+.lin-chain{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0}
+.lin-step{display:flex; flex-direction:column; gap:6px; position:relative}
+.lin-step + .lin-step{padding-top:26px}
+.lin-step + .lin-step::before{content:"\2193"; position:absolute; top:3px; left:50%; transform:translateX(-50%); color:var(--ink-2); font-size:1rem; line-height:1}
+.lin-node{font:inherit; cursor:pointer; text-align:left; display:flex; flex-direction:column; gap:2px; width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); border-left:4px solid var(--sc); background:var(--surface-2); color:var(--ink); min-width:0; overflow-wrap:break-word}
+.lin-node:hover{border-color:var(--sc)}
+.lin-node:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.lin-node b{font-weight:600; font-size:.95rem}
+.lin-node.here{background:var(--accent-soft); border-color:var(--accent); border-left-color:var(--sc)}
+.lin-meta{font-family:var(--f-mono); font-size:.72rem; color:var(--sc); text-transform:uppercase; letter-spacing:.04em}
+.lin-was{font-size:.78rem; color:var(--ink-2); text-decoration:line-through; text-decoration-color:var(--line)}
+/* detail panel: side drawer on wide screens, bottom sheet on phones */
+.at-sheet-wrap{position:fixed; inset:0; z-index:45; display:flex; justify-content:flex-end}
+.at-scrim{position:absolute; inset:0; background:var(--scrim); animation:atFade .2s ease}
+.at-sheet{position:relative; width:min(34rem, 100%); height:100%; overflow:auto; overscroll-behavior:contain; background:var(--surface); border-left:4px solid var(--cc); box-shadow:var(--shadow); padding:calc(18px + env(safe-area-inset-top, 0px)) 22px calc(24px + env(safe-area-inset-bottom, 0px)); display:flex; flex-direction:column; gap:12px; animation:atSlide .22s ease}
+.at-sheet:focus{outline:none}
+@keyframes atFade{from{opacity:0}}
+@keyframes atSlide{from{transform:translateX(24px); opacity:.6}}
+@keyframes atRise{from{transform:translateY(30px); opacity:.6}}
+@media (max-width:40em){
+  .at-sheet-wrap{align-items:flex-end}
+  .at-sheet{width:100%; height:auto; max-height:88vh; border-left:0; border-top:4px solid var(--cc); border-radius:18px 18px 0 0; padding:16px 16px calc(22px + env(safe-area-inset-bottom, 0px)); animation:atRise .22s ease}
+}
+body.sheet-open{overflow:hidden}
+.sh-top{display:flex; justify-content:space-between; align-items:center; gap:10px}
+.sh-x{font:inherit; font-size:1.6rem; line-height:1; width:44px; height:44px; flex:none; border-radius:10px; border:1px solid var(--line); background:var(--surface-2); color:var(--ink); cursor:pointer}
+.sh-x:hover{border-color:var(--ink-2)}
+.at-sheet h2{font-size:clamp(1.4rem, 4vw, 1.9rem); margin:0}
+.sh-badges{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.sh-date{font-size:.88rem; color:var(--ink-2)}
+.sh-exam{font-family:var(--f-mono); font-size:.72rem; padding:2px 8px; border-radius:6px; background:var(--accent-soft); color:var(--accent); font-weight:600}
+.sh-d{margin:0; font-size:1.02rem; line-height:1.55}
+.sh-note{margin:0; font-size:.92rem; padding:10px 12px; border-radius:10px; background:var(--tip-soft); border:1px solid var(--tip-line)}
+.sh-h{font-size:1rem; margin:8px 0 0; text-transform:uppercase; letter-spacing:.06em; font-family:var(--f-mono); color:var(--ink-2)}
+.sh-none{margin:0}
+.sh-links{margin-top:6px}
 </style>
 </head>
 <body>
 <script>
-(function(){ try { var r = document.documentElement; window.__dp900HostTheme = r.getAttribute("data-theme"); var t = JSON.parse(localStorage.getItem("dp900:theme") || "null"); if (t === "light" || t === "dark") r.setAttribute("data-theme", t); } catch (e) {} try { var h = location.hash.slice(1); if (!h || h === "guides") document.body.classList.add("hub"); } catch (e) {} })();
+(function(){ try { var r = document.documentElement; window.__dp900HostTheme = r.getAttribute("data-theme"); var t = JSON.parse(localStorage.getItem("dp900:theme") || "null"); if (t === "light" || t === "dark") r.setAttribute("data-theme", t); } catch (e) {} try { var h = location.hash.slice(1); if (!h || h === "guides" || h.indexOf("services") === 0) document.body.classList.add("hub"); } catch (e) {} })();
 </script>
 
 <header class="topbar">
@@ -955,6 +1068,11 @@ body.hdr-stack .tabs{justify-self:stretch; margin-left:-8px; flex-wrap:wrap}
       <p class="pick-why" id="pick-why" aria-live="polite"></p>
     </div>
   </div>
+  <a class="atlas-promo" href="#services">
+    <span class="ap-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="ap-t"><span class="eyebrow">New · Azure services atlas</span><b>Every Azure service at a glance</b><span>A short glossary for <span id="g-svcn">200+</span> services: current, preview, retiring and retired, with lineage, renames and a retirement timeline.</span></span>
+    <span class="btn primary ap-go">Explore the atlas →</span>
+  </a>
   <section class="tier" aria-labelledby="tier-1">
     <div class="tier-h"><h2 id="tier-1">Start here</h2><span>Fundamentals · no experience needed</span></div>
     <div class="gstack" id="g-fund"></div>
@@ -1206,6 +1324,9 @@ body.hdr-stack .tabs{justify-self:stretch; margin-left:-8px; flex-wrap:wrap}
   </div>
 </section>
 
+<!-- ============ AZURE SERVICES ATLAS ============ -->
+<section class="view wrap" data-view="services" aria-label="Azure services atlas" hidden><div id="atlas"></div></section>
+
 <!-- ============ MEMORY AIDS ============ -->
 <section class="view wrap" data-view="memory" aria-label="Memory aids" hidden><div id="memory-box"></div></section>
 
@@ -1378,6 +1499,7 @@ function activate(slug){
   sheetBox.innerHTML = d.sheet; stackTables(sheetBox); planBox.innerHTML = d.plan; paintPlan();
   $(".tab[data-view=\"memory\"]").hidden = !d.memory; document.body.classList.toggle("has-memory", !!d.memory); buildMemory(d);
   var hm = $("#h-mem"); hm.hidden = !d.memory; hm.href = vHref("memory");
+  if (typeof fitChrome === "function") queueFit();  // tab count may have changed (DP-900 has seven)
   buildChips();
   FC.d = 0; FC.hide = false; $("#fc-hide").checked = false; fcChips(); fcNewRound();
   $("#full-text").textContent = "All " + QS.length + " questions, shuffled. About " + Math.max(10, Math.round(QS.length / 2)) + " minutes. Your best score is saved.";
@@ -1394,6 +1516,8 @@ var LEGACY = { home: "home", notes: "notes", flashcards: "flashcards", practice:
 var TARGET_RE = /^(o-\d+-\d+|d\d+)$/;
 function parseHash(h){
   if (!h || h === "guides") return { view: "guides" };
+  if (h === "services") return { view: "services" };
+  if (h.indexOf("services-") === 0) return { view: "services", svc: h.slice(9) };
   if (has(LEGACY, h)) return { slug: "dp-900", view: LEGACY[h] };
   if (TARGET_RE.test(h)) return { slug: "dp-900", view: "notes", target: h };
   for (var i = 0; i < GUIDES.length; i++) {
@@ -1415,13 +1539,16 @@ function show(view, scrollTop, key){
   var changed = currentKey !== key;
   $$(".view").forEach(function(v){ v.hidden = v.getAttribute("data-view") !== view; });
   $$(".tab").forEach(function(t){ if (t.getAttribute("data-view") === view) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current"); });
-  document.body.classList.toggle("hub", view === "guides" || view === "exam" || view === "loading");
+  document.body.classList.toggle("hub", view === "guides" || view === "exam" || view === "loading" || view === "services");
   current = view; currentKey = key;
+  if (view !== "services") document.body.classList.remove("sheet-open");
+  if (typeof queueFit === "function") queueFit();
   if (scrollTop && changed) toTop();
 }
 function route(scrollTop){
   var r = parseHash(rawHash());
   if (r.view === "guides") { closeSearch(); show("guides", scrollTop, "guides"); paintGuides(); return; }
+  if (r.view === "services") { closeSearch(); show("services", scrollTop, "services"); showAtlas(r.svc); return; }
   if (r.view === "exam") { closeSearch(); renderExam(r.slug); show("exam", scrollTop, "exam:" + r.slug); return; }
   var g = guideBySlug(r.slug);
   if (!G || G.slug !== g.slug) {
@@ -2340,6 +2467,254 @@ function buildMemory(d){
   if (!d.memory) return;
   buildSteps(); buildSorts(); buildPath(); buildScen(d);
 }
+
+/* ================= Azure services atlas (#services, #services-<id>) ================= */
+var SVC_N = 214;
+var ATLAS = null, atlasEl = $("#atlas"), atlasBuilt = false, atlasLastId = null;
+var AT = { q: "", cat: "", st: "", view: store.get("atlas:view", "cards") };
+if (["cards", "timeline", "lineage"].indexOf(AT.view) < 0) AT.view = "cards";
+var ST_LABEL = { ga: "Current", preview: "Preview", retiring: "Retiring", retired: "Retired" };
+var ST_HELP = { ga: "Generally available", preview: "In preview or newly announced", retiring: "Retirement announced", retired: "No longer available" };
+var CAT_COLOR = { compute: "--d2", containers: "--d1", storage: "--d5", databases: "--d3", analytics: "--d4", ai: "--accent", integration: "--tip", networking: "--d1", security: "--bad", management: "--ink-2", devops: "--d2", web: "--d4", iot: "--trap", hybrid: "--d3", migration: "--tip", mr: "--d5" };
+var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function atDate(r){ var p = String(r).split("-").map(Number); if (p.length === 1) return new Date(p[0], 11, 31); if (p.length === 2) return new Date(p[0], p[1], 0); return new Date(p[0], p[1] - 1, p[2]); }
+function atFmt(r){ var p = String(r).split("-").map(Number); if (p.length === 1) return String(p[0]); if (p.length === 2) return MONTHS[p[1] - 1] + " " + p[0]; return MONTHS[p[1] - 1] + " " + p[2] + ", " + p[0]; }
+function atPrep(a){
+  var now = new Date(); a.byId = {}; a.catName = {};
+  a.cats.forEach(function(c){ a.catName[c[0]] = c[1]; });
+  a.services.forEach(function(v){ a.byId[v.id] = v; v.preds = []; v.es = v.s === "retiring" && v.r && atDate(v.r) < now ? "retired" : v.s; v.hay = (v.n + " " + v.d + " " + (v.f || []).map(function(f){ return f[0]; }).join(" ") + " " + v.id + " " + (v.note || "")).toLowerCase(); });
+  a.services.forEach(function(v){ if (v.to && a.byId[v.to]) a.byId[v.to].preds.push(v.id); });
+  ATLAS = a; return a;
+}
+function loadAtlas(){
+  if (ATLAS) return Promise.resolve(ATLAS);
+  return fetch("guides/services.json", { cache: "no-cache" }).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(atPrep);
+}
+function atColor(c){ return "var(" + (CAT_COLOR[c] || "--accent") + ")"; }
+function atBadge(es){ return mk("span", "svc-st st-" + es, ST_LABEL[es]); }
+function atMatch(v){
+  if (AT.cat && v.c !== AT.cat) return false;
+  if (AT.st && v.es !== AT.st) return false;
+  if (AT.q) { var words = AT.q.toLowerCase().split(/\s+/).filter(Boolean); for (var i = 0; i < words.length; i++) if (v.hay.indexOf(words[i]) < 0) return false; }
+  return true;
+}
+function atLineLine(v){
+  if ((v.es === "retired" || v.es === "retiring") && v.r) return (v.es === "retired" ? "Retired " : "Retiring ") + atFmt(v.r) + (v.to ? " → " + ATLAS.byId[v.to].n : "");
+  if (v.es === "retiring") return "Retirement announced" + (v.to ? " → " + ATLAS.byId[v.to].n : "");
+  if (v.f && v.f.length) { var last = v.f[v.f.length - 1]; return "Formerly " + last[0] + " (renamed " + last[1] + ")"; }
+  if (v.preds.length) return "Successor to " + v.preds.map(function(p){ return ATLAS.byId[p].n; }).join(", ");
+  return "";
+}
+function atCard(v){
+  var b = mk("button", "svc"); b.type = "button"; b.setAttribute("data-id", v.id); b.style.setProperty("--cc", atColor(v.c));
+  if (v.es === "retired") b.classList.add("is-retired");
+  var top = mk("span", "svc-top"); top.appendChild(atBadge(v.es)); top.appendChild(mk("span", "svc-cat", ATLAS.catName[v.c])); b.appendChild(top);
+  b.appendChild(mk("b", "svc-n", v.n)); b.appendChild(mk("span", "svc-d", v.d));
+  var ln = atLineLine(v); if (ln) b.appendChild(mk("span", "svc-lin", ln));
+  return b;
+}
+function atBuild(){
+  atlasEl.innerHTML = ""; var a = ATLAS, wrap = mk("div", "atlas");
+  var head = mk("header", "at-head");
+  head.appendChild(mk("p", "eyebrow", "Azure services atlas · " + a.services.length + " services"));
+  head.appendChild(mk("h1", null, "Every Azure service at a glance"));
+  head.appendChild(mk("p", "lead", "A short glossary for each service with its status, renames and successors. Tap a service to see its lineage."));
+  head.appendChild(mk("p", "small muted", "Statuses and dates reflect Microsoft announcements known as of " + a.asOf + "; a service marked retiring shows as retired once its date passes. Confirm current details on Azure Updates and Microsoft Learn."));
+  wrap.appendChild(head);
+  var stats = mk("div", "at-stats");
+  ["ga", "preview", "retiring", "retired"].forEach(function(k){
+    var n = a.services.filter(function(v){ return v.es === k; }).length;
+    var b = mk("button", "at-stat st-" + k); b.type = "button"; b.setAttribute("data-st", k); b.setAttribute("aria-pressed", "false");
+    b.appendChild(mk("b", null, String(n))); b.appendChild(mk("span", "at-sl", ST_LABEL[k])); b.appendChild(mk("span", "at-sh", ST_HELP[k]));
+    b.addEventListener("click", function(){ AT.st = AT.st === k ? "" : k; atRender(); });
+    stats.appendChild(b);
+  });
+  wrap.appendChild(stats);
+  var tools = mk("div", "at-tools");
+  var lab = mk("label", "filter"); lab.setAttribute("for", "at-q");
+  lab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+  var inp = mk("input"); inp.id = "at-q"; inp.type = "search"; inp.autocomplete = "off"; inp.placeholder = "Search names, former names or descriptions"; inp.value = AT.q;
+  var tmr = null; inp.addEventListener("input", function(){ clearTimeout(tmr); tmr = setTimeout(function(){ AT.q = inp.value.trim(); atRender(); }, 90); });
+  lab.appendChild(inp); tools.appendChild(lab);
+  var seg = mk("div", "seg at-views"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "View");
+  [["cards", "Cards"], ["timeline", "Timeline"], ["lineage", "Family trees"]].forEach(function(vw){
+    var b = mk("button", null, vw[1]); b.type = "button"; b.setAttribute("data-v", vw[0]);
+    b.addEventListener("click", function(){ AT.view = vw[0]; store.set("atlas:view", vw[0]); atRender(); });
+    seg.appendChild(b);
+  });
+  tools.appendChild(seg); wrap.appendChild(tools);
+  var cats = mk("div", "chips at-cats"); cats.setAttribute("role", "group"); cats.setAttribute("aria-label", "Category");
+  [["", "All categories"]].concat(a.cats).forEach(function(c){
+    var n = c[0] ? a.services.filter(function(v){ return v.c === c[0]; }).length : a.services.length;
+    var b = mk("button", "chip"); b.type = "button"; b.setAttribute("data-cat", c[0]);
+    if (c[0]) { var dot = mk("i"); dot.style.background = atColor(c[0]); b.appendChild(dot); }
+    b.appendChild(document.createTextNode(c[1])); b.appendChild(mk("span", "at-n", String(n)));
+    b.addEventListener("click", function(){ AT.cat = c[0]; atRender(); });
+    cats.appendChild(b);
+  });
+  wrap.appendChild(cats);
+  var count = mk("p", "at-count"); count.setAttribute("aria-live", "polite"); wrap.appendChild(count);
+  wrap.appendChild(mk("div", "at-body"));
+  wrap.addEventListener("click", function(e){ var n = e.target.closest && e.target.closest("[data-id]"); if (n && !n.closest(".at-sheet")) { atlasLastId = n.getAttribute("data-id"); location.hash = "services-" + atlasLastId; } });
+  atlasEl.appendChild(wrap);
+  var sw = mk("div", "at-sheet-wrap"); sw.hidden = true;
+  var scrim = mk("div", "at-scrim"); scrim.addEventListener("click", atClose); sw.appendChild(scrim);
+  var sh = mk("div", "at-sheet"); sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-labelledby", "at-sh-title"); sh.tabIndex = -1;
+  sw.appendChild(sh); atlasEl.appendChild(sw);
+  atlasBuilt = true;
+}
+function atRender(){
+  var a = ATLAS, root = $(".atlas", atlasEl), body = $(".at-body", root);
+  $$(".at-stat", root).forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-st") === AT.st ? "true" : "false"); });
+  $$(".at-cats .chip", root).forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-cat") === AT.cat ? "true" : "false"); });
+  $$(".at-views button", root).forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-v") === AT.view ? "true" : "false"); });
+  var list = a.services.filter(atMatch);
+  var parts = []; if (AT.st) parts.push(ST_LABEL[AT.st].toLowerCase()); if (AT.cat) parts.push(a.catName[AT.cat]); if (AT.q) parts.push("“" + AT.q + "”");
+  $(".at-count", root).textContent = "Showing " + list.length + " of " + a.services.length + " services" + (parts.length ? " · " + parts.join(" · ") : "");
+  body.innerHTML = "";
+  if (!list.length) {
+    var em = mk("div", "at-empty"); em.appendChild(mk("p", null, "No services match these filters."));
+    var cl = mk("button", "btn", "Clear filters"); cl.type = "button"; cl.addEventListener("click", function(){ AT.q = ""; AT.cat = ""; AT.st = ""; $("#at-q").value = ""; atRender(); });
+    em.appendChild(cl); body.appendChild(em); return;
+  }
+  if (AT.view === "timeline") atTimeline(body, list);
+  else if (AT.view === "lineage") atLineage(body, list);
+  else atCards(body, list);
+}
+function atCards(body, list){
+  var a = ATLAS;
+  if (AT.q || AT.cat) { var g = mk("div", "at-grid"); list.slice().sort(function(x, y){ return x.n.localeCompare(y.n); }).forEach(function(v){ g.appendChild(atCard(v)); }); body.appendChild(g); return; }
+  a.cats.forEach(function(c){
+    var items = list.filter(function(v){ return v.c === c[0]; }); if (!items.length) return;
+    var sec = mk("section", "at-sec"), h = mk("h2", "at-sec-h"); h.style.setProperty("--cc", atColor(c[0]));
+    h.appendChild(mk("i")); h.appendChild(document.createTextNode(c[1])); h.appendChild(mk("span", "at-n", String(items.length)));
+    sec.appendChild(h);
+    var g = mk("div", "at-grid"); items.sort(function(x, y){ return x.n.localeCompare(y.n); }).forEach(function(v){ g.appendChild(atCard(v)); });
+    sec.appendChild(g); body.appendChild(sec);
+  });
+}
+function atTimeline(body, list){
+  var a = ATLAS, ev = [], now = new Date();
+  list.forEach(function(v){
+    (v.f || []).forEach(function(f){ ev.push({ t: new Date(f[1], 6, 1), y: f[1], when: String(f[1]), k: "renamed", v: v, txt: f[0] + " → " + v.n }); });
+    if (v.r && (v.es === "retired" || v.es === "retiring")) { var d = atDate(v.r); ev.push({ t: d, y: d.getFullYear(), when: atFmt(v.r), k: d < now ? "retired" : "retiring", v: v, txt: v.n + (v.to ? " → " + a.byId[v.to].n : "") }); }
+  });
+  if (!ev.length) { body.appendChild(mk("p", "muted at-empty", "None of these services have a rename or retirement on record. Try another filter.")); return; }
+  ev.sort(function(x, y){ return x.t - y.t; });
+  var legend = mk("div", "tl-legend");
+  [["renamed", "Renamed"], ["retired", "Retired"], ["retiring", "Retirement planned"]].forEach(function(l){ var s = mk("span", "tl-k k-" + l[0]); s.appendChild(mk("i")); s.appendChild(document.createTextNode(l[1])); legend.appendChild(s); });
+  body.appendChild(legend);
+  var tl = mk("div", "at-tl"), year = null, ul = null, todayShown = false;
+  ev.forEach(function(e){
+    if (!todayShown && e.t > now) { todayShown = true; var td = mk("div", "tl-today"); td.appendChild(mk("span", null, "Today · " + MONTHS[now.getMonth()] + " " + now.getFullYear())); tl.appendChild(td); year = null; }
+    if (e.y !== year) { year = e.y; var yh = mk("div", "tl-year"); yh.appendChild(mk("h3", null, String(year))); ul = mk("ul", "tl-list"); yh.appendChild(ul); tl.appendChild(yh); }
+    var li = mk("li", "tl-ev k-" + e.k), btn = mk("button", "tl-btn"); btn.type = "button"; btn.setAttribute("data-id", e.v.id);
+    btn.appendChild(mk("span", "tl-when", e.when)); btn.appendChild(mk("span", "tl-kind", e.k === "renamed" ? "Renamed" : e.k === "retired" ? "Retired" : "Retiring"));
+    btn.appendChild(mk("span", "tl-txt", e.txt)); li.appendChild(btn); ul.appendChild(li);
+  });
+  if (!todayShown) { var td2 = mk("div", "tl-today"); td2.appendChild(mk("span", null, "Today · " + MONTHS[now.getMonth()] + " " + now.getFullYear())); tl.appendChild(td2); }
+  body.appendChild(tl);
+}
+function atFamilies(){
+  var a = ATLAS, seen = {}, fams = [];
+  a.services.forEach(function(v){
+    if (seen[v.id] || (!v.to && !v.preds.length && !(v.f && v.f.length))) return;
+    var comp = [], stack = [v.id];
+    while (stack.length) { var id = stack.pop(); if (seen[id]) continue; seen[id] = true; var s = a.byId[id]; comp.push(s); if (s.to) stack.push(s.to); s.preds.forEach(function(p){ stack.push(p); }); }
+    var depth = {}; function dep(s){ if (depth[s.id] != null) return depth[s.id]; depth[s.id] = 0; var d = 0; s.preds.forEach(function(p){ d = Math.max(d, dep(a.byId[p]) + 1); }); depth[s.id] = d; return d; }
+    comp.forEach(dep);
+    var heads = comp.filter(function(s){ return !s.to; }), head = heads.filter(function(s){ return s.es === "ga"; })[0] || heads[0] || comp[0];
+    fams.push({ head: head, nodes: comp, depth: depth });
+  });
+  fams.sort(function(x, y){ return x.head.n.localeCompare(y.head.n); });
+  return fams;
+}
+function atNode(s, here){
+  var n = mk("button", "lin-node st-" + s.es + (here ? " here" : "")); n.type = "button"; n.setAttribute("data-id", s.id);
+  (s.f || []).forEach(function(f){ n.appendChild(mk("span", "lin-was", "was " + f[0] + " · until " + f[1])); });
+  n.appendChild(mk("b", null, s.n));
+  n.appendChild(mk("span", "lin-meta", ST_LABEL[s.es] + (s.r ? " · " + atFmt(s.r) : "")));
+  return n;
+}
+function atLineage(body, list){
+  var ok = {}; list.forEach(function(v){ ok[v.id] = true; });
+  var fams = atFamilies().filter(function(f){ return f.nodes.some(function(s){ return ok[s.id]; }); });
+  if (!fams.length) { body.appendChild(mk("p", "muted at-empty", "None of these services have recorded renames or successors. Try another filter.")); return; }
+  body.appendChild(mk("p", "small muted", fams.length + " families · older services at the top, successors below. Tap any service for details."));
+  var grid = mk("div", "fam-list");
+  fams.forEach(function(f){
+    var card = mk("div", "fam"); card.style.setProperty("--cc", atColor(f.head.c));
+    var hd = mk("div", "fam-h"); hd.appendChild(mk("span", "svc-cat", ATLAS.catName[f.head.c])); hd.appendChild(mk("b", null, f.head.n)); card.appendChild(hd);
+    var chain = mk("ol", "lin-chain"), max = 0;
+    f.nodes.forEach(function(s){ max = Math.max(max, f.depth[s.id]); });
+    for (var d = 0; d <= max; d++) {
+      var col = mk("li", "lin-step");
+      f.nodes.filter(function(s){ return f.depth[s.id] === d; }).sort(function(x, y){ return x.n.localeCompare(y.n); }).forEach(function(s){ col.appendChild(atNode(s, s === f.head && f.nodes.length > 1)); });
+      chain.appendChild(col);
+    }
+    card.appendChild(chain); grid.appendChild(card);
+  });
+  body.appendChild(grid);
+}
+function atOpen(id){
+  var a = ATLAS, v = a.byId[id], sw = $(".at-sheet-wrap", atlasEl), sh = $(".at-sheet", atlasEl);
+  if (!v) { atClose(true); return; }
+  sh.innerHTML = ""; sh.style.setProperty("--cc", atColor(v.c));
+  var top = mk("div", "sh-top"); top.appendChild(mk("span", "svc-cat", a.catName[v.c]));
+  var x = mk("button", "sh-x"); x.type = "button"; x.setAttribute("aria-label", "Close"); x.textContent = "×"; x.addEventListener("click", function(){ atClose(); }); top.appendChild(x);
+  sh.appendChild(top);
+  var h = mk("h2", null, v.n); h.id = "at-sh-title"; sh.appendChild(h);
+  var bd = mk("div", "sh-badges"); bd.appendChild(atBadge(v.es));
+  if (v.r) bd.appendChild(mk("span", "sh-date", (v.es === "retired" ? "Retired " : "Retiring ") + atFmt(v.r)));
+  (v.x || []).forEach(function(e){ bd.appendChild(mk("span", "sh-exam", e)); });
+  sh.appendChild(bd);
+  sh.appendChild(mk("p", "sh-d", v.d));
+  if (v.note) sh.appendChild(mk("p", "sh-note", v.note));
+  // lineage: predecessors (by level) -> this service (with former names) -> successors
+  var levels = [], cur = v.preds.slice(), guard = 0;
+  while (cur.length && guard++ < 6) { levels.unshift(cur.map(function(p){ return a.byId[p]; })); var nx = []; cur.forEach(function(p){ a.byId[p].preds.forEach(function(q){ nx.push(q); }); }); cur = nx; }
+  var succ = [], s = v; guard = 0; while (s.to && guard++ < 6) { s = a.byId[s.to]; succ.push(s); }
+  sh.appendChild(mk("h3", "sh-h", "Lineage"));
+  if (!levels.length && !succ.length && !(v.f && v.f.length)) sh.appendChild(mk("p", "muted sh-none", "No renames or successor on record: this service has kept its name."));
+  else {
+    var chain = mk("ol", "lin-chain sheet-chain");
+    levels.forEach(function(lv){ var li = mk("li", "lin-step"); lv.forEach(function(p){ li.appendChild(atNode(p)); }); chain.appendChild(li); });
+    var me = mk("li", "lin-step"); me.appendChild(atNode(v, true)); chain.appendChild(me);
+    succ.forEach(function(n){ var li = mk("li", "lin-step"); li.appendChild(atNode(n)); chain.appendChild(li); });
+    sh.appendChild(chain);
+  }
+  var row = mk("div", "row sh-links");
+  var l1 = mk("a", "btn", "Search Microsoft Learn ↗"); l1.href = "https://learn.microsoft.com/en-us/search/?terms=" + encodeURIComponent(v.n); l1.target = "_blank"; l1.rel = "noopener"; row.appendChild(l1);
+  var l2 = mk("a", "btn ghost", "Azure Updates ↗"); l2.href = "https://azure.microsoft.com/updates/"; l2.target = "_blank"; l2.rel = "noopener"; row.appendChild(l2);
+  sh.appendChild(row);
+  sh.addEventListener("click", function(e){ var n = e.target.closest && e.target.closest(".lin-node[data-id]"); if (n && n.getAttribute("data-id") !== id) location.hash = "services-" + n.getAttribute("data-id"); });
+  var wasHidden = sw.hidden; sw.hidden = false; document.body.classList.add("sheet-open");
+  if (wasHidden) atlasLastId = atlasLastId || id;
+  sh.scrollTop = 0; sh.focus({ preventScroll: true });
+}
+function atClose(fromRoute){
+  var sw = $(".at-sheet-wrap", atlasEl); if (!sw || sw.hidden) return;
+  sw.hidden = true; document.body.classList.remove("sheet-open");
+  if (fromRoute !== true && /^services-/.test(rawHash())) location.hash = "services";
+  var back = atlasLastId && atlasEl.querySelector('.at-body [data-id="' + atlasLastId + '"]'); if (back) back.focus({ preventScroll: true });
+}
+function showAtlas(svc){
+  if (!ATLAS) {
+    atlasEl.innerHTML = ""; var box = mk("div", "loading-box"); box.appendChild(mk("p", "muted", "Loading the Azure services atlas…")); atlasEl.appendChild(box);
+    loadAtlas().then(function(){ if (current === "services") { atBuild(); atRender(); if (svc) atOpen(svc); } })["catch"](function(){
+      atlasEl.innerHTML = ""; var err = mk("div", "loading-box"); err.appendChild(mk("p", null, "The atlas couldn't load. Check your connection and try again."));
+      var b = mk("button", "btn primary", "Try again"); b.type = "button"; b.addEventListener("click", function(){ showAtlas(svc); }); err.appendChild(b); atlasEl.appendChild(err);
+    });
+    return;
+  }
+  if (!atlasBuilt) { atBuild(); atRender(); }
+  if (svc) atOpen(svc); else atClose(true);
+}
+document.addEventListener("keydown", function(e){
+  if (current !== "services" || e.key !== "Escape") return;
+  var sw = $(".at-sheet-wrap", atlasEl); if (sw && !sw.hidden) { e.preventDefault(); atClose(); }
+});
+if (SVC_N) { var gsn = $("#g-svcn"); if (gsn) gsn.textContent = SVC_N; }
 
 /* ================= header and bottom bar follow the text size =================
    Measures the sticky header and the phone bottom bar into --hdr and --navh (used for

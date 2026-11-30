@@ -84,6 +84,27 @@ for (const slug of Object.keys(DOMAINS)) {
   READY.push(slug);
   COUNTS[slug] = { obj: objIds.length, cards: cards.length, qs: qs.length };
 }
+
+// Azure services atlas: src/services.js -> guides/services.json
+let SVC_COUNT = 0;
+if (fs.existsSync(path.join(src, "services.js"))) {
+  delete require.cache[require.resolve(path.join(src, "services.js"))];
+  const atlas = require(path.join(src, "services.js"));
+  const cats = new Set(atlas.cats.map((c) => c[0])), ids = new Set(), sp = (m) => problems.push("services: " + m);
+  atlas.services.forEach((v) => { if (ids.has(v.id)) sp("duplicate id " + v.id); ids.add(v.id); });
+  atlas.services.forEach((v) => {
+    if (!v.n || !v.d) sp(v.id + " needs a name and description");
+    if (!cats.has(v.c)) sp(v.id + " unknown category " + v.c);
+    if (["ga", "preview", "retiring", "retired"].indexOf(v.s) < 0) sp(v.id + " unknown status " + v.s);
+    if (v.r && !/^\d{4}(-\d{2}(-\d{2})?)?$/.test(v.r)) sp(v.id + " bad date " + v.r);
+    if (v.s === "retired" && !v.r) sp(v.id + " is retired but has no date");
+    if (v.to && !ids.has(v.to)) sp(v.id + " successor not found: " + v.to);
+    if (v.to === v.id) sp(v.id + " is its own successor");
+    (v.f || []).forEach((f) => { if (!Array.isArray(f) || !f[0] || !(f[1] > 1990)) sp(v.id + " bad former name entry"); });
+  });
+  fs.writeFileSync(path.join(outDir, "services.json"), JSON.stringify(atlas));
+  SVC_COUNT = atlas.services.length;
+}
 if (problems.length) {
   console.error("Build stopped. Fix these first:\n  " + problems.join("\n  "));
   process.exit(1);
@@ -93,8 +114,9 @@ const title = "Cloud, Data and AI Study Guides";
 const css = read(src, "base.css") + read(src, "extra.css");
 const engine = read(src, "engine.js")
   .replace('/*@READY@*/["dp-900"]', JSON.stringify(READY))
-  .replace("/*@COUNTS@*/{}", JSON.stringify(COUNTS));
-const early = '<script>\n(function(){ try { var r = document.documentElement; window.__dp900HostTheme = r.getAttribute("data-theme"); var t = JSON.parse(localStorage.getItem("dp900:theme") || "null"); if (t === "light" || t === "dark") r.setAttribute("data-theme", t); } catch (e) {} try { var h = location.hash.slice(1); if (!h || h === "guides") document.body.classList.add("hub"); } catch (e) {} })();\n</script>\n';
+  .replace("/*@COUNTS@*/{}", JSON.stringify(COUNTS))
+  .replace("/*@SVCN@*/0", String(SVC_COUNT));
+const early = '<script>\n(function(){ try { var r = document.documentElement; window.__dp900HostTheme = r.getAttribute("data-theme"); var t = JSON.parse(localStorage.getItem("dp900:theme") || "null"); if (t === "light" || t === "dark") r.setAttribute("data-theme", t); } catch (e) {} try { var h = location.hash.slice(1); if (!h || h === "guides" || h.indexOf("services") === 0) document.body.classList.add("hub"); } catch (e) {} })();\n</script>\n';
 const body = early + "\n" + read(src, "shell.html") + "\n<script>\n" + engine + "</script>\n";
 
 // Full standalone page (open via any static web server, or GitHub Pages)

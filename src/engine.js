@@ -143,6 +143,7 @@ function activate(slug){
   sheetBox.innerHTML = d.sheet; stackTables(sheetBox); planBox.innerHTML = d.plan; paintPlan();
   $(".tab[data-view=\"memory\"]").hidden = !d.memory; document.body.classList.toggle("has-memory", !!d.memory); buildMemory(d);
   var hm = $("#h-mem"); hm.hidden = !d.memory; hm.href = vHref("memory");
+  if (typeof fitChrome === "function") queueFit();  // tab count may have changed (DP-900 has seven)
   buildChips();
   FC.d = 0; FC.hide = false; $("#fc-hide").checked = false; fcChips(); fcNewRound();
   $("#full-text").textContent = "All " + QS.length + " questions, shuffled. About " + Math.max(10, Math.round(QS.length / 2)) + " minutes. Your best score is saved.";
@@ -159,6 +160,8 @@ var LEGACY = { home: "home", notes: "notes", flashcards: "flashcards", practice:
 var TARGET_RE = /^(o-\d+-\d+|d\d+)$/;
 function parseHash(h){
   if (!h || h === "guides") return { view: "guides" };
+  if (h === "services") return { view: "services" };
+  if (h.indexOf("services-") === 0) return { view: "services", svc: h.slice(9) };
   if (has(LEGACY, h)) return { slug: "dp-900", view: LEGACY[h] };
   if (TARGET_RE.test(h)) return { slug: "dp-900", view: "notes", target: h };
   for (var i = 0; i < GUIDES.length; i++) {
@@ -180,13 +183,16 @@ function show(view, scrollTop, key){
   var changed = currentKey !== key;
   $$(".view").forEach(function(v){ v.hidden = v.getAttribute("data-view") !== view; });
   $$(".tab").forEach(function(t){ if (t.getAttribute("data-view") === view) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current"); });
-  document.body.classList.toggle("hub", view === "guides" || view === "exam" || view === "loading");
+  document.body.classList.toggle("hub", view === "guides" || view === "exam" || view === "loading" || view === "services");
   current = view; currentKey = key;
+  if (view !== "services") document.body.classList.remove("sheet-open");
+  if (typeof queueFit === "function") queueFit();
   if (scrollTop && changed) toTop();
 }
 function route(scrollTop){
   var r = parseHash(rawHash());
   if (r.view === "guides") { closeSearch(); show("guides", scrollTop, "guides"); paintGuides(); return; }
+  if (r.view === "services") { closeSearch(); show("services", scrollTop, "services"); showAtlas(r.svc); return; }
   if (r.view === "exam") { closeSearch(); renderExam(r.slug); show("exam", scrollTop, "exam:" + r.slug); return; }
   var g = guideBySlug(r.slug);
   if (!G || G.slug !== g.slug) {
@@ -1105,6 +1111,254 @@ function buildMemory(d){
   if (!d.memory) return;
   buildSteps(); buildSorts(); buildPath(); buildScen(d);
 }
+
+/* ================= Azure services atlas (#services, #services-<id>) ================= */
+var SVC_N = /*@SVCN@*/0;
+var ATLAS = null, atlasEl = $("#atlas"), atlasBuilt = false, atlasLastId = null;
+var AT = { q: "", cat: "", st: "", view: store.get("atlas:view", "cards") };
+if (["cards", "timeline", "lineage"].indexOf(AT.view) < 0) AT.view = "cards";
+var ST_LABEL = { ga: "Current", preview: "Preview", retiring: "Retiring", retired: "Retired" };
+var ST_HELP = { ga: "Generally available", preview: "In preview or newly announced", retiring: "Retirement announced", retired: "No longer available" };
+var CAT_COLOR = { compute: "--d2", containers: "--d1", storage: "--d5", databases: "--d3", analytics: "--d4", ai: "--accent", integration: "--tip", networking: "--d1", security: "--bad", management: "--ink-2", devops: "--d2", web: "--d4", iot: "--trap", hybrid: "--d3", migration: "--tip", mr: "--d5" };
+var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function atDate(r){ var p = String(r).split("-").map(Number); if (p.length === 1) return new Date(p[0], 11, 31); if (p.length === 2) return new Date(p[0], p[1], 0); return new Date(p[0], p[1] - 1, p[2]); }
+function atFmt(r){ var p = String(r).split("-").map(Number); if (p.length === 1) return String(p[0]); if (p.length === 2) return MONTHS[p[1] - 1] + " " + p[0]; return MONTHS[p[1] - 1] + " " + p[2] + ", " + p[0]; }
+function atPrep(a){
+  var now = new Date(); a.byId = {}; a.catName = {};
+  a.cats.forEach(function(c){ a.catName[c[0]] = c[1]; });
+  a.services.forEach(function(v){ a.byId[v.id] = v; v.preds = []; v.es = v.s === "retiring" && v.r && atDate(v.r) < now ? "retired" : v.s; v.hay = (v.n + " " + v.d + " " + (v.f || []).map(function(f){ return f[0]; }).join(" ") + " " + v.id + " " + (v.note || "")).toLowerCase(); });
+  a.services.forEach(function(v){ if (v.to && a.byId[v.to]) a.byId[v.to].preds.push(v.id); });
+  ATLAS = a; return a;
+}
+function loadAtlas(){
+  if (ATLAS) return Promise.resolve(ATLAS);
+  return fetch("guides/services.json", { cache: "no-cache" }).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(atPrep);
+}
+function atColor(c){ return "var(" + (CAT_COLOR[c] || "--accent") + ")"; }
+function atBadge(es){ return mk("span", "svc-st st-" + es, ST_LABEL[es]); }
+function atMatch(v){
+  if (AT.cat && v.c !== AT.cat) return false;
+  if (AT.st && v.es !== AT.st) return false;
+  if (AT.q) { var words = AT.q.toLowerCase().split(/\s+/).filter(Boolean); for (var i = 0; i < words.length; i++) if (v.hay.indexOf(words[i]) < 0) return false; }
+  return true;
+}
+function atLineLine(v){
+  if ((v.es === "retired" || v.es === "retiring") && v.r) return (v.es === "retired" ? "Retired " : "Retiring ") + atFmt(v.r) + (v.to ? " → " + ATLAS.byId[v.to].n : "");
+  if (v.es === "retiring") return "Retirement announced" + (v.to ? " → " + ATLAS.byId[v.to].n : "");
+  if (v.f && v.f.length) { var last = v.f[v.f.length - 1]; return "Formerly " + last[0] + " (renamed " + last[1] + ")"; }
+  if (v.preds.length) return "Successor to " + v.preds.map(function(p){ return ATLAS.byId[p].n; }).join(", ");
+  return "";
+}
+function atCard(v){
+  var b = mk("button", "svc"); b.type = "button"; b.setAttribute("data-id", v.id); b.style.setProperty("--cc", atColor(v.c));
+  if (v.es === "retired") b.classList.add("is-retired");
+  var top = mk("span", "svc-top"); top.appendChild(atBadge(v.es)); top.appendChild(mk("span", "svc-cat", ATLAS.catName[v.c])); b.appendChild(top);
+  b.appendChild(mk("b", "svc-n", v.n)); b.appendChild(mk("span", "svc-d", v.d));
+  var ln = atLineLine(v); if (ln) b.appendChild(mk("span", "svc-lin", ln));
+  return b;
+}
+function atBuild(){
+  atlasEl.innerHTML = ""; var a = ATLAS, wrap = mk("div", "atlas");
+  var head = mk("header", "at-head");
+  head.appendChild(mk("p", "eyebrow", "Azure services atlas · " + a.services.length + " services"));
+  head.appendChild(mk("h1", null, "Every Azure service at a glance"));
+  head.appendChild(mk("p", "lead", "A short glossary for each service with its status, renames and successors. Tap a service to see its lineage."));
+  head.appendChild(mk("p", "small muted", "Statuses and dates reflect Microsoft announcements known as of " + a.asOf + "; a service marked retiring shows as retired once its date passes. Confirm current details on Azure Updates and Microsoft Learn."));
+  wrap.appendChild(head);
+  var stats = mk("div", "at-stats");
+  ["ga", "preview", "retiring", "retired"].forEach(function(k){
+    var n = a.services.filter(function(v){ return v.es === k; }).length;
+    var b = mk("button", "at-stat st-" + k); b.type = "button"; b.setAttribute("data-st", k); b.setAttribute("aria-pressed", "false");
+    b.appendChild(mk("b", null, String(n))); b.appendChild(mk("span", "at-sl", ST_LABEL[k])); b.appendChild(mk("span", "at-sh", ST_HELP[k]));
+    b.addEventListener("click", function(){ AT.st = AT.st === k ? "" : k; atRender(); });
+    stats.appendChild(b);
+  });
+  wrap.appendChild(stats);
+  var tools = mk("div", "at-tools");
+  var lab = mk("label", "filter"); lab.setAttribute("for", "at-q");
+  lab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+  var inp = mk("input"); inp.id = "at-q"; inp.type = "search"; inp.autocomplete = "off"; inp.placeholder = "Search names, former names or descriptions"; inp.value = AT.q;
+  var tmr = null; inp.addEventListener("input", function(){ clearTimeout(tmr); tmr = setTimeout(function(){ AT.q = inp.value.trim(); atRender(); }, 90); });
+  lab.appendChild(inp); tools.appendChild(lab);
+  var seg = mk("div", "seg at-views"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "View");
+  [["cards", "Cards"], ["timeline", "Timeline"], ["lineage", "Family trees"]].forEach(function(vw){
+    var b = mk("button", null, vw[1]); b.type = "button"; b.setAttribute("data-v", vw[0]);
+    b.addEventListener("click", function(){ AT.view = vw[0]; store.set("atlas:view", vw[0]); atRender(); });
+    seg.appendChild(b);
+  });
+  tools.appendChild(seg); wrap.appendChild(tools);
+  var cats = mk("div", "chips at-cats"); cats.setAttribute("role", "group"); cats.setAttribute("aria-label", "Category");
+  [["", "All categories"]].concat(a.cats).forEach(function(c){
+    var n = c[0] ? a.services.filter(function(v){ return v.c === c[0]; }).length : a.services.length;
+    var b = mk("button", "chip"); b.type = "button"; b.setAttribute("data-cat", c[0]);
+    if (c[0]) { var dot = mk("i"); dot.style.background = atColor(c[0]); b.appendChild(dot); }
+    b.appendChild(document.createTextNode(c[1])); b.appendChild(mk("span", "at-n", String(n)));
+    b.addEventListener("click", function(){ AT.cat = c[0]; atRender(); });
+    cats.appendChild(b);
+  });
+  wrap.appendChild(cats);
+  var count = mk("p", "at-count"); count.setAttribute("aria-live", "polite"); wrap.appendChild(count);
+  wrap.appendChild(mk("div", "at-body"));
+  wrap.addEventListener("click", function(e){ var n = e.target.closest && e.target.closest("[data-id]"); if (n && !n.closest(".at-sheet")) { atlasLastId = n.getAttribute("data-id"); location.hash = "services-" + atlasLastId; } });
+  atlasEl.appendChild(wrap);
+  var sw = mk("div", "at-sheet-wrap"); sw.hidden = true;
+  var scrim = mk("div", "at-scrim"); scrim.addEventListener("click", atClose); sw.appendChild(scrim);
+  var sh = mk("div", "at-sheet"); sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-labelledby", "at-sh-title"); sh.tabIndex = -1;
+  sw.appendChild(sh); atlasEl.appendChild(sw);
+  atlasBuilt = true;
+}
+function atRender(){
+  var a = ATLAS, root = $(".atlas", atlasEl), body = $(".at-body", root);
+  $$(".at-stat", root).forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-st") === AT.st ? "true" : "false"); });
+  $$(".at-cats .chip", root).forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-cat") === AT.cat ? "true" : "false"); });
+  $$(".at-views button", root).forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-v") === AT.view ? "true" : "false"); });
+  var list = a.services.filter(atMatch);
+  var parts = []; if (AT.st) parts.push(ST_LABEL[AT.st].toLowerCase()); if (AT.cat) parts.push(a.catName[AT.cat]); if (AT.q) parts.push("“" + AT.q + "”");
+  $(".at-count", root).textContent = "Showing " + list.length + " of " + a.services.length + " services" + (parts.length ? " · " + parts.join(" · ") : "");
+  body.innerHTML = "";
+  if (!list.length) {
+    var em = mk("div", "at-empty"); em.appendChild(mk("p", null, "No services match these filters."));
+    var cl = mk("button", "btn", "Clear filters"); cl.type = "button"; cl.addEventListener("click", function(){ AT.q = ""; AT.cat = ""; AT.st = ""; $("#at-q").value = ""; atRender(); });
+    em.appendChild(cl); body.appendChild(em); return;
+  }
+  if (AT.view === "timeline") atTimeline(body, list);
+  else if (AT.view === "lineage") atLineage(body, list);
+  else atCards(body, list);
+}
+function atCards(body, list){
+  var a = ATLAS;
+  if (AT.q || AT.cat) { var g = mk("div", "at-grid"); list.slice().sort(function(x, y){ return x.n.localeCompare(y.n); }).forEach(function(v){ g.appendChild(atCard(v)); }); body.appendChild(g); return; }
+  a.cats.forEach(function(c){
+    var items = list.filter(function(v){ return v.c === c[0]; }); if (!items.length) return;
+    var sec = mk("section", "at-sec"), h = mk("h2", "at-sec-h"); h.style.setProperty("--cc", atColor(c[0]));
+    h.appendChild(mk("i")); h.appendChild(document.createTextNode(c[1])); h.appendChild(mk("span", "at-n", String(items.length)));
+    sec.appendChild(h);
+    var g = mk("div", "at-grid"); items.sort(function(x, y){ return x.n.localeCompare(y.n); }).forEach(function(v){ g.appendChild(atCard(v)); });
+    sec.appendChild(g); body.appendChild(sec);
+  });
+}
+function atTimeline(body, list){
+  var a = ATLAS, ev = [], now = new Date();
+  list.forEach(function(v){
+    (v.f || []).forEach(function(f){ ev.push({ t: new Date(f[1], 6, 1), y: f[1], when: String(f[1]), k: "renamed", v: v, txt: f[0] + " → " + v.n }); });
+    if (v.r && (v.es === "retired" || v.es === "retiring")) { var d = atDate(v.r); ev.push({ t: d, y: d.getFullYear(), when: atFmt(v.r), k: d < now ? "retired" : "retiring", v: v, txt: v.n + (v.to ? " → " + a.byId[v.to].n : "") }); }
+  });
+  if (!ev.length) { body.appendChild(mk("p", "muted at-empty", "None of these services have a rename or retirement on record. Try another filter.")); return; }
+  ev.sort(function(x, y){ return x.t - y.t; });
+  var legend = mk("div", "tl-legend");
+  [["renamed", "Renamed"], ["retired", "Retired"], ["retiring", "Retirement planned"]].forEach(function(l){ var s = mk("span", "tl-k k-" + l[0]); s.appendChild(mk("i")); s.appendChild(document.createTextNode(l[1])); legend.appendChild(s); });
+  body.appendChild(legend);
+  var tl = mk("div", "at-tl"), year = null, ul = null, todayShown = false;
+  ev.forEach(function(e){
+    if (!todayShown && e.t > now) { todayShown = true; var td = mk("div", "tl-today"); td.appendChild(mk("span", null, "Today · " + MONTHS[now.getMonth()] + " " + now.getFullYear())); tl.appendChild(td); year = null; }
+    if (e.y !== year) { year = e.y; var yh = mk("div", "tl-year"); yh.appendChild(mk("h3", null, String(year))); ul = mk("ul", "tl-list"); yh.appendChild(ul); tl.appendChild(yh); }
+    var li = mk("li", "tl-ev k-" + e.k), btn = mk("button", "tl-btn"); btn.type = "button"; btn.setAttribute("data-id", e.v.id);
+    btn.appendChild(mk("span", "tl-when", e.when)); btn.appendChild(mk("span", "tl-kind", e.k === "renamed" ? "Renamed" : e.k === "retired" ? "Retired" : "Retiring"));
+    btn.appendChild(mk("span", "tl-txt", e.txt)); li.appendChild(btn); ul.appendChild(li);
+  });
+  if (!todayShown) { var td2 = mk("div", "tl-today"); td2.appendChild(mk("span", null, "Today · " + MONTHS[now.getMonth()] + " " + now.getFullYear())); tl.appendChild(td2); }
+  body.appendChild(tl);
+}
+function atFamilies(){
+  var a = ATLAS, seen = {}, fams = [];
+  a.services.forEach(function(v){
+    if (seen[v.id] || (!v.to && !v.preds.length && !(v.f && v.f.length))) return;
+    var comp = [], stack = [v.id];
+    while (stack.length) { var id = stack.pop(); if (seen[id]) continue; seen[id] = true; var s = a.byId[id]; comp.push(s); if (s.to) stack.push(s.to); s.preds.forEach(function(p){ stack.push(p); }); }
+    var depth = {}; function dep(s){ if (depth[s.id] != null) return depth[s.id]; depth[s.id] = 0; var d = 0; s.preds.forEach(function(p){ d = Math.max(d, dep(a.byId[p]) + 1); }); depth[s.id] = d; return d; }
+    comp.forEach(dep);
+    var heads = comp.filter(function(s){ return !s.to; }), head = heads.filter(function(s){ return s.es === "ga"; })[0] || heads[0] || comp[0];
+    fams.push({ head: head, nodes: comp, depth: depth });
+  });
+  fams.sort(function(x, y){ return x.head.n.localeCompare(y.head.n); });
+  return fams;
+}
+function atNode(s, here){
+  var n = mk("button", "lin-node st-" + s.es + (here ? " here" : "")); n.type = "button"; n.setAttribute("data-id", s.id);
+  (s.f || []).forEach(function(f){ n.appendChild(mk("span", "lin-was", "was " + f[0] + " · until " + f[1])); });
+  n.appendChild(mk("b", null, s.n));
+  n.appendChild(mk("span", "lin-meta", ST_LABEL[s.es] + (s.r ? " · " + atFmt(s.r) : "")));
+  return n;
+}
+function atLineage(body, list){
+  var ok = {}; list.forEach(function(v){ ok[v.id] = true; });
+  var fams = atFamilies().filter(function(f){ return f.nodes.some(function(s){ return ok[s.id]; }); });
+  if (!fams.length) { body.appendChild(mk("p", "muted at-empty", "None of these services have recorded renames or successors. Try another filter.")); return; }
+  body.appendChild(mk("p", "small muted", fams.length + " families · older services at the top, successors below. Tap any service for details."));
+  var grid = mk("div", "fam-list");
+  fams.forEach(function(f){
+    var card = mk("div", "fam"); card.style.setProperty("--cc", atColor(f.head.c));
+    var hd = mk("div", "fam-h"); hd.appendChild(mk("span", "svc-cat", ATLAS.catName[f.head.c])); hd.appendChild(mk("b", null, f.head.n)); card.appendChild(hd);
+    var chain = mk("ol", "lin-chain"), max = 0;
+    f.nodes.forEach(function(s){ max = Math.max(max, f.depth[s.id]); });
+    for (var d = 0; d <= max; d++) {
+      var col = mk("li", "lin-step");
+      f.nodes.filter(function(s){ return f.depth[s.id] === d; }).sort(function(x, y){ return x.n.localeCompare(y.n); }).forEach(function(s){ col.appendChild(atNode(s, s === f.head && f.nodes.length > 1)); });
+      chain.appendChild(col);
+    }
+    card.appendChild(chain); grid.appendChild(card);
+  });
+  body.appendChild(grid);
+}
+function atOpen(id){
+  var a = ATLAS, v = a.byId[id], sw = $(".at-sheet-wrap", atlasEl), sh = $(".at-sheet", atlasEl);
+  if (!v) { atClose(true); return; }
+  sh.innerHTML = ""; sh.style.setProperty("--cc", atColor(v.c));
+  var top = mk("div", "sh-top"); top.appendChild(mk("span", "svc-cat", a.catName[v.c]));
+  var x = mk("button", "sh-x"); x.type = "button"; x.setAttribute("aria-label", "Close"); x.textContent = "×"; x.addEventListener("click", function(){ atClose(); }); top.appendChild(x);
+  sh.appendChild(top);
+  var h = mk("h2", null, v.n); h.id = "at-sh-title"; sh.appendChild(h);
+  var bd = mk("div", "sh-badges"); bd.appendChild(atBadge(v.es));
+  if (v.r) bd.appendChild(mk("span", "sh-date", (v.es === "retired" ? "Retired " : "Retiring ") + atFmt(v.r)));
+  (v.x || []).forEach(function(e){ bd.appendChild(mk("span", "sh-exam", e)); });
+  sh.appendChild(bd);
+  sh.appendChild(mk("p", "sh-d", v.d));
+  if (v.note) sh.appendChild(mk("p", "sh-note", v.note));
+  // lineage: predecessors (by level) -> this service (with former names) -> successors
+  var levels = [], cur = v.preds.slice(), guard = 0;
+  while (cur.length && guard++ < 6) { levels.unshift(cur.map(function(p){ return a.byId[p]; })); var nx = []; cur.forEach(function(p){ a.byId[p].preds.forEach(function(q){ nx.push(q); }); }); cur = nx; }
+  var succ = [], s = v; guard = 0; while (s.to && guard++ < 6) { s = a.byId[s.to]; succ.push(s); }
+  sh.appendChild(mk("h3", "sh-h", "Lineage"));
+  if (!levels.length && !succ.length && !(v.f && v.f.length)) sh.appendChild(mk("p", "muted sh-none", "No renames or successor on record: this service has kept its name."));
+  else {
+    var chain = mk("ol", "lin-chain sheet-chain");
+    levels.forEach(function(lv){ var li = mk("li", "lin-step"); lv.forEach(function(p){ li.appendChild(atNode(p)); }); chain.appendChild(li); });
+    var me = mk("li", "lin-step"); me.appendChild(atNode(v, true)); chain.appendChild(me);
+    succ.forEach(function(n){ var li = mk("li", "lin-step"); li.appendChild(atNode(n)); chain.appendChild(li); });
+    sh.appendChild(chain);
+  }
+  var row = mk("div", "row sh-links");
+  var l1 = mk("a", "btn", "Search Microsoft Learn ↗"); l1.href = "https://learn.microsoft.com/en-us/search/?terms=" + encodeURIComponent(v.n); l1.target = "_blank"; l1.rel = "noopener"; row.appendChild(l1);
+  var l2 = mk("a", "btn ghost", "Azure Updates ↗"); l2.href = "https://azure.microsoft.com/updates/"; l2.target = "_blank"; l2.rel = "noopener"; row.appendChild(l2);
+  sh.appendChild(row);
+  sh.addEventListener("click", function(e){ var n = e.target.closest && e.target.closest(".lin-node[data-id]"); if (n && n.getAttribute("data-id") !== id) location.hash = "services-" + n.getAttribute("data-id"); });
+  var wasHidden = sw.hidden; sw.hidden = false; document.body.classList.add("sheet-open");
+  if (wasHidden) atlasLastId = atlasLastId || id;
+  sh.scrollTop = 0; sh.focus({ preventScroll: true });
+}
+function atClose(fromRoute){
+  var sw = $(".at-sheet-wrap", atlasEl); if (!sw || sw.hidden) return;
+  sw.hidden = true; document.body.classList.remove("sheet-open");
+  if (fromRoute !== true && /^services-/.test(rawHash())) location.hash = "services";
+  var back = atlasLastId && atlasEl.querySelector('.at-body [data-id="' + atlasLastId + '"]'); if (back) back.focus({ preventScroll: true });
+}
+function showAtlas(svc){
+  if (!ATLAS) {
+    atlasEl.innerHTML = ""; var box = mk("div", "loading-box"); box.appendChild(mk("p", "muted", "Loading the Azure services atlas…")); atlasEl.appendChild(box);
+    loadAtlas().then(function(){ if (current === "services") { atBuild(); atRender(); if (svc) atOpen(svc); } })["catch"](function(){
+      atlasEl.innerHTML = ""; var err = mk("div", "loading-box"); err.appendChild(mk("p", null, "The atlas couldn't load. Check your connection and try again."));
+      var b = mk("button", "btn primary", "Try again"); b.type = "button"; b.addEventListener("click", function(){ showAtlas(svc); }); err.appendChild(b); atlasEl.appendChild(err);
+    });
+    return;
+  }
+  if (!atlasBuilt) { atBuild(); atRender(); }
+  if (svc) atOpen(svc); else atClose(true);
+}
+document.addEventListener("keydown", function(e){
+  if (current !== "services" || e.key !== "Escape") return;
+  var sw = $(".at-sheet-wrap", atlasEl); if (sw && !sw.hidden) { e.preventDefault(); atClose(); }
+});
+if (SVC_N) { var gsn = $("#g-svcn"); if (gsn) gsn.textContent = SVC_N; }
 
 /* ================= header and bottom bar follow the text size =================
    Measures the sticky header and the phone bottom bar into --hdr and --navh (used for
