@@ -7,8 +7,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 function findBrowser() {
   const win = [process.env["PROGRAMFILES(X86)"], process.env.PROGRAMFILES, process.env.LOCALAPPDATA].filter(Boolean)
     .flatMap((d) => [path.join(d, "Microsoft/Edge/Application/msedge.exe"), path.join(d, "Google/Chrome/Application/chrome.exe")]);
+  // on Linux Chrome comes first: it is what CI installs, and Edge there can be slow to start
   const other = ["/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-    "/usr/bin/microsoft-edge", "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"];
+    "/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/microsoft-edge"];
   const found = [process.env.BROWSER, ...win, ...other].find((p) => p && fs.existsSync(p));
   if (!found) { console.error("No Edge or Chrome found. Set BROWSER to its path."); process.exit(1); }
   return found;
@@ -51,11 +52,15 @@ async function openTab(port) {
 // start a browser with a fresh profile, run the job, then shut it down and remove the profile
 async function withBrowser(n, job) {
   const port = 9600 + n, profile = fs.mkdtempSync(path.join(os.tmpdir(), "site-test-"));
-  const br = spawn(BROWSER, ["--headless=new", "--remote-debugging-port=" + port, "--user-data-dir=" + profile, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-sync", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", ...(process.env.CI ? ["--no-sandbox"] : []), "about:blank"], { stdio: "ignore" });
+  const br = spawn(BROWSER, ["--headless=new", "--remote-debugging-port=" + port, "--user-data-dir=" + profile, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-sync", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", ...(process.env.CI ? ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"] : []), "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+  // keep the end of what the browser says, to explain a browser that never starts
+  let said = ""; br.stderr.on("data", (d) => { said = (said + d).slice(-2000); });
+  let exited = null; br.on("exit", (code) => { exited = code; });
   try {
     let ver;
-    for (let i = 0; i < 100 && !ver; i++) { try { ver = await (await fetch("http://127.0.0.1:" + port + "/json/version")).json(); } catch (e) { await sleep(200); } }
-    if (!ver) throw new Error("the browser did not start");
+    // a cold CI machine can take a while to start a browser the first time: up to 60 seconds
+    for (let i = 0; i < 300 && !ver && exited === null; i++) { try { ver = await (await fetch("http://127.0.0.1:" + port + "/json/version")).json(); } catch (e) { await sleep(200); } }
+    if (!ver) throw new Error("the browser did not start (" + BROWSER + (exited !== null ? ", exited with code " + exited : ", no answer in 60s") + ")" + (said.trim() ? "\n" + said.trim().split("\n").slice(-12).join("\n") : ""));
     return await job(port, ver["User-Agent"].replace("HeadlessChrome", "Chrome"));
   } finally {
     try { if (process.platform === "win32") spawnSync("taskkill", ["/pid", String(br.pid), "/T", "/F"], { stdio: "ignore" }); else br.kill("SIGKILL"); } catch (e) {}

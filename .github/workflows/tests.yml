@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       full:
-        description: Run the full 130-screen layout audit
+        description: Run the full 138-screen layout audit
         type: boolean
         default: true
 
@@ -31,11 +31,18 @@ jobs:
       # shared runners are slower than a desktop
       TEST_TIMEOUT_MS: "480000"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
+
+      # a known Chrome for the tests, rather than whichever browser the runner image has
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+        with:
+          chrome-version: stable
+          install-dependencies: true
 
       - name: Build
         run: node build.js
@@ -50,11 +57,21 @@ jobs:
 
       - name: Test (short)
         if: env.FULL != 'true'
+        env:
+          BROWSER: ${{ steps.chrome.outputs.chrome-path }}
         run: node tests/run.js --smoke --workers 2
 
       - name: Test (every screen)
         if: env.FULL == 'true'
+        env:
+          BROWSER: ${{ steps.chrome.outputs.chrome-path }}
         run: node tests/run.js --workers 3
+
+      - name: Show the layout problems
+        if: failure()
+        run: |
+          [ -f tests/results.jsonl ] || exit 0
+          node -e 'require("fs").readFileSync("tests/results.jsonl","utf8").trim().split("\n").filter(Boolean).map(JSON.parse).filter(r=>r.n||r.err).forEach(r=>{console.log(r.run.w+"x"+r.run.h+" "+(r.run.tag||"")+" "+(r.err||""));(r.issues||[]).slice(0,10).forEach(i=>console.log("  "+i));})'
 
       - name: Keep the layout results
         if: failure()
