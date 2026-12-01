@@ -77,6 +77,17 @@ Question format: `{ d, s, q: "<question>", o: ["option", ...], a: [<correct opti
 
 `node build.js --artifact <file>` also writes a body-only version of the page for hosts that wrap pages in their own `<html>`, `<head>` and `<body>`.
 
+## Test
+
+After `node build.js`, with Node.js 20 or later and Microsoft Edge or Google Chrome installed:
+
+```
+node tests/run.js --smoke   # about 3 minutes
+node tests/run.js           # every screen size, about 15 minutes
+```
+
+See [tests/README.md](tests/README.md) for what is checked.
+
 ## Disclaimer
 
 These are unofficial study guides, not affiliated with or endorsed by Microsoft. Exam outlines, service names and limits change; confirm details on [Microsoft Learn](https://learn.microsoft.com/credentials/) before exam day.
