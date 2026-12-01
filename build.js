@@ -117,7 +117,10 @@ if (problems.length) {
 
 const title = "Cloud, Data and AI Study Guides";
 // comments and indentation stay in the source files but are left out of the published page
-const css = (read(src, "base.css") + read(src, "extra.css")).replace(/\/\*[\s\S]*?\*\//g, "").replace(/\r?\n\s*/g, "\n").replace(/\n{2,}/g, "\n");
+// styles are split by feature and joined in filename order: later files override earlier ones
+const cssDir = path.join(src, "css");
+const css = fs.readdirSync(cssDir).filter((f) => f.endsWith(".css")).sort().map((f) => read(cssDir, f)).join("")
+ .replace(/\/\*[\s\S]*?\*\//g, "").replace(/\r?\n\s*/g, "\n").replace(/\n{2,}/g, "\n");
 // the app script is one closure split into files by feature; they are joined in filename order
 const jsDir = path.join(src, "js");
 const engine = fs.readdirSync(jsDir).filter((f) => f.endsWith(".js")).sort().map((f) => read(jsDir, f)).join("")
@@ -165,10 +168,16 @@ const page =
   css + "</style>\n</head>\n<body>\n" + noScript + body + "</body>\n</html>\n";
 fs.writeFileSync(path.join(root, "index.html"), page);
 
-// Offline support: a service worker whose cache name changes whenever the content does
-const offline = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png"].concat(READY.map((s) => "guides/" + s + ".json"), ["guides/services.json"]);
-const version = require("crypto").createHash("sha1").update(page + offline.slice(4).map((f) => read(root, f)).join("")).digest("hex").slice(0, 10);
-fs.writeFileSync(path.join(root, "sw.js"), read(src, "sw.js").replace('"__VERSION__"', JSON.stringify("study-" + version)).replace('["__FILES__"]', JSON.stringify(offline)));
+// Offline support: the service worker saves every guide, the atlas and the page itself. Each file
+// carries a fingerprint of its content, so after an update only the changed files are downloaded.
+const crypto = require("crypto");
+const fingerprint = (file) => crypto.createHash("sha1").update(fs.readFileSync(path.join(root, file))).digest("hex").slice(0, 10);
+const offline = ["index.html", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"]
+  .concat(READY.map((s) => "guides/" + s + ".json"), ["guides/services.json"])
+  .map((url) => ({ url, v: fingerprint(url) }));
+offline.unshift({ url: "./", v: fingerprint("index.html") });
+const fontCss = (/href="(https:\/\/fonts\.googleapis\.com\/css2[^"]+)"/.exec(read(src, "head-links.html")) || [])[1] || "";
+fs.writeFileSync(path.join(root, "sw.js"), read(src, "sw.js").replace('["__FILES__"]', JSON.stringify(offline)).replace('"__FONT_CSS__"', JSON.stringify(fontCss)));
 
 // Optional body-only fragment for hosts that wrap pages in their own document
 const ai = process.argv.indexOf("--artifact");

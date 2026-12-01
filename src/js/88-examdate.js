@@ -1,6 +1,6 @@
 /* ================= exam date: countdown and pace ================= */
 function dayNumber(iso){
-  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "")); if (!m) return null;
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "")); if (!m || +m[1] < 2000) return null; // years like 0002 are still being typed
   return Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000);
 }
 function daysToExam(key){ var n = dayNumber(store.get(key + ":examdate", null)); return n == null ? null : n - today(); }
@@ -18,7 +18,8 @@ function paceText(days, objectives, cards){
 }
 function paintExamDate(){
   var input = $("#ex-date"), days = daysToExam(G.key), set = days != null;
-  input.value = set ? store.get(G.key + ":examdate", "") : "";
+  var saved = set ? store.get(G.key + ":examdate", "") : "";
+  if (input.value !== saved) input.value = saved; // rewriting an unchanged value would disturb typing
   $("#ex-clear").hidden = !set;
   $("#ex-count").textContent = !set ? "Add your exam date to get a countdown and a daily pace." : days < 0 ? "Exam date passed" : days === 0 ? "Your exam is today" : plural(days, "day") + " to your exam";
   var left = OBJ_IDS.filter(function(id){ return !got[id]; }).length;
@@ -46,6 +47,7 @@ function paintExamsHome(){
 }
 $("#ex-date").addEventListener("change", function(){
   if (!G) return;
-  gset("examdate", dayNumber(this.value) == null ? null : this.value); paintExamDate(); paintPlanDates();
+  if (this.value && dayNumber(this.value) == null) return; // wait for the whole year
+  gset("examdate", this.value || null); paintExamDate(); paintPlanDates();
 });
 $("#ex-clear").addEventListener("click", function(){ gset("examdate", null); paintExamDate(); paintPlanDates(); $("#ex-date").focus(); });

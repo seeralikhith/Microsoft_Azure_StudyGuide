@@ -1,0 +1,91 @@
+/* ---------- guides hub ---------- */
+.brandwrap{grid-area:brand; display:flex; align-items:center; gap:8px; min-width:0}
+.brand{grid-area:auto; display:inline-flex; align-items:center; white-space:nowrap}
+.brand svg{width:18px; height:18px; color:var(--accent); flex:none}
+.brand:hover,.crumb:hover{color:var(--accent)}
+.crumb-sep{color:var(--ink-2)}
+.crumb{font-family:var(--f-display); font-stretch:87.5%; font-weight:800; color:var(--ink); text-decoration:none; white-space:nowrap}
+body.hub .crumb, body.hub .crumb-sep, body.hub .tabs{display:none!important}
+@media (max-width:40em){body.hub{padding-bottom:0}}
+@media (max-width:25em){body:not(.hub) .brand .bt{display:none}}
+@media (max-width:22.5em){
+  .crumb-sep{display:none}
+  .theme button{width:30px; height:32px}
+  .search-btn{padding:7px}
+  .topbar .wrap{column-gap:8px}
+  
+}
+
+.hub-hero{display:flex; flex-direction:column; gap:14px; max-width:780px; padding-bottom:28px}
+.hub-hero h1{font-size:clamp(2.4rem,6.4vw,4.2rem)}
+.hub-top{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:16px; margin-bottom:40px}
+.cont{border:2px solid var(--accent); background:var(--accent-soft); border-radius:14px; padding:20px 22px; display:flex; flex-direction:column; gap:10px; justify-content:center}
+
+.cont p{color:var(--ink-2)}
+.chooser{background:var(--surface); border:1px solid var(--line); border-radius:14px; display:flex; flex-direction:column;}
+
+.pick-why{font-size:.92rem; color:var(--ink-2)}
+.pick-why:empty{display:none}
+.pick-why a{font-weight:600;}
+.tier{display:flex; flex-direction:column; gap:14px; margin-bottom:40px}
+.tier-h{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
+
+.tier-h span{font-family:var(--f-mono); font-size:.75rem; color:var(--ink-2); text-transform:uppercase; letter-spacing:.06em}
+.gcard{position:relative; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:12px; min-width:0; transition:border-color .2s, box-shadow .2s}
+.gcard:hover{border-color:var(--ink-2)}
+.gcard.picked{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+.gcard.feature{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:20px 32px; align-items:center; padding:24px}
+@media (max-width:47.5em){.gcard.feature{grid-template-columns:1fr; padding:20px}}
+.ginfo,.gside{display:flex; flex-direction:column; gap:12px; min-width:0}
+.gtop{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap}
+.gtl{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.gcode{font-family:var(--f-display); font-stretch:87.5%; font-weight:800; font-size:1.9rem; line-height:1; letter-spacing:-.01em}
+.lvl{font-family:var(--f-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); border:1px solid var(--line); padding:2px 7px; border-radius:5px}
+.gstatus{font-family:var(--f-mono); letter-spacing:.06em; text-transform:uppercase; padding:3px 8px; border-radius:5px; font-weight:500; white-space:nowrap}
+.gstatus.ready{background:var(--good-soft); color:var(--good)}
+.gstatus.soon{background:var(--surface-2); color:var(--ink-2)}
+
+.gcard.feature h3{font-size:1.45rem}
+.grole{ color:var(--ink-2)}
+.gcard:not(.feature) .grole{flex:1}
+.gbar{display:flex; height:8px; border-radius:4px; overflow:hidden; gap:2px}
+.gbar span{background:var(--dc)}
+.gmeta{ color:var(--ink-2); font-variant-numeric:tabular-nums}
+.gtags{display:flex; flex-wrap:wrap; gap:6px}
+.gtags span{font-size:.74rem; font-family:var(--f-mono); padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2)}
+.gcard .btn{align-self:flex-start}
+.gprog{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden}
+.gstat{background:var(--bg); padding:12px 14px; display:flex; flex-direction:column; gap:2px}
+.gstat b{font-family:var(--f-display); font-stretch:87.5%; font-weight:800; font-size:1.5rem; font-variant-numeric:tabular-nums; line-height:1.1}
+.gstat span{font-size:.75rem; color:var(--ink-2)}
+
+/* exam details */
+.exam{display:flex; flex-direction:column; gap:22px}
+.backlink{font-weight:600; text-decoration:none; align-self:flex-start; padding:6px 0}
+.backlink:hover{text-decoration:underline}
+.exam-head{display:flex; flex-direction:column; gap:12px; max-width:800px}
+
+.soon-banner{border:1px dashed var(--accent); background:var(--accent-soft); border-radius:12px; padding:14px 18px; display:flex; flex-direction:column; gap:4px; max-width:800px; font-size:.95rem}
+.soon-banner span{color:var(--ink-2)}
+.exam-grid{display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:32px; align-items:start}
+@media (max-width:56.25em){.exam-grid{grid-template-columns:1fr; gap:24px}}
+.exam-main{display:flex; flex-direction:column; gap:14px}
+
+.ex-doms{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px}
+.ex-dom{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:8px}
+.ex-dom-h{display:flex; justify-content:space-between; gap:12px; align-items:baseline}
+.ex-dom-h b{display:flex; gap:8px; align-items:baseline; font-weight:600}
+.ex-dom-h b::before{content:""; width:10px; height:10px; border-radius:3px; background:var(--dc); flex:none; transform:translateY(1px)}
+.ex-dom-h span{font-family:var(--f-mono); font-size:.85rem; color:var(--ink-2); white-space:nowrap}
+.ex-dom ul{margin:0; padding-left:1.15rem; font-size:.92rem; color:var(--ink-2); display:flex; flex-direction:column; gap:3px}
+.exam-side{display:flex; flex-direction:column; gap:12px}
+.exam-side .panel{display:flex; flex-direction:column; gap:10px}
+.exam-side .panel h3{font-size:1.02rem}
+.exam-side .panel .btn{align-self:flex-start}
+.kv{margin:0; display:flex; flex-direction:column}
+.kv div{display:grid; grid-template-columns:minmax(96px,34%) minmax(0,1fr); gap:10px; padding:7px 0; border-top:1px solid var(--line); font-size:.9rem}
+.kv div:first-child{border-top:0; padding-top:0}
+.kv dt{color:var(--ink-2)}
+.kv dd{margin:0; font-weight:500}
+.links.one{grid-template-columns:1fr}
+.exam-nav{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:14px}

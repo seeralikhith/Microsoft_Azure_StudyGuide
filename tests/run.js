@@ -162,19 +162,29 @@ function describe(run, out) {
 async function layout(screens) {
   fs.writeFileSync(OUT, "");
   const queue = screens.slice(), results = [], t0 = Date.now();
-  const worker = (n) => withBrowser(n + 1, async (port, ua) => {
+  const record = (job, out) => {
+    out.run = job.run; out.secs = Math.round((Date.now() - job.started) / 1000); out.tries = job.tries;
+    results.push(out); fs.appendFileSync(OUT, JSON.stringify(out) + "\n");
+    console.log(describe(job.run, out));
+  };
+  // a run that fails goes back on the queue once, and the worker starts a new browser:
+  // a browser that has stalled must not take the following screens down with it
+  const worker = async (n) => {
     while (queue.length) {
-      const run = queue.shift(), started = Date.now(); let out, tries = 0;
-      while (true) {
-        tries++;
-        try { out = await runOne(port, ua, run, AUDIT); break; }
-        catch (e) { out = { err: String(e.message || e).slice(0, 300), jsErrors: [] }; if (tries >= 2) break; }
-      }
-      out.run = run; out.secs = Math.round((Date.now() - started) / 1000); out.tries = tries;
-      results.push(out); fs.appendFileSync(OUT, JSON.stringify(out) + "\n");
-      console.log(describe(run, out));
+      await withBrowser(n + 1, async (port, ua) => {
+        while (queue.length) {
+          const next = queue.shift(), job = next.run ? next : { run: next, tries: 0, started: Date.now() };
+          job.tries++;
+          try { record(job, await runOne(port, ua, job.run, AUDIT)); }
+          catch (e) {
+            if (job.tries >= 2) record(job, { err: String(e.message || e).slice(0, 300), jsErrors: [] });
+            else queue.unshift(job);
+            return;
+          }
+        }
+      });
     }
-  });
+  };
   await Promise.all(Array.from({ length: Math.min(workers, screens.length) }, (_, i) => worker(i)));
   const bad = results.filter((r) => r.err || r.n || r.jsErrors.length);
   console.log("\nlayout: " + results.length + " of " + screens.length + " screens in " + Math.round((Date.now() - t0) / 1000) + "s; " +

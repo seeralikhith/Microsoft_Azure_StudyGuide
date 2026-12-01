@@ -1,0 +1,71 @@
+/* ---------- search scope, due cards, backup, weak areas ---------- */
+.search-scope{padding:8px 14px 0}
+.search-scope:empty{display:none}
+.due{display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; padding:14px 18px; margin-bottom:16px; border:1px solid var(--accent); border-radius:14px; background:var(--accent-soft)}
+.due[hidden],.backup[hidden],.bk-panel[hidden],.weak[hidden],.read-panel[hidden],.mk-confirm[hidden],#qz-mock[hidden]{display:none}
+.due a.chip{text-decoration:none; min-height:32px; box-sizing:border-box}
+.backup{display:flex; flex-direction:column; gap:12px; padding:18px 20px; margin-bottom:16px; border:1px solid var(--line); border-radius:14px; background:var(--surface)}
+.bk-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px}
+.bk-head > div:first-child{flex:1 1 16em; min-width:0}
+.bk-head h2{font-size:var(--t-h3)}
+.bk-panel{display:flex; flex-direction:column; gap:10px; min-width:0}
+.bk-panel p{margin:0}
+.bk-panel textarea{width:100%; box-sizing:border-box; resize:vertical; padding:10px; font-family:var(--f-mono); font-size:.8rem; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:10px}
+.weak ul{list-style:none; margin:0 0 40px; padding:0; display:flex; flex-direction:column; gap:10px}
+.weak li{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding:12px 16px; border:1px solid var(--line); border-left:4px solid var(--dc); border-radius:12px; background:var(--surface)}
+.wk-t{display:flex; flex-direction:column; flex:1 1 14em; min-width:0}
+.wk-t span{font-size:var(--t-small); color:var(--ink-2)}
+.wk-a{display:flex; flex-wrap:wrap; gap:8px}
+
+/* ---------- mock exam ---------- */
+.mk-top{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px}
+.mk-clock{display:flex; align-items:baseline; gap:8px}
+.mk-clock b{font-family:var(--f-mono); font-size:1.4rem; font-variant-numeric:tabular-nums}
+.mk-clock b.low{color:var(--bad)}
+.mk-nav{display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px}
+.mk-nav .btn[aria-pressed="true"]{border-color:var(--trap); color:var(--trap)}
+.mk-nav .btn:disabled{opacity:.45; cursor:default}
+.mk-palette{display:grid; grid-template-columns:repeat(auto-fill, minmax(2.6em, 1fr)); gap:6px; margin-top:14px}
+.mk-n{position:relative; min-height:36px; font:inherit; font-size:.85rem; font-weight:600; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink-2); cursor:pointer}
+.mk-n.done{background:var(--accent-soft); border-color:var(--accent); color:var(--ink)}
+.mk-n.flag::after{content:""; position:absolute; top:3px; right:3px; width:8px; height:8px; border-radius:50%; background:var(--trap)}
+.mk-n[aria-current="true"]{outline:2px solid var(--ink); outline-offset:1px}
+.mk-end{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-top:14px}
+.mk-confirm{margin-top:12px; padding:14px 16px; border:2px solid var(--accent); border-radius:12px; background:var(--accent-soft)}
+.mk-confirm p{margin:0 0 10px}
+.report-link{font-size:var(--t-small); color:var(--ink-2)}
+
+/* ---------- reading settings ---------- */
+.read-panel{flex:1 1 100%; display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:10px 18px}
+.read-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+.seg.read{flex-wrap:wrap; width:auto}
+.seg.read button{padding:7px 11px; font-size:.85rem; white-space:nowrap; overflow-wrap:normal}
+#notes-article[data-width="narrow"]{max-width:620px}
+#notes-article[data-width="wide"]{max-width:none}
+@media (max-width:56.25em){#read-panel .read-row:nth-child(2){display:none}}
+@media (max-width:40em){.read-panel{justify-content:flex-start}}
+.print-row{display:flex; justify-content:flex-end; margin-bottom:10px}
+
+/* ---------- printing ---------- */
+@media print{
+  .topbar,.tabs,footer,.backbar,.totop,.sprog,.skip,.toc,.notes-head .seg,.notes-tools,.notes-jump,.ofold,.ofoot,.dcta,.pager,.print-row,#cs-filter,.filter,.search{display:none !important}
+  body{padding:0 !important; background:#fff !important; color:#000 !important}
+  .view{padding:0 !important}
+  .notes-grid{display:block !important}
+  #notes-article{zoom:1 !important; max-width:none !important}
+  #notes-article .obj.folded > *{display:revert !important}
+  .tw{overflow:visible !important}
+  .callout,.keys,table,pre,figure{break-inside:avoid}
+  pre{white-space:pre-wrap}
+}
+/* the search box never grows past the screen: its results take whatever height is left */
+.search-box{display:flex; flex-direction:column; max-height:100%; min-height:0}
+.search-in,.search-scope{flex:none}
+.search-res{flex:1 1 auto; min-height:0; max-height:none}
+@media (max-height:30em){.search{padding-top:8px; padding-bottom:8px} .search-in input{padding:6px 0} .search-scope{padding-top:4px} .search-scope .chip{padding-block:4px}}
+/* narrow phones: the home header keeps room for the theme and search buttons */
+@media (max-width:22.5em){
+  body.hub .brand .bt{display:none}
+  body.hub .brand{min-width:34px; justify-content:center}
+}
+

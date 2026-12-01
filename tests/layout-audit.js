@@ -204,6 +204,13 @@ async (opts) => {
     if (deep) { const f = $('#cs-filter'); f.value = 'zzqqx'; f.dispatchEvent(new Event('input', { bubbles: true })); await wait(60); await check(g + '-cheatsheet no match'); f.value = ''; f.dispatchEvent(new Event('input', { bubbles: true })); }
     if (deep || g === 'pl-300') { await go(g + '-plan'); await check(g + '-plan'); }
   }
+  {
+    localStorage.setItem('dp300:mockhist', JSON.stringify(Array.from({ length: 20 }, (_, i) => ({ d: Date.now() - (20 - i) * 864e5, pct: i === 19 ? 100 : 40 + i * 3, by: { 1: [5, 10], 2: [6, 10], 3: [7, 10], 4: [8, 10], 5: [9, 10] } }))));
+    await go('dp-300-practice', 400); await check('mock history');
+    const nums = $$('.mh-x').filter(e => e.offsetParent).map(e => e.getBoundingClientRect());
+    if (nums.some((r, i) => i && r.left < nums[i - 1].right - 0.5)) add('mock history', 'numbers overlap', '.mh-x');
+    localStorage.removeItem('dp300:mockhist');
+  }
   if (deep) {
     await go('ai-901-flashcards');
     for (let n = 0; n < 200 && $('#fc-done').hidden; n++) { $('#fc-show').click(); $('#fc-knew').click(); }

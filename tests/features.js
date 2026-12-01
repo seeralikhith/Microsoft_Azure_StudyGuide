@@ -210,11 +210,29 @@ async () => {
     q(".mh-col").click(); expect("attempt details", q(".mh-tip").textContent.indexOf("Attempt 1") === 0, true);
     q("#ex-date") && localStorage.clear();
 
+    // regressions: fold button label, half-typed exam year
+    await go("dp-900-notes", 1200);
+    const fold = q("#notes-fold-all"); if (fold.textContent === "Expand all") fold.click();
+    qa(".obj .ofold").forEach((b) => b.click()); await wait(60);
+    expect("button offers to expand when all are closed", fold.textContent, "Expand all");
+    fold.click(); await wait(60);
+    expect("and it expands", qa(".obj.folded").length, 0);
+    await go("dp-900", 600);
+    q("#ex-date").value = "0002-03-04"; q("#ex-date").dispatchEvent(new Event("change"));
+    expect("half-typed year is not saved", localStorage.getItem("dp900:examdate"), null);
+
     // offline copy
     const reg = await Promise.race([navigator.serviceWorker.ready, wait(8000).then(() => null)]);
     expect("service worker ready", !!reg, true);
     const names = await caches.keys(), cache = names.length ? await caches.open(names[0]) : null;
     expect("guides stored for offline", cache ? (await cache.keys()).filter((r) => r.url.indexOf("/guides/") > 0).length >= 10 : false, true);
+    await go("guides", 300);
+    for (let n = 0; n < 40 && !/saved on this device/.test(q("#off-status").textContent); n++) await wait(200);
+    expect("offline status", q("#off-status").textContent, "All 9 guides and the atlas are saved on this device.");
+    // a lost file is fetched again on the next check
+    await cache.delete(new URL("guides/dp-750.json", location.href).href);
+    window.dispatchEvent(new Event("online")); await wait(1500);
+    expect("lost guide saved again", !!(await cache.match(new URL("guides/dp-750.json", location.href).href)), true);
 
     // atlas
     await go("services", 1500);

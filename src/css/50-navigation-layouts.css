@@ -1,0 +1,71 @@
+/* ---------- back to home, at the top of every page except home ---------- */
+.backbar{padding-top:16px}
+.backbar[hidden]{display:none}
+.backbar:not([hidden]) ~ .view{padding-top:16px}
+.back-home{display:inline-flex; align-items:center; gap:8px; max-width:100%; min-height:36px; box-sizing:border-box; padding:6px 14px 6px 11px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink); font-size:.88rem; font-weight:600; text-decoration:none; transition:border-color .15s, color .15s}
+.back-home svg{width:16px; height:16px; flex:none; transition:transform .15s}
+.back-home:hover{border-color:var(--accent); color:var(--accent)}
+.back-home:hover svg{transform:translateX(-3px)}
+.back-home:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+@media (pointer:coarse){.back-home{min-height:44px}}
+/* no back button while something is loading, on guides and the atlas alike */
+body.is-loading .backbar{display:none}
+
+/* ---------- breadcrumbs: each level is a step back, the last item is this page ---------- */
+.backbar ol{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px}
+.backbar li{display:flex; align-items:center; gap:8px; min-width:0; max-width:100%}
+.crumb-back{display:inline-flex; align-items:center; gap:7px; min-height:36px; box-sizing:border-box; padding:5px 13px 5px 11px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink); font-size:.875rem; font-weight:600; text-decoration:none; max-width:100%; transition:border-color .15s, color .15s}
+.crumb-back:hover{border-color:var(--accent); color:var(--accent)}
+.crumb-back:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.crumb-here{font-size:.875rem; color:var(--ink-2); font-weight:600}
+.crumb-here .crumb-ar{color:var(--line)}
+.crumb-here [aria-current]{overflow-wrap:anywhere}
+li + li:not(.crumb-here)::before{content:"\2039"; color:var(--ink-2); display:none}
+@media (pointer:coarse){.crumb-back{min-height:44px}}
+
+/* ---------- scroll / pages toggle and pager ---------- */
+.pg-off{display:none !important}
+.lay{flex:0 0 auto; max-width:100%}
+.lay button{min-width:0}
+.lay-row{display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px 12px; margin:0 0 4px}
+#qz-lay-setup{display:inline-flex}
+@media (max-width:40em){.lay{width:auto} .lay-row{justify-content:flex-start}}
+.pager{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin:18px 0 0; padding-top:16px; border-top:1px solid var(--line)}
+.pager-at{font-family:var(--f-mono); font-size:.8rem; color:var(--ink-2); font-variant-numeric:tabular-nums}
+.pager .btn:disabled{opacity:.45; cursor:default}
+.notes-tools{display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; align-items:center}
+@media (max-width:40em){.notes-tools{width:100%; justify-content:stretch} .notes-tools .seg{flex:1 1 12em; width:auto}}
+#qz-list{display:flex; flex-direction:column; gap:14px}
+#qz-list[hidden],#qz-card[hidden]{display:none}
+.qz-item{scroll-margin-top:calc(var(--hdr, 58px) + 12px)}
+.qz-end{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px}
+
+/* ---------- memory aids: full page width, an index and one page per subsection ---------- */
+.tool.mem{max-width:none}
+.mem-index{display:grid; gap:14px}
+.mem-index[hidden],nav.mem-jump[hidden],.mem-sec[hidden],.mem-end[hidden],.tool.mem .tool-head[hidden]{display:none}
+.mem-card{display:flex; gap:14px; align-items:flex-start; padding:18px; border:1px solid var(--line); border-radius:14px; background:var(--surface); color:var(--ink); text-decoration:none; min-width:0; transition:border-color .15s, box-shadow .15s}
+.mem-card:hover{border-color:var(--accent); box-shadow:var(--shadow)}
+.mc-t{display:flex; flex-direction:column; gap:5px; min-width:0}
+.mc-t b{font-family:var(--f-display); font-size:var(--t-h3); line-height:1.25}
+.mc-t span{color:var(--ink-2); font-size:var(--t-small)}
+.mc-t em{font-style:normal; font-family:var(--f-mono); font-size:var(--t-label); color:var(--accent)}
+nav.mem-jump a.chip{text-decoration:none}
+nav.mem-jump a[aria-current="page"]{border-color:var(--accent); background:var(--accent-soft); color:var(--accent)}
+.mem-sec{border-top:0; padding-top:4px}
+.mem-end{display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; padding-top:18px; border-top:1px solid var(--line)}
+.ms-head{align-items:center}
+.ms-head > div:not(.seg){flex:1 1 16em}
+.hooks{align-items:stretch; grid-template-columns:repeat(auto-fill, minmax(min(100%, 24em), 1fr))}
+.hooks.one{grid-template-columns:minmax(0, 1fr); max-width:52em; width:100%; margin-inline:auto}
+.flips{align-items:stretch; grid-template-columns:repeat(auto-fit, minmax(min(100%, 10.5em), 1fr))}
+.f-front,.f-back,.f-front b{min-width:0; max-width:100%; overflow-wrap:anywhere}
+.f-front{display:block; width:100%}
+.flip{overflow-wrap:break-word; hyphens:manual; align-items:stretch}
+.flip.on .f-front{display:block}
+.sorter{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 30em), 1fr)); gap:14px; align-items:start}
+.sorter > .srt-pick,.sorter > div:not(.srt-card){grid-column:1 / -1}
+.sorter .srt-card{scroll-margin-top:calc(var(--hdr, 58px) + 12px)}
+.sc-list{display:grid; grid-template-columns:minmax(0, 1fr); gap:14px; max-width:60em}
+.path-w{max-width:60em}
+

@@ -1,0 +1,79 @@
+/* ---------- edge-case screens ---------- */
+/* very narrow phones (folded Galaxy Fold, 280–340px): give bottom-bar labels every pixel */
+@media (max-width:21.25em){
+  .tabs{gap:0; padding-left:max(2px, env(safe-area-inset-left,0px)); padding-right:max(2px, env(safe-area-inset-right,0px))}
+  .tab{ padding-left:0; padding-right:0}
+}
+/* small phones held sideways: header scrolls away, bottom bar slims down */
+@media (max-width:40em) and (max-height:30em){
+  .topbar{position:static}
+  .tab{min-height:40px; padding-block:3px; gap:1px}
+  .tab .ti{width:18px; height:18px}
+  body{padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))}
+  .totop{bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+  
+  .face{min-height:180px}
+}
+/* 4K and wider at 100% scaling */
+@media (min-width:187.5em){
+  html{font-size:137.5%}
+  .wrap{max-width:1800px}
+}
+/* fifth domain colour (DP-300 has five skill areas) */
+:root{--d5:#A85A0C}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--d5:#F2A65A}}
+:root[data-theme="dark"]{--d5:#F2A65A}
+[data-d="5"]{--dc:var(--d5)}
+/* ---------- touch targets (24px minimum, larger on touch screens) and minimum text size ---------- */
+.toc-dh button{min-height:28px}
+.linkish{display:inline-block; padding-block:3px}
+.check-inline{min-height:28px}
+.review-link{padding-block:3px}
+.brand{min-height:32px}
+.lvl,.gstatus,.day .up,.spectrum em{font-size:.72rem}
+@media (max-width:25em){body:not(.hub) .brand{min-width:32px; justify-content:center}}
+@media (pointer:coarse){
+  .toc-dh button,.check-inline{min-height:40px}
+  .review-link{padding-block:8px}
+  .brand{min-height:36px; min-width:36px}
+}
+
+/* ---------- layout that follows the text size ----------
+   Breakpoints are in em, so a larger browser text size switches layouts earlier.
+   The page measures the sticky header (--hdr) and the phone bottom bar (--navh). */
+.obj{scroll-margin-top:calc(var(--hdr, 58px) + 18px)}
+.dhead{scroll-margin-top:calc(var(--hdr, 58px) + 26px)}
+.toc{top:calc(var(--hdr, 58px) + 24px); max-height:calc(100vh - var(--hdr, 58px) - 52px)}
+h1,h2,h3,h4{overflow-wrap:anywhere}
+.pick-why a{white-space:normal}
+@media (max-width:56.25em){.hub-top{grid-template-columns:minmax(0,1fr)}}
+/* stacked header: tabs wrap onto a second line instead of hiding off the edge */
+@media (max-width:62.5em){.tabs{flex-wrap:wrap}}
+body.hdr-stack .topbar .wrap{grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"brand search" "tabs tabs"; gap:4px 12px; padding-block:8px 6px; min-height:0}
+body.hdr-stack .tabs{justify-self:stretch; margin-left:-8px; flex-wrap:wrap}
+/* phone bottom bar: reserve exactly its height; labels shrink with the screen so they always fit */
+@media (max-width:40em){
+  body{padding-bottom:var(--navh, calc(68px + env(safe-area-inset-bottom,0px)))}
+  .totop{bottom:calc(var(--navh, 68px) + 12px)}
+  .tab{font-size:min(.7rem, 3.4vw)}
+}
+@media (max-width:22.5em){.tab{font-size:min(.66rem, 3.4vw)}}
+@media (max-width:21.25em){.tab{font-size:min(.64rem, 3.65vw)}}
+/* notes contents panel: widens with the text (up to 30%), numbers never break, titles wrap */
+.notes-grid{grid-template-columns:clamp(232px, 14.5rem, 30%) minmax(0,1fr)}
+@media (min-width:100em){.notes-grid{grid-template-columns:clamp(260px, 14.5rem, 30%) minmax(0,1fr)}}
+@media (max-width:56.25em){.notes-grid{grid-template-columns:minmax(0,1fr)}}
+.toc li b{flex:none; white-space:nowrap}
+.toc li button,.toc-dh button{overflow-wrap:anywhere}
+.toc li button{box-sizing:border-box}
+/* narrowest phones with very large text: contents summary and flashcards can wrap */
+.toc summary{flex-wrap:wrap; row-gap:2px}
+.fc-inner{grid-template-columns:minmax(0,1fr); min-width:0}
+.face{min-width:0; overflow-wrap:anywhere}
+.face .top{flex-wrap:wrap}
+.fc-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fc-actions .btn{min-width:0; white-space:normal; text-align:center}
+@media (max-width:17em){.fc-actions{grid-template-columns:minmax(0,1fr)}}
+/* header name and guide code shrink with the screen so they never run under the theme and search buttons */
+.brand,.crumb{font-size:min(1.05rem, 5.6vw)}
+

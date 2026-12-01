@@ -1,0 +1,36 @@
+
+/* ---------- multi-guide engine ---------- */
+.loading-box{max-width:560px; margin:8vh auto; text-align:center; display:flex; flex-direction:column; gap:12px; align-items:center}
+.loading-box h2{font-size:clamp(1.6rem,4vw,2.2rem)}
+/* guide cards: a compact grid, at most three per row; columns follow the text size */
+.gstack{display:grid; grid-template-columns:repeat(auto-fill, minmax(max(min(100%, 19em), calc((100% - 32px) / 3)), 1fr)); gap:16px; align-items:stretch}
+.gstack .gcard{max-width:none; padding:20px; gap:16px}
+.gcard .ginfo{flex:1; gap:10px}
+.gcard .gtop{justify-content:space-between}
+
+.gcard .gside{gap:12px}
+.gcard .gstat{padding:9px 12px}
+.gcard .gstat b{font-size:1.25rem}
+.gcard .gstat span{font-size:.72rem; line-height:1.25}
+.gcard .row{flex-wrap:wrap; gap:8px}
+.gcard .row .btn{flex:1 1 auto; justify-content:center; text-align:center}
+/* tags sit under the role; the weight bar and outline date line up along the bottom of every card in a row */
+.gcard .grole{flex:1}
+.gcard .gtags{order:1}
+.gcard .gbar,.gcard .gmeta{order:2}
+.gcard .gbar{margin-top:4px}
+.gstack .gcard .lvl{display:none} /* the section heading already names the level */
+.gcard .gstat b{white-space:nowrap}
+/* two-column widths: a lone last card spans the row and lays out side by side instead of leaving a gap */
+.tier{container-type:inline-size}
+@container (min-width:39em) and (max-width:58.9em){
+  .gstack .gcard:last-child:nth-child(odd){grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:16px 28px; align-items:end}
+}
+/* narrow cards (small phones, large text): stats become a list so numbers never break */
+.gstack .gcard{container-type:inline-size}
+@container (max-width:17em){
+  .gcard .gprog{grid-template-columns:minmax(0,1fr)}
+  .gcard .gstat{flex-direction:row; justify-content:space-between; align-items:baseline; gap:10px}
+  .gcard .gstat span{order:-1; font-size:.8rem}
+}
+

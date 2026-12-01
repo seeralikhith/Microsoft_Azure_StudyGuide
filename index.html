@@ -517,7 +517,7 @@ body.hub .crumb, body.hub .crumb-sep, body.hub .tabs{display:none!important}
 .hub-top{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:16px; margin-bottom:40px}
 .cont{border:2px solid var(--accent); background:var(--accent-soft); border-radius:14px; padding:20px 22px; display:flex; flex-direction:column; gap:10px; justify-content:center}
 .cont p{color:var(--ink-2)}
-.chooser{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px 22px; display:flex; flex-direction:column; gap:10px}
+.chooser{background:var(--surface); border:1px solid var(--line); border-radius:14px; display:flex; flex-direction:column;}
 .pick-why{font-size:.92rem; color:var(--ink-2)}
 .pick-why:empty{display:none}
 .pick-why a{font-weight:600;}
@@ -1291,6 +1291,9 @@ body.hub .brand{min-width:34px; justify-content:center}
 .mock-hist summary{cursor:pointer; min-height:32px; padding-top:4px}
 #notes-article:not(.paged) .obj.folded .ohead{cursor:pointer}
 .svc-cat{color:color-mix(in srgb, var(--cc) 80%, var(--ink))}
+.mock-hist{container-type:inline-size}
+@container (max-width:20em){.mh-col:nth-last-child(n+7){display:none}}
+@container (max-width:12em){.mh-col:nth-last-child(n+5){display:none} .mh-plot b{font-size:min(var(--t-label), 8cqw)}}
 </style>
 </head>
 <body>
@@ -1436,6 +1439,7 @@ body.hub .brand{min-width:34px; justify-content:center}
         <span class="btn primary ap-go">Explore the atlas →</span>
       </a>
       <div class="tool-tile"><b>Search everything</b><span class="small muted">Objectives and terms in every guide, and every Azure service.</span><button class="btn sm" type="button" id="search-tool">Search</button></div>
+      <div class="tool-tile"><b>Offline access</b><span class="small muted" id="off-status" aria-live="polite">Checking…</span><button class="btn sm" type="button" id="off-retry" hidden>Try saving again</button></div>
       <div class="tool-tile"><b>New here?</b><span class="small muted">A four-step look at what the site can do.</span><button class="btn sm" type="button" id="tour-again">Take the tour</button></div>
     </div>
   <section class="backup" id="backup" aria-labelledby="bk-h" hidden>
@@ -2433,7 +2437,10 @@ var notesModeSet = function(m){
 $$(".seg button[data-mode]").forEach(function(b){ b.addEventListener("click", function(){ notesModeSet(b.getAttribute("data-mode")); }); });
 notesModeSet(store.get("hub:mode", "full") === "quick" ? "quick" : "full");
 var spy = null, noteAt = 0;
-function setFold(o, fold){ o.classList.toggle("folded", fold); var b = o.querySelector(".ofold"); if (b) b.setAttribute("aria-expanded", fold ? "false" : "true"); }
+function setFold(o, fold){ o.classList.toggle("folded", fold); var b = o.querySelector(".ofold"); if (b) b.setAttribute("aria-expanded", fold ? "false" : "true"); paintFoldAll(); }
+function paintFoldAll(){
+  var b = $("#notes-fold-all"); if (b) b.textContent = objs.some(function(o){ return !o.classList.contains("folded"); }) ? "Collapse all" : "Expand all";
+}
 function saveOpen(){
   if (narrow.matches) gset("openobj", objs.map(function(o, i){ return o.classList.contains("folded") ? null : OBJ_IDS[i]; }).filter(Boolean));
 }
@@ -2518,7 +2525,7 @@ function buildNotes(){
   });
   all.addEventListener("click", function(){
     var fold = objs.some(function(o){ return !o.classList.contains("folded"); });
-    objs.forEach(function(o){ setFold(o, fold); }); all.textContent = fold ? "Expand all" : "Collapse all"; saveOpen();
+    objs.forEach(function(o){ setFold(o, fold); }); saveOpen();
   });
   jump.appendChild(sel); jump.appendChild(all); article.insertBefore(jump, article.firstChild);
   objs.forEach(function(o, i){
@@ -2531,7 +2538,6 @@ function buildNotes(){
   if (narrow.matches) {
     var was = toSet(gget("openobj", []));
     objs.forEach(function(o, i){ setFold(o, !was[OBJ_IDS[i]]); });
-    if (objs.every(function(o){ return o.classList.contains("folded"); })) all.textContent = "Expand all";
   }
   var td = $("#toc-details"); if (td) td.open = !narrow.matches;
   if (spy) spy.disconnect();
@@ -3892,7 +3898,7 @@ function paintHistory(){
 }
 /* ================= exam date: countdown and pace ================= */
 function dayNumber(iso){
-  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "")); if (!m) return null;
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "")); if (!m || +m[1] < 2000) return null; // years like 0002 are still being typed
   return Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000);
 }
 function daysToExam(key){ var n = dayNumber(store.get(key + ":examdate", null)); return n == null ? null : n - today(); }
@@ -3910,7 +3916,8 @@ function paceText(days, objectives, cards){
 }
 function paintExamDate(){
   var input = $("#ex-date"), days = daysToExam(G.key), set = days != null;
-  input.value = set ? store.get(G.key + ":examdate", "") : "";
+  var saved = set ? store.get(G.key + ":examdate", "") : "";
+  if (input.value !== saved) input.value = saved; // rewriting an unchanged value would disturb typing
   $("#ex-clear").hidden = !set;
   $("#ex-count").textContent = !set ? "Add your exam date to get a countdown and a daily pace." : days < 0 ? "Exam date passed" : days === 0 ? "Your exam is today" : plural(days, "day") + " to your exam";
   var left = OBJ_IDS.filter(function(id){ return !got[id]; }).length;
@@ -3938,7 +3945,8 @@ function paintExamsHome(){
 }
 $("#ex-date").addEventListener("change", function(){
   if (!G) return;
-  gset("examdate", dayNumber(this.value) == null ? null : this.value); paintExamDate(); paintPlanDates();
+  if (this.value && dayNumber(this.value) == null) return; // wait for the whole year
+  gset("examdate", this.value || null); paintExamDate(); paintPlanDates();
 });
 $("#ex-clear").addEventListener("click", function(){ gset("examdate", null); paintExamDate(); paintPlanDates(); $("#ex-date").focus(); });
 /* ================= first-visit tour =================
@@ -4342,6 +4350,42 @@ function paintGuideServices(){
   })["catch"](function(){ sec.hidden = true; });
 }
 
+/* ================= offline copy of every guide =================
+   Only for the real website (not when shown inside another page). The service worker saves all the
+   guides on the first visit; this shows whether it succeeded and lets you try again. */
+function offlineSupported(){
+  return "serviceWorker" in navigator && window.top === window && (location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname));
+}
+function offlineSay(text, retry){
+  $("#off-status").textContent = text;
+  $("#off-retry").hidden = !retry;
+}
+function guideNames(urls){
+  return urls.map(function(u){ var m = /guides\/([\w-]+)\.json$/.exec(u); return !m ? null : m[1] === "services" ? "the Azure atlas" : m[1].toUpperCase(); }).filter(Boolean);
+}
+function offlineCheck(){
+  navigator.serviceWorker.ready.then(function(reg){
+    var channel = new MessageChannel();
+    channel.port1.onmessage = function(e){
+      var s = e.data, lost = guideNames(s.missing);
+      if (!s.missing.length) { offlineSay("All " + READY.length + " guides and the atlas are saved on this device.", false); return; }
+      offlineSay(lost.length ? "Not saved yet: " + lost.join(", ") + "." : "Some site files aren't saved yet.", true);
+    };
+    reg.active.postMessage({ type: "offline-check" }, [channel.port2]);
+  });
+}
+/* ask the browser not to clear the saved copy when space runs low */
+function keepStorage(){ if (navigator.storage && navigator.storage.persist) navigator.storage.persist()["catch"](function(){}); }
+function startOffline(){
+  if (!offlineSupported()) { offlineSay("Offline saving works on the website, not inside this viewer.", false); return; }
+  offlineSay("Saving the guides for offline use…", false);
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js").then(offlineCheck, function(){ offlineSay("This browser wouldn't save the guides for offline use.", false); });
+  });
+  window.addEventListener("online", offlineCheck); // fetch anything missed while the connection was down
+  if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) keepStorage();
+}
+$("#off-retry").addEventListener("click", function(){ offlineSay("Saving the guides for offline use…", false); keepStorage(); offlineCheck(); });
 /* ================= header and bottom bar follow the text size =================
    Measures the sticky header and the phone bottom bar into --hdr and --navh (used for
    deep-link offsets and bottom padding), and stacks the desktop header if its tabs don't fit. */
@@ -4361,10 +4405,7 @@ if (window.ResizeObserver) { var chromeRO = new ResizeObserver(queueFit); chrome
 window.addEventListener("resize", queueFit);
 
 /* ================= start ================= */
-/* offline copy, only for the real site (not when shown inside another page) */
-if ("serviceWorker" in navigator && window.top === window && (location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
-  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js")["catch"](function(){}); });
-}
+startOffline();
 
 paintTop();
 newEntry();

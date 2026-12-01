@@ -87,7 +87,10 @@ var notesModeSet = function(m){
 $$(".seg button[data-mode]").forEach(function(b){ b.addEventListener("click", function(){ notesModeSet(b.getAttribute("data-mode")); }); });
 notesModeSet(store.get("hub:mode", "full") === "quick" ? "quick" : "full");
 var spy = null, noteAt = 0;
-function setFold(o, fold){ o.classList.toggle("folded", fold); var b = o.querySelector(".ofold"); if (b) b.setAttribute("aria-expanded", fold ? "false" : "true"); }
+function setFold(o, fold){ o.classList.toggle("folded", fold); var b = o.querySelector(".ofold"); if (b) b.setAttribute("aria-expanded", fold ? "false" : "true"); paintFoldAll(); }
+function paintFoldAll(){
+  var b = $("#notes-fold-all"); if (b) b.textContent = objs.some(function(o){ return !o.classList.contains("folded"); }) ? "Collapse all" : "Expand all";
+}
 function saveOpen(){
   if (narrow.matches) gset("openobj", objs.map(function(o, i){ return o.classList.contains("folded") ? null : OBJ_IDS[i]; }).filter(Boolean));
 }
@@ -172,7 +175,7 @@ function buildNotes(){
   });
   all.addEventListener("click", function(){
     var fold = objs.some(function(o){ return !o.classList.contains("folded"); });
-    objs.forEach(function(o){ setFold(o, fold); }); all.textContent = fold ? "Expand all" : "Collapse all"; saveOpen();
+    objs.forEach(function(o){ setFold(o, fold); }); saveOpen();
   });
   jump.appendChild(sel); jump.appendChild(all); article.insertBefore(jump, article.firstChild);
   objs.forEach(function(o, i){
@@ -185,7 +188,6 @@ function buildNotes(){
   if (narrow.matches) {
     var was = toSet(gget("openobj", []));
     objs.forEach(function(o, i){ setFold(o, !was[OBJ_IDS[i]]); });
-    if (objs.every(function(o){ return o.classList.contains("folded"); })) all.textContent = "Expand all";
   }
   var td = $("#toc-details"); if (td) td.open = !narrow.matches;
   if (spy) spy.disconnect();

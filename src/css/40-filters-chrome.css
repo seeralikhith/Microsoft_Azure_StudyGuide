@@ -1,0 +1,115 @@
+/* ---------- sort and filter the guide cards ---------- */
+.gfilter{display:flex; flex-direction:column; gap:12px; margin:0 0 28px; padding:16px; border:1px solid var(--line); border-radius:14px; background:var(--surface)}
+.gf-top{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.gf-q{flex:1 1 16em; min-width:0; background:var(--bg)}
+.gf-sort{display:flex; align-items:center; gap:8px; flex:0 1 auto; min-width:0; font-size:.875rem; color:var(--ink-2)}
+.gf-sort select{font:inherit; font-size:.9rem; font-weight:500; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:10px 34px 10px 12px; min-height:44px; min-width:0; max-width:100%; cursor:pointer; appearance:none; -webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 10px center; background-size:16px}
+.gf-sort select:focus-visible{outline:2px solid var(--accent); outline-offset:1px}
+.gf-bottom{display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center}
+.gf-seg{flex-wrap:wrap; max-width:100%}
+.gf-seg button{padding:7px 12px; font-size:.85rem; overflow-wrap:normal; word-break:normal} /* buttons wrap as whole words, never mid-word */
+.gf-more{display:none}
+.gf-count{margin-left:auto; font-size:.82rem; color:var(--ink-2); font-variant-numeric:tabular-nums}
+.gf-reset{font-size:.85rem}
+.gf-reset[hidden],.gf-empty[hidden],.tier[hidden]{display:none}
+.gf-empty{display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:28px 24px; margin-bottom:40px; border:1px dashed var(--line); border-radius:14px; color:var(--ink-2)}
+.gf-empty b{color:var(--ink); font-size:1.05rem}
+#g-flat .gcard .lvl{display:inline-flex} /* the flat list mixes levels, so each card shows its own */
+@media (max-width:40em){
+  .gfilter{padding:12px; gap:10px}
+  .gf-q{flex-basis:100%}
+  .gf-sort{flex:1 1 10em}
+  .gf-sort select{flex:1}
+  .gf-more{display:inline-flex; flex:none; min-height:44px}
+  .gfilter:not(.gf-open) .gf-topics,.gfilter:not(.gf-open) .gf-seg{display:none}
+  .gf-seg{flex:1 1 100%; width:auto}
+  .gf-seg button{flex:1 1 auto; text-align:center}
+  .gf-count{margin-left:0}
+}
+
+/* ---------- header: logo tile, site navigation, shadow once the page scrolls ---------- */
+.topbar{transition:box-shadow .2s ease}
+body.scrolled .topbar{box-shadow:0 10px 24px -18px rgba(12,22,32,.45)}
+.logo{flex:none; width:30px; height:30px; border-radius:9px; display:grid; place-items:center; color:#fff; background:linear-gradient(135deg, var(--accent), var(--d3)); box-shadow:0 3px 10px -4px var(--accent)}
+.brand .logo svg,.ft-brand .logo svg{width:16px; height:16px; color:#fff}
+.brand{gap:10px}
+.sitenav{display:none; grid-area:tabs; align-items:center; gap:4px; justify-self:center; min-width:0}
+body.hub .sitenav{display:flex}
+.sn{display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:8px 12px; min-height:38px; box-sizing:border-box; border-radius:10px; color:var(--ink-2); text-decoration:none; font-weight:500; font-size:.92rem; white-space:nowrap; cursor:pointer; list-style:none; transition:background .15s, color .15s}
+summary.sn::-webkit-details-marker{display:none}
+summary.sn::marker{content:""}
+.sn svg{width:17px; height:17px; flex:none}
+.sn .sn-chev{width:14px; height:14px; transition:transform .2s}
+.sn-menu[open] .sn-chev{transform:rotate(180deg)}
+.sn:hover,.sn-menu[open] > .sn{color:var(--ink); background:var(--surface-2)}
+.sn[aria-current="page"]{color:var(--accent); background:var(--accent-soft); font-weight:600}
+.sn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.sn-pop{position:fixed; left:50%; top:calc(var(--hdr, 58px) + 6px); transform:translateX(-50%); width:min(36rem, calc(100vw - 32px)); max-height:calc(100vh - var(--hdr, 58px) - 24px); overflow:auto; overscroll-behavior:contain; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px 14px; padding:14px; background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); z-index:30; animation:popIn .16s ease}
+@keyframes popIn{from{opacity:0; margin-top:-4px}}
+.sn-grp{display:flex; flex-direction:column; gap:2px; min-width:0}
+.sn-gh{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); margin:0 0 4px; padding:0 10px}
+.sn-item{display:flex; flex-direction:column; gap:1px; padding:8px 10px; border-radius:10px; text-decoration:none; color:var(--ink); min-width:0}
+.sn-item b{font-family:var(--f-display); font-stretch:87.5%; font-weight:800; font-size:1rem}
+.sn-item span{font-size:.8rem; color:var(--ink-2); line-height:1.3}
+.sn-item:hover{background:var(--surface-2)}
+.sn-item:hover b{color:var(--accent)}
+@media (max-width:34em){.sn-pop{grid-template-columns:minmax(0, 1fr)}}
+/* the hub has no section tabs, so its header keeps one row on tablets and two short rows on phones */
+@media (min-width:40.01em){body.hub .topbar .wrap{grid-template-columns:auto minmax(0, 1fr) auto; grid-template-areas:"brand tabs search"; min-height:60px; padding-block:6px}}
+@media (max-width:40em){
+  body.hub .topbar .wrap{grid-template-areas:"brand search" "tabs tabs"; row-gap:6px}
+  body.hub .sitenav{justify-self:stretch; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:4px}
+  .sn{padding:7px 6px; font-size:.86rem; gap:6px; min-width:0; white-space:normal; text-align:center}
+}
+
+/* ---------- reading progress along the top edge; it also runs while a guide loads ---------- */
+.sprog{position:fixed; top:0; left:0; right:0; height:3px; z-index:40; pointer-events:none; overflow:hidden; opacity:0; transition:opacity .2s}
+.sprog.on,body.is-loading .sprog{opacity:1}
+.sprog i{display:block; height:100%; background:linear-gradient(90deg, var(--accent), var(--d3)); transform-origin:0 50%; transform:scaleX(0); transition:transform .08s linear}
+body.is-loading .sprog i{transform:none !important; width:35%; animation:sprogLoad 1.1s ease-in-out infinite}
+@keyframes sprogLoad{from{margin-left:-35%} to{margin-left:100%}}
+.totop[data-dir="down"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+
+/* ---------- page transitions and the loading screen ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .view:not([hidden]){animation:viewIn .28s ease}
+}
+@keyframes viewIn{from{opacity:0}}
+.ld-spin{display:grid; grid-template-columns:repeat(2, 18px); gap:5px; margin-bottom:8px}
+.ld-spin i{width:18px; height:18px; border-radius:5px; background:var(--accent); animation:ldPulse 1.2s ease-in-out infinite}
+.ld-spin i:nth-child(2){background:var(--d2); animation-delay:.15s}
+.ld-spin i:nth-child(4){background:var(--d3); animation-delay:.3s}
+.ld-spin i:nth-child(3){background:var(--d4); animation-delay:.45s}
+@keyframes ldPulse{0%,100%{transform:scale(.55); opacity:.35} 50%{transform:scale(1); opacity:1}}
+.loading-box.failed .ld-spin{display:none}
+@media (prefers-reduced-motion:reduce){.ld-spin i{animation:none; opacity:1; transform:none} body.is-loading .sprog i{animation:none; width:100%; opacity:.6}}
+
+/* ---------- note under the guide cards: full width, lined up with the grid ---------- */
+.hub-note{display:flex; align-items:flex-start; gap:14px; max-width:none; margin:0; padding:18px 20px; border:1px solid var(--line); border-radius:14px; background:var(--surface); font-size:.9rem; color:var(--ink-2)}
+.hn-ic{flex:none; width:36px; height:36px; border-radius:10px; display:grid; place-items:center; background:var(--accent-soft); color:var(--accent)}
+.hn-ic svg{width:20px; height:20px}
+.hn-facts{flex:1; min-width:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 14em), 1fr)); gap:12px 28px}
+.hn-facts p{margin:0; display:flex; flex-direction:column; gap:2px}
+.hn-facts b{font-family:var(--f-display); font-size:1.05rem; color:var(--ink)}
+
+/* ---------- footer ---------- */
+.site-foot{margin-top:8px; border-top:1px solid var(--line); background:var(--surface); padding-block:44px 28px; font-size:.9rem; color:var(--ink-2)}
+.ft-grid{display:grid; grid-template-columns:minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap:28px 36px}
+@media (max-width:56.25em){.ft-grid{grid-template-columns:repeat(3, minmax(0, 1fr))} .ft-about{grid-column:1 / -1}}
+@media (max-width:34em){.ft-grid{grid-template-columns:repeat(auto-fit, minmax(min(100%, 11em), 1fr))}}
+.ft-col a,.ft-link{max-width:100%; overflow-wrap:break-word}
+.ft-about{display:flex; flex-direction:column; gap:12px; max-width:34em}
+.ft-about p{margin:0}
+.ft-brand{display:inline-flex; align-items:center; gap:10px; align-self:flex-start; min-height:32px; font-family:var(--f-display); font-weight:800; font-stretch:87.5%; font-size:1.15rem; color:var(--ink); text-decoration:none}
+.ft-brand:hover{color:var(--accent)}
+.ft-col{min-width:0}
+.ft-col h2{font-family:var(--f-mono); font-size:.75rem; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2); margin:0 0 10px}
+.ft-col ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px}
+.ft-col a,.ft-link{display:inline-block; padding:4px 0; font:inherit; font-size:.9rem; color:var(--ink); text-decoration:none; background:none; border:0; cursor:pointer; text-align:left}
+.ft-col a:hover,.ft-link:hover{color:var(--accent); text-decoration:underline; text-underline-offset:2px}
+.ft-col a:focus-visible,.ft-link:focus-visible,.ft-brand:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:4px}
+@media (pointer:coarse){.ft-col a,.ft-link{padding-block:9px}}
+.ft-bottom{margin-top:30px; padding-top:18px; border-top:1px solid var(--line); font-size:.82rem}
+.ft-bottom p{margin:0; max-width:90ch}
+

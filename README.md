@@ -29,7 +29,7 @@ Each guide follows that exam's official Microsoft skills outline (dates are show
 - **Mock exam**: timed, weighted by skill area, with flag-for-review and no marking until you submit.
 - **Review schedule** for flashcards (1, 3, 7, 14 and 30 days) with a due-today list, and a "Where to focus" list on each guide.
 - **Progress export and import**, "continue where you left off", text size and line width for notes, printing, and a "Report a mistake" link on questions.
-- **Offline and installable**: a service worker keeps a copy of every guide (web hosting only).
+- **Offline and installable** (web hosting only): all nine guides and the atlas are saved on the first visit, missing files are fetched again, updates download only what changed, and Tools shows whether everything is saved.
 - **Home in three parts**: Continue, Your guides and Tools, with a short first-visit tour.
 - **Exam date** per guide: countdown, daily pace and dates on the study plan.
 - **Mock exam history**: score chart and change by skill area.
@@ -68,8 +68,7 @@ src/
                     (helpers, catalogue, state, layout, breadcrumbs, routing, home, notes,
                     flashcards, practice, search, chrome, memory, backup, mock exam,
                     review schedule, extras, atlas, start)
-  base.css          styles
-  extra.css         additional styles (loading state, landing cards, edge-case screens)
+  css/              styles, one file per area, joined in filename order (later files override)
   head-links.html   font links
   sw.js             offline service worker (the build fills in the file list)
   services.js       Azure services atlas data (built into guides/services.json)
