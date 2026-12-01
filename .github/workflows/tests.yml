@@ -1,0 +1,65 @@
+name: Tests
+
+# Every push and pull request: the committed site matches the sources, then the feature,
+# accessibility and a four-screen layout check. The full 130-screen audit runs weekly and on demand.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "30 3 * * 1" # Mondays, 03:30 UTC
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Run the full 130-screen layout audit
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      FULL: ${{ github.event_name == 'schedule' || inputs.full == true }}
+      # shared runners are slower than a desktop
+      TEST_TIMEOUT_MS: "480000"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build
+        run: node build.js
+
+      - name: Check the committed site matches the sources
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short
+            echo "::error::index.html, guides/ or other built files are out of date. Run 'node build.js' and commit the result."
+            exit 1
+          fi
+
+      - name: Test (short)
+        if: env.FULL != 'true'
+        run: node tests/run.js --smoke --workers 2
+
+      - name: Test (every screen)
+        if: env.FULL == 'true'
+        run: node tests/run.js --workers 3
+
+      - name: Keep the layout results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: layout-results
+          path: tests/results.jsonl
+          if-no-files-found: ignore

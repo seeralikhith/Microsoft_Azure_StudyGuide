@@ -13,7 +13,8 @@ const path = require("path");
 const root = __dirname;
 const src = path.join(root, "src");
 const outDir = path.join(root, "guides");
-const read = (...p) => fs.readFileSync(path.join(...p), "utf8");
+// line endings are normalised, so a Windows checkout and a Linux one build identical files
+const read = (...p) => fs.readFileSync(path.join(...p), "utf8").replace(/\r\n/g, "\n");
 fs.mkdirSync(outDir, { recursive: true });
 
 // exam slug -> number of skill domains in the official outline
@@ -149,7 +150,12 @@ function icon(size) {
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk("IHDR", head), chunk("IDAT", zlib.deflateSync(px)), chunk("IEND", Buffer.alloc(0))]);
 }
 fs.mkdirSync(path.join(root, "icons"), { recursive: true });
-for (const size of [180, 192, 512]) fs.writeFileSync(path.join(root, "icons", "icon-" + size + ".png"), icon(size));
+// compression can differ between Node versions, so an icon is rewritten only if its pixels change
+const pixels = (png) => { const parts = []; for (let i = 8; i < png.length; i += png.readUInt32BE(i) + 12) if (png.toString("ascii", i + 4, i + 8) === "IDAT") parts.push(png.subarray(i + 8, i + 8 + png.readUInt32BE(i))); return require("zlib").inflateSync(Buffer.concat(parts)); };
+for (const size of [180, 192, 512]) {
+  const file = path.join(root, "icons", "icon-" + size + ".png"), png = icon(size);
+  if (!fs.existsSync(file) || !pixels(fs.readFileSync(file)).equals(pixels(png))) fs.writeFileSync(file, png);
+}
 fs.writeFileSync(path.join(root, "manifest.webmanifest"), JSON.stringify({
   name: title, short_name: "Study Guides", start_url: "./", scope: "./", display: "standalone", background_color: "#f1f4f6", theme_color: "#1b58c4",
   icons: [192, 512].map((s) => ({ src: "icons/icon-" + s + ".png", sizes: s + "x" + s, type: "image/png", purpose: "any maskable" }))
@@ -171,7 +177,7 @@ fs.writeFileSync(path.join(root, "index.html"), page);
 // Offline support: the service worker saves every guide, the atlas and the page itself. Each file
 // carries a fingerprint of its content, so after an update only the changed files are downloaded.
 const crypto = require("crypto");
-const fingerprint = (file) => crypto.createHash("sha1").update(fs.readFileSync(path.join(root, file))).digest("hex").slice(0, 10);
+const fingerprint = (file) => crypto.createHash("sha1").update(file.endsWith(".png") ? fs.readFileSync(path.join(root, file)) : read(root, file)).digest("hex").slice(0, 10);
 const offline = ["index.html", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"]
   .concat(READY.map((s) => "guides/" + s + ".json"), ["guides/services.json"])
   .map((url) => ({ url, v: fingerprint(url) }));

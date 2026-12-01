@@ -22,7 +22,7 @@ const ROOT = path.join(__dirname, ".."), OUT = path.join(__dirname, "results.jso
 const script = (name) => fs.readFileSync(path.join(__dirname, name), "utf8").replace(/^(\s*\/\/.*\r?\n)+/, "").trim().replace(/;$/, "");
 const AUDIT = script("layout-audit.js"), FEATURES = script("features.js"), A11Y = script("a11y.js");
 const MOBILE_UA = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36 EdgA/130.0.0.0";
-const LIMIT = 240000;
+const LIMIT = Number(process.env.TEST_TIMEOUT_MS) || 240000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let BASE = "";
 // a load that times out after its run already gave up must not end the whole audit
@@ -118,7 +118,7 @@ async function runOne(port, ua, run, source) {
 
 async function withBrowser(n, job) {
   const port = 9600 + n, profile = fs.mkdtempSync(path.join(os.tmpdir(), "site-test-"));
-  const br = spawn(BROWSER, ["--headless=new", "--remote-debugging-port=" + port, "--user-data-dir=" + profile, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-sync", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", "about:blank"], { stdio: "ignore" });
+  const br = spawn(BROWSER, ["--headless=new", "--remote-debugging-port=" + port, "--user-data-dir=" + profile, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-sync", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", ...(process.env.CI ? ["--no-sandbox"] : []), "about:blank"], { stdio: "ignore" });
   try {
     let ver;
     for (let i = 0; i < 100 && !ver; i++) { try { ver = await (await fetch("http://127.0.0.1:" + port + "/json/version")).json(); } catch (e) { await sleep(200); } }
