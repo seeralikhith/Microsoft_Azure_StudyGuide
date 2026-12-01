@@ -175,7 +175,18 @@ async () => {
     const bank = await (await fetch("guides/dp-900.json")).json();
     localStorage.setItem("dp900:qlast", JSON.stringify({ [bank.qs[0].q]: 0 }));
     await go("dp-900", 600);
-    expect("weak areas shown", !q("#weak").hidden && qa("#weak-list li").length > 0, true);
+    expect("weak areas shown inside their exam area", qa("#areas .area .area-focus").length > 0 && q("#weak").hidden, true);
+    expect("the tick is in the objective's heading too", (await go("dp-900-notes", 700), qa(".ohead .otick input[data-obj]").length), 11);
+    q('.ohead .otick input[data-obj="1.1"]').click(); await wait(60);
+    expect("both ticks agree", q('.gotit input[data-obj="1.1"]').checked, true);
+    q('.ohead .otick input[data-obj="1.1"]').click(); await wait(60);
+    q("#search-open").click(); q("#search-q").value = "pool"; q("#search-q").dispatchEvent(new Event("input")); await wait(1200);
+    q('#search-scope [data-scope="all"]').click(); await wait(1500);
+    expect("search groups results by guide", qa("#search-res .sr-g").length > 1, true);
+    const terms = qa("#search-res .sr-kinds .chip").find((b) => /^Terms/.test(b.textContent));
+    if (terms) { terms.click(); await wait(80); }
+    expect("search can show only terms", !!terms && qa("#search-res .sr em").every((e) => / · Term$/.test(e.textContent)), true);
+    q("#search-close").click();
     await go("dp-900-notes", 900);
     q("#read-open").click(); q('#read-panel [data-rs="xl"]').click(); await wait(80);
     expect("larger text", q("#notes-article").style.zoom, "1.3");

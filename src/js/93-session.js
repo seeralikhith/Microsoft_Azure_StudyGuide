@@ -30,6 +30,13 @@ function underCover(el, smoothly){
   if (d < 0) window.scrollBy({ top: d, behavior: smoothly ? smooth() : "auto" });
 }
 
+/* a row of chips that scrolls sideways on phones keeps the selected one in sight */
+function rowShow(row, on){
+  if (!row || !on || row.scrollWidth <= row.clientWidth) return;
+  var left = on.getBoundingClientRect().left - row.getBoundingClientRect().left, over = left + on.offsetWidth - row.clientWidth;
+  if (left < 0) row.scrollLeft += left - 8; else if (over > 0) row.scrollLeft += over + 8;
+}
+
 /* ================= phones: five tabs, with memory aids, cheat sheet and plan under More ================= */
 var MORE_VIEWS = ["memory", "cheatsheet", "plan"];
 (function(){
@@ -92,7 +99,13 @@ function fitPlaceholders(){
     if (el.getAttribute("placeholder") !== want) el.setAttribute("placeholder", want);
   });
 }
-window.addEventListener("resize", function(){ clearTimeout(phTimer); phTimer = setTimeout(fitPlaceholders, 120); });
+window.addEventListener("resize", function(){ clearTimeout(phTimer); phTimer = setTimeout(function(){ fitPlaceholders(); fitSheetTable(); }, 120); });
+/* the cheat sheet's table drops its own sideways scroll (so its headings can stay pinned) only when it fits */
+function fitSheetTable(){
+  var t = document.getElementById("cs-table"), tw = t && t.closest(".tw"); if (!tw || !t.getClientRects().length) return;
+  tw.classList.remove("sticky-ok");
+  if (t.scrollWidth <= tw.clientWidth + 1) tw.classList.add("sticky-ok");
+}
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPlaceholders);
 
 /* ================= install as an app =================

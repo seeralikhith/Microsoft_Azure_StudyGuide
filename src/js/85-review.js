@@ -47,14 +47,14 @@ function paintWeak(){
   });
   var weak = Object.keys(by).map(function(k){ return by[k]; }).filter(function(e){ return e.miss > 0; })
     .sort(function(a, b){ return (b.miss / b.n - a.miss / a.n) || (b.miss - a.miss); }).slice(0, 5);
-  box.hidden = !weak.length; if (!weak.length) return;
-  var list = $("#weak-list"); list.innerHTML = "";
+  // shown inside "Progress by exam area", under the area each objective belongs to, not as a section of its own
+  box.hidden = true;
+  $$(".area-focus", $("#areas")).forEach(function(x){ x.parentNode.removeChild(x); });
   weak.forEach(function(e){
-    var li = mk("li"); li.setAttribute("data-d", e.d);
-    var tx = mk("span", "wk-t"); tx.appendChild(mk("b", null, objName(e.s)));
-    tx.appendChild(mk("span", null, e.miss + " of " + e.n + " answered wrongly last time")); li.appendChild(tx);
-    var row = mk("span", "wk-a"), read = mk("a", "btn sm", "Reread"); read.href = objHash(e.s);
-    var quiz = mk("a", "btn sm", "Practice area"); quiz.href = vHref("practice"); quiz.setAttribute("data-qmode", "d" + e.d);
-    row.appendChild(read); row.appendChild(quiz); li.appendChild(row); list.appendChild(li);
+    var row = $('.area[data-d="' + e.d + '"]', $("#areas")); if (!row) return;
+    var f = mk("div", "area-focus"), tx = mk("span", "wk-t");
+    tx.appendChild(mk("b", null, "Focus: " + objName(e.s))); tx.appendChild(mk("span", null, e.miss + " of " + e.n + " answered wrongly last time"));
+    var read = mk("a", "btn sm", got[e.s] ? "Reread" : "Read"); read.href = objHash(e.s);
+    f.appendChild(tx); f.appendChild(read); row.appendChild(f);
   });
 }

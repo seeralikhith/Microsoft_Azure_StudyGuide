@@ -35,6 +35,7 @@ function renderSearch(){
   }
   var res = runSearch(raw);
   if (!res.length) { box.appendChild(mk("p", "sr-none", "No matches for “" + raw.trim() + "” in " + G.code + ". Try a shorter word.")); return; }
+  res = searchKindFilter(box, res, renderSearch);
   box.appendChild(mk("p", "sr-h", res.length + (res.length === 1 ? " match" : " matches") + " in " + G.code + " · Enter opens the first"));
   res.forEach(function(it){
     var a = mk("a", "sr"); a.href = objHash(it.s); a.setAttribute("data-d", it.d);
@@ -47,7 +48,7 @@ function renderSearch(){
 var lastFocus = null;
 function openSearch(){
   var s = $("#search"); if (!s.hidden || current === "loading") return;
-  searchScope = inGuideNow() ? "guide" : "all"; paintScope();
+  searchScope = inGuideNow() ? "guide" : "all"; searchKind = ""; paintScope();
   lastFocus = document.activeElement; s.hidden = false; document.body.style.overflow = "hidden";
   var i = $("#search-q"); i.focus(); i.select(); renderSearch(); fitPlaceholders();
 }

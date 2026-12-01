@@ -36,16 +36,18 @@ function paintTop(){
   document.body.classList.toggle("scrolled", y > 4);
   // while answering or flipping cards the button would sit next to "Next", so it stays away
   var busy = current === "flashcards" || (current === "practice" && (qzScreen === "run" || qzScreen === "mock"));
-  var show = !busy && max > 700 && y > 240;
-  totop.hidden = !show;
+  // phones: a small ↑ that appears only well down a long page (never "Bottom"), so it rarely covers text
+  var phone = window.matchMedia && window.matchMedia("(max-width: 40em)").matches;
+  var show = !busy && max > 700 && y > (phone ? window.innerHeight * 2 : 240);
+  totop.hidden = !show; totop.classList.toggle("mini", phone);
   // on a page long enough for the button, its corner is kept clear for keyboard focus before it appears
   // (it shows only after the browser has scrolled a newly focused control into view)
   if (totopRoom !== (!busy && max > 700)) { totopRoom = !busy && max > 700; queueFit(); }
   if (show) {
-    var down = p < 0.5;
-    if (down !== jumpDown || !totop.getAttribute("data-dir")) {
-      jumpDown = down; totop.setAttribute("data-dir", down ? "down" : "up");
-      totop.textContent = down ? "↓ Bottom" : "↑ Top";
+    var down = !phone && p < 0.5;
+    if (down !== jumpDown || !totop.getAttribute("data-dir") || totop.getAttribute("data-mini") !== String(phone)) {
+      jumpDown = down; totop.setAttribute("data-dir", down ? "down" : "up"); totop.setAttribute("data-mini", String(phone));
+      totop.textContent = down ? "↓ Bottom" : phone ? "↑" : "↑ Top";
       totop.setAttribute("aria-label", down ? "Jump to the bottom of the page" : "Back to top");
     }
   }

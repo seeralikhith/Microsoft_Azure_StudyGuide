@@ -110,7 +110,7 @@ function planSteps(st){
     var reserve = st.days != null && st.days > 0 ? Math.min(3, Math.floor(st.days / 4)) : 0;
     var studyDays = st.days != null && st.days > 0 ? Math.max(1, st.days - reserve) : null;
     var weak = weakestObjective(g, d.qs);
-    if (weak) lead.push({ t: "Reread " + objText(weak.s) + ": you missed " + weak.miss + " of " + plural(weak.n, "question"), href: objLink(weak.s), min: 10 });
+    if (weak) lead.push({ t: (st.got[weak.s] ? "Reread " : "Read ") + objText(weak.s) + ": you missed " + weak.miss + " of " + plural(weak.n, "question"), href: objLink(weak.s), min: 10 });
     // the study plan's next day sets what to read; its date matches the one on the plan page
     var open = st.route.filter(function(day){ return !st.plan[day.id]; }), next = open[0];
     if (next) {

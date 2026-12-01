@@ -69,14 +69,40 @@ function paintAllResults(box, index, raw){
   var q = raw.trim().toLowerCase(), res = matchIndex(index, raw, 20);
   if (!q) return;
   if (!res.length) { box.appendChild(mk("p", "sr-none", "No matches for “" + raw.trim() + "”. Try a shorter word.")); return; }
-  box.appendChild(mk("p", "sr-h", res.length + (res.length === 1 ? " match" : " matches") + " across all guides · Enter opens the first"));
-  res.forEach(function(it){
-    var svc = it.kind === "svc", a = mk("a", "sr");
-    a.href = svc ? "#services-" + it.id : "#" + it.g.slug + "-o-" + String(it.s).replace(".", "-");
-    if (!svc) a.setAttribute("data-d", it.d);
-    a.appendChild(mk("em", null, svc ? "Azure service" : it.g.code + " · " + (it.kind === "obj" ? "Objective" : "Term")));
-    var b = mk("b"); hl(b, it.t, q); a.appendChild(b);
-    var sp = mk("span"); hl(sp, it.kind === "obj" ? "Open this objective in the notes" : it.a, q); a.appendChild(sp);
-    box.appendChild(a);
+  var shown = searchKindFilter(box, res, function(){ box.innerHTML = ""; paintAllResults(box, index, $("#search-q").value); });
+  box.appendChild(mk("p", "sr-h", shown.length + (shown.length === 1 ? " match" : " matches") + " across all guides · Enter opens the first"));
+  // grouped by guide (Azure services last), in the order the best match of each group came
+  var groups = [], by = {};
+  shown.forEach(function(it){ var k = it.kind === "svc" ? "svc" : it.g.slug; if (!by[k]) { by[k] = []; groups.push(k); } by[k].push(it); });
+  groups.sort(function(a, b){ return (a === "svc") - (b === "svc"); });
+  groups.forEach(function(k){
+    var first = by[k][0];
+    box.appendChild(mk("p", "sr-g", (k === "svc" ? "Azure services atlas" : first.g.code + " · " + first.g.title) + " · " + by[k].length));
+    by[k].forEach(function(it){
+      var svc = it.kind === "svc", a = mk("a", "sr");
+      a.href = svc ? "#services-" + it.id : "#" + it.g.slug + "-o-" + String(it.s).replace(".", "-");
+      if (!svc) a.setAttribute("data-d", it.d);
+      a.appendChild(mk("em", null, svc ? "Azure service" : it.g.code + " · " + (it.kind === "obj" ? "Objective" : "Term")));
+      var b = mk("b"); hl(b, it.t, q); a.appendChild(b);
+      var sp = mk("span"); hl(sp, it.kind === "obj" ? "Open this objective in the notes" : it.a, q); a.appendChild(sp);
+      box.appendChild(a);
+    });
   });
+}
+/* quick filters over the results (shown only when there is more than one kind): all, objectives, terms, services */
+var searchKind = "";
+function searchKindFilter(box, res, again){
+  var names = { obj: "Objectives", card: "Terms", svc: "Azure services" }, kinds = Object.keys(names).filter(function(k){ return res.some(function(it){ return it.kind === k; }); });
+  if (kinds.indexOf(searchKind) < 0) searchKind = "";
+  if (kinds.length > 1) {
+    var row = mk("div", "chips sr-kinds"); row.setAttribute("role", "group"); row.setAttribute("aria-label", "Show");
+    [""].concat(kinds).forEach(function(k){
+      var n = k ? res.filter(function(it){ return it.kind === k; }).length : res.length;
+      var b = mk("button", "chip", (k ? names[k] : "All") + " " + n); b.type = "button"; b.setAttribute("aria-pressed", k === searchKind ? "true" : "false");
+      b.addEventListener("click", function(){ searchKind = k; again(); var on = $(".sr-kinds [aria-pressed=true]"); if (on) on.focus(); });
+      row.appendChild(b);
+    });
+    box.appendChild(row);
+  }
+  return searchKind ? res.filter(function(it){ return it.kind === searchKind; }) : res;
 }

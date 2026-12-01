@@ -41,7 +41,7 @@ function show(view, scrollTop, key){
   paintSession();
   if (chromeTop) fitChrome();  // the bottom bar may have just appeared: measure it now, not next frame
   if (scrollTop && changed) toTop();
-  requestAnimationFrame(fitPlaceholders);
+  requestAnimationFrame(function(){ fitPlaceholders(); fitSheetTable(); });
 }
 /* the long introduction on a study page is shown on the first visit only (phones) */
 function introSeen(view){

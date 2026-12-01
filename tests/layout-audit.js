@@ -74,7 +74,7 @@ async (opts) => {
       const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
       const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none') continue;
       if ((r.right > de.clientWidth + 1 || r.left < -1) && cs.position !== 'fixed' && !inScroller(el)) add(view, 'off-screen', desc(el) + ' ' + Math.round(r.left) + '..' + Math.round(r.right));
-      if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && el.scrollWidth > el.clientWidth + 1 && el.tagName !== 'PRE' && !el.classList.contains('tw') && !el.classList.contains('tabs') && el.id !== 'fc-filter' /* phones: one row of filters, swiped */) add(view, 'scrolls sideways inside', desc(el) + ' ' + el.scrollWidth + '/' + el.clientWidth);
+      if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && el.scrollWidth > el.clientWidth + 1 && el.tagName !== 'PRE' && !el.classList.contains('tw') && !el.classList.contains('tabs') && el.id !== 'fc-filter' && !el.classList.contains('chip-row') /* phones: one row of filters, swiped */) add(view, 'scrolls sideways inside', desc(el) + ' ' + el.scrollWidth + '/' + el.clientWidth);
       if (hasText(el)) {
         if ((cs.overflowX === 'hidden' || cs.overflowX === 'clip' || cs.textOverflow === 'ellipsis') && el.scrollWidth > el.clientWidth + 2) add(view, 'text cut off sideways', desc(el) + ' "' + el.textContent.trim().slice(0, 30) + '"');
         if ((cs.overflowY === 'hidden' || cs.overflowY === 'clip') && el.clientHeight > 0 && el.scrollHeight > el.clientHeight + 3) add(view, 'text cut off vertically', desc(el) + ' "' + el.textContent.trim().slice(0, 30) + '"');

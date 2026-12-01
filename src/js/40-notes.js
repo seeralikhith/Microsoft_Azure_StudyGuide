@@ -51,6 +51,8 @@ function paintHome(){
   $("#h-quiz-bar").style.width = (best != null ? best : (QS.length ? nAns / QS.length * 100 : 0)) + "%";
   paintAreas();
   paintWeak();
+  // once a guide is started, the three study steps shrink to one compact row of progress and links
+  $(".path").classList.toggle("path-compact", nObj > 0 || nK > 0 || nAns > 0);
   paintExamDate();
   paintPlanOverview(); // the same plan as the home page's Today card
 }
@@ -161,8 +163,11 @@ function buildNotes(){
   objs.forEach(function(o, i){
     var b = mk("button", "ofold"); b.type = "button"; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-label", "Show or hide objective " + OBJ_IDS[i]);
     b.addEventListener("click", function(){ setFold(o, !o.classList.contains("folded")); saveOpen(); });
-    var head = o.querySelector(".ohead"); head.appendChild(b);
-    head.addEventListener("click", function(e){ if (o.classList.contains("folded") && !e.target.closest("button, a")) { setFold(o, false); saveOpen(); } });
+    // the tick that drives progress and the plan is in the heading too, not only at the end of a long objective
+    var tk = mk("label", "otick"), ti = mk("input"); ti.type = "checkbox"; ti.setAttribute("data-obj", OBJ_IDS[i]); ti.setAttribute("aria-label", "I can explain objective " + OBJ_IDS[i]);
+    tk.appendChild(ti); tk.appendChild(mk("span", null, "Explained")); tk.title = "Tick when you can explain this objective";
+    var head = o.querySelector(".ohead"); head.appendChild(tk); head.appendChild(b);
+    head.addEventListener("click", function(e){ if (o.classList.contains("folded") && !e.target.closest("button, a, label, input")) { setFold(o, false); saveOpen(); } });
   });
   /* phones: every objective starts closed (except ones you opened before), so the page is short */
   if (narrow.matches) {

@@ -132,7 +132,7 @@ function buildScen(d){
   var app = $("#scen-app", memBox); if (!app || !d.scen || !d.scen.length) return;
   var list = d.scen, mastered = toSet(gget("scen", [])), missed = toSet(gget("scenmiss", []));
   var S = { dom: 0, missedOnly: false, order: [], pos: 0, ok: 0, done: 0 };
-  var bar = mk("div", "sc-bar"), chips = mk("div", "chips"), stat = mk("span", "sc-stat"), holder = mk("div", "sc-list");
+  var bar = mk("div", "sc-bar"), chips = mk("div", "chips chip-row"), stat = mk("span", "sc-stat"), holder = mk("div", "sc-list");
   var scroll = layoutOf("mem") === "scroll";
   var defs = [["All", 0]].concat(G.domains.map(function(dm, i){ return [dm.short, i + 1]; }));
   defs.forEach(function(df){ var b = memBtn("chip", null, function(){ S.dom = df[1]; S.missedOnly = false; start(); }); if (df[1]) { b.setAttribute("data-d", df[1]); b.appendChild(mk("i")); } b.appendChild(document.createTextNode(df[0])); b.setAttribute("data-sd", df[1]); chips.appendChild(b); });
@@ -220,7 +220,7 @@ function buildHooks(){
 /* index page with one tile per subsection; each subsection is its own page */
 function buildMemPages(d){
   var tool = $(".tool", memBox); if (!tool) return;
-  var jump = $(".mem-jump", tool), index = mk("div", "mem-index"), tabs = mk("nav", "mem-jump"), ends = mk("div", "mem-ends");
+  var jump = $(".mem-jump", tool), index = mk("div", "mem-index"), tabs = mk("nav", "mem-jump chip-row"), ends = mk("div", "mem-ends");
   tabs.setAttribute("aria-label", "Memory aids pages"); memNames = {};
   var subs = MEM_SUBS.filter(function(m){ return $("#" + m[1], tool); });
   var counts = { hooks: $$(".flip", tool).length + " tap-to-reveal tiles", sorts: ((memJSON("sorts") || {}).v || []).length + " sorting games", path: "Step-by-step questions to the right answer", scen: (d.scen || []).length + " exam-style scenarios" };
@@ -250,6 +250,7 @@ function showMem(){
   MEM_SUBS.forEach(function(m){ var sec = $("#" + m[1], tool); if (sec) sec.hidden = m[0] !== memSub; });
   $$("nav.mem-jump a", tool).forEach(function(a){ if (a.getAttribute("data-sub") === memSub) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   $$(".mem-end", tool).forEach(function(n){ n.hidden = n.getAttribute("data-sub") !== memSub; });
+  var row = $("nav.mem-jump", tool); requestAnimationFrame(function(){ rowShow(row, $("a[aria-current]", row)); }); // phones: one scrolling row
 }
 /* the memory aids are about a third of a guide's page elements, so they are built on first visit */
 var memBuilt = false;
