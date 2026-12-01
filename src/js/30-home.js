@@ -150,20 +150,8 @@ function paintGuides(){
   renderHub();
   paintDueHome();
   paintExamsHome();
-  maybeTour();
-  var last = guideBySlug(store.get("hub:last", "")), cand = null;
-  if (last && last.status === "ready" && hasProgress(rawProgress(last))) cand = last;
-  GUIDES.forEach(function(g){ if (!cand && g.status === "ready" && hasProgress(rawProgress(g))) cand = g; });
-  if (cand) {
-    $("#g-cont-title").textContent = "Continue " + cand.code;
-    $("#g-cont-text").textContent = progressText(cand, rawProgress(cand));
-    var b = $("#g-cont-btn"); b.textContent = "Continue studying"; b.href = "#" + cand.slug;
-  } else {
-    $("#g-cont-title").textContent = "New here? Start with AZ-900";
-    $("#g-cont-text").textContent = "It covers the cloud basics behind every Azure exam. Prefer data or AI? DP-900 and AI-901 are Fundamentals exams too.";
-    var b2 = $("#g-cont-btn"); b2.textContent = "Start AZ-900"; b2.href = "#az-900";
-  }
-  paintResume(); // an exact page to return to replaces the card above
+  // the introduction is for new visitors; someone with progress or a page to return to goes straight to Today
+  document.body.classList.toggle("returning", GUIDES.some(function(g){ return hasProgress(rawProgress(g)); }) || !!store.get("hub:resume", null));
   paintToday();
 }
 $("#pick-toggle").addEventListener("click", function(){

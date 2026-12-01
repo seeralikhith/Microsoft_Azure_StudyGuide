@@ -1,7 +1,7 @@
 // Tests for the built site. Needs only Node.js and Microsoft Edge or Google Chrome.
 //
 //   node tests/run.js             features + layout audit on every screen in screens.json (about 15 minutes)
-//   node tests/run.js --smoke     features + layout audit on four screens (about 3 minutes)
+//   node tests/run.js --smoke     features + layout audit on five screens (about 4 minutes)
 //   node tests/run.js --features  features, accessibility and offline only
 //   options: --workers N (default 4); --screens <file> to audit your own list; BROWSER=<path to Edge or Chrome>
 //
@@ -57,7 +57,7 @@ async function runOne(port, ua, run, source) {
     await s.send("Emulation.setTouchEmulationEnabled", { enabled: !!run.mobile, maxTouchPoints: run.mobile ? 5 : 1 });
     await s.send("Emulation.setScrollbarsHidden", { hidden: !!run.mobile });
     await s.send("Emulation.setUserAgentOverride", { userAgent: run.mobile ? MOBILE_UA : ua });
-    await s.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: run.scheme || "light" }] });
+    await s.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: run.scheme || "light" }].concat(run.forced ? [{ name: "forced-colors", value: "active" }] : []) });
     await s.send("Page.setFontSizes", { fontSizes: { standard: Math.round(16 * (run.deffont || 100) / 100), fixed: Math.round(13 * (run.deffont || 100) / 100) } });
     const loaded = s.once("Page.loadEventFired", 30000);
     await s.send("Page.navigate", { url: BASE + "?v=" + Math.random().toString(36).slice(2) + "#guides" });
@@ -68,7 +68,7 @@ async function runOne(port, ua, run, source) {
       await sleep(100);
     }
     await sleep(500);
-    const opts = { deep: !!run.deep, theme: run.theme || null, font: run.font || null };
+    const opts = { deep: !!run.deep, theme: run.theme || null, font: run.font || null, forced: !!run.forced };
     const ev = s.send("Runtime.evaluate", { expression: "(" + source + ")(" + JSON.stringify(opts) + ")", awaitPromise: true, returnByValue: true });
     ev.catch(() => {});
     const r = await Promise.race([ev, new Promise((_, rej) => { timer = setTimeout(() => rej(new Error("audit timed out")), LIMIT); })]);
@@ -88,13 +88,14 @@ async function features() {
   return problems.length;
 }
 
-// contrast and screen-reader basics, on a phone in light mode and a desktop in dark mode
+// contrast, screen-reader basics and focus, on a phone in light mode and a desktop in dark mode;
+// then selected states with forced colours (Windows high contrast)
 async function accessibility() {
   let total = 0;
-  for (const run of [{ w: 390, h: 844, dsf: 2, mobile: true, scheme: "light" }, { w: 1280, h: 800, scheme: "dark" }]) {
+  for (const run of [{ w: 390, h: 664, dsf: 2, mobile: true, scheme: "light" }, { w: 1280, h: 800, scheme: "dark" }, { w: 1280, h: 800, scheme: "light", forced: true }]) {
     const out = await withBrowser(0, (port, ua) => runOne(port, ua, run, A11Y));
     const problems = out.failures.concat(out.jsErrors);
-    console.log("accessibility " + run.scheme + " " + run.w + "px: " + out.checks + " checks, " + problems.length + " failed");
+    console.log("accessibility " + (run.forced ? "high contrast" : run.scheme) + " " + run.w + "px: " + out.checks + " checks, " + problems.length + " failed");
     problems.forEach((p) => console.log("  " + p));
     total += problems.length;
   }
@@ -163,7 +164,7 @@ async function layout(screens) {
   if (!flag("--features")) {
     const list = flag("--screens") ? path.resolve(args[args.indexOf("--screens") + 1]) : path.join(__dirname, "screens.json");
     const all = JSON.parse(fs.readFileSync(list, "utf8"));
-    const smoke = [all[1], all.find((r) => r.tag === "sweep-desktop"), all.find((r) => r.tag === "sweep-touch"), all.find((r) => r.deffont === 200)];
+    const smoke = [all[1], all.find((r) => r.tag === "sweep-desktop"), all.find((r) => r.tag === "sweep-touch"), all.find((r) => r.deffont === 200), all.find((r) => r.tag === "real-iphone")].filter(Boolean);
     failed += await layout(flag("--smoke") ? smoke : all);
   }
   server.close();

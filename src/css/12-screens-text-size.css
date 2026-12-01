@@ -41,8 +41,8 @@
 /* ---------- layout that follows the text size ----------
    Breakpoints are in em, so a larger browser text size switches layouts earlier.
    The page measures the sticky header (--hdr) and the phone bottom bar (--navh). */
-.obj{scroll-margin-top:calc(var(--hdr, 58px) + 18px)}
-.dhead{scroll-margin-top:calc(var(--hdr, 58px) + 26px)}
+.obj{scroll-margin-top:18px}
+.dhead{scroll-margin-top:26px}
 .toc{top:calc(var(--hdr, 58px) + 24px); max-height:calc(100vh - var(--hdr, 58px) - 52px)}
 h1,h2,h3,h4{overflow-wrap:anywhere}
 .pick-why a{white-space:normal}

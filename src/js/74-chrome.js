@@ -8,7 +8,7 @@ document.addEventListener("click", function(e){
     var m = qm.getAttribute("data-qmode"), qs = qm.getAttribute("data-qslug");
     if (qs && (!G || G.slug !== qs)) { pending = { slug: qs, mode: m }; go(qs + "-practice"); return; }
     if (!G) return;
-    if (m === "resume") qzResume(); else qzStartMode(m);
+    qzStartAny(m);
     if (qzScreen === "setup") paintSetup();
     go(G.slug + "-practice"); return;
   }
@@ -27,7 +27,7 @@ document.addEventListener("keydown", function(e){
   else if (current === "practice" && qzScreen === "run") qzKey(e, tag);
 });
 /* scroll progress bar, header shadow, and a jump button that switches between "Bottom" and "Top" */
-var totop = $("#totop"), sprogBar = $("#sprog i"), topQueued = false, jumpDown = false;
+var totop = $("#totop"), sprogBar = $("#sprog i"), topQueued = false, jumpDown = false, totopRoom = false;
 function paintTop(){
   var de = document.documentElement, max = Math.max(0, de.scrollHeight - window.innerHeight), y = window.scrollY;
   var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
@@ -38,6 +38,9 @@ function paintTop(){
   var busy = current === "flashcards" || (current === "practice" && (qzScreen === "run" || qzScreen === "mock"));
   var show = !busy && max > 700 && y > 240;
   totop.hidden = !show;
+  // on a page long enough for the button, its corner is kept clear for keyboard focus before it appears
+  // (it shows only after the browser has scrolled a newly focused control into view)
+  if (totopRoom !== (!busy && max > 700)) { totopRoom = !busy && max > 700; queueFit(); }
   if (show) {
     var down = p < 0.5;
     if (down !== jumpDown || !totop.getAttribute("data-dir")) {
@@ -70,10 +73,17 @@ $("#ft-top").addEventListener("click", function(){ window.scrollTo({ top: 0, beh
     });
     pop.appendChild(grp);
   });
-  /* anchor the menu under its button, so it never covers the header (which scrolls away on short screens) */
+  /* anchor the menu to its button: under it in the header (which scrolls away on short screens),
+     above it in the phone bottom bar */
   function place(){
     if (!menu.open) return;
     var r = menu.querySelector("summary").getBoundingClientRect();
+    if (r.top > window.innerHeight / 2) {
+      var hb = Math.max(0, $(".topbar").getBoundingClientRect().bottom); // never over the header
+      pop.style.top = "auto"; pop.style.bottom = Math.round(window.innerHeight - r.top + 6) + "px";
+      pop.style.maxHeight = Math.max(120, r.top - hb - 12) + "px"; return;
+    }
+    pop.style.bottom = "";
     if (r.bottom < 0) { menu.open = false; return; }
     var top = Math.max(8, r.bottom + 6);
     pop.style.top = top + "px"; pop.style.maxHeight = Math.max(160, window.innerHeight - top - 12) + "px";
@@ -108,11 +118,20 @@ var rootEl = document.documentElement;
 var themePref = savedTheme();
 var hostTheme = themePref === "auto" ? rootEl.getAttribute("data-theme") : (window.__dp900HostTheme || null);
 function savedTheme(){ var t = store.get("dp900:theme", "auto"); return t === "light" || t === "dark" ? t : "auto"; }
+var THEME_NAME = { light: "Light", dark: "Dark", auto: "Match my device" }, THEME_BAR = { light: "#FFFFFF", dark: "#111C26" };
 function applyTheme(){
   var want = themePref === "auto" ? hostTheme : themePref;
   if (want === "light" || want === "dark") { if (rootEl.getAttribute("data-theme") !== want) rootEl.setAttribute("data-theme", want); }
   else if (rootEl.hasAttribute("data-theme")) rootEl.removeAttribute("data-theme");
   $$("[data-theme-set]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-theme-set") === themePref ? "true" : "false"); });
+  // the settings button shows the current choice
+  var ic = $("#set-ic"), on = $('[data-theme-set="' + themePref + '"] svg');
+  if (ic && on) { ic.innerHTML = ""; ic.appendChild(on.cloneNode(true)); $("#set-open").title = "Theme: " + THEME_NAME[themePref]; }
+  // the browser's own toolbar matches the header: by device setting, or by the theme picked here
+  $$('meta[name="theme-color"]').forEach(function(m){
+    if (!m.hasAttribute("data-scheme")) m.setAttribute("data-scheme", /dark/.test(m.getAttribute("media") || "") ? "dark" : "light");
+    m.setAttribute("content", THEME_BAR[want === "light" || want === "dark" ? want : m.getAttribute("data-scheme")]);
+  });
 }
 $$("[data-theme-set]").forEach(function(b){ b.addEventListener("click", function(){ themePref = b.getAttribute("data-theme-set"); store.set("dp900:theme", themePref); applyTheme(); }); });
 if ("MutationObserver" in window) {

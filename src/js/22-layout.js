@@ -23,8 +23,12 @@ function pager(count, i, what, go){
   prev.addEventListener("click", function(){ go(i - 1); }); next.addEventListener("click", function(){ go(i + 1); });
   nav.appendChild(prev); nav.appendChild(at); nav.appendChild(next); return nav;
 }
+/* what stays pinned to the top and bottom of the screen (header, session bar, bottom bar, pinned buttons),
+   as the page's scroll padding, so focus and jumps never land under it */
+function coverTop(){ return parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0; }
+function coverBottom(){ return parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom) || 0; }
 function keepInView(el){
-  var h = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hdr")) || 0;
-  if (el.getBoundingClientRect().top < h) instant(function(){ window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - h - 12)); });
+  var h = coverTop();
+  if (el.getBoundingClientRect().top < h) instant(function(){ window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - h - 4)); });
 }
 

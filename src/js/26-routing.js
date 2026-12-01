@@ -36,9 +36,12 @@ function show(view, scrollTop, key){
   document.body.classList.toggle("is-loading", view === "loading" && $("#ld-actions").hidden);
   paintSiteNav(view);
   paintCrumbs();
+  paintMore();
   if (view !== "services") document.body.classList.remove("sheet-open");
+  paintSession();
   if (chromeTop) fitChrome();  // the bottom bar may have just appeared: measure it now, not next frame
   if (scrollTop && changed) toTop();
+  requestAnimationFrame(fitPlaceholders);
 }
 /* the long introduction on a study page is shown on the first visit only (phones) */
 function introSeen(view){
@@ -104,13 +107,21 @@ function route(scrollTop){
   show(r.view, scrollTop, G.slug + ":" + r.view + (memSub ? ":" + memSub : ""));
   if (r.view === "home") paintHome();
   if (r.view === "flashcards") {
-    if (pendingDue === G.slug) { pendingDue = null; fcSetDomain(-1); } else paintDueChip();
+    if (pendingDue === G.slug) { pendingDue = null; fcSetDomain(-1); }
+    else if (pendingNew === G.slug) { pendingNew = null; FC.hide = true; $("#fc-hide").checked = true; fcSetDomain(0); } // "learn new flashcards": skip the known ones
+    else paintDueChip();
     fcShowChip(); // the row can only be measured once the view is shown
+    paintSession();
   }
   saveResume();
   if (r.view === "practice") {
-    if (pending && pending.slug === G.slug) { var pm = pending.mode; pending = null; qzStartMode(pm); }
+    if (pending && pending.slug === G.slug) { var pm = pending.mode; pending = null; qzStartAny(pm); }
     else if (qzScreen === "setup") paintSetup();
+  }
+  if (r.view === "plan" && pendingPlanDay && pendingPlanDay.slug === G.slug) { // from Today: show that day
+    var pd = $('[data-plan="' + pendingPlanDay.id + '"]', planBox); pendingPlanDay = null; wantY = null;
+    if (pd) { var day = pd.closest(".day"); instant(function(){ day.scrollIntoView({ block: "center" }); }); day.classList.add("day-target"); setTimeout(function(){ day.classList.remove("day-target"); }, 2400); }
+    return;
   }
   if (pendingY != null) { var py = pendingY; pendingY = null; instant(function(){ window.scrollTo(0, py); }); }
   if (applyY()) return;

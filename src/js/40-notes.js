@@ -41,25 +41,6 @@ function paintAreas(){
     box.appendChild(row);
   });
 }
-function computeNext(){
-  if (inProgress()) return { title: "Finish your practice set", text: QZ.label + ": you're on question " + (QZ.results.length + 1) + " of " + QZ.order.length + ". Your answers so far are saved.", btn: "Resume practice", href: vHref("practice"), qmode: "resume" };
-  var untick = OBJ_IDS.filter(function(id){ return !got[id]; });
-  var nK = knownCount(), nAns = QS.filter(answered).length;
-  if (untick.length === OBJ_IDS.length && !nK && !nAns) return { title: "Start with the basics", text: "Begin with " + objName(OBJ_IDS[0]) + ". Each objective takes about 10 to 15 minutes to read.", btn: "Start reading", href: objHash(OBJ_IDS[0]), alt: { label: "Or see what you already know", href: vHref("practice"), qmode: "quick" } };
-  if (untick.length) {
-    var last = gget("last", null), s = (last && untick.indexOf(last) >= 0) ? last : untick[0];
-    return { title: "Continue with " + objName(s), text: (OBJ_IDS.length - untick.length) + " of " + OBJ_IDS.length + " objectives ticked. Read the key points, then tick “I can explain this” when it's clear.", btn: "Continue reading", href: objHash(s), alt: { label: "Review flashcards", href: vHref("flashcards") } };
-  }
-  var unknown = CARDS.length - nK;
-  if (unknown > Math.round(CARDS.length * 0.25)) return { title: "Lock it in with flashcards", text: "You've ticked every objective. " + unknown + " cards aren't marked as known yet; aim for at least three quarters.", btn: "Study flashcards", href: vHref("flashcards"), alt: { label: "Practice questions", href: vHref("practice") } };
-  if (best == null) return { title: "Take the full practice", text: "Answer all " + QS.length + " questions to see where you stand in each exam area.", btn: "Start full practice", href: vHref("practice"), qmode: "full" };
-  var weak = null;
-  G.domains.forEach(function(dm, i){ var st = areaStats(i + 1); if (st.n >= 3 && st.pct < 80 && (!weak || st.pct < weak.pct)) weak = { d: i + 1, pct: st.pct }; });
-  if (weak) return { title: "Strengthen " + dLong(weak.d).toLowerCase(), text: "You're getting " + weak.pct + "% right in this area. Reread its key points, then practice it on its own.", btn: "Practice this area", href: vHref("practice"), qmode: "d" + weak.d, alt: { label: "Reread the notes", href: domHash(weak.d) } };
-  if (best < 80) return { title: "Retake the full practice", text: "Your best score is " + best + "%. Aim for 80% or more before you book the exam.", btn: "Start full practice", href: vHref("practice"), qmode: "full" };
-  return { title: "You look ready", text: "Best full practice score: " + best + "%. Skim the cheat sheet, try Microsoft's exam sandbox, then book the exam.", btn: "Open the cheat sheet", href: vHref("cheatsheet"), alt: { label: "Official resources", href: vHref("plan") } };
-}
-function setLink(a, label, href, qmode){ a.textContent = label; a.setAttribute("href", href); if (qmode) a.setAttribute("data-qmode", qmode); else a.removeAttribute("data-qmode"); }
 function paintHome(){
   var nObj = OBJ_IDS.filter(function(id){ return got[id]; }).length;
   $("#h-obj").textContent = nObj; $("#h-obj-t").textContent = OBJ_IDS.length; $("#h-obj-bar").style.width = (OBJ_IDS.length ? nObj / OBJ_IDS.length * 100 : 0) + "%";
@@ -71,11 +52,7 @@ function paintHome(){
   paintAreas();
   paintWeak();
   paintExamDate();
-  var n = computeNext();
-  $("#next-title").textContent = n.title; $("#next-text").textContent = n.text;
-  setLink($("#next-btn"), n.btn, n.href, n.qmode);
-  var alt = $("#next-alt");
-  if (n.alt) { alt.hidden = false; setLink(alt, n.alt.label, n.alt.href, n.alt.qmode); } else alt.hidden = true;
+  paintPlanOverview(); // the same plan as the home page's Today card
 }
 
 /* ================= notes ================= */
@@ -230,6 +207,7 @@ article.addEventListener("change", function(e){
   var id = el.getAttribute("data-obj");
   if (el.checked) got[id] = true; else delete got[id];
   gset("got", Object.keys(got)); paintObjectives();
+  if (el.checked && syncPlan(G, DATA[G.slug])) paintPlan(); // a plan day whose objectives are all ticked is done
 });
 $("#toc-body").addEventListener("click", function(e){
   var b = e.target.closest && e.target.closest("[data-jump]"); if (!b) return;

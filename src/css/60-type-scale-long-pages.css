@@ -62,8 +62,8 @@ main [tabindex="-1"]:focus{outline:none}
   .notes-jump{position:sticky; top:var(--hdr, 58px); z-index:6; padding:8px 0; background:var(--bg); flex-wrap:nowrap}
   .notes-jump select{display:block}
   .notes-jump button{flex:none}
-  #notes-article .obj{scroll-margin-top:calc(var(--hdr, 58px) + 70px)}
-  #notes-article .dhead{scroll-margin-top:calc(var(--hdr, 58px) + 74px)}
+  #notes-article .obj{scroll-margin-top:18px}
+  #notes-article .dhead{scroll-margin-top:26px}
 }
 /* short screens and very narrow ones: the jump menu scrolls with the page */
 @media (max-height:30em),(max-width:17em){.notes-jump{position:static; flex-wrap:wrap}}

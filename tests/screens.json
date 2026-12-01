@@ -128,5 +128,13 @@
   {"w":968,"h":800,"dsf":2,"mobile":true,"tag":"sweep-touch"},
   {"w":984,"h":800,"dsf":2,"mobile":true,"tag":"sweep-touch"},
   {"w":1000,"h":800,"dsf":2,"mobile":true,"tag":"sweep-touch"},
-  {"w":1016,"h":800,"dsf":2,"mobile":true,"tag":"sweep-touch"}
+  {"w":1016,"h":800,"dsf":2,"mobile":true,"tag":"sweep-touch"},
+  {"w":375,"h":548,"dsf":2,"mobile":true,"deep":true,"tag":"real-iphone-se"},
+  {"w":390,"h":664,"dsf":3,"mobile":true,"deep":true,"tag":"real-iphone"},
+  {"w":360,"h":560,"dsf":3,"mobile":true,"tag":"real-android"},
+  {"w":412,"h":790,"dsf":3,"mobile":true,"tag":"real-pixel"},
+  {"w":844,"h":340,"dsf":3,"mobile":true,"deep":true,"tag":"real-phone-sideways"},
+  {"w":1280,"h":609,"dsf":1,"mobile":false,"tag":"real-laptop-720"},
+  {"w":1366,"h":657,"dsf":1,"mobile":false,"deep":true,"tag":"real-laptop-768"},
+  {"w":1536,"h":730,"dsf":1,"mobile":false,"tag":"real-laptop-864"}
 ]

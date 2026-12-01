@@ -1,7 +1,7 @@
 name: Tests
 
 # Every push and pull request: the committed site matches the sources, then the feature,
-# accessibility and a four-screen layout check. The full 130-screen audit runs weekly and on demand.
+# accessibility and a five-screen layout check. The full 138-screen audit runs weekly and on demand.
 on:
   push:
     branches: [main]

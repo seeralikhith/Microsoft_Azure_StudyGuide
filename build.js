@@ -157,10 +157,12 @@ for (const size of [180, 192, 512]) {
   if (!fs.existsSync(file) || !pixels(fs.readFileSync(file)).equals(pixels(png))) fs.writeFileSync(file, png);
 }
 fs.writeFileSync(path.join(root, "manifest.webmanifest"), JSON.stringify({
-  name: title, short_name: "Study Guides", start_url: "./", scope: "./", display: "standalone", background_color: "#f1f4f6", theme_color: "#1b58c4",
+  name: title, short_name: "Study Guides", start_url: "./", scope: "./", display: "standalone", background_color: "#f1f4f6", theme_color: "#ffffff",
   icons: [192, 512].map((s) => ({ src: "icons/icon-" + s + ".png", sizes: s + "x" + s, type: "image/png", purpose: "any maskable" }))
 }, null, 1));
-const pageHead = '<link rel="icon" type="image/png" href="icons/icon-192.png">\n<link rel="apple-touch-icon" href="icons/icon-180.png">\n<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#1b58c4">\n';
+const pageHead = '<link rel="icon" type="image/png" href="icons/icon-192.png">\n<link rel="apple-touch-icon" href="icons/icon-180.png">\n<link rel="manifest" href="manifest.webmanifest">\n' +
+  // the browser's own toolbar matches the page header in each theme (the page updates these when a theme is picked)
+  '<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">\n<meta name="theme-color" content="#111C26" media="(prefers-color-scheme: dark)">\n';
 const noScript = '<noscript><p style="padding:16px;font:16px/1.5 system-ui">These study guides need JavaScript. Turn it on and reload the page.</p></noscript>\n';
 
 // Full standalone page (open via any static web server, or GitHub Pages)

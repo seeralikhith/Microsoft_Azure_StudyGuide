@@ -27,6 +27,7 @@ async () => {
     expect("memory index cards", shown(".mem-card").length, 4);
     await go("dp-300-memory-hooks");
     expect("memory page crumbs", crumbs(), "Back to home < Back to DP-300 < Back to memory aids < Memory hooks");
+    expect("levels between home and here read as plain links", qa("#backbar .crumb-mid").length + " " + getComputedStyle(q("#backbar .crumb-mid .cb-pre")).display, "2 none");
     expect("hooks scroll", shown(".hook-card").length > 1, true);
     await lay("mem", "pages"); expect("hooks pages", shown(".hook-card").length, 1); await lay("mem", "scroll");
     await go("dp-300-memory-sorts");
@@ -52,16 +53,22 @@ async () => {
     await go("dp-300-o-3-2"); expect("link opens its page", shown(".obj").map((e) => e.id).join(), "o-3-2");
     await lay("notes", "scroll"); expect("notes back to scroll", shown(".obj").length, objectives);
 
-    // practice: switching layout keeps the answers
+    // practice: a focused session; switching layout (on the setup page) keeps the answers
     await go("dp-300-practice");
     q('#qz-setup [data-qmode="quick"]').click(); await wait(250);
+    expect("quiz is a focused session", document.body.classList.contains("in-session") && getComputedStyle(q("#backbar")).display === "none" && !q("#qz-lay-run").offsetParent, true);
+    expect("check button pinned to the screen", getComputedStyle(q("#qz-card .qz-actions")).position, "sticky");
     const pick = (box) => box.querySelector("input").click();
     pick(q("#qz-opts")); q("#qz-check").click();
-    await lay("quiz", "scroll");
+    expect("answers marked with a tick or a cross", qa("#qz-opts .mark").filter((m) => m.textContent).every((m) => /^[✓✗]\s/.test(m.textContent)), true);
+    q("#qz-exit").click(); await wait(120);
+    expect("the session ends on exit", document.body.classList.contains("in-session"), false);
+    const resume = async () => { q('#qz-setup [data-qmode="resume"]').click(); await wait(250); };
+    await lay("quiz", "scroll"); await resume();
     expect("quiz scroll questions", shown(".qz-item").length, 10);
     expect("answer kept in scroll", q("#qz-count").textContent, "1 of 10 answered");
     const fourth = qa(".qz-item")[3]; pick(fourth); fourth.querySelector(".qz-actions .btn").click();
-    await lay("quiz", "pages");
+    q("#qz-exit").click(); await wait(120); await lay("quiz", "pages"); await resume();
     expect("quiz pages resumes at first open", q("#qz-count").textContent, "Question 2 of 10");
     for (let n = 0; !q("#qz-run").hidden && n < 40; n++) { if (q("#qz-check").textContent === "Check answer") pick(q("#qz-opts")); q("#qz-check").click(); await wait(20); }
     expect("results shown", !q("#qz-results").hidden, true);
@@ -119,6 +126,7 @@ async () => {
 
     // flashcard schedule
     await go("pl-300-flashcards", 1500);
+    expect("flashcards are a focused session with a way out", document.body.classList.contains("in-session") + " " + q("#fc-exit").getAttribute("href"), "true #pl-300");
     q('#fc-filter [data-fd="0"]').click(); q("#fc-show").click(); q("#fc-learn").click(); await wait(80);
     expect("still-learning card is due", q('#fc-filter [data-fd="-1"]').textContent, "Due today (1)");
     q("#fc-show").click(); q("#fc-knew").click(); await wait(80);
@@ -145,6 +153,21 @@ async () => {
     expect("unanswered listed", q("#qz-missed").textContent.indexOf("Not answered") >= 0, true);
     const report = q("#qz-missed .report-link");
     expect("report link", report.href.indexOf("https://github.com/") === 0 && report.target === "_blank", true);
+    expect("a low score is not shown in red", q("#qz-verdict").classList.contains("no"), false);
+    // mock exam time: standard, extra or untimed
+    q("#qz-choose").click(); await wait(80);
+    q('#mk-timing [data-mt="none"]').click();
+    expect("untimed offered", /no time limit/.test(q("#mock-text").textContent), true);
+    q("#mode-mock").click(); await wait(1200);
+    expect("untimed counts the time used", q("#mk-time-l").textContent + " " + /^00:0\d$/.test(q("#mk-time").textContent), "Time used true");
+    expect("mock buttons pinned to the screen", document.body.classList.contains("in-session") + " " + getComputedStyle(q("#mk-card .mk-nav")).position, "true sticky");
+    q("#mk-leave").click(); await wait(120);
+    expect("untimed mock can be resumed", q("#mock-text").textContent.indexOf("In progress, untimed") === 0, true);
+    q("#mode-mock").click(); await wait(150); q("#mk-submit").click(); q("#mk-yes").click(); await wait(250); q("#qz-choose").click(); await wait(80);
+    expect("history notes an untimed attempt", q("#mock-hist").textContent.indexOf("(untimed)") >= 0, true);
+    q('#mk-timing [data-mt="extra"]').click();
+    expect("extra time adds 30 minutes", /75 minutes \(45 plus 30 extra\)/.test(q("#mock-text").textContent), true);
+    q('#mk-timing [data-mt="std"]').click();
 
     // weak areas, resume, reading size
     // record one wrong answer on purpose, then reopen the guide so it is read again
@@ -183,11 +206,32 @@ async () => {
     expect("restored theme applies", document.documentElement.getAttribute("data-theme"), "dark");
     expect("restored text size applies", q("#notes-article").style.zoom, "1.15");
     localStorage.clear();
+    // theme behind one settings button; the browser toolbar follows it
+    q("#set-open").click();
+    expect("theme menu opens", q("#set-pop").hidden, false);
+    q('#set-pop [data-theme-set="auto"]').click();
+    expect("theme menu closes after a choice", q("#set-pop").hidden, true);
+    expect("toolbar colour follows the device", qa('meta[name="theme-color"]').map((m) => m.content).join(), "#FFFFFF,#111C26");
+    q("#set-open").click(); q('#set-pop [data-theme-set="dark"]').click();
+    expect("toolbar colour follows a chosen theme", document.documentElement.getAttribute("data-theme") + " " + qa('meta[name="theme-color"]').map((m) => m.content).join(), "dark #111C26,#111C26");
+    q("#set-open").click(); q('#set-pop [data-theme-set="auto"]').click();
+    // phones: memory aids, cheat sheet and plan under More
+    await go("dp-900-plan", 900);
+    expect("More lists the other sections", qa("#more-menu a").map((a) => a.getAttribute("href")).join(), "#dp-900-memory,#dp-900-cheatsheet,#dp-900-plan");
+    expect("More marks the page you are on", q('#more-menu a[aria-current="page"]').getAttribute("data-view") + " " + q("#tab-more").classList.contains("is-current"), "plan true");
+    expect("More is for phones only", q("#tab-more").offsetParent, null);
+    expect("a placeholder that fits is kept whole", (await go("guides", 300), q("#gf-q").placeholder), "Filter by exam code, role or topic");
+    expect("install offered only where the browser can", q("#install-tile").hidden || !q("#install-btn").hidden, true);
 
     // first-visit tour, home zones, exam date and mock history
     await go("pl-300", 900); localStorage.clear(); await go("guides", 700);
     expect("three home zones", qa(".zone-h").map((h) => h.textContent).join(), "Today,Your guides,Tools");
-    expect("tour on a first visit", !q("#tour").hidden, true);
+    expect("one starter card on a first visit", !q("#g-start").hidden && q("#g-study").hidden && q("#tour").hidden, true);
+    expect("starter card is labelled for a first visit", q("#g-cont-eyebrow").textContent, "Start here");
+    q("#g-pick").click(); await wait(60);
+    expect("not sure opens the exam picker", q("#pick-toggle").getAttribute("aria-expanded"), "true");
+    q("#tour-start").click();
+    expect("tour opens from the starter card", !q("#tour").hidden, true);
     for (let i = 0; i < 3; i++) q("#tour-next").click();
     expect("tour reaches the end", q("#tour-next").textContent, "Got it");
     q("#tour-next").click();
@@ -199,6 +243,10 @@ async () => {
     q("#ex-date").value = iso; q("#ex-date").dispatchEvent(new Event("change")); await wait(60);
     expect("countdown", q("#ex-count").textContent, "20 days to your exam");
     expect("daily pace", /objective.* a day/.test(q("#ex-pace").textContent), true);
+    const learn = qa("#next-steps a").find((a) => /^Learn \d+ new flashcards?$/.test(a.textContent));
+    expect("plan paces new flashcards by the exam date", !!learn, true);
+    if (learn) { learn.click(); await wait(800); }
+    expect("new flashcards skip the known ones", location.hash + " " + q("#fc-hide").checked, "#dp-600-flashcards true");
     await go("dp-600-plan", 600);
     expect("plan days get dates", qa(".day .when").length > 5, true);
     await go("guides", 600);
@@ -231,6 +279,22 @@ async () => {
     await go("dp-900-notes", 600);
     expect("jump menu shows progress", /ticked/.test(q("#notes-jump-sel").options[0].text), true);
 
+    // the study plan feeds Today: its next day is the reading step, and a day ticks itself with its objectives
+    await go("dp-800", 1500);
+    expect("Today starts with the plan's next day", q("#next-steps a").textContent, "Day 1 of your plan: Tables and specialized table types");
+    await go("dp-800-o-1-1", 900);
+    q('[data-obj="1.1"]').click(); await wait(100);
+    expect("ticking a day's objectives ticks the day", localStorage.getItem("dp800:plan"), '["1"]');
+    await go("dp-800", 600);
+    expect("Today moves on to the next day", q("#next-steps a").textContent, "Day 2 of your plan: Programmability");
+    await go("dp-800-plan", 500);
+    expect("the plan marks the same day up next", q(".day .up").closest(".day").querySelector("b").textContent, "Programmability");
+    q('[data-plan="1"]').click(); await wait(80);
+    await go("dp-800", 600);
+    expect("a day you untick stays unticked, and Today opens it in the plan", q("#next-steps a").textContent + " " + q("#next-steps a").getAttribute("href"), "Day 1 of your plan: Tables and specialized table types #dp-800-plan");
+    q("#next-steps a").click(); await wait(700);
+    expect("the plan shows that day", location.hash + " " + !!q('.day.day-target [data-plan="1"]'), "#dp-800-plan true");
+
     // grouped results, one Today card, folded atlas filters
     await go("dp-300-practice", 1500);
     q("#mode-mock").click(); await wait(150); q("#mk-opts input").click(); q("#mk-submit").click(); q("#mk-yes").click(); await wait(300);
@@ -242,6 +306,10 @@ async () => {
     await go("guides", 900);
     expect("study today offered", !q("#g-study").hidden && qa("#g-plan-steps li").length >= 2, true);
     expect("due cards come first", q("#g-plan-steps a").textContent, "Review 1 flashcard due");
+    const homePlan = qa("#g-plan-steps a").map((a) => a.textContent).join(" | ");
+    await go("dp-300", 900);
+    expect("the overview shows the same plan", qa("#next-steps a").map((a) => a.textContent).join(" | "), homePlan);
+    await go("guides", 900);
     q("#g-study").click(); await wait(800);
     expect("study today starts the due round", location.hash + " " + q("#fc-count").textContent, "#dp-300-flashcards Card 1 of 1");
     await go("services", 900);

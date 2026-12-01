@@ -10,7 +10,7 @@ function resetAsk(){
 }
 function resetAll(){
   got = {}; known = {}; planDone = {}; qlast = {}; best = null; QZ = null;
-  ["got", "known", "plan", "qlast", "best", "attempt", "last", "scen", "scenmiss", "srs", "mock", "mockbest", "mockhist", "examdate", "openobj"].forEach(function(k){ gset(k, null); });
+  ["got", "known", "plan", "planoff", "qlast", "best", "attempt", "last", "scen", "scenmiss", "srs", "mock", "mockbest", "mockhist", "examdate", "openobj"].forEach(function(k){ gset(k, null); });
   var res = store.get("hub:resume", null); if (res && parseHash(res.hash).slug === G.slug) store.set("hub:resume", null);
   MK = null; mockStop();
   resetMemory();
@@ -29,8 +29,9 @@ function paintPlan(){
 }
 planBox.addEventListener("change", function(e){
   var el = e.target; if (!el.matches || !el.matches("[data-plan]")) return;
-  var id = el.getAttribute("data-plan"); if (el.checked) planDone[id] = true; else delete planDone[id];
-  gset("plan", Object.keys(planDone)); paintPlan();
+  var id = el.getAttribute("data-plan"), off = toSet(gget("planoff", []));
+  if (el.checked) { planDone[id] = true; delete off[id]; } else { delete planDone[id]; off[id] = true; } // a day you untick stays unticked
+  gset("plan", Object.keys(planDone)); gset("planoff", Object.keys(off)); paintPlan();
 });
 sheetBox.addEventListener("input", function(e){
   var csIn = e.target; if (!csIn || csIn.id !== "cs-filter") return;

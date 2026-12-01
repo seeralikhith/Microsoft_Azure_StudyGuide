@@ -1,6 +1,9 @@
 // Runs inside the page (see run.js): text contrast (WCAG AA) and the things a screen reader needs:
-// names on controls, valid references, unique ids, heading order and landmarks.
-async () => {
+// names on controls, valid references, unique ids, heading order and landmarks; that keyboard focus
+// never lands under the header or bottom bar (WCAG 2.2, 2.4.11); and, with forced colours (Windows
+// high contrast), that selected and filled states stay visible.
+async (opts) => {
+  opts = opts || {};
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const q = (s) => document.querySelector(s), qa = (s, r) => Array.from((r || document).querySelectorAll(s));
   const issues = new Map(); let checked = 0;
@@ -79,17 +82,68 @@ async () => {
   };
   const go = async (h, ms) => { location.hash = h; await wait(ms || 400); };
 
+  // move focus through the page both ways; whatever gets focus must not sit under something pinned to the screen
+  const PINNED = ".topbar, .tabs, .sitenav, .sbar, .qz-actions, .mk-nav, .fc-actions, .more-menu, .set-pop, .totop, .notes-jump";
+  const coveredBy = (el) => {
+    const r = el.getBoundingClientRect(); if (!r.width || !r.height) return null;
+    const x = Math.min(innerWidth - 2, Math.max(1, r.left + Math.min(r.width / 2, 12))), y = r.top + r.height / 2;
+    if (y < 0 || y > innerHeight) return null;
+    const hit = document.elementFromPoint(x, y); if (!hit || el.contains(hit) || hit.contains(el)) return null;
+    for (let p = hit; p && p !== document.body; p = p.parentElement) { const ps = getComputedStyle(p).position; if (ps === "fixed" || ps === "sticky") return label(p); }
+    return null;
+  };
+  const focusCheck = async (view) => {
+    const els = qa("a[href], button:not([disabled]), input:not([type=hidden]):not([disabled]), select, summary, [tabindex]:not([tabindex='-1'])")
+      .filter((e) => visible(e) && (!e.checkVisibility || e.checkVisibility()) && !e.closest(PINNED + ", [hidden], .search")).slice(0, 70);
+    for (const back of [false, true]) {
+      scrollTo(0, back ? document.documentElement.scrollHeight : 0); await wait(40);
+      for (const e of back ? els.slice().reverse() : els) {
+        e.focus(); await wait(4); if (document.activeElement !== e) continue; checked++;
+        const c = coveredBy(e); if (c) add(view, "focus hidden under " + c, label(e) + (back ? " (moving back)" : " (moving on)"));
+      }
+    }
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); scrollTo(0, 0);
+  };
+
+  if (opts.forced) {
+    // forced colours replace the page's colours: selected things must still look different, bars must still fill
+    // compare what is seen: the background as layered on the page (a transparent layer looks like its parent)
+    const looks = (e) => { const cs = getComputedStyle(e); return [background(e).slice(0, 3).map(Math.round).join(), cs.borderTopColor, cs.color, cs.outlineStyle, cs.fontWeight].join("/"); };
+    const differs = (view, on, off, what) => { checked++; if (!on || !off) { add(view, "forced colours", what + ": not found"); return; } if (looks(on) === looks(off)) add(view, "forced colours", what + " looks the same selected and not selected"); };
+    const fills = (view, el, what) => { checked++; if (!el) { add(view, "forced colours", what + ": not found"); return; } const c = colour(getComputedStyle(el).backgroundColor), t = colour(getComputedStyle(el.parentElement).backgroundColor); if (!c || c[3] === 0 || (t && c.slice(0, 3).join() === t.slice(0, 3).join())) add(view, "forced colours", what + " has no visible fill"); };
+    try {
+      await go("guides", 700);
+      differs("home", q('#gf-lvl button[aria-pressed="true"]'), q('#gf-lvl button[aria-pressed="false"]'), "level filter");
+      differs("home", q('.sitenav .sn[aria-current="page"]'), q(".sitenav a.sn:not([aria-current])"), "site navigation");
+      differs("home", q('#set-pop [aria-pressed="true"]'), q('#set-pop [aria-pressed="false"]'), "theme choice");
+      await go("dp-900-flashcards", 1500);
+      differs("flashcards", q('#fc-filter .chip[aria-pressed="true"]'), q('#fc-filter .chip[aria-pressed="false"]'), "card filter");
+      differs("flashcards", q('.tab[aria-current="page"]'), q('.tab[data-view="notes"]'), "section tab");
+      fills("flashcards", q("#fc-fill"), "card progress"); // shown from the first card: its track is visible either way
+      await go("dp-900-practice", 500);
+      differs("practice", q('#qz-lay-setup button[aria-pressed="true"]'), q('#qz-lay-setup button[aria-pressed="false"]'), "layout toggle");
+      differs("practice", q('#mk-timing button[aria-pressed="true"]'), q('#mk-timing button[aria-pressed="false"]'), "mock exam time");
+      await go("dp-900", 600);
+      fills("overview", q("#h-obj-bar"), "objectives bar");
+    } catch (e) { add("run", "stopped", String(e.stack || e).slice(0, 300)); }
+    localStorage.clear();
+    return { checks: checked, failures: Array.from(issues.values()).slice(0, 60) };
+  }
+
   try {
-    await go("guides", 700); await check("home");
+    await go("guides", 700); await check("home"); await focusCheck("home");
     q("#pick-toggle").click(); q("#bk-export").click(); await check("home open panels");
     q("#search-open").click(); await wait(80); await check("search"); q("#search-close").click();
-    for (const h of ["dp-900", "dp-900-notes", "dp-900-flashcards", "dp-900-memory", "dp-900-memory-hooks", "dp-900-memory-sorts", "dp-900-memory-path", "dp-900-memory-scen", "dp-900-practice", "dp-900-cheatsheet", "dp-900-plan"]) { await go(h, h === "dp-900" ? 1500 : 400); await check(h); }
+    for (const h of ["dp-900", "dp-900-notes", "dp-900-flashcards", "dp-900-memory", "dp-900-memory-hooks", "dp-900-memory-sorts", "dp-900-memory-path", "dp-900-memory-scen", "dp-900-practice", "dp-900-cheatsheet", "dp-900-plan"]) {
+      await go(h, h === "dp-900" ? 1500 : 400); await check(h);
+      if (["dp-900", "dp-900-notes", "dp-900-flashcards", "dp-900-cheatsheet", "dp-900-plan"].indexOf(h) >= 0) await focusCheck(h);
+    }
     await go("dp-900"); const d = q("#ex-date"); d.value = new Date(Date.now() + 20 * 86400000).toISOString().slice(0, 10); d.dispatchEvent(new Event("change")); await check("overview with exam date");
     await go("dp-900-plan"); await check("plan with dates");
-    await go("dp-900-practice"); q('#qz-setup [data-qmode="quick"]').click(); await wait(100); q("#qz-opts input").click(); q("#qz-check").click(); await check("quiz feedback");
+    await go("dp-900-practice"); q('#qz-setup [data-qmode="quick"]').click(); await wait(100); await focusCheck("quiz question"); q("#qz-opts input").click(); q("#qz-check").click(); await check("quiz feedback");
     q("#qz-exit").click(); q("#mode-mock").click(); await wait(100); await check("mock"); q("#mk-submit").click(); await check("mock confirm"); q("#mk-yes").click(); await wait(150); await check("mock results");
     q("#qz-choose").click(); await check("mock history");
-    await go("services", 1400); await check("atlas"); q("#at-filter-btn").click(); await check("atlas filters");
+    await go("services", 1400); await check("atlas"); await focusCheck("atlas"); q("#at-filter-btn").click(); await check("atlas filters");
     const svc = q("#atlas .svc"); if (svc) { svc.click(); await wait(300); await check("atlas panel"); }
   } catch (e) {
     add("run", "stopped", String(e.stack || e).slice(0, 300));

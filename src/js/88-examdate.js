@@ -48,6 +48,6 @@ function paintExamsHome(){
 $("#ex-date").addEventListener("change", function(){
   if (!G) return;
   if (this.value && dayNumber(this.value) == null) return; // wait for the whole year
-  gset("examdate", this.value || null); paintExamDate(); paintPlanDates();
+  gset("examdate", this.value || null); paintExamDate(); paintPlanDates(); paintPlanOverview();
 });
-$("#ex-clear").addEventListener("click", function(){ gset("examdate", null); paintExamDate(); paintPlanDates(); $("#ex-date").focus(); });
+$("#ex-clear").addEventListener("click", function(){ gset("examdate", null); paintExamDate(); paintPlanDates(); paintPlanOverview(); $("#ex-date").focus(); });

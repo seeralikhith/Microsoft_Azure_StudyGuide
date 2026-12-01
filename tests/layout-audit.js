@@ -45,12 +45,32 @@ async (opts) => {
       if (f && !f.contains(t)) add(view, 'covered ' + where, desc(t) + ' by ' + desc(f));
     }
   };
+  // on screen = inside the window with nothing pinned over its top and bottom edges
+  // (startOnly: a long question with very large text cannot always fit whole, but its start must show)
+  const onScreen = (el, startOnly) => {
+    if (!el) return false; const r = el.getBoundingClientRect(); if (!r.width || !r.height || r.top < -1 || (startOnly ? r.top + 8 > H : r.bottom > H + 1)) return false;
+    const x = Math.min(W - 2, r.left + Math.min(12, r.width / 2)), ys = [r.top + Math.min(3, r.height / 2)];
+    if (!startOnly) ys.push(r.bottom - Math.min(3, r.height / 2));
+    return ys.every(y => { const h = document.elementFromPoint(x, y); return !!h && (h === el || el.contains(h)); });
+  };
+  const mustSee = (view, sel, what, startOnly) => { checks++; if (!onScreen($(sel), startOnly)) add(view, 'not on screen', what); };
+  // the usual visually hidden pattern (kept for screen readers) is not clipped text
+  const srOnly = el => { if (el.classList.contains('sr-only')) return true; const cs = getComputedStyle(el); return cs.position === 'absolute' && parseFloat(cs.width) <= 1 && parseFloat(cs.height) <= 1 && (cs.clipPath !== 'none' || cs.clip !== 'auto'); };
+  const settleScroll = async () => { for (let i = 0, y = -1; i < 30 && y !== scrollY; i++) { y = scrollY; await wait(50); } };
+  let phCanvas = null;
   const check = async (view, o) => {
     o = o || {};
     checks++;
     const over = de.scrollWidth - de.clientWidth; if (over > 0) add(view, 'page scrolls sideways', over + 'px');
+    for (const inp of $$('input[placeholder]')) {
+      if (inp.value || !inp.getClientRects().length || inp.closest('[hidden]')) continue;
+      const cs = getComputedStyle(inp), room = inp.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      phCanvas = phCanvas || document.createElement('canvas'); const ctx = phCanvas.getContext('2d');
+      ctx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      if (ctx.measureText(inp.placeholder).width > room + 1) add(view, 'placeholder cut off', desc(inp) + ' "' + inp.placeholder.slice(0, 30) + '"');
+    }
     for (const el of document.querySelectorAll('body *')) {
-      if (el.closest('[hidden]') || el.classList.contains('sr-only')) continue;
+      if (el.closest('[hidden]') || srOnly(el)) continue;
       const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
       const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none') continue;
       if ((r.right > de.clientWidth + 1 || r.left < -1) && cs.position !== 'fixed' && !inScroller(el)) add(view, 'off-screen', desc(el) + ' ' + Math.round(r.left) + '..' + Math.round(r.right));
@@ -75,14 +95,16 @@ async (opts) => {
     if (bw.right > tools.left + 1 && Math.abs(bw.top - tools.top) < 24) add(where, 'header', 'brand overlaps tools');
     Array.from(document.querySelectorAll('.brandwrap > *, .brandwrap .bt')).forEach(k => { const kr = k.getBoundingClientRect(); if (kr.width && getComputedStyle(k).display !== 'none' && kr.right > tools.left + 1 && kr.bottom > tools.top && kr.top < tools.bottom) add(where, 'header', desc(k) + ' runs under the theme and search buttons'); });
     if (tcs.position !== 'fixed' && tcs.display !== 'none' && tabs.scrollWidth > tabs.clientWidth + 1) add(where, 'header', 'tabs overflow ' + tabs.scrollWidth + '/' + tabs.clientWidth);
-    const navShown = tcs.position === 'fixed' && tcs.display !== 'none';
+    // the bottom bar: guide sections, or the site navigation on the home page and atlas
+    const bar = [tabs, $('.sitenav')].find(b => getComputedStyle(b).position === 'fixed' && b.getClientRects().length);
+    const navShown = !!bar;
     if (navShown) {
-      const nh = tabs.getBoundingClientRect().height, pb = parseFloat(getComputedStyle(document.body).paddingBottom);
+      const nh = bar.getBoundingClientRect().height, pb = parseFloat(getComputedStyle(document.body).paddingBottom);
       if (pb + 1 < nh) add(where, 'header', 'body padding ' + pb + ' < nav ' + Math.round(nh));
-      $$('.tab .ts').forEach(s => { if (s.scrollWidth > s.clientWidth + 1) add(where, 'header', 'clipped nav label ' + s.textContent); });
+      $$('.tab .ts, .sitenav .sn > span').forEach(s => { if (s.getClientRects().length && s.scrollWidth > s.clientWidth + 1) add(where, 'header', 'clipped nav label ' + s.textContent); });
     }
     const top = $('.topbar'), stickyH = getComputedStyle(top).position === 'sticky' ? top.getBoundingClientRect().height : 0;
-    const navH = navShown ? tabs.getBoundingClientRect().height : 0;
+    const navH = navShown ? bar.getBoundingClientRect().height : 0;
     const usable = Math.round((H - stickyH - navH) / H * 100);
     if (usable < 60) add(where, 'header', 'only ' + usable + '% of the height left for content');
     return usable;
@@ -134,6 +156,8 @@ async (opts) => {
       const rb = $('#reset-wrap button'); if (rb) { rb.click(); await wait(40); await check(g + ' reset confirm'); const c = $$('#reset-wrap button').pop(); if (c) c.click(); }
     }
     await go(g + '-notes', 250);
+    // at normal text sizes the notes themselves start on the first screen, phones held sideways included
+    if (parseFloat(getComputedStyle(de).fontSize) <= 19) { scrollTo(0, 0); await wait(30); mustSee(g + '-notes', '#notes-article .domain h2', 'the start of the first notes heading on the first screen', true); }
     // phones start with the notes closed: check that view, then open them so every line is still audited
     { const fa = $('#notes-fold-all'); if (fa && fa.textContent === 'Expand all') { await check(g + '-notes closed'); fa.click(); await wait(80); } }
     await check(g + '-notes');
@@ -147,16 +171,25 @@ async (opts) => {
       await go(g + '-o-1-1', 200); linkCheck(g + '-o-1-1', 'o-1-1');
     }
     if (deep || g === 'pl-300') {
-      await go(g + '-flashcards'); await check(g + '-flashcards');
-      $('#fc-show').click(); await wait(450); await check(g + '-flashcard back'); $('#fc-learn').click(); await wait(40);
+      await go(g + '-flashcards'); scrollTo(0, 0); await wait(40); mustSee(g + '-flashcards', '#fc-show', '"Show answer" on the first screen');
+      await check(g + '-flashcards');
+      $('#fc-show').click(); await wait(450); mustSee(g + '-flashcard back', '#fc-knew', '"I knew it" after turning the card');
+      await check(g + '-flashcard back'); $('#fc-learn').click(); await wait(40);
       if (deep) { const ch = $$('#fc-filter .chip'); ch[ch.length - 1].click(); await wait(80); await check(g + '-flashcards last area');
         { const row = $('#fc-filter').getBoundingClientRect(), on = ch[ch.length - 1].getBoundingClientRect(); if (on.right > row.right + 1 || on.left < row.left - 1) add(g + '-flashcards', 'selected filter out of sight', Math.round(on.left) + '..' + Math.round(on.right)); } ch[0].click(); await wait(40); }
       await go(g + '-practice'); await check(g + '-practice setup');
-      $('#qz-setup [data-qmode=quick]').click(); await wait(120); await check(g + '-practice question');
+      $('#qz-setup [data-qmode=quick]').click(); await wait(120);
+      mustSee(g + '-practice question', '#qz-check', '"Check answer" without scrolling');
+      await check(g + '-practice question');
       for (let n = 0; n < 10; n++) {
         if (!pickAnswer(n)) break;
         $('#qz-check').click(); await wait(20);
-        if (n === 0) await check(g + '-practice feedback');
+        if (n === 0) {
+          await settleScroll();
+          mustSee(g + '-practice feedback', '#qz-q', 'the start of the question, once checked', true);
+          mustSee(g + '-practice feedback', '#qz-check', '"Next question" without scrolling');
+          await check(g + '-practice feedback');
+        }
         $('#qz-check').click(); await wait(20);
       }
       await wait(150); await check(g + '-practice results');
@@ -182,7 +215,7 @@ async (opts) => {
         const chips = $$('.srt-pick .chip'); if (chips.length) { chips[chips.length - 1].click(); await wait(40); for (let i = 0; i < 12 && $('.srt-b'); i++) { $$('.srt-b')[0].click(); $('.srt-next').click(); await wait(10); } await check(g + '-memory sorter result'); }
         await press('scroll');
         await go(g + '-memory-path', 150); await check(g + '-memory path'); if (g === 'dp-900') {
-          await go(g + '-practice', 150); const mm = $('#mode-mock'); if (mm) { mm.click(); await wait(150); await check(g + '-mock exam'); $('#mk-submit').click(); await wait(60); await check(g + '-mock confirm'); $('#mk-no').click(); $('#mk-leave').click(); await wait(80); await check(g + '-mock resume offered'); }
+          await go(g + '-practice', 150); const mm = $('#mode-mock'); if (mm) { mm.click(); await wait(150); mustSee(g + '-mock exam', '#mk-next', '"Next" without scrolling'); mustSee(g + '-mock exam', '#mk-time', 'the clock'); await check(g + '-mock exam'); $('#mk-submit').click(); await wait(60); await check(g + '-mock confirm'); $('#mk-no').click(); $('#mk-leave').click(); await wait(80); await check(g + '-mock resume offered'); }
           await go(g + '-notes', 150); const ro = $('#read-open'); if (ro) { ro.click(); await wait(60); await check(g + '-reading settings'); ro.click(); }
           await go('guides', 200); const ex = $('#bk-export'); if (ex) { ex.click(); await wait(60); await check('hub backup panel'); }
           const so = $('#search-open'); if (so && so.offsetParent) { so.click(); await wait(80); $('#search-q').value = 'storage'; $('#search-q').dispatchEvent(new Event('input')); await wait(1500); await check('hub search results', { noCover: true }); $('#search-close').click(); await wait(40); }

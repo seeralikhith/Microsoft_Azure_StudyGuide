@@ -31,6 +31,7 @@ function loadGuide(slug){
 function activate(slug){
   var g = guideBySlug(slug), d = DATA[slug];
   G = g; CARDS = d.cards; QS = d.qs;
+  syncPlan(g, d); // plan days whose objectives were all ticked before (or elsewhere) count as done
   $$(".foldable").forEach(function(x){ x.classList.remove("open"); }); $$(".fold-t").forEach(function(x){ x.setAttribute("aria-expanded", "false"); });
   got = toSet(gget("got", [])); known = toSet(gget("known", [])); planDone = toSet(gget("plan", []));
   qlast = gget("qlast", {}); if (!qlast || typeof qlast !== "object" || Array.isArray(qlast)) qlast = {};
@@ -39,13 +40,18 @@ function activate(slug){
   store.set("hub:last", slug);
   var seen = store.get("hub:seen", {}); if (!seen || typeof seen !== "object" || Array.isArray(seen)) seen = {}; seen[slug] = Date.now(); store.set("hub:seen", seen);
   var crumb = $(".crumb"); crumb.textContent = g.code; crumb.setAttribute("href", vHref("home"));
-  $$(".tab").forEach(function(t){ t.setAttribute("href", vHref(t.getAttribute("data-view"))); });
+  $$(".tab[data-view]").forEach(function(t){ t.setAttribute("href", vHref(t.getAttribute("data-view"))); });
   $("#h-notes").href = vHref("notes"); $("#h-fc").href = vHref("flashcards"); $("#h-pr").href = vHref("practice");
+  $("#fc-exit").href = vHref("home"); $("#fc-exit").setAttribute("aria-label", "Exit flashcards, back to the " + g.code + " overview");
   $("#notes-eyebrow").textContent = "Step 1 · Learn · " + g.code;
   article.innerHTML = d.notes; buildNotes();
   sheetBox.innerHTML = d.sheet; stackTables(sheetBox);
   addSheetPrint();
-  var cs = $("#cs-filter", sheetBox); if (cs) cs.setAttribute("aria-label", "Filter the cheat sheet"); planBox.innerHTML = d.plan; paintPlan();
+  var cs = $("#cs-filter", sheetBox); if (cs) cs.setAttribute("aria-label", "Filter the cheat sheet");
+  planBox.innerHTML = d.plan;
+  var ph = $(".tool-head", planBox); // how the plan and Today's study fit together
+  if (ph) ph.appendChild(mk("p", "small muted plan-note", "A day ticks itself once you tick all its objectives in the notes. Today's study, on the overview and the home page, starts with the day marked Up next."));
+  paintPlan();
   $(".tab[data-view=\"memory\"]").hidden = !d.memory; document.body.classList.toggle("has-memory", !!d.memory); resetMemory();
   var hm = $("#h-mem"); hm.hidden = !d.memory; hm.href = vHref("memory");
   $("#gsvc").removeAttribute("data-open"); paintGuideServices();

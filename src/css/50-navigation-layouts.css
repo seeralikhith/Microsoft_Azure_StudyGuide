@@ -37,7 +37,7 @@ li + li:not(.crumb-here)::before{content:"\2039"; color:var(--ink-2); display:no
 @media (max-width:40em){.notes-tools{width:100%; justify-content:stretch} .notes-tools .seg{flex:1 1 12em; width:auto}}
 #qz-list{display:flex; flex-direction:column; gap:14px}
 #qz-list[hidden],#qz-card[hidden]{display:none}
-.qz-item{scroll-margin-top:calc(var(--hdr, 58px) + 12px)}
+.qz-item{scroll-margin-top:12px}
 .qz-end{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px}
 
 /* ---------- memory aids: full page width, an index and one page per subsection ---------- */
@@ -65,7 +65,7 @@ nav.mem-jump a[aria-current="page"]{border-color:var(--accent); background:var(-
 .flip.on .f-front{display:block}
 .sorter{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 30em), 1fr)); gap:14px; align-items:start}
 .sorter > .srt-pick,.sorter > div:not(.srt-card){grid-column:1 / -1}
-.sorter .srt-card{scroll-margin-top:calc(var(--hdr, 58px) + 12px)}
+.sorter .srt-card{scroll-margin-top:12px}
 .sc-list{display:grid; grid-template-columns:minmax(0, 1fr); gap:14px; max-width:60em}
 .path-w{max-width:60em}
 

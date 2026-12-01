@@ -16,14 +16,16 @@ function paintTour(){
 }
 function tourOpen(){ tourAt = 0; paintTour(); $("#tour").hidden = false; }
 function tourClose(){ $("#tour").hidden = true; store.set("hub:tour", "done"); }
-/* shown once, and only to someone with no saved progress */
-function maybeTour(){
-  if (store.get("hub:tour", null) || !$("#tour").hidden) return;
-  if (GUIDES.some(function(g){ return hasProgress(rawProgress(g)); })) return;
-  tourOpen();
-}
+/* offered from the starter card and under Tools, never opened by itself: one place says where to start */
+function tourShow(){ tourOpen(); $("#tour").scrollIntoView({ behavior: smooth(), block: "nearest" }); $("#tour-next").focus({ preventScroll: true }); }
+$("#tour-start").addEventListener("click", tourShow);
+$("#g-pick").addEventListener("click", function(){
+  var c = $("#chooser"); c.classList.add("open"); $("#pick-toggle").setAttribute("aria-expanded", "true");
+  c.scrollIntoView({ behavior: smooth(), block: "start" });
+  var first = $("#pick .chip"); if (first) first.focus({ preventScroll: true });
+});
 $("#tour-next").addEventListener("click", function(){ if (tourAt === TOUR.length - 1) { tourClose(); return; } tourAt++; paintTour(); });
 $("#tour-back").addEventListener("click", function(){ if (tourAt > 0) { tourAt--; paintTour(); } });
 $("#tour-skip").addEventListener("click", tourClose);
-$("#tour-again").addEventListener("click", function(){ tourOpen(); $("#tour").scrollIntoView({ behavior: smooth(), block: "center" }); $("#tour-next").focus({ preventScroll: true }); });
+$("#tour-again").addEventListener("click", tourShow);
 $("#search-tool").addEventListener("click", openSearch);

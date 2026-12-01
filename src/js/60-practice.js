@@ -20,7 +20,7 @@ function modeList(mode){
   if (/^d\d$/.test(mode)) { var d = parseInt(mode.charAt(1), 10); return shuffle(all.filter(function(i){ return QS[i].d === d; })); }
   return shuffle(all);
 }
-function qzView(s){ qzScreen = s; $("#qz-setup").hidden = s !== "setup"; $("#qz-run").hidden = s !== "run"; $("#qz-results").hidden = s !== "results"; $("#qz-mock").hidden = s !== "mock"; if (current === "practice") paintCrumbs(); }
+function qzView(s){ qzScreen = s; $("#qz-setup").hidden = s !== "setup"; $("#qz-run").hidden = s !== "run"; $("#qz-results").hidden = s !== "results"; $("#qz-mock").hidden = s !== "mock"; if (current === "practice") { paintCrumbs(); paintSession(); } }
 function qzAnswered(set){ var m = {}; set.results.forEach(function(r){ m[r.i] = r; }); return m; }
 /* first unanswered position at or after "from", wrapping round; -1 when every question is answered */
 function qzOpen(set, from){
@@ -80,8 +80,9 @@ function qzMark(box, q, sel){
     inp.disabled = true; lab.classList.add("locked");
     var mark = lab.querySelector(".mark"), isAns = q.a.indexOf(k) >= 0, picked = sel.indexOf(k) >= 0;
     inp.checked = picked;
-    if (isAns) { lab.classList.add("is-correct"); mark.textContent = picked ? "Correct" : "Answer"; }
-    else if (picked) { lab.classList.add("is-wrong"); mark.textContent = "Your pick"; }
+    // green with ✓ is always a right answer, red with ✗ is always a wrong pick
+    if (isAns) { lab.classList.add("is-correct"); mark.textContent = picked ? "✓ Correct" : "✓ Right answer"; }
+    else if (picked) { lab.classList.add("is-wrong"); mark.textContent = "✗ Your answer"; }
   });
 }
 function qzExplain(fb, q, ok){
@@ -147,8 +148,7 @@ function qzCheck(){
     var nextAt = qzOpen(QZ, QZ.pos + 1);
     if (nextAt < 0) { qzFinish(); return; }
     QZ.pos = nextAt; qzRenderQ();
-    var top = $("#qz-run").getBoundingClientRect().top + window.scrollY - 120;
-    if (top < window.scrollY) window.scrollTo({ top: Math.max(0, top), behavior: smooth() });
+    underCover($("#qz-card"), true); // the next question starts just under the session bar
     return;
   }
   if (!QZ.sel.length) return;
@@ -159,26 +159,24 @@ function qzCheck(){
   var fb = $("#qz-feedback"); qzExplain(fb, q, ok);
   var btn = $("#qz-check"); btn.textContent = qzOpen(QZ, 0) < 0 ? "See results" : "Next question"; btn.disabled = false; btn.focus({ preventScroll: true });
   paintSeg(); paintRunning();
-  revealFeedback(fb, btn);
+  revealFeedback(fb);
 }
-/* on short screens, bring the explanation and the Next button into view (above a phone's bottom bar),
-   without pushing the start of the explanation under the sticky header */
-function revealFeedback(fb, btn){
-  var nav = $(".tabs"), ncs = getComputedStyle(nav), hdr = $(".topbar");
-  var navH = ncs.position === "fixed" && ncs.display !== "none" ? nav.getBoundingClientRect().height : 0;
-  var hdrB = getComputedStyle(hdr).position === "sticky" ? hdr.getBoundingClientRect().bottom : 0;
-  var need = btn.getBoundingClientRect().bottom - (window.innerHeight - navH - 12);
-  var room = fb.getBoundingClientRect().top - hdrB - 8;
-  var d = Math.min(need, room);
-  if (d > 0) window.scrollBy({ top: d, behavior: smooth() });
+/* the Next button is pinned to the bottom of the screen, so after checking, show as much of the
+   explanation as fits without scrolling the question itself out of view */
+function revealFeedback(fb){
+  var top = coverTop(), bottom = window.innerHeight - coverBottom();
+  var room = $("#qz-q").getBoundingClientRect().top - top;                 // scrolling further would hide the question
+  var need = Math.min(fb.getBoundingClientRect().bottom, fb.getBoundingClientRect().top + 140) - bottom; // the start of the explanation
+  var d = room < 0 ? room : Math.max(0, Math.min(need, room));
+  if (d) window.scrollBy({ top: d, behavior: smooth() });
 }
 /* missed questions grouped by exam area, a few at a time; "wrong" and "not answered" can be separated */
 var MISS_FIRST = 5;
 function missedCard(r){
   var q = QS[r.i], m = mk("div", "miss"); m.setAttribute("data-d", q.d);
   m.appendChild(mk("p", "q", q.q));
-  m.appendChild(mk("p", "y", r.sel.length ? "You chose: " + r.sel.map(function(k){ return q.o[k]; }).join("; ") : "Not answered"));
-  m.appendChild(mk("p", "a", "Answer: " + q.a.map(function(k){ return q.o[k]; }).join("; ")));
+  m.appendChild(mk("p", "y", r.sel.length ? "✗ You chose: " + r.sel.map(function(k){ return q.o[k]; }).join("; ") : "Not answered"));
+  m.appendChild(mk("p", "a", "✓ Right answer: " + q.a.map(function(k){ return q.o[k]; }).join("; ")));
   m.appendChild(mk("p", "x", q.x));
   m.appendChild(fbLinks("Question", q.q, q.o, q.s));
   return m;
@@ -224,7 +222,7 @@ function qzFinish(){
   $("#qz-pct").textContent = pct + "%";
   var v = $("#qz-verdict");
   v.textContent = pct >= 80 ? "Exam-ready on this set." : (pct >= 70 ? "Close. Review the misses below, then retry them." : "Keep going. Reread the notes for the areas below.");
-  v.className = "verdict " + (pct >= 80 ? "ok" : "no");
+  v.className = "verdict " + (pct >= 80 ? "ok" : pct >= 70 ? "close" : "go"); // green only for a pass; never red for "keep going"
   $("#qz-raw").textContent = ok + " of " + n + " correct";
   var bd = $("#qz-bd"); bd.innerHTML = "";
   G.domains.forEach(function(dm, i){

@@ -6,11 +6,13 @@ function mockHistory(){
   var h = gget("mockhist", []);
   return (Array.isArray(h) ? h : []).filter(function(x){ return x && typeof x.pct === "number" && x.by && typeof x.d === "number"; });
 }
-function mockRecord(results, pct){
-  var by = {};
+function mockRecord(results, pct, timing){
+  var by = {}, rec = { d: Date.now(), pct: pct, by: by };
   results.forEach(function(r){ var d = QS[r.i].d, e = by[d] || (by[d] = [0, 0]); e[1]++; if (r.ok) e[0]++; });
-  gset("mockhist", mockHistory().concat([{ d: Date.now(), pct: pct, by: by }]).slice(-HIST_MAX));
+  if (timing && timing !== "std") rec.t = timing; // extra time or untimed, shown beside the score
+  gset("mockhist", mockHistory().concat([rec]).slice(-HIST_MAX));
 }
+function timingNote(x){ return x.t === "extra" ? " (extra time)" : x.t === "none" ? " (untimed)" : ""; }
 function histDate(ms){ var d = new Date(ms); return d.getDate() + " " + MONTHS[d.getMonth()]; }
 function areaPct(e){ return e && e[1] ? Math.round(e[0] / e[1] * 100) : null; }
 function paintHistory(){
@@ -28,7 +30,7 @@ function paintHistory(){
   var bestShown = false;
   shown.forEach(function(x, i){
     var n = all.length - shown.length + i + 1, col = mk("button", "mh-col"); col.type = "button";
-    var text = "Attempt " + n + ", " + histDate(x.d) + ": " + x.pct + "%";
+    var text = "Attempt " + n + ", " + histDate(x.d) + ": " + x.pct + "%" + timingNote(x);
     col.setAttribute("aria-label", text);
     var plot = mk("span", "mh-plot"), bar = mk("span", "mh-bar"); bar.style.height = Math.max(x.pct, 1) + "%";
     var isLast = i === shown.length - 1, isBest = !bestShown && x.pct === top;
@@ -59,7 +61,7 @@ function paintHistory(){
   more.appendChild(mk("summary", null, "All " + all.length + (all.length === 1 ? " attempt" : " attempts") + " as a table"));
   ["Attempt", "Date", "Score"].forEach(function(t){ var th = mk("th", null, t); th.scope = "col"; h2.appendChild(th); });
   list.appendChild(h2);
-  all.forEach(function(x, i){ var tr = mk("tr"); [String(i + 1), histDate(x.d), x.pct + "%"].forEach(function(t){ tr.appendChild(mk("td", null, t)); }); list.appendChild(tr); });
+  all.forEach(function(x, i){ var tr = mk("tr"); [String(i + 1), histDate(x.d), x.pct + "%" + timingNote(x)].forEach(function(t){ tr.appendChild(mk("td", null, t)); }); list.appendChild(tr); });
   more.appendChild(list); wrap.appendChild(more);
   box.appendChild(wrap);
 }

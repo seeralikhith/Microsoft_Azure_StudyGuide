@@ -9,10 +9,9 @@ function saveResume(){
 }
 window.addEventListener("scroll", function(){ clearTimeout(resumeTimer); resumeTimer = setTimeout(saveResume, 250); }, { passive: true });
 function paintResume(){
-  var r = store.get("hub:resume", null);
-  if (!r || typeof r.hash !== "string" || typeof r.title !== "string" || !parseHash(r.hash).slug) return;
-  $("#g-cont-title").textContent = "Continue " + r.title;
-  var btn = $("#g-cont-btn"); btn.textContent = "Continue where you left off"; btn.href = "#" + r.hash;
+  var r = store.get("hub:resume", null), ok = !!r && typeof r.hash === "string" && typeof r.title === "string" && !!parseHash(r.hash).slug;
+  $("#g-resume").hidden = !ok; if (!ok) return;
+  $("#g-cont-btn").href = "#" + r.hash; $("#g-cont-where").textContent = r.title;
 }
 $("#g-cont-btn").addEventListener("click", function(){
   var r = store.get("hub:resume", null);

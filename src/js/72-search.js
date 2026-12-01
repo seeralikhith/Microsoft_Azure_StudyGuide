@@ -49,7 +49,7 @@ function openSearch(){
   var s = $("#search"); if (!s.hidden || current === "loading") return;
   searchScope = inGuideNow() ? "guide" : "all"; paintScope();
   lastFocus = document.activeElement; s.hidden = false; document.body.style.overflow = "hidden";
-  var i = $("#search-q"); i.focus(); i.select(); renderSearch();
+  var i = $("#search-q"); i.focus(); i.select(); renderSearch(); fitPlaceholders();
 }
 function closeSearch(){
   var s = $("#search"); if (s.hidden) return;

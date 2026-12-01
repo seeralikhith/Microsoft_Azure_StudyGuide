@@ -34,6 +34,7 @@ function fcRender(instantFlip){
   var empty = FC.deck.length === 0, done = !empty && FC.pos >= FC.deck.length;
   $("#fc-empty").hidden = !empty; $("#fc-run").hidden = empty || done; $("#fc-done").hidden = !done;
   $("#fc-shuffle").disabled = empty || done;
+  if (current === "flashcards") paintSession(); // a finished or empty round brings the page's navigation back
   $("#fc-known-n").textContent = knownCount() + " of " + CARDS.length + " cards known overall.";
   paintDueChip();
   $("#fc-empty-t").textContent = FC.d === -1 ? "Nothing is due today." : "You know every card in this set.";

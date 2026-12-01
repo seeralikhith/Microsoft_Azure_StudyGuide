@@ -104,7 +104,7 @@ function atBuild(){
   var head = mk("header", "at-head");
   head.appendChild(mk("p", "eyebrow", "Azure services atlas · " + a.services.length + " services"));
   head.appendChild(mk("h1", null, "Every Azure service at a glance"));
-  head.appendChild(mk("p", "lead", "A short glossary for each service with its status, renames and successors. Tap a service to see its lineage."));
+  head.appendChild(mk("p", "lead", "A short glossary for each service with its status, renames and successors. Select a service to see its lineage."));
   head.appendChild(mk("p", "small muted", "Statuses and dates reflect Microsoft announcements known as of " + a.asOf + "; a service marked retiring shows as retired once its date passes. Confirm current details on Azure Updates and Microsoft Learn."));
   wrap.appendChild(head);
   var filters = mk("div", "at-filters"); filters.id = "at-filters";
@@ -160,6 +160,7 @@ function atBuild(){
   var sh = mk("div", "at-sheet"); sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", "Service details"); sh.tabIndex = -1;
   sw.appendChild(sh); atlasEl.appendChild(sw);
   atlasBuilt = true;
+  requestAnimationFrame(fitPlaceholders);
 }
 function atRender(){
   var a = ATLAS, root = $(".atlas", atlasEl), body = $(".at-body", root);
