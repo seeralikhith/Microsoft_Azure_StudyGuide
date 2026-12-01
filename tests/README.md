@@ -18,14 +18,16 @@ It has been run on Windows with Edge; other systems are untested.
 | `run.js` | Starts the server and browsers, runs the tests and reports |
 | `features.js` | Navigation, memory pages, Scroll/Pages toggles, filters, practice and the atlas |
 | `a11y.js` | Text contrast (WCAG AA) and screen-reader basics: control names, references, unique ids, heading order. It does not replace testing with a real screen reader |
+| `offline.js` | Offline copy: a failed download, no server, an update, a returning visitor with an older worker, a slow connection |
+| `browser.js` | Starts headless Edge or Chrome for the tests |
 | `layout-audit.js` | On each screen: sideways scrolling, off-screen or clipped text, tiny text, small tap targets, covered controls, deep links |
 | `screens.json` | Screen sizes, from 280px folding phones to 4K and wider, with touch, dark theme and enlarged text |
 
 ## On GitHub
 
 [.github/workflows/tests.yml](../.github/workflows/tests.yml) runs on every push and pull request:
-it checks that the committed site matches the sources, then runs the features, accessibility and
-four-screen layout checks. The full audit runs every Monday, or from the Actions tab
+it checks that the committed site matches the sources, then runs the features, accessibility,
+offline and four-screen layout checks. The full audit runs every Monday, or from the Actions tab
 (**Tests → Run workflow**). A slow machine can raise the per-screen limit with `TEST_TIMEOUT_MS`.
 
 The workflow reports problems; it does not by itself stop a host that deploys from `main`.

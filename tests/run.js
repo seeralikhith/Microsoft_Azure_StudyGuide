@@ -2,12 +2,12 @@
 //
 //   node tests/run.js             features + layout audit on every screen in screens.json (about 15 minutes)
 //   node tests/run.js --smoke     features + layout audit on four screens (about 3 minutes)
-//   node tests/run.js --features  features and accessibility only
+//   node tests/run.js --features  features, accessibility and offline only
 //   options: --workers N (default 4); --screens <file> to audit your own list; BROWSER=<path to Edge or Chrome>
 //
 // Run "node build.js" first: the tests load index.html and guides/ from the repository root.
-const { spawn, spawnSync } = require("child_process");
-const fs = require("fs"), path = require("path"), os = require("os"), http = require("http");
+const { spawnSync } = require("child_process");
+const fs = require("fs"), path = require("path"), http = require("http");
 
 // Node 20 and 21 have WebSocket behind a flag; start again with it
 if (typeof WebSocket === "undefined") {
@@ -16,6 +16,8 @@ if (typeof WebSocket === "undefined") {
   process.exit(r.status === null ? 1 : r.status);
 }
 
+const { sleep, openTab, withBrowser, TYPES } = require("./browser.js");
+
 const args = process.argv.slice(2), flag = (f) => args.includes(f);
 const workers = Math.max(1, (flag("--workers") && parseInt(args[args.indexOf("--workers") + 1], 10)) || 4);
 const ROOT = path.join(__dirname, ".."), OUT = path.join(__dirname, "results.jsonl");
@@ -23,63 +25,26 @@ const script = (name) => fs.readFileSync(path.join(__dirname, name), "utf8").rep
 const AUDIT = script("layout-audit.js"), FEATURES = script("features.js"), A11Y = script("a11y.js");
 const MOBILE_UA = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36 EdgA/130.0.0.0";
 const LIMIT = Number(process.env.TEST_TIMEOUT_MS) || 240000;
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let BASE = "";
 // a load that times out after its run already gave up must not end the whole audit
 process.on("unhandledRejection", (e) => console.log("note: ignored late error:", e.message));
 
-function findBrowser() {
-  const win = [process.env["PROGRAMFILES(X86)"], process.env.PROGRAMFILES, process.env.LOCALAPPDATA].filter(Boolean)
-    .flatMap((d) => [path.join(d, "Microsoft/Edge/Application/msedge.exe"), path.join(d, "Google/Chrome/Application/chrome.exe")]);
-  const other = ["/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-    "/usr/bin/microsoft-edge", "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"];
-  const found = [process.env.BROWSER, ...win, ...other].find((p) => p && fs.existsSync(p));
-  if (!found) { console.error("No Edge or Chrome found. Set BROWSER to its path."); process.exit(1); }
-  return found;
-}
-const BROWSER = findBrowser();
-
 function serve() {
-  const types = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".webmanifest": "application/manifest+json" };
   const server = http.createServer((req, res) => {
     let p = decodeURIComponent(req.url.split("?")[0]); if (p.endsWith("/")) p += "index.html";
     const file = path.join(ROOT, p);
     if (!file.startsWith(ROOT + path.sep)) { res.writeHead(403); return res.end(); }
     fs.readFile(file, (err, buf) => {
       if (err) { res.writeHead(404); return res.end("not found"); }
-      res.writeHead(200, { "Content-Type": types[path.extname(file)] || "application/octet-stream", "Cache-Control": "no-store" }); res.end(buf);
+      res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream", "Cache-Control": "no-store" }); res.end(buf);
     });
   });
   return new Promise((ok) => server.listen(0, "127.0.0.1", () => ok(server)));
 }
 
-// minimal Chrome DevTools Protocol client for one tab
-function connect(url) {
-  return new Promise((resolve, reject) => {
-    const ws = new WebSocket(url); let id = 0; const pending = new Map(), listeners = new Set();
-    ws.onmessage = (ev) => {
-      const m = JSON.parse(ev.data);
-      if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); m.error ? p.rej(new Error(JSON.stringify(m.error))) : p.res(m.result); }
-      else if (m.method) listeners.forEach((l) => l(m));
-    };
-    ws.onerror = () => reject(new Error("websocket error"));
-    ws.onclose = () => pending.forEach((p) => p.rej(new Error("websocket closed")));
-    ws.onopen = () => resolve({
-      ws, listeners,
-      send: (method, params) => new Promise((res, rej) => { const i = ++id; pending.set(i, { res, rej }); ws.send(JSON.stringify({ id: i, method, params: params || {} })); }),
-      once: (method, ms) => new Promise((res, rej) => {
-        const l = (m) => { if (m.method === method) { clearTimeout(t); listeners.delete(l); res(m.params); } };
-        const t = setTimeout(() => { listeners.delete(l); rej(new Error("timeout waiting for " + method)); }, ms);
-        listeners.add(l);
-      }),
-    });
-  });
-}
-
 // a fresh tab for every run, so a stuck page can never affect later runs
 async function runOne(port, ua, run, source) {
-  const target = await (await fetch("http://127.0.0.1:" + port + "/json/new?about:blank", { method: "PUT" })).json();
-  const s = await connect(target.webSocketDebuggerUrl);
+  const s = await openTab(port);
   const errors = [];
   s.listeners.add((m) => {
     if (m.method === "Runtime.exceptionThrown") errors.push(((m.params.exceptionDetails.exception && m.params.exceptionDetails.exception.description) || m.params.exceptionDetails.text || "").slice(0, 200));
@@ -111,23 +76,7 @@ async function runOne(port, ua, run, source) {
     const out = r.result.value; out.jsErrors = errors.slice(0, 5); return out;
   } finally {
     clearTimeout(timer);
-    try { s.ws.close(); } catch (e) {}
-    try { await fetch("http://127.0.0.1:" + port + "/json/close/" + target.id); } catch (e) {}
-  }
-}
-
-async function withBrowser(n, job) {
-  const port = 9600 + n, profile = fs.mkdtempSync(path.join(os.tmpdir(), "site-test-"));
-  const br = spawn(BROWSER, ["--headless=new", "--remote-debugging-port=" + port, "--user-data-dir=" + profile, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-sync", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", ...(process.env.CI ? ["--no-sandbox"] : []), "about:blank"], { stdio: "ignore" });
-  try {
-    let ver;
-    for (let i = 0; i < 100 && !ver; i++) { try { ver = await (await fetch("http://127.0.0.1:" + port + "/json/version")).json(); } catch (e) { await sleep(200); } }
-    if (!ver) throw new Error("the browser did not start");
-    return await job(port, ver["User-Agent"].replace("HeadlessChrome", "Chrome"));
-  } finally {
-    try { if (process.platform === "win32") spawnSync("taskkill", ["/pid", String(br.pid), "/T", "/F"], { stdio: "ignore" }); else br.kill("SIGKILL"); } catch (e) {}
-    await sleep(500);
-    try { fs.rmSync(profile, { recursive: true, force: true }); } catch (e) {} // the temporary browser profile made above
+    await s.close();
   }
 }
 
@@ -150,6 +99,12 @@ async function accessibility() {
     total += problems.length;
   }
   return total;
+}
+
+// offline behaviour has its own script: it needs a server it can break and stop
+function offline() {
+  const r = spawnSync(process.execPath, [...process.execArgv, path.join(__dirname, "offline.js")], { stdio: "inherit" });
+  return r.status ? 1 : 0;
 }
 
 function describe(run, out) {
@@ -204,6 +159,7 @@ async function layout(screens) {
   const server = await serve(); BASE = "http://127.0.0.1:" + server.address().port + "/";
   let failed = await features();
   failed += await accessibility();
+  failed += offline();
   if (!flag("--features")) {
     const list = flag("--screens") ? path.resolve(args[args.indexOf("--screens") + 1]) : path.join(__dirname, "screens.json");
     const all = JSON.parse(fs.readFileSync(list, "utf8"));

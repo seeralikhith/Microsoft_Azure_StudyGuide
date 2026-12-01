@@ -34,7 +34,6 @@ function fill() {
       }
     }));
     await cache.put(at(STAMPS), new Response(JSON.stringify(stamps), { headers: { "Content-Type": "application/json" } }));
-    await saveFonts(cache); // nice to have: without them the page uses the system fonts
     return { total: FILES.length, saved: FILES.length - missing.length, missing };
   })().finally(() => { filling = null; });
   return filling;
@@ -60,7 +59,9 @@ self.addEventListener("activate", (e) => {
 // the page asks what is saved (and has anything missing fetched)
 self.addEventListener("message", (e) => {
   if (!e.data || e.data.type !== "offline-check" || !e.ports[0]) return;
-  e.waitUntil(fill().then((status) => e.ports[0].postMessage(status)));
+  e.waitUntil(fill()
+    .then((status) => e.ports[0].postMessage(status))
+    .then(() => caches.open(CACHE)).then(saveFonts)); // fonts are nice to have: without them the system fonts show
 });
 
 self.addEventListener("fetch", (e) => {

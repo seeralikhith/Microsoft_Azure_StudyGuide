@@ -1,0 +1,69 @@
+// A headless Edge or Chrome and a minimal DevTools Protocol client, shared by the tests.
+const { spawn, spawnSync } = require("child_process");
+const fs = require("fs"), path = require("path"), os = require("os");
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function findBrowser() {
+  const win = [process.env["PROGRAMFILES(X86)"], process.env.PROGRAMFILES, process.env.LOCALAPPDATA].filter(Boolean)
+    .flatMap((d) => [path.join(d, "Microsoft/Edge/Application/msedge.exe"), path.join(d, "Google/Chrome/Application/chrome.exe")]);
+  const other = ["/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/usr/bin/microsoft-edge", "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"];
+  const found = [process.env.BROWSER, ...win, ...other].find((p) => p && fs.existsSync(p));
+  if (!found) { console.error("No Edge or Chrome found. Set BROWSER to its path."); process.exit(1); }
+  return found;
+}
+const BROWSER = findBrowser();
+
+// minimal Chrome DevTools Protocol client for one tab
+function connect(url) {
+  return new Promise((resolve, reject) => {
+    const ws = new WebSocket(url); let id = 0; const pending = new Map(), listeners = new Set();
+    ws.onmessage = (ev) => {
+      const m = JSON.parse(ev.data);
+      if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); m.error ? p.rej(new Error(JSON.stringify(m.error))) : p.res(m.result); }
+      else if (m.method) listeners.forEach((l) => l(m));
+    };
+    ws.onerror = () => reject(new Error("websocket error"));
+    ws.onclose = () => pending.forEach((p) => p.rej(new Error("websocket closed")));
+    ws.onopen = () => resolve({
+      ws, listeners,
+      send: (method, params) => new Promise((res, rej) => { const i = ++id; pending.set(i, { res, rej }); ws.send(JSON.stringify({ id: i, method, params: params || {} })); }),
+      once: (method, ms) => new Promise((res, rej) => {
+        const l = (m) => { if (m.method === method) { clearTimeout(t); listeners.delete(l); res(m.params); } };
+        const t = setTimeout(() => { listeners.delete(l); rej(new Error("timeout waiting for " + method)); }, ms);
+        listeners.add(l);
+      }),
+    });
+  });
+}
+
+async function openTab(port) {
+  const target = await (await fetch("http://127.0.0.1:" + port + "/json/new?about:blank", { method: "PUT" })).json();
+  const session = await connect(target.webSocketDebuggerUrl);
+  session.close = async () => {
+    try { session.ws.close(); } catch (e) {}
+    try { await fetch("http://127.0.0.1:" + port + "/json/close/" + target.id); } catch (e) {}
+  };
+  return session;
+}
+
+// start a browser with a fresh profile, run the job, then shut it down and remove the profile
+async function withBrowser(n, job) {
+  const port = 9600 + n, profile = fs.mkdtempSync(path.join(os.tmpdir(), "site-test-"));
+  const br = spawn(BROWSER, ["--headless=new", "--remote-debugging-port=" + port, "--user-data-dir=" + profile, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-sync", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", ...(process.env.CI ? ["--no-sandbox"] : []), "about:blank"], { stdio: "ignore" });
+  try {
+    let ver;
+    for (let i = 0; i < 100 && !ver; i++) { try { ver = await (await fetch("http://127.0.0.1:" + port + "/json/version")).json(); } catch (e) { await sleep(200); } }
+    if (!ver) throw new Error("the browser did not start");
+    return await job(port, ver["User-Agent"].replace("HeadlessChrome", "Chrome"));
+  } finally {
+    try { if (process.platform === "win32") spawnSync("taskkill", ["/pid", String(br.pid), "/T", "/F"], { stdio: "ignore" }); else br.kill("SIGKILL"); } catch (e) {}
+    await sleep(500);
+    try { fs.rmSync(profile, { recursive: true, force: true }); } catch (e) {} // the temporary browser profile made above
+  }
+}
+
+const TYPES = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".webmanifest": "application/manifest+json" };
+
+module.exports = { sleep, openTab, withBrowser, TYPES };

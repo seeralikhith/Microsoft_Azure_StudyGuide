@@ -4363,16 +4363,26 @@ function offlineSay(text, retry){
 function guideNames(urls){
   return urls.map(function(u){ var m = /guides\/([\w-]+)\.json$/.exec(u); return !m ? null : m[1] === "services" ? "the Azure atlas" : m[1].toUpperCase(); }).filter(Boolean);
 }
+var offlineAsk = 0, offlineTimer = null;
+function offlineShow(s){
+  var lost = guideNames(s.missing);
+  if (!s.missing.length) { offlineSay("All " + READY.length + " guides and the atlas are saved on this device.", false); return; }
+  offlineSay(lost.length ? "Not saved yet: " + lost.join(", ") + "." : "Some site files aren't saved yet.", true);
+}
 function offlineCheck(){
-  navigator.serviceWorker.ready.then(function(reg){
-    var channel = new MessageChannel();
-    channel.port1.onmessage = function(e){
-      var s = e.data, lost = guideNames(s.missing);
-      if (!s.missing.length) { offlineSay("All " + READY.length + " guides and the atlas are saved on this device.", false); return; }
-      offlineSay(lost.length ? "Not saved yet: " + lost.join(", ") + "." : "Some site files aren't saved yet.", true);
-    };
-    reg.active.postMessage({ type: "offline-check" }, [channel.port2]);
-  });
+  var ask = ++offlineAsk, tries = 0; // a newer check replaces this one
+  clearTimeout(offlineTimer);
+  (function send(){
+    navigator.serviceWorker.ready.then(function(reg){
+      if (ask !== offlineAsk) return;
+      var channel = new MessageChannel();
+      channel.port1.onmessage = function(e){ if (ask !== offlineAsk) return; offlineAsk++; clearTimeout(offlineTimer); offlineShow(e.data); };
+      reg.active.postMessage({ type: "offline-check" }, [channel.port2]);
+      clearTimeout(offlineTimer);
+      if (++tries < 20) offlineTimer = setTimeout(send, 3000);
+      else offlineTimer = setTimeout(function(){ offlineSay("Couldn't check the saved copy. Reload the page, or try again.", true); }, 3000);
+    });
+  })();
 }
 /* ask the browser not to clear the saved copy when space runs low */
 function keepStorage(){ if (navigator.storage && navigator.storage.persist) navigator.storage.persist()["catch"](function(){}); }
@@ -4383,6 +4393,7 @@ function startOffline(){
     navigator.serviceWorker.register("sw.js").then(offlineCheck, function(){ offlineSay("This browser wouldn't save the guides for offline use.", false); });
   });
   window.addEventListener("online", offlineCheck); // fetch anything missed while the connection was down
+  navigator.serviceWorker.addEventListener("controllerchange", offlineCheck); // an updated worker has taken over
   if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) keepStorage();
 }
 $("#off-retry").addEventListener("click", function(){ offlineSay("Saving the guides for offline use…", false); keepStorage(); offlineCheck(); });

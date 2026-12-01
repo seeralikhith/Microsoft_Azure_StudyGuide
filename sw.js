@@ -6,7 +6,7 @@
 // - Pages and data come from the network first, so updates show at once; the saved copy is used when
 //   there is no connection, or when the connection is too slow to answer in a few seconds.
 const CACHE = "study-offline", STAMPS = "saved-versions.json";
-const FILES = [{"url":"./","v":"4fa8953b1c"},{"url":"index.html","v":"4fa8953b1c"},{"url":"manifest.webmanifest","v":"77e468c880"},{"url":"icons/icon-180.png","v":"d087312cc1"},{"url":"icons/icon-192.png","v":"56afa3071d"},{"url":"icons/icon-512.png","v":"23ff464956"},{"url":"guides/az-900.json","v":"cbf6caa2f0"},{"url":"guides/dp-900.json","v":"24ca7c0684"},{"url":"guides/ai-901.json","v":"c02b030e65"},{"url":"guides/pl-300.json","v":"c7c4d6a2d7"},{"url":"guides/dp-600.json","v":"57cb72dd6d"},{"url":"guides/dp-700.json","v":"7c0e9d3d49"},{"url":"guides/dp-750.json","v":"fc6c33933e"},{"url":"guides/dp-300.json","v":"630b0d2de0"},{"url":"guides/dp-800.json","v":"cb4e7b5455"},{"url":"guides/services.json","v":"a94ecabb41"}]; // [{ url, v: content fingerprint }]
+const FILES = [{"url":"./","v":"97a609867c"},{"url":"index.html","v":"97a609867c"},{"url":"manifest.webmanifest","v":"77e468c880"},{"url":"icons/icon-180.png","v":"d087312cc1"},{"url":"icons/icon-192.png","v":"56afa3071d"},{"url":"icons/icon-512.png","v":"23ff464956"},{"url":"guides/az-900.json","v":"cbf6caa2f0"},{"url":"guides/dp-900.json","v":"24ca7c0684"},{"url":"guides/ai-901.json","v":"c02b030e65"},{"url":"guides/pl-300.json","v":"c7c4d6a2d7"},{"url":"guides/dp-600.json","v":"57cb72dd6d"},{"url":"guides/dp-700.json","v":"7c0e9d3d49"},{"url":"guides/dp-750.json","v":"fc6c33933e"},{"url":"guides/dp-300.json","v":"630b0d2de0"},{"url":"guides/dp-800.json","v":"cb4e7b5455"},{"url":"guides/services.json","v":"a94ecabb41"}]; // [{ url, v: content fingerprint }]
 const FONT_CSS = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap";
 const SLOW_MS = 4000;
 
@@ -34,7 +34,6 @@ function fill() {
       }
     }));
     await cache.put(at(STAMPS), new Response(JSON.stringify(stamps), { headers: { "Content-Type": "application/json" } }));
-    await saveFonts(cache); // nice to have: without them the page uses the system fonts
     return { total: FILES.length, saved: FILES.length - missing.length, missing };
   })().finally(() => { filling = null; });
   return filling;
@@ -60,7 +59,9 @@ self.addEventListener("activate", (e) => {
 // the page asks what is saved (and has anything missing fetched)
 self.addEventListener("message", (e) => {
   if (!e.data || e.data.type !== "offline-check" || !e.ports[0]) return;
-  e.waitUntil(fill().then((status) => e.ports[0].postMessage(status)));
+  e.waitUntil(fill()
+    .then((status) => e.ports[0].postMessage(status))
+    .then(() => caches.open(CACHE)).then(saveFonts)); // fonts are nice to have: without them the system fonts show
 });
 
 self.addEventListener("fetch", (e) => {
