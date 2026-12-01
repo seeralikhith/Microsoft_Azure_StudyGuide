@@ -131,5 +131,332 @@ qs: [
  {d:2,s:"2.4",q:"How do apps typically get Content Understanding results?",o:["Submit content, then poll the operation until it completes","Results are returned instantly in the same request every time","By reading a DNS record","Through speech synthesis"],a:[0],x:"Analysis is asynchronous: submit, then poll the operation location."},
  {d:2,s:"2.4",q:"Which TWO content types can Content Understanding analyze?",o:["Video","Documents and forms","DNS zones","Virtual networks"],a:[0,1],x:"It handles documents, images, audio and video."},
  {d:2,s:"2.4",q:"Some extracted totals have low confidence scores. What's the responsible approach?",o:["Send low-confidence results to a person for review","Ignore confidence scores","Delete the documents","Increase max tokens"],a:[0],x:"Human review of uncertain results supports reliability and accountability."}
-]
+],
+ scen: [
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "A hiring model [[scores women lower]] than men with [[identical experience]].",
+   "o": [
+    "Fairness",
+    "Transparency",
+    "Inclusiveness",
+    "Accountability"
+   ],
+   "a": 0,
+   "x": "Unequal outcomes between groups break fairness."
+  },
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "A chatbot [[tells users it's an AI]] and [[explains its limits]].",
+   "o": [
+    "Transparency",
+    "Fairness",
+    "Reliability and safety",
+    "Privacy and security"
+   ],
+   "a": 0,
+   "x": "Explaining what the system is and does is transparency."
+  },
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "A voice app is designed for people with [[different accents and speech impairments]].",
+   "o": [
+    "Inclusiveness",
+    "Fairness",
+    "Accountability",
+    "Transparency"
+   ],
+   "a": 0,
+   "x": "Designing for everyone is inclusiveness."
+  },
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "The team [[red-teams]] the model to [[find harmful outputs before release]].",
+   "o": [
+    "Identify and measure harms",
+    "Operate",
+    "Fine-tuning",
+    "Grounding"
+   ],
+   "a": 0,
+   "x": "Red-teaming identifies and measures potential harms."
+  },
+  {
+   "d": 1,
+   "s": "1.2",
+   "t": "Answers to [[compliance questions]] must be [[consistent and factual]].",
+   "o": [
+    "Lower the temperature",
+    "Raise the temperature",
+    "Raise max tokens",
+    "Remove the system message"
+   ],
+   "a": 0,
+   "x": "Low temperature gives focused, repeatable output."
+  },
+  {
+   "d": 1,
+   "s": "1.2",
+   "t": "[[Customer data must be processed in the EU]], with more capacity than one region.",
+   "o": [
+    "Data Zone deployment",
+    "Global Standard deployment",
+    "Batch deployment",
+    "Provisioned in any region"
+   ],
+   "a": 0,
+   "x": "Data Zone keeps processing inside the zone."
+  },
+  {
+   "d": 1,
+   "s": "1.2",
+   "t": "An app has [[steady, high volume]] and needs [[predictable latency]].",
+   "o": [
+    "Provisioned throughput",
+    "Global Standard",
+    "Batch",
+    "Free tier"
+   ],
+   "a": 0,
+   "x": "Provisioned throughput reserves capacity."
+  },
+  {
+   "d": 1,
+   "s": "1.2",
+   "t": "Product descriptions must become [[vectors for semantic search]].",
+   "o": [
+    "An embedding model",
+    "An image model",
+    "A speech model",
+    "A reasoning model"
+   ],
+   "a": 0,
+   "x": "Embedding models return vectors."
+  },
+  {
+   "d": 1,
+   "s": "1.2",
+   "t": "A [[long contract plus the question]] is too big for the model to accept.",
+   "o": [
+    "The context window limit",
+    "Temperature",
+    "Top P",
+    "The deployment type"
+   ],
+   "a": 0,
+   "x": "The context window caps tokens in prompt and response."
+  },
+  {
+   "d": 1,
+   "s": "1.3",
+   "t": "An assistant must [[book meetings by checking calendars]] and [[sending invites]].",
+   "o": [
+    "Agentic AI",
+    "Sentiment analysis",
+    "OCR",
+    "Image classification"
+   ],
+   "a": 0,
+   "x": "Planning and acting with tools is agentic AI."
+  },
+  {
+   "d": 1,
+   "s": "1.3",
+   "t": "Shelf photos must show [[where each product is]], with a box around it.",
+   "o": [
+    "Object detection",
+    "Image classification",
+    "Speech recognition",
+    "Summarization"
+   ],
+   "a": 0,
+   "x": "Object detection returns labels and bounding boxes."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "A bot [[invents return policies]]. The fix is to supply the [[real policy text]] and answer only from it.",
+   "o": [
+    "Grounding",
+    "Raising temperature",
+    "Batch deployment",
+    "Speech synthesis"
+   ],
+   "a": 0,
+   "x": "Grounding reduces made-up answers."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "Replies must follow an [[exact JSON format]]; the prompt includes [[two example outputs]].",
+   "o": [
+    "Few-shot prompting",
+    "Zero-shot prompting",
+    "Fine-tuning",
+    "Embedding"
+   ],
+   "a": 0,
+   "x": "Examples in the prompt are few-shot prompting."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "An agent must [[calculate totals from an uploaded spreadsheet]].",
+   "o": [
+    "Code interpreter tool",
+    "File search tool",
+    "Web grounding",
+    "Speech synthesis"
+   ],
+   "a": 0,
+   "x": "Code interpreter runs code over files."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "An agent must answer from [[a set of uploaded PDF manuals]].",
+   "o": [
+    "File search (knowledge) tool",
+    "Code interpreter",
+    "Image generation",
+    "Translator"
+   ],
+   "a": 0,
+   "x": "File search grounds answers in your files."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "Client code should sign in to Foundry [[without storing keys in code]].",
+   "o": [
+    "Microsoft Entra ID (DefaultAzureCredential)",
+    "An API key in the source file",
+    "Anonymous access",
+    "A shared password"
+   ],
+   "a": 0,
+   "x": "Entra ID authentication avoids embedded secrets."
+  },
+  {
+   "d": 2,
+   "s": "2.2",
+   "t": "Reviews need [[sentiment scores in a consistent structure]] at scale.",
+   "o": [
+    "Azure Language",
+    "Azure Speech",
+    "Azure Vision",
+    "An image model"
+   ],
+   "a": 0,
+   "x": "Azure Language returns structured sentiment."
+  },
+  {
+   "d": 2,
+   "s": "2.2",
+   "t": "A kiosk must [[read text aloud in a natural voice]] and [[control pronunciation]].",
+   "o": [
+    "Text to speech with SSML",
+    "Speech to text",
+    "Key phrase extraction",
+    "OCR"
+   ],
+   "a": 0,
+   "x": "Text to speech uses SSML for pronunciation and pauses."
+  },
+  {
+   "d": 2,
+   "s": "2.2",
+   "t": "Live captions must be [[translated from English speech into Spanish]].",
+   "o": [
+    "Speech translation",
+    "Sentiment analysis",
+    "Text to speech only",
+    "Entity recognition"
+   ],
+   "a": 0,
+   "x": "Speech translation converts spoken language."
+  },
+  {
+   "d": 2,
+   "s": "2.3",
+   "t": "An app must answer [[“Is this returned bike damaged?”]] from a [[customer photo]].",
+   "o": [
+    "Send the image to a multimodal model",
+    "Use speech to text",
+    "Use key phrase extraction",
+    "Use an embedding model only"
+   ],
+   "a": 0,
+   "x": "Multimodal models answer questions about images."
+  },
+  {
+   "d": 2,
+   "s": "2.3",
+   "t": "Scanned notes need their [[handwritten text extracted]] with positions.",
+   "o": [
+    "Azure Vision Read (OCR)",
+    "Image generation",
+    "Face detection",
+    "Azure Speech"
+   ],
+   "a": 0,
+   "x": "The Read feature extracts printed and handwritten text."
+  },
+  {
+   "d": 2,
+   "s": "2.3",
+   "t": "An app wants to [[identify who a person is]] from their face.",
+   "o": [
+    "Face identification, a Limited Access feature",
+    "Image captioning",
+    "Object detection",
+    "Any open API with no approval"
+   ],
+   "a": 0,
+   "x": "Face identification requires approval."
+  },
+  {
+   "d": 2,
+   "s": "2.4",
+   "t": "Accounts payable needs [[invoice number, vendor and total]] from [[PDF invoices]].",
+   "o": [
+    "Content Understanding or Document Intelligence",
+    "Azure Speech",
+    "Image generation",
+    "Azure Translator"
+   ],
+   "a": 0,
+   "x": "Extraction services turn documents into fields."
+  },
+  {
+   "d": 2,
+   "s": "2.4",
+   "t": "A call center wants a [[transcript, summary and sentiment]] from [[each recorded call]].",
+   "o": [
+    "Content Understanding with an audio analyzer",
+    "Azure Vision",
+    "An embedding model",
+    "Image generation"
+   ],
+   "a": 0,
+   "x": "Content Understanding analyzes audio into generated fields."
+  },
+  {
+   "d": 2,
+   "s": "2.4",
+   "t": "Some extracted totals have [[low confidence scores]].",
+   "o": [
+    "Route them to a person for review",
+    "Ignore the scores",
+    "Delete the documents",
+    "Raise the temperature"
+   ],
+   "a": 0,
+   "x": "Human review of uncertain results supports reliability and accountability."
+  }
+ ]
 };

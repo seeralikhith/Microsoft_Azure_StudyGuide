@@ -25,7 +25,9 @@ Each guide follows that exam's official Microsoft skills outline (dates are show
 - **Flashcards** with an honest-recall flow: *Still learning* cards come back in the next round.
 - **Practice questions** in exam style, with answer order shuffled every time, explanations, links back to the notes, and modes for Quick 10, full practice, one exam area, or your past mistakes. Unfinished sets can be resumed.
 - **Azure services atlas** (`#services`): a short glossary of 200+ Azure services (current, preview, retiring and retired) with search, category and status filters, a lineage panel for each service, a timeline of renames and retirements, and family trees showing predecessors and successors. Data lives in `src/services.js`; the build validates ids, dates and successor links.
-- **Memory aids** (DP-900): tap-to-reveal memory hooks, sorting games, a "pick the service" decision path and a scenario drill that highlights the giveaway keywords after each answer. Any guide can add one with an optional `memory.html` and a `scen` list in `data.js`.
+- **Memory aids** (every guide): four pages with tap-to-reveal memory hooks, sorting games, a "pick the service" decision path and a scenario drill that highlights the giveaway keywords after each answer. They come from an optional `memory.html` and a `scen` list in `data.js`.
+- **Scroll or Pages** for study notes, practice tests and memory aids; the choice is remembered.
+- **Navigation** with step-by-step back links on every page, sort and filter for the guide cards, and a reading-progress bar.
 - **Cheat sheet** with a filterable "which feature fits?" table, plus a **day-by-day study plan** with official resources.
 - **Search** across terms and objectives (press `/`), **light / dark / auto** theme, and a layout tested from 280px folding phones to 8K and ultra-wide monitors, in portrait and landscape, with browser text enlarged up to 200%.
 - Progress is saved in your own browser (`localStorage`); nothing is sent anywhere.
@@ -55,7 +57,9 @@ The build checks every guide: each card and question must point to a real object
 ```
 src/
   shell.html        page markup: header, landing page, and the guide views
-  engine.js         all page logic (routing, notes, flashcards, practice, search, theme)
+  js/               page logic, one file per feature, joined in filename order into one script
+                    (helpers, catalogue, routing, home, notes, flashcards, practice,
+                    chrome, memory, atlas, start)
   base.css          styles
   extra.css         additional styles (loading state, landing cards, edge-case screens)
   head-links.html   font links

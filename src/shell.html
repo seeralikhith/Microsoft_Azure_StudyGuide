@@ -1,6 +1,14 @@
 <header class="topbar">
   <div class="wrap">
-    <div class="brandwrap"><a class="brand" href="#guides" aria-label="All study guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg><span class="bt">Study Guides</span></a><span class="crumb-sep" aria-hidden="true">/</span><a class="crumb" href="#dp-900">DP-900</a></div>
+    <div class="brandwrap"><a class="brand" href="#guides" aria-label="Study Guides home"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg></span><span class="bt">Study Guides</span></a><span class="crumb-sep" aria-hidden="true">/</span><a class="crumb" href="#dp-900">DP-900</a></div>
+    <nav class="sitenav" aria-label="Site">
+      <a class="sn" href="#guides" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+      <details class="sn-menu" id="sn-guides">
+        <summary class="sn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span>Guides</span><svg class="sn-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="sn-pop" id="sn-pop"></div>
+      </details>
+      <a class="sn" href="#services" data-nav="services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>Azure atlas</span></a>
+    </nav>
     <nav class="tabs" aria-label="Sections">
       <a class="tab" href="#dp-900" data-view="home"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tl">Overview</span><span class="ts">Home</span></a>
       <a class="tab" href="#dp-900-notes" data-view="notes"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span class="tl">Notes</span><span class="ts">Notes</span></a>
@@ -22,6 +30,7 @@
 </header>
 
 <main>
+<nav class="backbar wrap" id="backbar" aria-label="Breadcrumb" hidden></nav>
 <!-- ============ LANDING ============ -->
 <section class="view wrap" data-view="guides" aria-label="All study guides">
   <div class="hub-hero">
@@ -58,15 +67,59 @@
     <span class="ap-t"><span class="eyebrow">New · Azure services atlas</span><b>Every Azure service at a glance</b><span>A short glossary for <span id="g-svcn">200+</span> services: current, preview, retiring and retired, with lineage, renames and a retirement timeline.</span></span>
     <span class="btn primary ap-go">Explore the atlas →</span>
   </a>
-  <section class="tier" aria-labelledby="tier-1">
+  <div class="gfilter" id="gfilter" role="search" aria-label="Sort and filter guides">
+    <div class="gf-top">
+      <label class="filter gf-q" for="gf-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gf-q" type="search" autocomplete="off" placeholder="Filter by exam code, role or topic"></label>
+      <label class="gf-sort" for="gf-sort"><span>Sort by</span><select id="gf-sort">
+        <option value="path">Learning path</option>
+        <option value="code">Exam code</option>
+        <option value="progress">Your progress</option>
+        <option value="recent">Recently studied</option>
+        <option value="size">Shortest first</option>
+      </select></label>
+      <button type="button" class="btn gf-more" id="gf-more" aria-expanded="false" aria-controls="gf-topics gf-prog gf-lvl">Filters</button>
+    </div>
+    <div class="chips gf-topics" id="gf-topics" role="group" aria-label="Topic"></div>
+    <div class="gf-bottom">
+      <div class="seg gf-seg" id="gf-prog" role="group" aria-label="Progress">
+        <button type="button" data-v="" aria-pressed="true">All</button>
+        <button type="button" data-v="started" aria-pressed="false">In progress</button>
+        <button type="button" data-v="new" aria-pressed="false">Not started</button>
+      </div>
+      <div class="seg gf-seg" id="gf-lvl" role="group" aria-label="Level">
+        <button type="button" data-v="" aria-pressed="true">All levels</button>
+        <button type="button" data-v="Fundamentals" aria-pressed="false">Fundamentals</button>
+        <button type="button" data-v="Associate" aria-pressed="false">Associate</button>
+      </div>
+      <p class="gf-count" id="gf-count" aria-live="polite"></p>
+      <button type="button" class="linkish gf-reset" id="gf-reset" hidden>Clear filters</button>
+    </div>
+  </div>
+  <section class="tier" id="g-flat-tier" aria-labelledby="tier-flat" hidden>
+    <div class="tier-h"><h2 id="tier-flat">All guides</h2><span id="tier-flat-sub"></span></div>
+    <div class="gstack" id="g-flat"></div>
+  </section>
+  <div class="gf-empty" id="gf-empty" hidden>
+    <b>No guides match those filters.</b>
+    <span>Try another topic or clear the filters to see all nine guides.</span>
+    <button type="button" class="btn" id="gf-empty-reset">Clear filters</button>
+  </div>
+  <section class="tier" id="g-fund-tier" aria-labelledby="tier-1">
     <div class="tier-h"><h2 id="tier-1">Start here</h2><span>Fundamentals · no experience needed</span></div>
     <div class="gstack" id="g-fund"></div>
   </section>
-  <section class="tier" aria-labelledby="tier-2">
+  <section class="tier" id="g-assoc-tier" aria-labelledby="tier-2">
     <div class="tier-h"><h2 id="tier-2">Then specialise</h2><span>Associate · pick the role that fits you</span></div>
     <div class="gstack" id="g-assoc"></div>
   </section>
-  <p class="hub-note">Every exam here needs a score of 700 out of 1,000 to pass. Associate certifications expire after a year and renew with a free online assessment; Fundamentals certifications don't expire.</p>
+  <aside class="hub-note" aria-label="About these exams">
+    <span class="hn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></span>
+    <div class="hn-facts">
+      <p><b>700 / 1,000</b><span>score needed to pass every exam here</span></p>
+      <p><b>Associate</b><span>expires after a year; renew with a free online assessment</span></p>
+      <p><b>Fundamentals</b><span>never expires, no renewal needed</span></p>
+    </div>
+  </aside>
 </section>
 
 <!-- ============ EXAM DETAILS (guides not written yet) ============ -->
@@ -105,6 +158,7 @@
 <!-- ============ LOADING ============ -->
 <section class="view wrap" data-view="loading" aria-label="Loading guide" hidden>
   <div class="loading-box" aria-live="polite">
+    <div class="ld-spin" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <p class="eyebrow" id="ld-code">Study guide</p>
     <h2 id="ld-title">Loading the guide…</h2>
     <p class="muted" id="ld-text">This takes a moment the first time.</p>
@@ -268,6 +322,7 @@
         <h2>Practice questions</h2>
         <p class="muted">Exam-style questions with an explanation after every answer and a link to the notes that cover it. Choose how you want to practice.</p>
       </div>
+      <div class="lay-row"><span class="small muted">Show questions as</span><span id="qz-lay-setup"></span></div>
       <div class="resume" id="qz-resume" hidden>
         <div><b>You have an unfinished set.</b><p class="small muted" id="qz-resume-text"></p></div>
         <button class="btn primary" type="button" data-qmode="resume">Resume</button>
@@ -286,7 +341,9 @@
     <div id="qz-run" hidden>
       <div class="qz-top"><span class="qz-count"><b id="qz-mode">Quick 10</b> · <span id="qz-count">Question 1</span></span><button class="btn ghost sm" type="button" id="qz-exit">Save and exit</button></div>
       <div class="segbar" id="qz-seg" aria-hidden="true"></div>
-      <div class="qz-card">
+      <div class="lay-row" id="qz-lay-run"></div>
+      <div id="qz-list" hidden></div>
+      <div class="qz-card" id="qz-card">
         <span class="dtag" id="qz-dtag" data-d="1">Area</span>
         <p class="qz-q" id="qz-q">Loading question…</p>
         <p class="qz-hint" id="qz-hint">Choose one.</p>
@@ -327,9 +384,28 @@
 <section class="view wrap" data-view="plan" aria-label="Study plan" hidden><div id="plan-box"></div></section>
 </main>
 
-<footer>
-  <div class="wrap">Unofficial study guides, not affiliated with or endorsed by Microsoft. Each guide follows the official skills outline current when it was written. Services, names and limits change, so confirm details on Microsoft Learn before exam day.</div>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="ft-grid">
+      <div class="ft-about">
+        <a class="ft-brand" href="#guides"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg></span><span>Study Guides</span></a>
+        <p>Plain-language notes, flashcards, memory aids and practice questions for nine Microsoft cloud, data and AI exams. Your progress stays in this browser.</p>
+      </div>
+      <nav class="ft-col" aria-labelledby="ft-h1"><h2 id="ft-h1">Fundamentals</h2><ul id="ft-fund"></ul></nav>
+      <nav class="ft-col" aria-labelledby="ft-h2"><h2 id="ft-h2">Associate</h2><ul id="ft-assoc"></ul></nav>
+      <nav class="ft-col" aria-labelledby="ft-h3"><h2 id="ft-h3">Explore</h2><ul>
+        <li><a href="#guides">Home</a></li>
+        <li><a href="#services">Azure services atlas</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/" target="_blank" rel="noopener">Official study guides <span aria-hidden="true">↗</span></a></li>
+        <li><button type="button" class="ft-link" id="ft-top">Back to top <span aria-hidden="true">↑</span></button></li>
+      </ul></nav>
+    </div>
+    <div class="ft-bottom">
+      <p>Unofficial study guides, not affiliated with or endorsed by Microsoft. Each guide follows the official skills outline current when it was written. Services, names and limits change, so confirm details on Microsoft Learn before exam day.</p>
+    </div>
+  </div>
 </footer>
+<div class="sprog" id="sprog" aria-hidden="true"><i></i></div>
 
 <div class="search" id="search" hidden>
   <div class="search-box" role="dialog" aria-modal="true" aria-label="Search the guide">

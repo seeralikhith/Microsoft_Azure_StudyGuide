@@ -1,0 +1,85 @@
+/* ================= flashcards ================= */
+var FC = { d: 0, hide: false, deck: [], pos: 0, flipped: false, marks: {}, learning: [] };
+var fcCard = $("#fc-card");
+function buildChips(){
+  var f = $("#fc-filter"); f.innerHTML = "";
+  var all = mk("button", "chip", "All cards"); all.type = "button"; all.setAttribute("data-fd", "0"); f.appendChild(all);
+  G.domains.forEach(function(dm, i){
+    var b = mk("button", "chip"); b.type = "button"; b.setAttribute("data-fd", i + 1); b.setAttribute("data-d", i + 1);
+    b.appendChild(mk("i")); b.appendChild(document.createTextNode(dm.short)); f.appendChild(b);
+  });
+  var a = $("#area-btns"); a.innerHTML = "";
+  G.domains.forEach(function(dm, i){
+    var b = mk("button", "chip"); b.type = "button"; b.setAttribute("data-qmode", "d" + (i + 1)); b.setAttribute("data-d", i + 1);
+    b.appendChild(mk("i")); b.appendChild(document.createTextNode(dm.short)); a.appendChild(b);
+  });
+}
+$("#fc-filter").addEventListener("click", function(e){ var ch = e.target.closest && e.target.closest(".chip"); if (ch) fcSetDomain(parseInt(ch.getAttribute("data-fd"), 10)); });
+function fcChips(){ $$("#fc-filter .chip").forEach(function(o){ o.setAttribute("aria-pressed", parseInt(o.getAttribute("data-fd"), 10) === FC.d ? "true" : "false"); }); }
+function fcSetDomain(d){ FC.d = d; fcChips(); fcNewRound(); }
+function fcNewRound(list){
+  FC.deck = list || CARDS.map(function(c, i){ return i; }).filter(function(i){ return (FC.d === 0 || CARDS[i].d === FC.d) && (!FC.hide || !known[CARDS[i].t]); });
+  FC.pos = 0; FC.marks = {}; FC.flipped = false;
+  fcRender(true);
+}
+function fcRender(instantFlip){
+  var empty = FC.deck.length === 0, done = !empty && FC.pos >= FC.deck.length;
+  $("#fc-empty").hidden = !empty; $("#fc-run").hidden = empty || done; $("#fc-done").hidden = !done;
+  $("#fc-shuffle").disabled = empty || done;
+  $("#fc-known-n").textContent = knownCount() + " of " + CARDS.length + " cards known overall.";
+  if (done) { fcSummary(); return; }
+  if (empty) return;
+  var c = CARDS[FC.deck[FC.pos]];
+  if (instantFlip) fcCard.classList.add("instant");
+  fcCard.classList.toggle("flipped", FC.flipped);
+  $("#fc-term").textContent = c.t; $("#fc-term2").textContent = c.t; $("#fc-def").textContent = c.a;
+  if (instantFlip) { void fcCard.offsetWidth; fcCard.classList.remove("instant"); }
+  var tag = $("#fc-dtag"); tag.textContent = dShort(c.d); tag.setAttribute("data-d", c.d);
+  $("#fc-ktag").hidden = !known[c.t];
+  $("#fc-count").textContent = "Card " + (FC.pos + 1) + " of " + FC.deck.length;
+  $("#fc-fill").style.width = (FC.pos / FC.deck.length * 100) + "%";
+  var k = 0, l = 0; Object.keys(FC.marks).forEach(function(p){ if (FC.marks[p] === "k") k++; else l++; });
+  $("#fc-k").textContent = k + " knew"; $("#fc-l").textContent = l + " still learning";
+  $("#fc-front-actions").hidden = FC.flipped; $("#fc-back-actions").hidden = !FC.flipped;
+  $("#fc-prev").disabled = FC.pos === 0;
+  var nl = $("#fc-notes"); nl.href = objHash(c.s); nl.textContent = "Read " + c.s + " in the notes →";
+  fcCard.setAttribute("aria-label", FC.flipped ? c.t + ": " + c.a + " Press to flip back." : c.t + ". Press to show the answer.");
+}
+function keepFocus(){ var a = document.activeElement; if (a && a !== document.body && a.offsetParent === null && fcCard.offsetParent !== null) fcCard.focus({ preventScroll: true }); }
+function fcFlip(){ if (!FC.deck.length || FC.pos >= FC.deck.length) return; FC.flipped = !FC.flipped; fcRender(false); keepFocus(); }
+function fcGo(p){ FC.pos = Math.max(0, p); FC.flipped = false; fcRender(true); keepFocus(); }
+function fcMark(kind){
+  if (!FC.flipped || FC.pos >= FC.deck.length) return;
+  var c = CARDS[FC.deck[FC.pos]]; FC.marks[FC.pos] = kind;
+  if (kind === "k") known[c.t] = true; else delete known[c.t];
+  gset("known", Object.keys(known)); fcGo(FC.pos + 1);
+}
+function fcSummary(){
+  var k = 0, l = 0; FC.learning = [];
+  Object.keys(FC.marks).forEach(function(p){ if (FC.marks[p] === "k") k++; else { l++; FC.learning.push(FC.deck[p]); } });
+  $("#fc-done-title").textContent = l === 0 ? "You knew all " + k + " cards in this round." : "Round complete.";
+  $("#fc-done-text").textContent = l === 0 ? "Try another area, or check yourself with practice questions." : "You knew " + k + " and are still learning " + l + ". Go through those " + l + " again while they're fresh.";
+  var again = $("#fc-again"); again.hidden = l === 0; again.textContent = "Review the " + l + " I'm still learning";
+  var qz = $("#fc-quiz"); qz.setAttribute("data-qmode", FC.d ? "d" + FC.d : "quick"); qz.href = vHref("practice");
+  var a = document.activeElement; if (!a || a === document.body || a.offsetParent === null) (l ? again : $("#fc-restart")).focus({ preventScroll: true });
+}
+fcCard.addEventListener("click", fcFlip);
+$("#fc-show").addEventListener("click", fcFlip);
+$("#fc-prev").addEventListener("click", function(){ if (FC.pos > 0) fcGo(FC.pos - 1); });
+$("#fc-learn").addEventListener("click", function(){ fcMark("l"); });
+$("#fc-knew").addEventListener("click", function(){ fcMark("k"); });
+$("#fc-again").addEventListener("click", function(){ fcNewRound(FC.learning.slice()); });
+$("#fc-restart").addEventListener("click", function(){ fcNewRound(); });
+$("#fc-shuffle").addEventListener("click", function(){ FC.deck = shuffle(FC.deck); FC.pos = 0; FC.marks = {}; FC.flipped = false; fcRender(true); });
+$("#fc-hide").addEventListener("change", function(e){ FC.hide = e.target.checked; fcNewRound(); });
+$("#fc-show-all").addEventListener("click", function(){ $("#fc-hide").checked = false; FC.hide = false; fcNewRound(); });
+function fcKey(e, tag){
+  if ($("#fc-run").hidden) return;
+  var k = e.key;
+  if (k === " " || k === "Enter") { if (tag === "BUTTON" || tag === "A" || tag === "INPUT") return; fcFlip(); e.preventDefault(); }
+  else if (k === "1") fcMark("l");
+  else if (k === "2") fcMark("k");
+  else if (k === "ArrowLeft") { if (FC.pos > 0) fcGo(FC.pos - 1); e.preventDefault(); }
+  else if (k === "ArrowRight") { if (!FC.flipped) fcFlip(); e.preventDefault(); }
+}
+

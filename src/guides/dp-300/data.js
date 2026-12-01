@@ -217,5 +217,371 @@ qs: [
  {d:5,s:"5.3",q:"An availability group on Azure VMs needs a listener without an Azure Load Balancer. Which TWO options?",o:["Distributed network name (DNN)","Deploy replicas in multiple subnets","Read scale-out","Elastic pool"],a:[0,1],x:"DNN listeners or multi-subnet designs avoid the load balancer."},
  {d:5,s:"5.3",q:"Which commit mode should a replica in a distant DR region use?",o:["Asynchronous commit","Synchronous commit","No commit","Snapshot commit"],a:[0],x:"Asynchronous avoids latency on the primary; some data loss is possible."},
  {d:5,s:"5.3",q:"Which DMV shows geo-replication lag for Azure SQL Database?",o:["sys.dm_geo_replication_link_status","sys.dm_db_resource_stats","sys.dm_exec_requests","sys.resource_stats"],a:[0],x:"It reports replication state and lag."}
-]
+],
+ scen: [
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "An app needs [[SQL Agent jobs]] and [[cross-database queries]] with [[no OS management]].",
+   "o": [
+    "Azure SQL Managed Instance",
+    "Azure SQL Database",
+    "SQL Server on an Azure VM",
+    "Elastic pool"
+   ],
+   "a": 0,
+   "x": "Managed Instance supports instance-level features without OS access."
+  },
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "A dev database is used [[a few hours a day]]; [[compute cost]] must be minimal.",
+   "o": [
+    "General Purpose serverless with auto-pause",
+    "Business Critical provisioned",
+    "Hyperscale provisioned",
+    "Premium DTU"
+   ],
+   "a": 0,
+   "x": "Auto-pause bills only storage while idle."
+  },
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "A database will grow to [[80 TB]] and must [[restore quickly]].",
+   "o": [
+    "Hyperscale",
+    "General Purpose",
+    "Business Critical",
+    "Basic"
+   ],
+   "a": 0,
+   "x": "Hyperscale scales to 128 TB with snapshot backups."
+  },
+  {
+   "d": 1,
+   "s": "1.2",
+   "t": "Reporting queries slow a [[Business Critical]] database. What's the [[cheapest fix]]?",
+   "o": [
+    "Read scale-out with ApplicationIntent=ReadOnly",
+    "Add geo-replication",
+    "Move to General Purpose",
+    "Disable Query Store"
+   ],
+   "a": 0,
+   "x": "Business Critical includes a free readable replica."
+  },
+  {
+   "d": 1,
+   "s": "1.2",
+   "t": "[[300 tenant databases]] have [[unpredictable usage peaks]].",
+   "o": [
+    "Elastic pool",
+    "One Business Critical database each",
+    "Hyperscale named replicas",
+    "A VM per tenant"
+   ],
+   "a": 0,
+   "x": "Pools share resources across databases with different peaks."
+  },
+  {
+   "d": 1,
+   "s": "1.3",
+   "t": "Migrate a 2 TB SQL Server database to [[Managed Instance]] with [[minimal downtime]].",
+   "o": [
+    "Managed Instance link",
+    "BACPAC export and import",
+    "Detach and attach",
+    "Script and bcp"
+   ],
+   "a": 0,
+   "x": "The link replicates continuously; cut over when ready."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "Only [[Microsoft Entra identities]] may sign in to the server.",
+   "o": [
+    "Microsoft Entra-only authentication",
+    "Server firewall rule",
+    "Dynamic data masking",
+    "TDE"
+   ],
+   "a": 0,
+   "x": "Entra-only authentication disables SQL logins."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "An App Service [[managed identity]] needs access to one database.",
+   "o": [
+    "CREATE USER … FROM EXTERNAL PROVIDER and add to a role",
+    "Contributor on the server",
+    "Add its IP to the firewall only",
+    "A SQL login in app settings"
+   ],
+   "a": 0,
+   "x": "Create a contained user for the identity."
+  },
+  {
+   "d": 2,
+   "s": "2.2",
+   "t": "[[DBAs must not see salary values]], but the app must.",
+   "o": [
+    "Always Encrypted",
+    "TDE",
+    "Dynamic data masking",
+    "Database firewall rule"
+   ],
+   "a": 0,
+   "x": "Always Encrypted keeps keys on the client."
+  },
+  {
+   "d": 2,
+   "s": "2.2",
+   "t": "A firewall rule must apply to [[one database only]] and [[move with it]] in geo-replication.",
+   "o": [
+    "sp_set_database_firewall_rule",
+    "Portal networking page",
+    "NSG on the subnet",
+    "sp_set_firewall_rule in master"
+   ],
+   "a": 0,
+   "x": "Database-level rules are created in the database with T-SQL."
+  },
+  {
+   "d": 2,
+   "s": "2.2",
+   "t": "Traffic must use a [[private IP]] and [[public access must be blocked]].",
+   "o": [
+    "Private endpoint and disable public network access",
+    "Allow Azure services",
+    "0.0.0.0 rule",
+    "Read scale-out"
+   ],
+   "a": 0,
+   "x": "Private Link plus disabling public access."
+  },
+  {
+   "d": 2,
+   "s": "2.3",
+   "t": "Support should see only the [[last four digits]] of card numbers, [[without changing stored data]].",
+   "o": [
+    "Dynamic data masking with partial()",
+    "Always Encrypted",
+    "Row-level security",
+    "TDE"
+   ],
+   "a": 0,
+   "x": "Masking changes query results only."
+  },
+  {
+   "d": 2,
+   "s": "2.3",
+   "t": "Auditors need [[cryptographic proof]] that rows [[weren't altered]].",
+   "o": [
+    "Ledger tables",
+    "Dynamic data masking",
+    "Read scale-out",
+    "Elastic jobs"
+   ],
+   "a": 0,
+   "x": "Ledger provides tamper evidence."
+  },
+  {
+   "d": 3,
+   "s": "3.1",
+   "t": "You need resource usage for the [[last 10 days]] at [[five-minute granularity]].",
+   "o": [
+    "sys.resource_stats in master",
+    "sys.dm_db_resource_stats",
+    "sys.dm_exec_requests",
+    "sys.dm_os_wait_stats"
+   ],
+   "a": 0,
+   "x": "sys.resource_stats keeps 14 days of 5-minute data."
+  },
+  {
+   "d": 3,
+   "s": "3.1",
+   "t": "Capture [[deadlock graphs]] in Azure SQL Database.",
+   "o": [
+    "Extended Events",
+    "SQL Profiler",
+    "Database Mail",
+    "Elastic jobs"
+   ],
+   "a": 0,
+   "x": "Extended Events capture deadlocks with low overhead."
+  },
+  {
+   "d": 3,
+   "s": "3.2",
+   "t": "A key query [[got slower after a plan change]]. Fix it [[without code changes]].",
+   "o": [
+    "Force the previous plan in Query Store",
+    "Rebuild every index",
+    "Restart the server",
+    "Lower every database's compatibility level"
+   ],
+   "a": 0,
+   "x": "Query Store can force a known-good plan."
+  },
+  {
+   "d": 3,
+   "s": "3.2",
+   "t": "Top waits are [[PAGEIOLATCH_SH]].",
+   "o": [
+    "Reading data pages from disk",
+    "CPU pressure",
+    "Memory grants",
+    "Network latency"
+   ],
+   "a": 0,
+   "x": "PAGEIOLATCH is I/O on data pages."
+  },
+  {
+   "d": 3,
+   "s": "3.2",
+   "t": "A procedure is fast for most customers but [[very slow for one large customer]].",
+   "o": [
+    "Parameter sniffing",
+    "TDE overhead",
+    "Firewall rules",
+    "Backup redundancy"
+   ],
+   "a": 0,
+   "x": "A plan compiled for small inputs is reused for a large one."
+  },
+  {
+   "d": 3,
+   "s": "3.3",
+   "t": "A rebuild must [[pause at the end of the maintenance window]] and [[continue tomorrow]].",
+   "o": [
+    "RESUMABLE = ON",
+    "SORT_IN_TEMPDB = OFF",
+    "MAXDOP = 1",
+    "FILLFACTOR = 100"
+   ],
+   "a": 0,
+   "x": "Resumable index operations pause and resume."
+  },
+  {
+   "d": 4,
+   "s": "4.1",
+   "t": "You need a scheduled T-SQL job on [[Azure SQL Database]].",
+   "o": [
+    "Elastic jobs",
+    "SQL Server Agent",
+    "Log shipping",
+    "Database Mail"
+   ],
+   "a": 0,
+   "x": "SQL Database has no Agent; use elastic jobs."
+  },
+  {
+   "d": 4,
+   "s": "4.1",
+   "t": "An Agent job should [[email the DBA team on failure]].",
+   "o": [
+    "Database Mail plus an operator",
+    "A private endpoint",
+    "Query Store",
+    "Read scale-out"
+   ],
+   "a": 0,
+   "x": "Notifications go to operators via Database Mail."
+  },
+  {
+   "d": 4,
+   "s": "4.2",
+   "t": "Identical servers and databases must be deployed to [[dev, test and prod from source control]].",
+   "o": [
+    "Bicep or ARM templates in a pipeline",
+    "Manual portal clicks",
+    "Database Mail",
+    "Masking"
+   ],
+   "a": 0,
+   "x": "Infrastructure as code gives repeatable deployments."
+  },
+  {
+   "d": 5,
+   "s": "5.1",
+   "t": "[[Several databases]] must fail over together, and apps must keep [[the same connection string]].",
+   "o": [
+    "Failover group",
+    "Active geo-replication per database",
+    "Geo-restore",
+    "Long-term retention"
+   ],
+   "a": 0,
+   "x": "Failover groups provide stable listeners."
+  },
+  {
+   "d": 5,
+   "s": "5.1",
+   "t": "You need regional DR for [[Azure SQL Managed Instance]].",
+   "o": [
+    "Failover group",
+    "Active geo-replication",
+    "Log shipping",
+    "Elastic jobs"
+   ],
+   "a": 0,
+   "x": "Active geo-replication is SQL Database only."
+  },
+  {
+   "d": 5,
+   "s": "5.2",
+   "t": "A user deleted rows [[30 minutes ago]] in Azure SQL Database.",
+   "o": [
+    "Point-in-time restore to a new database, then copy rows back",
+    "Restore over the existing database",
+    "Geo-restore",
+    "Long-term retention"
+   ],
+   "a": 0,
+   "x": "PITR restores to a new database."
+  },
+  {
+   "d": 5,
+   "s": "5.2",
+   "t": "Regulations require [[monthly backups kept for seven years]].",
+   "o": [
+    "Long-term retention",
+    "35-day PITR",
+    "Geo-replication",
+    "Failover group"
+   ],
+   "a": 0,
+   "x": "LTR keeps backups up to 10 years."
+  },
+  {
+   "d": 5,
+   "s": "5.3",
+   "t": "The primary region is down and the business [[accepts possible data loss]] to restore service.",
+   "o": [
+    "Forced failover",
+    "Planned failover",
+    "Point-in-time restore",
+    "Index rebuild"
+   ],
+   "a": 0,
+   "x": "Forced failover doesn't wait to synchronize."
+  },
+  {
+   "d": 5,
+   "s": "5.3",
+   "t": "A Windows cluster for an availability group on Azure VMs needs a [[quorum witness]].",
+   "o": [
+    "Cloud witness (Azure Storage)",
+    "File share on the primary",
+    "Disk witness on the OS disk",
+    "No witness"
+   ],
+   "a": 0,
+   "x": "A cloud witness uses a storage account."
+  }
+ ]
 };

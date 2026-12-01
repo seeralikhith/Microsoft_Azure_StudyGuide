@@ -1,0 +1,193 @@
+<div class="tool mem">
+  <div class="tool-head">
+    <p class="eyebrow">Memory aids · PL-300</p>
+    <h2 style="margin-bottom:0">Remember it, then spot it</h2>
+    <p class="muted">PL-300 tests whether you pick the right Power BI feature: storage mode, transform, relationship, DAX pattern, visual or security setting. Learn the hooks, sort a few rounds, then drill scenarios until the giveaway words jump out at you.</p>
+  </div>
+  <div class="mem-jump" role="navigation" aria-label="Memory aids sections">
+    <button type="button" class="chip" data-mem-jump="m-hooks"><span class="mj-n">1</span>Memory hooks</button>
+    <button type="button" class="chip" data-mem-jump="m-sort"><span class="mj-n">2</span>Sort it</button>
+    <button type="button" class="chip" data-mem-jump="m-path"><span class="mj-n">3</span>Pick the Power BI feature</button>
+    <button type="button" class="chip" data-mem-jump="m-scen"><span class="mj-n">4</span>Scenario drill</button>
+  </div>
+
+  <section class="mem-sec" id="m-hooks">
+    <div class="ms-head"><span class="ms-n">1</span><div><h2>Memory hooks</h2><p class="muted">Tap a tile to flip it. Say the answer before you look.</p></div><button type="button" class="btn ghost sm" data-flip-all>Flip all</button></div>
+    <div class="hooks">
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.1 · Storage modes</span><h3>Import · DirectQuery · Dual · Direct Lake</h3><p class="hc-line">Copy it, query it live, or both.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Import</b><small>Copy into the model</small></span><span class="f-back">Fastest queries and full DAX; data is as fresh as the last refresh.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>DirectQuery</b><small>Query the source live</small></span><span class="f-back">Always current, large data; slower and some limits.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Dual</b><small>Either way</small></span><span class="f-back">Acts as Import or DirectQuery depending on the query (composite models).</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Direct Lake</b><small>Fabric OneLake</small></span><span class="f-back">Reads Delta tables in OneLake directly, without import refresh.</span></button>
+        </div>
+        <a class="hc-more" href="#pl-300-o-1-1">Notes 1.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.1 · Connections</span><h3>Gateway · Parameters · Dataflows</h3><p class="hc-line">Reach on-premises data and reuse prep.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>On-premises data gateway</b><small>Bridge</small></span><span class="f-back">Lets the Power BI service refresh from on-premises sources.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Parameters</b><small>Switchable values</small></span><span class="f-back">Change server, database or filters without editing every query.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Dataflows</b><small>Shared prep</small></span><span class="f-back">Power Query in the service, reused by many semantic models.</span></button>
+        </div>
+        <a class="hc-more" href="#pl-300-o-1-1">Notes 1.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.2 · Profiling</span><h3>Quality · Distribution · Profile</h3><p class="hc-line">Power Query's View tab tells you what's wrong.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Column quality</b><small>Valid / error / empty</small></span><span class="f-back">Percentages of valid, error and empty values.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Column distribution</b><small>Distinct / unique</small></span><span class="f-back">How many distinct and unique values, as a histogram.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Column profile</b><small>Full stats</small></span><span class="f-back">Min, max, average and value distribution for one column.</span></button>
+        </div>
+        <a class="hc-more" href="#pl-300-o-1-2">Notes 1.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.3 · Shaping</span><h3>Merge joins · Append stacks</h3><p class="hc-line">Side by side versus one on top of the other.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Merge</b><small>Join columns</small></span><span class="f-back">Combine tables side by side on a key, like a SQL join.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Append</b><small>Stack rows</small></span><span class="f-back">Combine tables with the same columns one under another.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Unpivot</b><small>Columns → rows</small></span><span class="f-back">Turn month columns into Month and Value rows.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Group By</b><small>Summarize</small></span><span class="f-back">Aggregate rows, such as total sales per customer.</span></button>
+        </div>
+        <a class="hc-more" href="#pl-300-o-1-3">Notes 1.3 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.1 · Modeling</span><h3>Facts in the middle, dimensions around</h3><p class="hc-line">Star schema, one-to-many, single direction.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Fact table</b><small>Numbers</small></span><span class="f-back">Events and measures with many rows: sales, quantity.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Dimension table</b><small>Descriptions</small></span><span class="f-back">Who, what, where, when: customer, product, date.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>One-to-many</b><small>Usual cardinality</small></span><span class="f-back">Dimension (one) filters fact (many).</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Single direction</b><small>Default filter</small></span><span class="f-back">Bidirectional only when really needed; it can cause ambiguity.</span></button>
+        </div>
+        <a class="hc-more" href="#pl-300-o-2-1">Notes 2.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.1 · Role-playing dates</span><h3>One active, others on call</h3><p class="hc-line">Order date active; ship date inactive + USERELATIONSHIP.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Active relationship</b><small>Solid line</small></span><span class="f-back">Used by default in calculations.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Inactive relationship</b><small>Dashed line</small></span><span class="f-back">Switched on in a measure with USERELATIONSHIP.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Date table</b><small>Mark as date table</small></span><span class="f-back">Continuous dates enable time intelligence.</span></button>
+        </div>
+        <a class="hc-more" href="#pl-300-o-2-1">Notes 2.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.2 · DAX</span><h3>Measure on the fly · Column per row</h3><p class="hc-line">Measures calculate at query time; columns at refresh.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Measure</b><small>Query time</small></span><span class="f-back">Evaluated in the filter context of each visual; not stored.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Calculated column</b><small>Refresh time</small></span><span class="f-back">Computed row by row and stored; use for slicing.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>CALCULATE</b><small>Change the filter</small></span><span class="f-back">Evaluates an expression with modified filter context.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>SUMX</b><small>Iterate rows</small></span><span class="f-back">Row-by-row calculation, then sum: price × quantity.</span></button>
+        </div>
+        <a class="hc-more" href="#pl-300-o-2-2">Notes 2.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.2 · Time intelligence</span><h3>YTD · Last year · Shift</h3><p class="hc-line">TOTALYTD, SAMEPERIODLASTYEAR, DATEADD.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>TOTALYTD</b><small>Year to date</small></span><span class="f-back">Running total from the start of the year.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>SAMEPERIODLASTYEAR</b><small>Year over year</small></span><span class="f-back">Same dates one year earlier.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>DATEADD</b><small>Shift any period</small></span><span class="f-back">Move dates back or forward by days, months, quarters or years.</span></button>
+        </div>
+        <a class="hc-more" href="#pl-300-o-2-2">Notes 2.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.3 · Performance</span><h3>Analyze · Trim · Aggregate</h3><p class="hc-line">Find the slow visual, then shrink the model.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Performance analyzer</b><small>Find slow visuals</small></span><span class="f-back">Times DAX queries and rendering for each visual.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Remove columns</b><small>Smaller model</small></span><span class="f-back">Drop unused columns and rows; reduce cardinality.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Aggregations</b><small>Pre-summarized</small></span><span class="f-back">Summary tables answer common queries fast.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Star schema</b><small>Simpler joins</small></span><span class="f-back">Fewer, cleaner relationships perform better.</span></button>
+        </div>
+        <a class="hc-more" href="#pl-300-o-2-3">Notes 2.3 →</a>
+      </div>
+
+      <div class="hook-card" data-d="3">
+        <div class="hc-head"><span class="hc-tag">3.1 · Visuals</span><h3>Trend · Compare · Part · One number</h3><p class="hc-line">Pick the visual by the question.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Line chart</b><small>Trend over time</small></span><span class="f-back">Change across dates.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Bar or column</b><small>Compare items</small></span><span class="f-back">Rank or compare categories.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Card or KPI</b><small>One number</small></span><span class="f-back">A single value, with a target for KPI.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Matrix</b><small>Pivot detail</small></span><span class="f-back">Rows, columns and subtotals.</span></button>
+        </div>
+        <a class="hc-more" href="#pl-300-o-3-1">Notes 3.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="3">
+        <div class="hc-head"><span class="hc-tag">3.2 · Interaction</span><h3>Bookmark · Drillthrough · Tooltip · Sync</h3><p class="hc-line">Make reports tell a story.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Bookmarks</b><small>Saved view</small></span><span class="f-back">Capture filters and visibility; drive buttons and stories.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Drillthrough</b><small>Detail page</small></span><span class="f-back">Right-click a value to open a page filtered to it.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Report page tooltip</b><small>Hover detail</small></span><span class="f-back">A mini page shown when hovering a data point.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Sync slicers</b><small>Across pages</small></span><span class="f-back">One slicer selection applies to several pages.</span></button>
+        </div>
+        <a class="hc-more" href="#pl-300-o-3-2">Notes 3.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="3">
+        <div class="hc-head"><span class="hc-tag">3.3 · AI visuals</span><h3>Why · Break down · Ask · Predict</h3><p class="hc-line">Key influencers, decomposition tree, Q&amp;A, forecast.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Key influencers</b><small>Why?</small></span><span class="f-back">Factors that drive a metric up or down.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Decomposition tree</b><small>Break it down</small></span><span class="f-back">Drill a measure across dimensions in any order.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Q&amp;A</b><small>Ask in words</small></span><span class="f-back">Type a question and get a visual.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Forecast and anomalies</b><small>Predict</small></span><span class="f-back">Line chart analytics for forecasts and unusual points.</span></button>
+        </div>
+        <a class="hc-more" href="#pl-300-o-3-3">Notes 3.3 →</a>
+      </div>
+
+      <div class="hook-card" data-d="4">
+        <div class="hc-head"><span class="hc-tag">4.1 · Workspaces</span><h3>Admin · Member · Contributor · Viewer</h3><p class="hc-line">Most to least power.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Admin</b><small>Everything</small></span><span class="f-back">Manage the workspace, members and settings.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Member</b><small>Share and publish</small></span><span class="f-back">Edit content, add members (except admins), publish apps.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Contributor</b><small>Edit content</small></span><span class="f-back">Create and edit items; can't share or manage access.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Viewer</b><small>Read only</small></span><span class="f-back">View content.</span></button>
+        </div>
+        <a class="hc-more" href="#pl-300-o-4-1">Notes 4.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="4">
+        <div class="hc-head"><span class="hc-tag">4.1 · Distribution</span><h3>App for many · Share for few</h3><p class="hc-line">Plus scheduled and incremental refresh.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>App</b><small>Package for audiences</small></span><span class="f-back">Publish a curated set of reports to many users.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Scheduled refresh</b><small>Keep current</small></span><span class="f-back">Refresh Import data on a timetable (gateway for on-premises).</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Incremental refresh</b><small>Only new data</small></span><span class="f-back">Refresh recent partitions instead of the whole table.</span></button>
+        </div>
+        <a class="hc-more" href="#pl-300-o-4-1">Notes 4.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="4">
+        <div class="hc-head"><span class="hc-tag">4.2 · Security</span><h3>Rows · Labels · Badges</h3><p class="hc-line">RLS limits rows; labels protect; endorsement signals trust.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Row-level security</b><small>Filter rows per user</small></span><span class="f-back">Roles with DAX filters; USERPRINCIPALNAME() for dynamic RLS.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Sensitivity labels</b><small>Protect data</small></span><span class="f-back">Microsoft Purview labels that travel with exports.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Promoted</b><small>Endorsement</small></span><span class="f-back">Owner says it's ready to use.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Certified</b><small>Endorsement</small></span><span class="f-back">Authorized reviewers vouch for it.</span></button>
+        </div>
+        <a class="hc-more" href="#pl-300-o-4-2">Notes 4.2 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mem-sec" id="m-sort">
+    <div class="ms-head"><span class="ms-n">2</span><div><h2>Sort it</h2><p class="muted">One item at a time: tap the bucket it belongs in. Wrong answers show why.</p></div></div>
+    <script type="application/json" data-widget="sorts">[{"name":"Storage mode","d":1,"s":"1.1","buckets":["Import","DirectQuery","Direct Lake"],"items":[["Fastest visuals; nightly refresh is fine",0,"Import."],["Data must be current to the second from a huge SQL table",1,"Live queries."],["Delta tables in a Fabric lakehouse, no import refresh",2,"Direct Lake."],["Full DAX and Power Query support on a small dataset",0,"Import."],["Source too large to copy, and governance requires it stays there",1,"DirectQuery."]]},{"name":"Power Query step","d":1,"s":"1.3","buckets":["Merge","Append","Unpivot","Group By"],"items":[["Add customer names to orders by CustomerID",0,"Join side by side."],["Combine 2024 and 2025 sales files with the same columns",1,"Stack rows."],["Turn Jan–Dec columns into Month and Amount",2,"Columns to rows."],["Total sales per region",3,"Summarize rows."]]},{"name":"Measure or calculated column?","d":2,"s":"2.2","buckets":["Measure","Calculated column"],"items":[["Total Sales that responds to slicers",0,"Evaluated in filter context."],["Age band to use on a slicer",1,"Stored per row, usable for slicing."],["Profit margin % in a card",0,"Aggregated at query time."],["Full name = First & Last",1,"Row-level value."],["Year-over-year growth",0,"Time intelligence measure."]]},{"name":"DAX function","d":2,"s":"2.2","buckets":["CALCULATE","SUMX","USERELATIONSHIP","SAMEPERIODLASTYEAR"],"items":[["Sales for the Red color only",0,"Modify filter context."],["Revenue = sum of Price × Quantity row by row",1,"Iterator."],["Sales by ship date (an inactive relationship)",2,"Activate the inactive relationship."],["Sales for the same dates last year",3,"Time intelligence."]]},{"name":"Workspace role","d":4,"s":"4.1","buckets":["Admin","Member","Contributor","Viewer"],"items":[["Add and remove admins",0,"Only admins."],["Publish the workspace app",1,"Members can publish apps."],["Edit reports but not share them",2,"Contributor."],["Only read reports",3,"Viewer."]]},{"name":"Report feature","d":3,"s":"3.2","buckets":["Bookmark","Drillthrough","Report page tooltip","Sync slicers"],"items":[["Button switches between chart and table views",0,"Bookmarks capture visibility."],["Right-click a product to open its detail page",1,"Drillthrough."],["Hover a bar to see a mini chart",2,"Tooltip page."],["A year slicer applies to every page",3,"Sync slicers."]]},{"name":"AI visual","d":3,"s":"3.3","buckets":["Key influencers","Decomposition tree","Q&A","Forecast"],"items":[["What drives low customer ratings?",0,"Influencing factors."],["Break sales down by region, then product, then rep",1,"Ad hoc drill."],["Users type “sales by month for 2025”",2,"Natural language."],["Project next quarter's sales on a line chart",3,"Analytics pane forecast."]]}]</script>
+  </section>
+
+  <section class="mem-sec" id="m-path">
+    <div class="ms-head"><span class="ms-n">3</span><div><h2>Pick the Power BI feature</h2><p class="muted">Answer one or two questions to land on the feature a PL-300 scenario wants.</p></div></div>
+    <script type="application/json" data-widget="path">{"start":"start","nodes":{"start":{"q":"What do you need?","o":[["Get data into the model","data"],["Restrict what users see","sec"],["Explain or explore a metric","ai"],["Make a report interactive","inter"]]},"data":{"q":"How fresh and how big is the data?","o":[["Small enough to copy; refresh on a schedule","r:import"],["Too big to copy, or must be live","r:dq"],["Delta tables in Microsoft Fabric","r:dl"],["On-premises source needs refresh from the service","r:gw"]]},"sec":{"q":"What should be restricted?","o":[["Rows, depending on who signs in","r:rls"],["Who can edit or share the content","r:roles"],["Data leaving Power BI (exports)","r:label"]]},"ai":{"q":"What question are you asking?","o":[["What drives this metric?","r:ki"],["How does it break down across dimensions?","r:dt"],["Let users ask in plain language","r:qa"]]},"inter":{"q":"What should happen?","o":[["Jump to a detail page for a value","r:drill"],["Switch views with a button","r:bm"],["Show extra detail on hover","r:tt"]]}},"results":{"import":{"t":"Import mode","x":"Data is copied into the model: fastest queries; schedule refresh.","s":"1.1"},"dq":{"t":"DirectQuery","x":"Queries run against the source at view time; always current.","s":"1.1"},"dl":{"t":"Direct Lake","x":"Reads Delta tables in OneLake directly, with no import refresh.","s":"1.1"},"gw":{"t":"On-premises data gateway","x":"Bridges the Power BI service to on-premises sources for refresh.","s":"1.1"},"rls":{"t":"Row-level security","x":"Roles with DAX filters; USERPRINCIPALNAME() for dynamic RLS.","s":"4.2"},"roles":{"t":"Workspace roles","x":"Admin, Member, Contributor and Viewer control editing and sharing.","s":"4.1"},"label":{"t":"Sensitivity labels","x":"Microsoft Purview labels protect data, including exports.","s":"4.2"},"ki":{"t":"Key influencers visual","x":"Finds factors that drive a metric up or down.","s":"3.3"},"dt":{"t":"Decomposition tree","x":"Drill a measure across dimensions in any order.","s":"3.3"},"qa":{"t":"Q&A visual","x":"Users type questions in natural language and get visuals.","s":"3.3"},"drill":{"t":"Drillthrough","x":"Right-click a value to open a detail page filtered to it.","s":"3.2"},"bm":{"t":"Bookmarks with buttons","x":"Bookmarks save view state; buttons switch between them.","s":"3.2"},"tt":{"t":"Report page tooltip","x":"A small report page appears when hovering a data point.","s":"3.2"}}}</script>
+  </section>
+
+  <section class="mem-sec" id="m-scen">
+    <div class="ms-head"><span class="ms-n">4</span><div><h2>Scenario drill</h2><p class="muted">Exam questions hide one or two giveaway words. Answer, then see them light up.</p></div></div>
+    <div id="scen-app"></div>
+  </section>
+</div>

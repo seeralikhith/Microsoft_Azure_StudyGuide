@@ -1,0 +1,163 @@
+<div class="tool mem">
+  <div class="tool-head">
+    <p class="eyebrow">Memory aids · DP-700</p>
+    <h2 style="margin-bottom:0">Remember it, then spot it</h2>
+    <p class="muted">DP-700 asks which Fabric tool loads, streams, secures and fixes data best. Learn the hooks, sort a few rounds, then drill scenarios until the giveaway words jump out at you.</p>
+  </div>
+  <div class="mem-jump" role="navigation" aria-label="Memory aids sections">
+    <button type="button" class="chip" data-mem-jump="m-hooks"><span class="mj-n">1</span>Memory hooks</button>
+    <button type="button" class="chip" data-mem-jump="m-sort"><span class="mj-n">2</span>Sort it</button>
+    <button type="button" class="chip" data-mem-jump="m-path"><span class="mj-n">3</span>Pick the ingestion tool</button>
+    <button type="button" class="chip" data-mem-jump="m-scen"><span class="mj-n">4</span>Scenario drill</button>
+  </div>
+
+  <section class="mem-sec" id="m-hooks">
+    <div class="ms-head"><span class="ms-n">1</span><div><h2>Memory hooks</h2><p class="muted">Tap a tile to flip it. Say the answer before you look.</p></div><button type="button" class="btn ghost sm" data-flip-all>Flip all</button></div>
+    <div class="hooks">
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.1 · Spark settings</span><h3>Starter · Custom · Environment · High concurrency</h3><p class="hc-line">How Spark sessions start and share.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Starter pool</b><small>Fast start</small></span><span class="f-back">Pre-warmed nodes; sessions start in seconds.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Custom pool</b><small>Your sizing</small></span><span class="f-back">Choose node size and autoscale limits.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Environment</b><small>Libraries + config</small></span><span class="f-back">Packages and Spark properties shared by notebooks and jobs.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>High concurrency</b><small>Share a session</small></span><span class="f-back">Several notebooks share one Spark session to save start time.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-700-o-1-1">Notes 1.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.2 · Lifecycle</span><h3>Git · Pipelines · Database projects</h3><p class="hc-line">Version, promote and deploy schema.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Git integration</b><small>Source control</small></span><span class="f-back">Commit workspace items to Azure DevOps or GitHub.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Deployment pipelines</b><small>Promote</small></span><span class="f-back">Move items Dev → Test → Prod with rules.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Database projects</b><small>Schema as code</small></span><span class="f-back">Warehouse schema in SQL projects, deployed with DACPACs.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-700-o-1-2">Notes 1.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.3 · Security</span><h3>Roles · Item · Rows/columns · Masking · Labels</h3><p class="hc-line">From workspace down to a single value.</p></div>
+        <div class="flips pipe">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Workspace roles</b><small>Admin to Viewer</small></span><span class="f-back">Broad access to everything in a workspace.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Item permissions</b><small>Share one item</small></span><span class="f-back">Grant read or build on a single item.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>RLS / CLS / OLS</b><small>Rows, columns, objects</small></span><span class="f-back">Fine-grained limits inside warehouses and models.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Dynamic data masking</b><small>Hide values</small></span><span class="f-back">Show masked values (xxxx) to non-privileged users.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Sensitivity labels</b><small>Protect</small></span><span class="f-back">Purview labels that travel with data.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-700-o-1-3">Notes 1.3 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.4 · Orchestration</span><h3>Pipeline runs it · Notebook codes it · Dataflow shapes it</h3><p class="hc-line">Pick the tool by the job.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Pipeline</b><small>Orchestrate</small></span><span class="f-back">Activities, dependencies, schedules and event triggers.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Notebook</b><small>Code</small></span><span class="f-back">PySpark or Spark SQL for complex, large transforms.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Dataflow Gen2</b><small>Low code</small></span><span class="f-back">Power Query shaping that writes to a destination.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Schedule or trigger</b><small>When</small></span><span class="f-back">Time schedules, or storage events (file arrives).</span></button>
+        </div>
+        <a class="hc-more" href="#dp-700-o-1-4">Notes 1.4 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.1 · Loading patterns</span><h3>Full · Incremental · CDC · SCD</h3><p class="hc-line">Load all, load new, or apply changes.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Full load</b><small>Everything</small></span><span class="f-back">Reload the whole table; simple but slow at scale.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Incremental (watermark)</b><small>Only new</small></span><span class="f-back">Load rows changed since the last high-water mark.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>CDC</b><small>Changes only</small></span><span class="f-back">Apply inserts, updates and deletes captured at the source.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>SCD Type 2</b><small>Keep history</small></span><span class="f-back">New row per change with validity dates.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-700-o-2-1">Notes 2.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.1 · Medallion</span><h3>Bronze · Silver · Gold</h3><p class="hc-line">Raw, cleaned, business-ready.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Bronze</b><small>Raw</small></span><span class="f-back">Data as ingested.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Silver</b><small>Cleaned</small></span><span class="f-back">Deduplicated, typed and conformed.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Gold</b><small>Business-ready</small></span><span class="f-back">Star schemas and aggregates for reporting.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-700-o-2-1">Notes 2.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.2 · Batch ingestion</span><h3>Shortcut · Mirror · Copy · Notebook</h3><p class="hc-line">Reference, replicate, move or code.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Shortcut</b><small>No copy</small></span><span class="f-back">Reference external or OneLake data in place.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Mirroring</b><small>Live replica</small></span><span class="f-back">Near-real-time replication of Azure SQL, Cosmos DB, Snowflake and more.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Copy activity / Copy job</b><small>Move at scale</small></span><span class="f-back">High-throughput copy, including incremental copy jobs.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Notebook</b><small>Code it</small></span><span class="f-back">Spark for complex parsing and transformation.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-700-o-2-2">Notes 2.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.3 · Streaming</span><h3>Eventstream · Eventhouse · Structured Streaming</h3><p class="hc-line">Capture, store and query events.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Eventstream</b><small>No-code streams</small></span><span class="f-back">Ingest, filter, aggregate and route events to destinations.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Eventhouse (KQL)</b><small>Store and query</small></span><span class="f-back">KQL databases for fast analytics on events.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Spark Structured Streaming</b><small>Code streams</small></span><span class="f-back">Stream processing in notebooks into Delta tables.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Activator</b><small>React</small></span><span class="f-back">Trigger actions (email, Teams, pipeline) when conditions are met.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-700-o-2-3">Notes 2.3 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.3 · Windows</span><h3>Tumbling · Hopping · Sliding · Session</h3><p class="hc-line">How streaming groups events in time.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Tumbling</b><small>Fixed, no overlap</small></span><span class="f-back">Every 5 minutes, back to back.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Hopping</b><small>Fixed, overlapping</small></span><span class="f-back">5-minute windows starting every minute.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Sliding</b><small>On each event</small></span><span class="f-back">Window ends whenever an event arrives.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Session</b><small>Gaps split</small></span><span class="f-back">Groups bursts of activity separated by inactivity.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-700-o-2-3">Notes 2.3 →</a>
+      </div>
+
+      <div class="hook-card" data-d="3">
+        <div class="hc-head"><span class="hc-tag">3.1 · Monitoring</span><h3>Monitor hub · Capacity Metrics · Workspace monitoring</h3><p class="hc-line">Runs, capacity and logs.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Monitor hub</b><small>Run history</small></span><span class="f-back">Status of pipelines, dataflows, notebooks and more.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Capacity Metrics app</b><small>CU usage</small></span><span class="f-back">Capacity consumption, throttling and overload.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Workspace monitoring</b><small>Logs in KQL</small></span><span class="f-back">Detailed logs in an Eventhouse you can query.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-700-o-3-1">Notes 3.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="3">
+        <div class="hc-head"><span class="hc-tag">3.2 · Errors</span><h3>Read the output · Retry · Fix the schema</h3><p class="hc-line">Where to look when something fails.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Pipeline error</b><small>Activity output</small></span><span class="f-back">Open the failed activity's output and error message.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Retry policy</b><small>Transient failures</small></span><span class="f-back">Set retries and intervals on activities.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Schema drift</b><small>Columns changed</small></span><span class="f-back">Enable schema evolution or update mappings.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Notebook error</b><small>Spark logs</small></span><span class="f-back">Check the cell output and Spark application logs.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-700-o-3-2">Notes 3.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="3">
+        <div class="hc-head"><span class="hc-tag">3.3 · Delta tuning</span><h3>V-Order · OPTIMIZE · VACUUM · Partition</h3><p class="hc-line">Fewer, better files read faster.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>V-Order</b><small>Read-optimized</small></span><span class="f-back">Write-time sorting and compression for faster reads.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>OPTIMIZE</b><small>Compact</small></span><span class="f-back">Merge small files into larger ones.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>VACUUM</b><small>Clean up</small></span><span class="f-back">Remove old unreferenced files (limits time travel).</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Partitioning</b><small>Prune</small></span><span class="f-back">Split very large tables by a low-cardinality column such as date.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-700-o-3-3">Notes 3.3 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mem-sec" id="m-sort">
+    <div class="ms-head"><span class="ms-n">2</span><div><h2>Sort it</h2><p class="muted">One item at a time: tap the bucket it belongs in. Wrong answers show why.</p></div></div>
+    <script type="application/json" data-widget="sorts">[{"name":"Which tool?","d":1,"s":"1.4","buckets":["Pipeline","Notebook","Dataflow Gen2"],"items":[["Run three steps in order and retry on failure",0,"Orchestration."],["Parse nested JSON with PySpark at scale",1,"Code."],["An analyst cleans a CSV with point-and-click steps",2,"Low code."],["Start a load when a file lands in storage",0,"Storage event trigger."]]},{"name":"Loading pattern","d":2,"s":"2.1","buckets":["Full load","Incremental (watermark)","CDC","SCD Type 2"],"items":[["Small lookup table, reload it all nightly",0,"Simple full reload."],["Load rows where ModifiedDate > last run",1,"High-water mark."],["Apply source inserts, updates and deletes",2,"Change data capture."],["Keep every past address of a customer",3,"History rows."]]},{"name":"Batch ingestion","d":2,"s":"2.2","buckets":["Shortcut","Mirroring","Copy activity","Notebook"],"items":[["Read S3 data without copying it",0,"Shortcut."],["Keep an Azure SQL DB replicated in near real time",1,"Mirroring."],["Copy 5 TB from on-premises nightly",2,"Copy at scale."],["Complex cleansing with custom Python logic",3,"Notebook."]]},{"name":"Streaming component","d":2,"s":"2.3","buckets":["Eventstream","Eventhouse","Activator"],"items":[["Ingest IoT events and filter them without code",0,"Eventstream."],["Run KQL over the last hour of telemetry",1,"Eventhouse."],["Email the team when temperature exceeds 80°C",2,"Activator reacts."],["Route events to a lakehouse and a KQL database",0,"Eventstream destinations."]]},{"name":"Window type","d":2,"s":"2.3","buckets":["Tumbling","Hopping","Sliding","Session"],"items":[["Count per 5 minutes, no overlap",0,"Fixed, back to back."],["5-minute average reported every minute",1,"Overlapping fixed windows."],["Alert when 3 events happen within any 10 seconds",2,"Window per event."],["Group a user's clicks until 30 minutes of inactivity",3,"Session."]]},{"name":"Monitoring tool","d":3,"s":"3.1","buckets":["Monitor hub","Capacity Metrics app","Workspace monitoring"],"items":[["Did last night's pipeline succeed?",0,"Run history."],["Is the capacity being throttled?",1,"CU usage."],["Query detailed item logs with KQL",2,"Workspace monitoring Eventhouse."],["Which items use the most capacity units?",1,"Capacity Metrics."]]},{"name":"Delta maintenance","d":3,"s":"3.3","buckets":["OPTIMIZE","VACUUM","V-Order","Partitioning"],"items":[["Thousands of tiny files slow reads",0,"Compact them."],["Old files waste storage",1,"Remove unreferenced files."],["Faster Power BI Direct Lake reads",2,"Read-optimized layout."],["Queries always filter one year of a huge table",3,"Partition pruning."]]}]</script>
+  </section>
+
+  <section class="mem-sec" id="m-path">
+    <div class="ms-head"><span class="ms-n">3</span><div><h2>Pick the ingestion tool</h2><p class="muted">Answer one or two questions to land on the Fabric tool a DP-700 scenario wants.</p></div></div>
+    <script type="application/json" data-widget="path">{"start":"start","nodes":{"start":{"q":"What kind of data movement?","o":[["Batch data from another system","batch"],["Events arriving continuously","stream"],["Orchestrate several steps","r:pipeline"]]},"batch":{"q":"Copy it, and how?","o":[["Don't copy: reference it in place","r:shortcut"],["Keep a near-real-time replica of a database","r:mirror"],["Copy large volumes on a schedule","r:copy"],["Low-code shaping as it lands","r:dfg2"],["Complex logic in code","r:notebook"]]},"stream":{"q":"What do you need?","o":[["Ingest and route events without code","r:es"],["Store and query events with KQL","r:eh"],["Trigger an action on a condition","r:act"],["Process streams in code into Delta","r:sss"]]}},"results":{"pipeline":{"t":"Data pipeline","x":"Orchestrates activities with dependencies, retries, schedules and triggers.","s":"1.4"},"shortcut":{"t":"OneLake shortcut","x":"References data in place without copying.","s":"2.2"},"mirror":{"t":"Mirroring","x":"Near-real-time replication of supported databases into OneLake.","s":"2.2"},"copy":{"t":"Copy activity or Copy job","x":"High-throughput, scheduled data movement, including incremental copies.","s":"2.2"},"dfg2":{"t":"Dataflow Gen2","x":"Power Query shaping that writes to a destination.","s":"2.2"},"notebook":{"t":"Notebook (PySpark)","x":"Code for complex, large-scale transforms.","s":"2.2"},"es":{"t":"Eventstream","x":"No-code ingestion, transformation and routing of events.","s":"2.3"},"eh":{"t":"Eventhouse (KQL database)","x":"Fast KQL analytics over streaming data.","s":"2.3"},"act":{"t":"Activator","x":"Detects conditions in data and triggers actions.","s":"2.3"},"sss":{"t":"Spark Structured Streaming","x":"Streaming transforms in notebooks into Delta tables.","s":"2.3"}}}</script>
+  </section>
+
+  <section class="mem-sec" id="m-scen">
+    <div class="ms-head"><span class="ms-n">4</span><div><h2>Scenario drill</h2><p class="muted">Exam questions hide one or two giveaway words. Answer, then see them light up.</p></div></div>
+    <div id="scen-app"></div>
+  </section>
+</div>

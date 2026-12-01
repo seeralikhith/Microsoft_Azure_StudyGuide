@@ -1,0 +1,151 @@
+<div class="tool mem">
+  <div class="tool-head">
+    <p class="eyebrow">Memory aids · DP-600</p>
+    <h2 style="margin-bottom:0">Remember it, then spot it</h2>
+    <p class="muted">DP-600 is about choosing the right Fabric item and technique: lakehouse or warehouse, shortcut or copy, Import or Direct Lake, and how to secure and ship it. Learn the hooks, sort a few rounds, then drill scenarios until the giveaway words jump out at you.</p>
+  </div>
+  <div class="mem-jump" role="navigation" aria-label="Memory aids sections">
+    <button type="button" class="chip" data-mem-jump="m-hooks"><span class="mj-n">1</span>Memory hooks</button>
+    <button type="button" class="chip" data-mem-jump="m-sort"><span class="mj-n">2</span>Sort it</button>
+    <button type="button" class="chip" data-mem-jump="m-path"><span class="mj-n">3</span>Pick the Fabric item</button>
+    <button type="button" class="chip" data-mem-jump="m-scen"><span class="mj-n">4</span>Scenario drill</button>
+  </div>
+
+  <section class="mem-sec" id="m-hooks">
+    <div class="ms-head"><span class="ms-n">1</span><div><h2>Memory hooks</h2><p class="muted">Tap a tile to flip it. Say the answer before you look.</p></div><button type="button" class="btn ghost sm" data-flip-all>Flip all</button></div>
+    <div class="hooks">
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.1 · Workspace roles</span><h3>Admin · Member · Contributor · Viewer</h3><p class="hc-line">Who can manage, share, edit or just read.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Admin</b><small>Full control</small></span><span class="f-back">Manage the workspace, its access and settings.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Member</b><small>Share</small></span><span class="f-back">Everything a contributor can do, plus share and add members.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Contributor</b><small>Create and edit</small></span><span class="f-back">Build and change items; can't manage access.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Viewer</b><small>Read</small></span><span class="f-back">View content; can query the SQL endpoint if granted.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-600-o-1-1">Notes 1.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.1 · Data security</span><h3>Rows · Columns · Objects · Labels</h3><p class="hc-line">RLS, CLS, OLS and sensitivity labels.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>RLS</b><small>Which rows</small></span><span class="f-back">Filter rows per user in the warehouse or semantic model.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>CLS</b><small>Which columns</small></span><span class="f-back">Hide columns from some users (warehouse GRANT on columns).</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>OLS</b><small>Which tables or columns in a model</small></span><span class="f-back">Hide model objects entirely from roles.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Sensitivity label</b><small>Protect</small></span><span class="f-back">Purview labels that follow data, including exports.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-600-o-1-1">Notes 1.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.2 · Lifecycle</span><h3>Git · Pipelines · PBIP · XMLA</h3><p class="hc-line">Version, promote, open with tools.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Git integration</b><small>Version control</small></span><span class="f-back">Connect a workspace to Azure DevOps or GitHub; commit and update.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Deployment pipelines</b><small>Dev → Test → Prod</small></span><span class="f-back">Promote items between stage workspaces with deployment rules.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>PBIP</b><small>Project files</small></span><span class="f-back">Power BI Project format: readable files that work well in Git.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>XMLA endpoint</b><small>Tool access</small></span><span class="f-back">Read-write access for Tabular Editor, SSMS and scripts.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-600-o-1-2">Notes 1.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.1 · Where data lives</span><h3>Lakehouse · Warehouse · Eventhouse</h3><p class="hc-line">Spark files, T-SQL tables, real-time KQL.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Lakehouse</b><small>Files + Delta tables</small></span><span class="f-back">Spark notebooks and a read-only SQL analytics endpoint.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Warehouse</b><small>Full T-SQL</small></span><span class="f-back">Insert, update and delete with T-SQL and multi-table transactions.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Eventhouse</b><small>Streaming + KQL</small></span><span class="f-back">KQL databases for fast analytics on events and logs.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-600-o-2-1">Notes 2.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.1 · Bringing data in</span><h3>Shortcut · Mirror · Copy · Dataflow</h3><p class="hc-line">Point to it, replicate it, or move and shape it.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Shortcut</b><small>Point, don't copy</small></span><span class="f-back">Reference ADLS, S3 or other OneLake data in place.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Mirroring</b><small>Replicate</small></span><span class="f-back">Near-real-time copy of Azure SQL, Cosmos DB, Snowflake and more into OneLake.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Pipeline Copy</b><small>Move at scale</small></span><span class="f-back">Bulk copy and orchestration with Data Factory pipelines.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Dataflow Gen2</b><small>Low-code shaping</small></span><span class="f-back">Power Query transformations that land in a destination.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-600-o-2-1">Notes 2.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.2 · Transform tools</span><h3>Power Query · T-SQL · PySpark</h3><p class="hc-line">Pick by skill and scale.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Power Query (Dataflow Gen2)</b><small>Low code</small></span><span class="f-back">Point-and-click shaping for analysts.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>T-SQL</b><small>Warehouse</small></span><span class="f-back">Views, stored procedures and CTAS in the warehouse.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>PySpark / Spark SQL</b><small>Notebooks</small></span><span class="f-back">Large-scale transforms in the lakehouse.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-600-o-2-2">Notes 2.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.2 · Modeling data</span><h3>Star schema · SCD · Surrogate keys</h3><p class="hc-line">Shape tables for analytics.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Star schema</b><small>Facts + dimensions</small></span><span class="f-back">Facts hold measures; dimensions describe them.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>SCD Type 1</b><small>Overwrite</small></span><span class="f-back">Replace old values; no history.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>SCD Type 2</b><small>Keep history</small></span><span class="f-back">Add a new row with validity dates.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Surrogate key</b><small>Integer key</small></span><span class="f-back">Warehouse-generated key independent of source IDs.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-600-o-2-2">Notes 2.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.3 · Query tools</span><h3>SQL endpoint · Visual query · KQL · DAX query view</h3><p class="hc-line">One tool per engine.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>SQL analytics endpoint</b><small>T-SQL reads</small></span><span class="f-back">Query lakehouse tables with T-SQL (read only).</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Visual query editor</b><small>No code</small></span><span class="f-back">Build queries by dragging tables.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>KQL queryset</b><small>Eventhouse</small></span><span class="f-back">Kusto queries over real-time data.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>DAX query view</b><small>Semantic model</small></span><span class="f-back">Write and test DAX queries in Power BI Desktop.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-600-o-2-3">Notes 2.3 →</a>
+      </div>
+
+      <div class="hook-card" data-d="3">
+        <div class="hc-head"><span class="hc-tag">3.1 · Storage modes</span><h3>Import · DirectQuery · Direct Lake</h3><p class="hc-line">Copy, query live, or read Delta directly.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Import</b><small>Copied</small></span><span class="f-back">Fastest; data as fresh as the last refresh.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>DirectQuery</b><small>Live source</small></span><span class="f-back">Always current; slower; sends queries to the source.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Direct Lake</b><small>Delta in OneLake</small></span><span class="f-back">Import-like speed without import refresh; falls back to DirectQuery when needed.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-600-o-3-1">Notes 3.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="3">
+        <div class="hc-head"><span class="hc-tag">3.1 · Model features</span><h3>Calculation groups · Field parameters · Composite</h3><p class="hc-line">Less repetition, more flexibility.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Calculation group</b><small>Reuse logic</small></span><span class="f-back">One set of items (YTD, PY) applied to any measure.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Field parameters</b><small>User picks</small></span><span class="f-back">Let users switch the measure or dimension in a visual.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Composite model</b><small>Mix modes</small></span><span class="f-back">Import and DirectQuery tables in one model.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-600-o-3-1">Notes 3.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="3">
+        <div class="hc-head"><span class="hc-tag">3.2 · Optimize</span><h3>Analyze · Rules · Fewer columns · Partitions</h3><p class="hc-line">Measure first, then fix.</p></div>
+        <div class="flips pipe">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Performance analyzer</b><small>Slow visuals</small></span><span class="f-back">Times each visual's DAX query and rendering.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Best Practice Analyzer</b><small>Rules</small></span><span class="f-back">Tabular Editor rules that flag model anti-patterns.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Reduce cardinality</b><small>Smaller</small></span><span class="f-back">Remove columns, split date-time, lower precision.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Incremental refresh</b><small>Partitions</small></span><span class="f-back">Refresh only recent data in large Import tables.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Large semantic model format</b><small>Over 10 GB</small></span><span class="f-back">Allows models to grow beyond the default size limit.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-600-o-3-2">Notes 3.2 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mem-sec" id="m-sort">
+    <div class="ms-head"><span class="ms-n">2</span><div><h2>Sort it</h2><p class="muted">One item at a time: tap the bucket it belongs in. Wrong answers show why.</p></div></div>
+    <script type="application/json" data-widget="sorts">[{"name":"Lakehouse, warehouse or eventhouse?","d":2,"s":"2.1","buckets":["Lakehouse","Warehouse","Eventhouse"],"items":[["Data engineers use Spark notebooks on files and Delta tables",0,"Lakehouse."],["SQL developers need UPDATE, DELETE and multi-table transactions",1,"Warehouse."],["Streaming telemetry queried with KQL in seconds",2,"Eventhouse."],["Store raw JSON and images next to tables",0,"Lakehouse Files area."],["Stored procedures and T-SQL ETL",1,"Warehouse."]]},{"name":"Get the data","d":2,"s":"2.1","buckets":["Shortcut","Mirroring","Pipeline Copy","Dataflow Gen2"],"items":[["Use ADLS Gen2 data without copying it",0,"Shortcut points in place."],["Keep an Azure SQL database replicated into OneLake in near real time",1,"Mirroring."],["Bulk-load 2 TB nightly with orchestration",2,"Pipeline Copy activity."],["An analyst cleans an Excel source with point-and-click steps",3,"Dataflow Gen2."]]},{"name":"Storage mode","d":3,"s":"3.1","buckets":["Import","DirectQuery","Direct Lake"],"items":[["Delta tables in a lakehouse, near-real-time, no refresh wait",2,"Direct Lake."],["Source is an external SQL database that must stay live",1,"DirectQuery."],["Small Excel data, fastest visuals",0,"Import."],["Big lakehouse tables, Import-like speed",2,"Direct Lake."]]},{"name":"Security layer","d":1,"s":"1.1","buckets":["Workspace role","RLS","CLS / OLS","Sensitivity label"],"items":[["A colleague can build items but not manage access",0,"Contributor role."],["Regional managers see only their region's rows",1,"Row-level security."],["Hide the Salary column from most users",2,"Column or object security."],["Exports must stay encrypted as Confidential",3,"Purview label."]]},{"name":"Lifecycle tool","d":1,"s":"1.2","buckets":["Git integration","Deployment pipeline","XMLA endpoint"],"items":[["Track changes and branch per developer",0,"Source control."],["Promote content from Test to Production with rules",1,"Pipelines."],["Edit a published model in Tabular Editor",2,"XMLA read-write."],["Roll back to yesterday's version of a notebook",0,"Git history."]]},{"name":"SCD type","d":2,"s":"2.2","buckets":["Type 1","Type 2"],"items":[["Correct a misspelled city; history doesn't matter",0,"Overwrite."],["Report sales by the region a customer belonged to at the time",1,"Keep history."],["Track every address change with start and end dates",1,"New rows per change."],["Update a phone number in place",0,"Overwrite."]]}]</script>
+  </section>
+
+  <section class="mem-sec" id="m-path">
+    <div class="ms-head"><span class="ms-n">3</span><div><h2>Pick the Fabric item</h2><p class="muted">Answer one or two questions to land on the Fabric item or technique a DP-600 scenario wants.</p></div></div>
+    <script type="application/json" data-widget="path">{"start":"start","nodes":{"start":{"q":"What do you need?","o":[["A place to store and transform data","store"],["Bring external data in","ingest"],["A semantic model storage mode","mode"],["Move content between environments","r:pipeline"]]},"store":{"q":"Who works with it, and how?","o":[["Data engineers with Spark and files","r:lakehouse"],["SQL developers with full T-SQL DML","r:warehouse"],["Real-time events with KQL","r:eventhouse"]]},"ingest":{"q":"Copy it or not?","o":[["Don't copy: reference it where it is","r:shortcut"],["Keep a live replica of an operational database","r:mirror"],["Copy at scale on a schedule","r:copy"],["Low-code shaping as it lands","r:dfg2"]]},"mode":{"q":"Where is the data?","o":[["Delta tables in OneLake","r:dl"],["An external database that must stay live","r:dq"],["Small or mixed sources; fastest queries","r:import"]]}},"results":{"pipeline":{"t":"Deployment pipelines","x":"Promote items across Dev, Test and Prod with deployment rules.","s":"1.2"},"lakehouse":{"t":"Lakehouse","x":"Files and Delta tables for Spark, with a SQL analytics endpoint.","s":"2.1"},"warehouse":{"t":"Warehouse","x":"Full T-SQL with inserts, updates, deletes and transactions.","s":"2.1"},"eventhouse":{"t":"Eventhouse","x":"KQL databases for real-time analytics.","s":"2.1"},"shortcut":{"t":"OneLake shortcut","x":"Reference external or other OneLake data without copying.","s":"2.1"},"mirror":{"t":"Mirroring","x":"Near-real-time replication of supported databases into OneLake.","s":"2.1"},"copy":{"t":"Pipeline with a Copy activity","x":"Scalable, orchestrated data movement.","s":"2.1"},"dfg2":{"t":"Dataflow Gen2","x":"Power Query shaping that writes to a destination.","s":"2.1"},"dl":{"t":"Direct Lake","x":"Reads Delta tables directly with Import-like speed.","s":"3.1"},"dq":{"t":"DirectQuery","x":"Queries the source live at view time.","s":"3.1"},"import":{"t":"Import","x":"Copies data into the model for the fastest queries.","s":"3.1"}}}</script>
+  </section>
+
+  <section class="mem-sec" id="m-scen">
+    <div class="ms-head"><span class="ms-n">4</span><div><h2>Scenario drill</h2><p class="muted">Exam questions hide one or two giveaway words. Answer, then see them light up.</p></div></div>
+    <div id="scen-app"></div>
+  </section>
+</div>

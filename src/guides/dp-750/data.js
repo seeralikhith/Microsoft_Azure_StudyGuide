@@ -183,5 +183,358 @@ qs: [
  {d:4,s:"4.4",q:"A bad write corrupted a Delta table an hour ago. How do you recover quickly?",o:["RESTORE TABLE … TO VERSION AS OF an earlier version","Drop and recreate the table","Run OPTIMIZE","Change the access mode"],a:[0],x:"Time travel restores an earlier version."},
  {d:4,s:"4.4",q:"You want OPTIMIZE, VACUUM and ANALYZE to run automatically on Unity Catalog managed tables. What should you enable?",o:["Predictive optimization","A compute policy","Instance pools","Workspace-catalog binding"],a:[0],x:"Predictive optimization maintains managed tables automatically."},
  {d:4,s:"4.4",q:"Which TWO places help diagnose why a declarative pipeline update failed?",o:["The pipeline event log","The pipeline's update details in the UI","system.billing.usage","Catalog Explorer comments"],a:[0,1],x:"The event log and update details show errors, lineage and metrics."}
-]
+],
+ scen: [
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "A nightly production job runs on [[all-purpose compute]]. How do you [[cut cost simply]]?",
+   "o": [
+    "Use job compute or serverless",
+    "Add more workers",
+    "Use a bigger driver",
+    "Disable Photon"
+   ],
+   "a": 0,
+   "x": "Job compute and serverless are cheaper for automated runs."
+  },
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "Many analysts [[share one cluster]] and must see only what Unity Catalog allows.",
+   "o": [
+    "Standard access mode",
+    "Dedicated access mode",
+    "No isolation",
+    "SQL warehouse only"
+   ],
+   "a": 0,
+   "x": "Standard mode isolates users with Unity Catalog."
+  },
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "Admins must [[stop huge clusters]] and [[enforce a cost-center tag]].",
+   "o": [
+    "Compute policy",
+    "Secret scope",
+    "Delta Sharing",
+    "Row filter"
+   ],
+   "a": 0,
+   "x": "Compute policies restrict settings and require tags."
+  },
+  {
+   "d": 1,
+   "s": "1.2",
+   "t": "Files must [[remain after the table is dropped]] because other tools read them.",
+   "o": [
+    "External table",
+    "Managed table",
+    "Materialized view",
+    "Temporary view"
+   ],
+   "a": 0,
+   "x": "Dropping an external table removes only metadata."
+  },
+  {
+   "d": 1,
+   "s": "1.2",
+   "t": "Raw images and CSVs must be [[governed by Unity Catalog]] but aren't tables.",
+   "o": [
+    "A volume",
+    "A DBFS mount",
+    "A cluster library",
+    "A temp view"
+   ],
+   "a": 0,
+   "x": "Volumes govern non-tabular files."
+  },
+  {
+   "d": 1,
+   "s": "1.2",
+   "t": "The prod catalog must [[not be reachable from the dev workspace]].",
+   "o": [
+    "Workspace-catalog binding",
+    "Row filter",
+    "Compute policy",
+    "Delta Sharing"
+   ],
+   "a": 0,
+   "x": "Binding limits catalogs to chosen workspaces."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "Analysts have SELECT on a table but [[get permission errors]].",
+   "o": [
+    "They need USE CATALOG and USE SCHEMA",
+    "They need MODIFY",
+    "They need ownership",
+    "They need a bigger cluster"
+   ],
+   "a": 0,
+   "x": "Parent USE privileges are required."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "Only the [[hr group]] may see [[full email addresses]].",
+   "o": [
+    "Column mask",
+    "Row filter",
+    "External location",
+    "VACUUM"
+   ],
+   "a": 0,
+   "x": "Column masks return real or masked values per user."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "A production job [[breaks when its creator leaves]].",
+   "o": [
+    "Run it as a service principal",
+    "Give the creator more rights",
+    "Use all-purpose compute",
+    "Turn off notifications"
+   ],
+   "a": 0,
+   "x": "Service principals give jobs a stable identity."
+  },
+  {
+   "d": 2,
+   "s": "2.2",
+   "t": "Before changing a column you need [[every downstream table and dashboard]].",
+   "o": [
+    "Column lineage in Catalog Explorer",
+    "Spark UI",
+    "Driver logs",
+    "DESCRIBE DETAIL"
+   ],
+   "a": 0,
+   "x": "Lineage shows downstream dependencies."
+  },
+  {
+   "d": 2,
+   "s": "2.2",
+   "t": "A partner [[without Databricks]] needs [[live read access]] to gold tables.",
+   "o": [
+    "Delta Sharing (open sharing)",
+    "Nightly CSV export",
+    "Lakehouse Federation",
+    "Column mask"
+   ],
+   "a": 0,
+   "x": "Open sharing works with any platform."
+  },
+  {
+   "d": 3,
+   "s": "3.1",
+   "t": "A customer dimension must [[keep every past address]].",
+   "o": [
+    "SCD Type 2",
+    "SCD Type 1",
+    "Delete and reload",
+    "Temporary view"
+   ],
+   "a": 0,
+   "x": "Type 2 adds rows with validity dates."
+  },
+  {
+   "d": 3,
+   "s": "3.1",
+   "t": "A new table is filtered by [[different columns over time]].",
+   "o": [
+    "Liquid clustering",
+    "Partition by a unique ID",
+    "No layout ever",
+    "Z-ORDER without OPTIMIZE"
+   ],
+   "a": 0,
+   "x": "Liquid clustering keys can change."
+  },
+  {
+   "d": 3,
+   "s": "3.2",
+   "t": "JSON files [[arrive all day]]; ingestion must be [[incremental]] with [[schema evolution]].",
+   "o": [
+    "Auto Loader",
+    "COPY INTO run by hand",
+    "Lakehouse Federation",
+    "Delta Sharing"
+   ],
+   "a": 0,
+   "x": "Auto Loader tracks new files and evolves schemas."
+  },
+  {
+   "d": 3,
+   "s": "3.2",
+   "t": "A batch load must be [[safe to rerun]] without duplicating files.",
+   "o": [
+    "COPY INTO",
+    "INSERT INTO SELECT",
+    "OPTIMIZE",
+    "VACUUM"
+   ],
+   "a": 0,
+   "x": "COPY INTO is idempotent."
+  },
+  {
+   "d": 3,
+   "s": "3.2",
+   "t": "An hourly job should [[process all new files, then stop]].",
+   "o": [
+    "trigger(availableNow=True)",
+    "Continuous trigger",
+    "No trigger",
+    "A materialized view"
+   ],
+   "a": 0,
+   "x": "availableNow processes available data then stops."
+  },
+  {
+   "d": 3,
+   "s": "3.3",
+   "t": "Changed customer rows must be [[upserted by customer_id]].",
+   "o": [
+    "MERGE INTO",
+    "COPY INTO",
+    "INSERT OVERWRITE",
+    "VACUUM"
+   ],
+   "a": 0,
+   "x": "MERGE updates matches and inserts new rows."
+  },
+  {
+   "d": 3,
+   "s": "3.3",
+   "t": "A MERGE fails because [[several source rows match one target row]].",
+   "o": [
+    "Deduplicate the source first",
+    "Run VACUUM",
+    "Use an external table",
+    "Disable Photon"
+   ],
+   "a": 0,
+   "x": "Each target row can match only one source row."
+  },
+  {
+   "d": 3,
+   "s": "3.3",
+   "t": "Downstream jobs should read [[only rows changed since the last run]].",
+   "o": [
+    "Change Data Feed",
+    "Photon",
+    "Auto-termination",
+    "A volume"
+   ],
+   "a": 0,
+   "x": "Change Data Feed records row-level changes."
+  },
+  {
+   "d": 3,
+   "s": "3.4",
+   "t": "A pipeline must [[continue]] but [[discard rows with a null order_id]].",
+   "o": [
+    "ON VIOLATION DROP ROW",
+    "ON VIOLATION FAIL UPDATE",
+    "No action (warn)",
+    "A CHECK constraint"
+   ],
+   "a": 0,
+   "x": "DROP ROW removes invalid rows and counts them."
+  },
+  {
+   "d": 3,
+   "s": "3.4",
+   "t": "Any [[invalid date must stop]] the pipeline update.",
+   "o": [
+    "ON VIOLATION FAIL UPDATE",
+    "ON VIOLATION DROP ROW",
+    "Warn",
+    "VACUUM"
+   ],
+   "a": 0,
+   "x": "FAIL UPDATE stops the update."
+  },
+  {
+   "d": 4,
+   "s": "4.1",
+   "t": "A gold aggregate must [[always reflect current silver data]], including updates.",
+   "o": [
+    "Materialized view",
+    "Streaming table",
+    "Temporary view",
+    "Volume"
+   ],
+   "a": 0,
+   "x": "Materialized views stay correct for current inputs."
+  },
+  {
+   "d": 4,
+   "s": "4.2",
+   "t": "A job should start [[as soon as files land]] in a volume.",
+   "o": [
+    "File arrival trigger",
+    "Every-minute schedule",
+    "Continuous trigger",
+    "Manual run"
+   ],
+   "a": 0,
+   "x": "File arrival triggers start on new files."
+  },
+  {
+   "d": 4,
+   "s": "4.2",
+   "t": "A run failed at task 4 of 6; rerun [[without repeating tasks 1–3]].",
+   "o": [
+    "Repair the run",
+    "Start a new run",
+    "Clone the job",
+    "Delete history"
+   ],
+   "a": 0,
+   "x": "Repair reruns only failed and skipped tasks."
+  },
+  {
+   "d": 4,
+   "s": "4.3",
+   "t": "Jobs and pipelines must deploy [[consistently to dev, test and prod from Git]].",
+   "o": [
+    "Databricks Asset Bundles",
+    "Manual notebook export",
+    "Delta Sharing",
+    "Instance pools"
+   ],
+   "a": 0,
+   "x": "Bundles define resources as code with targets."
+  },
+  {
+   "d": 4,
+   "s": "4.4",
+   "t": "In the Spark UI, [[one task runs 40 minutes]] while the rest take one.",
+   "o": [
+    "Data skew",
+    "Too many catalogs",
+    "Missing secret scope",
+    "Auto-termination"
+   ],
+   "a": 0,
+   "x": "A few slow tasks point to skew."
+  },
+  {
+   "d": 4,
+   "s": "4.4",
+   "t": "A big table is joined to a [[10 MB lookup table]] with a [[huge shuffle]].",
+   "o": [
+    "Broadcast the small table",
+    "Partition the lookup by ID",
+    "Disable AQE",
+    "Increase VACUUM retention"
+   ],
+   "a": 0,
+   "x": "Broadcast joins avoid shuffling the large table."
+  }
+ ]
 };

@@ -173,5 +173,449 @@ qs: [
  {d:3,s:"3.4",q:"You want to know whether an Azure outage is affecting the regions and services your subscription uses. Which service?",o:["Azure Service Health","Azure Advisor","Application Insights","Microsoft Purview"],a:[0],x:"Service Health reports incidents and planned maintenance that affect you."},
  {d:3,s:"3.4",q:"Developers need to track their web app's request rates, failures and dependency calls. Which feature?",o:["Application Insights","Azure Advisor","Resource locks","Azure Arc"],a:[0],x:"Application Insights is Azure Monitor's application performance monitoring."},
  {d:3,s:"3.4",q:"Which TWO capabilities are part of Azure Monitor?",o:["Log Analytics","Alerts with action groups","Azure Policy","Pricing calculator"],a:[0,1],x:"Azure Monitor includes metrics, Log Analytics, alerts and Application Insights."}
-]
+],
+ scen: [
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "A company wants to [[stop buying servers up front]] and [[pay only for what it uses]]. Which benefit is this?",
+   "o": [
+    "Consumption-based (OpEx) pricing",
+    "Capital expenditure",
+    "Private cloud",
+    "Vertical scaling"
+   ],
+   "a": 0,
+   "x": "The cloud moves spending from CapEx to OpEx with pay-as-you-go pricing."
+  },
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "A bank keeps some systems [[in its own datacenter]] and [[connects them to Azure]] for others.",
+   "o": [
+    "Hybrid cloud",
+    "Public cloud",
+    "Private cloud",
+    "Multi-cloud"
+   ],
+   "a": 0,
+   "x": "Public and private working together is hybrid."
+  },
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "A startup uses [[Azure and another public cloud provider]] to avoid lock-in.",
+   "o": [
+    "Multi-cloud",
+    "Hybrid cloud",
+    "Private cloud",
+    "Sovereign cloud"
+   ],
+   "a": 0,
+   "x": "Several public providers is multi-cloud."
+  },
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "In a SaaS app, who is responsible for [[user accounts and the data they create]]?",
+   "o": [
+    "The customer",
+    "Microsoft",
+    "The internet provider",
+    "Nobody"
+   ],
+   "a": 0,
+   "x": "Data, devices, accounts and identities are always the customer's."
+  },
+  {
+   "d": 1,
+   "s": "1.2",
+   "t": "An online store [[adds servers automatically]] during a sale and [[removes them afterwards]].",
+   "o": [
+    "Elasticity",
+    "High availability",
+    "Predictability",
+    "Governance"
+   ],
+   "a": 0,
+   "x": "Automatic scaling out and in with demand is elasticity."
+  },
+  {
+   "d": 1,
+   "s": "1.2",
+   "t": "A VM is resized to [[more CPU and memory]].",
+   "o": [
+    "Vertical scaling (scale up)",
+    "Horizontal scaling (scale out)",
+    "Elasticity",
+    "Load balancing"
+   ],
+   "a": 0,
+   "x": "A bigger machine is vertical scaling."
+  },
+  {
+   "d": 1,
+   "s": "1.2",
+   "t": "A service promises [[99.95% uptime]] and keeps running when a server fails.",
+   "o": [
+    "High availability",
+    "Scalability",
+    "Agility",
+    "Predictability"
+   ],
+   "a": 0,
+   "x": "Staying up despite failures, backed by an SLA, is high availability."
+  },
+  {
+   "d": 1,
+   "s": "1.3",
+   "t": "Developers want to [[deploy code without managing the OS]] or patching servers.",
+   "o": [
+    "PaaS",
+    "IaaS",
+    "SaaS",
+    "On-premises"
+   ],
+   "a": 0,
+   "x": "PaaS manages the platform; you bring the app."
+  },
+  {
+   "d": 1,
+   "s": "1.3",
+   "t": "An admin needs [[full control of the operating system]] for custom software.",
+   "o": [
+    "IaaS",
+    "PaaS",
+    "SaaS",
+    "Serverless"
+   ],
+   "a": 0,
+   "x": "IaaS gives OS-level control."
+  },
+  {
+   "d": 1,
+   "s": "1.3",
+   "t": "Staff use [[Microsoft 365 email and Teams]], which the company doesn't install or manage.",
+   "o": [
+    "SaaS",
+    "PaaS",
+    "IaaS",
+    "Hybrid"
+   ],
+   "a": 0,
+   "x": "Finished software delivered as a service is SaaS."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "An app must survive [[the failure of a single datacenter]] within a region.",
+   "o": [
+    "Availability zones",
+    "Region pairs",
+    "Resource groups",
+    "Management groups"
+   ],
+   "a": 0,
+   "x": "Zones are separate datacenters inside a region."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "Resources for one project should be [[deployed, managed and deleted together]].",
+   "o": [
+    "Resource group",
+    "Subscription",
+    "Management group",
+    "Region"
+   ],
+   "a": 0,
+   "x": "A resource group shares a lifecycle."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "A policy must apply to [[many subscriptions at once]].",
+   "o": [
+    "Management group",
+    "Resource group",
+    "Availability set",
+    "Tag"
+   ],
+   "a": 0,
+   "x": "Management groups sit above subscriptions."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "A government agency needs a [[physically isolated Azure cloud]] for compliance.",
+   "o": [
+    "Sovereign region",
+    "Availability zone",
+    "Region pair",
+    "Edge zone"
+   ],
+   "a": 0,
+   "x": "Sovereign regions such as Azure Government are isolated clouds."
+  },
+  {
+   "d": 2,
+   "s": "2.2",
+   "t": "Code should run [[only when a file is uploaded]], and the company wants to [[pay only per execution]].",
+   "o": [
+    "Azure Functions",
+    "Azure Virtual Machines",
+    "Azure Virtual Desktop",
+    "Azure Kubernetes Service"
+   ],
+   "a": 0,
+   "x": "Event-driven, pay-per-run code is Functions (serverless)."
+  },
+  {
+   "d": 2,
+   "s": "2.2",
+   "t": "A team needs [[full Kubernetes control]] for dozens of microservices.",
+   "o": [
+    "Azure Kubernetes Service",
+    "Azure Container Instances",
+    "Azure App Service",
+    "Azure Functions"
+   ],
+   "a": 0,
+   "x": "AKS is managed Kubernetes."
+  },
+  {
+   "d": 2,
+   "s": "2.2",
+   "t": "A [[private connection to Azure that doesn't use the internet]] is required.",
+   "o": [
+    "ExpressRoute",
+    "VPN Gateway",
+    "VNet peering",
+    "Azure DNS"
+   ],
+   "a": 0,
+   "x": "ExpressRoute is a dedicated private link."
+  },
+  {
+   "d": 2,
+   "s": "2.2",
+   "t": "Two [[Azure virtual networks]] must communicate privately.",
+   "o": [
+    "VNet peering",
+    "ExpressRoute",
+    "Point-to-site VPN",
+    "Azure Front Door"
+   ],
+   "a": 0,
+   "x": "Peering connects VNets over the Microsoft backbone."
+  },
+  {
+   "d": 2,
+   "s": "2.3",
+   "t": "Data must survive a [[regional outage]] at the [[lowest geo-redundant cost]].",
+   "o": [
+    "GRS",
+    "LRS",
+    "ZRS",
+    "GZRS"
+   ],
+   "a": 0,
+   "x": "GRS copies to the paired region; GZRS costs more."
+  },
+  {
+   "d": 2,
+   "s": "2.3",
+   "t": "Compliance files are kept for [[seven years]] and [[retrieval can take hours]].",
+   "o": [
+    "Archive tier",
+    "Hot tier",
+    "Cool tier",
+    "Premium SSD"
+   ],
+   "a": 0,
+   "x": "Archive is cheapest and offline; rehydration takes hours."
+  },
+  {
+   "d": 2,
+   "s": "2.3",
+   "t": "An on-premises [[file share]] must be [[mounted over SMB]] after moving to Azure.",
+   "o": [
+    "Azure Files",
+    "Blob Storage",
+    "Queue Storage",
+    "Table Storage"
+   ],
+   "a": 0,
+   "x": "Azure Files provides SMB and NFS shares."
+  },
+  {
+   "d": 2,
+   "s": "2.3",
+   "t": "[[80 TB]] must move to Azure but the [[network is too slow]].",
+   "o": [
+    "Azure Data Box",
+    "AzCopy",
+    "Azure File Sync",
+    "ExpressRoute"
+   ],
+   "a": 0,
+   "x": "Data Box ships a physical appliance."
+  },
+  {
+   "d": 2,
+   "s": "2.4",
+   "t": "Users must [[prove who they are with a second factor]] such as a phone app.",
+   "o": [
+    "Multifactor authentication",
+    "Azure RBAC",
+    "Resource locks",
+    "Azure Policy"
+   ],
+   "a": 0,
+   "x": "MFA strengthens authentication."
+  },
+  {
+   "d": 2,
+   "s": "2.4",
+   "t": "[[If a sign-in comes from an unknown country]], [[require MFA]].",
+   "o": [
+    "Conditional Access",
+    "Single sign-on",
+    "Azure Policy",
+    "Defender for Cloud"
+   ],
+   "a": 0,
+   "x": "Conditional Access applies if-then rules to sign-ins."
+  },
+  {
+   "d": 2,
+   "s": "2.4",
+   "t": "A support team should [[restart VMs but not delete them]].",
+   "o": [
+    "Azure RBAC role",
+    "Resource lock",
+    "Azure Policy",
+    "Tags"
+   ],
+   "a": 0,
+   "x": "RBAC grants specific permissions at a scope."
+  },
+  {
+   "d": 2,
+   "s": "2.4",
+   "t": "Security is designed to [[always verify]], use [[least privilege]] and [[assume breach]].",
+   "o": [
+    "Zero Trust",
+    "Defense in depth",
+    "Shared responsibility",
+    "Single sign-on"
+   ],
+   "a": 0,
+   "x": "Those are the three Zero Trust principles."
+  },
+  {
+   "d": 3,
+   "s": "3.1",
+   "t": "A manager wants to [[compare on-premises costs with Azure]] before migrating.",
+   "o": [
+    "TCO calculator",
+    "Pricing calculator",
+    "Azure Advisor",
+    "Service Health"
+   ],
+   "a": 0,
+   "x": "The TCO calculator compares on-premises and Azure."
+  },
+  {
+   "d": 3,
+   "s": "3.1",
+   "t": "Finance needs [[costs reported by department]].",
+   "o": [
+    "Tags",
+    "Resource locks",
+    "Availability zones",
+    "Management groups only"
+   ],
+   "a": 0,
+   "x": "Tag resources, then group costs by tag."
+  },
+  {
+   "d": 3,
+   "s": "3.2",
+   "t": "Nobody, [[not even an owner]], should be able to [[delete a production database]] by mistake.",
+   "o": [
+    "CanNotDelete resource lock",
+    "Azure Policy",
+    "Azure Advisor",
+    "RBAC Reader role"
+   ],
+   "a": 0,
+   "x": "Locks override permissions until removed."
+  },
+  {
+   "d": 3,
+   "s": "3.2",
+   "t": "Resources may only be created in [[approved regions]], and [[non-compliant ones are denied]].",
+   "o": [
+    "Azure Policy",
+    "Resource lock",
+    "Microsoft Purview",
+    "Service Trust Portal"
+   ],
+   "a": 0,
+   "x": "Policy enforces rules at deployment."
+  },
+  {
+   "d": 3,
+   "s": "3.3",
+   "t": "Infrastructure must be [[deployed the same way every time from code]].",
+   "o": [
+    "ARM templates or Bicep",
+    "Azure portal clicks",
+    "Azure Advisor",
+    "Service Health"
+   ],
+   "a": 0,
+   "x": "Infrastructure as code gives repeatable deployments."
+  },
+  {
+   "d": 3,
+   "s": "3.3",
+   "t": "[[On-premises servers and other clouds]] must be [[managed from Azure]].",
+   "o": [
+    "Azure Arc",
+    "Azure Migrate",
+    "ExpressRoute",
+    "Azure Policy only"
+   ],
+   "a": 0,
+   "x": "Arc projects outside resources into Azure management."
+  },
+  {
+   "d": 3,
+   "s": "3.4",
+   "t": "An admin wants an email when [[an Azure outage affects their resources]].",
+   "o": [
+    "Service Health alert",
+    "Azure Advisor",
+    "Pricing calculator",
+    "Resource lock"
+   ],
+   "a": 0,
+   "x": "Service Health reports incidents and maintenance for your resources."
+  },
+  {
+   "d": 3,
+   "s": "3.4",
+   "t": "A team wants [[recommendations to reduce cost]], such as [[resizing underused VMs]].",
+   "o": [
+    "Azure Advisor",
+    "Azure Monitor alerts",
+    "Service Health",
+    "Application Insights"
+   ],
+   "a": 0,
+   "x": "Advisor gives cost, security, reliability and performance recommendations."
+  }
+ ]
 };

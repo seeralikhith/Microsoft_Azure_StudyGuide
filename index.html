@@ -112,13 +112,7 @@ strong{font-weight:600}
 /* views */
 .view{padding-block:32px 72px}
 
-/* hero */
-.hero{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:40px; padding-bottom:36px; border-bottom:1px solid var(--line); margin-bottom:36px; align-items:start}
-.hero-text{display:flex; flex-direction:column; gap:16px}
-.hero-side{display:flex; flex-direction:column; gap:18px}
-@media (max-width:56.25em){.hero{grid-template-columns:1fr; gap:28px}}
 .meter{display:flex; flex-direction:column; gap:6px; max-width:420px}
-.meter-top{display:flex; justify-content:space-between; font-size:.875rem; color:var(--ink-2); font-variant-numeric:tabular-nums}
 .meter-track{height:8px; border-radius:4px; background:var(--surface-2); overflow:hidden}
 .meter-fill{height:100%; width:0; background:var(--accent); border-radius:4px; transition:width .3s}
 .panel{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px}
@@ -243,7 +237,6 @@ article{min-width:0; max-width:780px}
 .face .term{margin:auto 0; font-family:var(--f-display); font-stretch:87.5%; font-weight:800; font-size:clamp(1.7rem,4.6vw,2.5rem); line-height:1.1; text-wrap:balance; text-align:center}
 .face .def{margin:auto 0; font-size:1.125rem; line-height:1.6; text-align:center; text-wrap:pretty}
 .face .back-term{font-family:var(--f-display); font-stretch:87.5%; font-weight:700; color:var(--ink-2); font-size:1rem}
-.fc-bar{display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:center}
 .fc-count{font-family:var(--f-mono); font-size:.85rem; color:var(--ink-2); font-variant-numeric:tabular-nums}
 .btn.known[aria-pressed="true"]{background:var(--good-soft); border-color:var(--good); color:var(--good)}
 .check-inline{display:inline-flex; gap:8px; align-items:center; font-size:.9rem; color:var(--ink-2); cursor:pointer}
@@ -620,11 +613,8 @@ body.hub .crumb, body.hub .crumb-sep, body.hub .tabs, body.hub .search-btn{displ
 .tier-h{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .tier-h h2{font-size:1.5rem}
 .tier-h span{font-family:var(--f-mono); font-size:.75rem; color:var(--ink-2); text-transform:uppercase; letter-spacing:.06em}
-.gcards{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr)); gap:14px}
-@media (min-width:68.75em){.gcards{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .gcard{position:relative; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:12px; min-width:0; transition:border-color .2s, box-shadow .2s}
 .gcard:hover{border-color:var(--ink-2)}
-.gcard:has(.stretch:hover){border-color:var(--accent)}
 .gcard.picked{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
 .gcard.feature{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:20px 32px; align-items:center; padding:24px}
 @media (max-width:47.5em){.gcard.feature{grid-template-columns:1fr; padding:20px}}
@@ -646,7 +636,6 @@ body.hub .crumb, body.hub .crumb-sep, body.hub .tabs, body.hub .search-btn{displ
 .gtags{display:flex; flex-wrap:wrap; gap:6px}
 .gtags span{font-size:.74rem; font-family:var(--f-mono); padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2)}
 .gcard .btn{align-self:flex-start}
-.gcard .btn.stretch::after{content:""; position:absolute; inset:0; border-radius:14px}
 .gprog{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden}
 .gstat{background:var(--bg); padding:12px 14px; display:flex; flex-direction:column; gap:2px}
 .gstat b{font-family:var(--f-display); font-stretch:87.5%; font-weight:800; font-size:1.5rem; font-variant-numeric:tabular-nums; line-height:1.1}
@@ -687,9 +676,37 @@ body.hub .crumb, body.hub .crumb-sep, body.hub .tabs, body.hub .search-btn{displ
 /* ---------- multi-guide engine ---------- */
 .loading-box{max-width:560px; margin:8vh auto; text-align:center; display:flex; flex-direction:column; gap:12px; align-items:center}
 .loading-box h2{font-size:clamp(1.6rem,4vw,2.2rem)}
-.gprogline{font-size:.82rem; color:var(--ink-2); font-variant-numeric:tabular-nums}
-.gstack{display:flex; flex-direction:column; gap:14px}
-.gcard.feature .gtop{justify-content:space-between}
+/* guide cards: a compact grid, at most three per row; columns follow the text size */
+.gstack{display:grid; grid-template-columns:repeat(auto-fill, minmax(max(min(100%, 19em), calc((100% - 32px) / 3)), 1fr)); gap:16px; align-items:stretch}
+.gstack .gcard{max-width:none; padding:20px; gap:16px}
+.gcard .ginfo{flex:1; gap:10px}
+.gcard .gtop{justify-content:space-between}
+.gcard h3{font-size:1.12rem}
+.gcard .gside{gap:12px}
+.gcard .gstat{padding:9px 12px}
+.gcard .gstat b{font-size:1.25rem}
+.gcard .gstat span{font-size:.72rem; line-height:1.25}
+.gcard .row{flex-wrap:wrap; gap:8px}
+.gcard .row .btn{flex:1 1 auto; justify-content:center; text-align:center}
+/* tags sit under the role; the weight bar and outline date line up along the bottom of every card in a row */
+.gcard .grole{flex:1}
+.gcard .gtags{order:1}
+.gcard .gbar,.gcard .gmeta{order:2}
+.gcard .gbar{margin-top:4px}
+.gstack .gcard .lvl{display:none} /* the section heading already names the level */
+.gcard .gstat b{white-space:nowrap}
+/* two-column widths: a lone last card spans the row and lays out side by side instead of leaving a gap */
+.tier{container-type:inline-size}
+@container (min-width:39em) and (max-width:58.9em){
+  .gstack .gcard:last-child:nth-child(odd){grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:16px 28px; align-items:end}
+}
+/* narrow cards (small phones, large text): stats become a list so numbers never break */
+.gstack .gcard{container-type:inline-size}
+@container (max-width:17em){
+  .gcard .gprog{grid-template-columns:minmax(0,1fr)}
+  .gcard .gstat{flex-direction:row; justify-content:space-between; align-items:baseline; gap:10px}
+  .gcard .gstat span{order:-1; font-size:.8rem}
+}
 
 /* ---------- edge-case screens ---------- */
 /* very narrow phones (folded Galaxy Fold, 280–340px): give bottom-bar labels every pixel */
@@ -1060,6 +1077,234 @@ a.sh-exam:hover{text-decoration:underline}
 .gsv-d{font-size:.9rem; color:var(--ink-2); line-height:1.45}
 .gsv-u{margin-top:auto}
 #gsvc-more{align-self:flex-start}
+
+/* ---------- sort and filter the guide cards ---------- */
+.gfilter{display:flex; flex-direction:column; gap:12px; margin:0 0 28px; padding:16px; border:1px solid var(--line); border-radius:14px; background:var(--surface)}
+.gf-top{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.gf-q{flex:1 1 16em; min-width:0; background:var(--bg)}
+.gf-sort{display:flex; align-items:center; gap:8px; flex:0 1 auto; min-width:0; font-size:.875rem; color:var(--ink-2)}
+.gf-sort select{font:inherit; font-size:.9rem; font-weight:500; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:10px 34px 10px 12px; min-height:44px; min-width:0; max-width:100%; cursor:pointer; appearance:none; -webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 10px center; background-size:16px}
+.gf-sort select:focus-visible{outline:2px solid var(--accent); outline-offset:1px}
+.gf-bottom{display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center}
+.gf-seg{flex-wrap:wrap; max-width:100%}
+.gf-seg button{padding:7px 12px; font-size:.85rem; overflow-wrap:normal; word-break:normal} /* buttons wrap as whole words, never mid-word */
+.gf-more{display:none}
+.gf-count{margin-left:auto; font-size:.82rem; color:var(--ink-2); font-variant-numeric:tabular-nums}
+.gf-reset{font-size:.85rem}
+.gf-reset[hidden],.gf-empty[hidden],.tier[hidden]{display:none}
+.gf-empty{display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:28px 24px; margin-bottom:40px; border:1px dashed var(--line); border-radius:14px; color:var(--ink-2)}
+.gf-empty b{color:var(--ink); font-size:1.05rem}
+#g-flat .gcard .lvl{display:inline-flex} /* the flat list mixes levels, so each card shows its own */
+@media (max-width:40em){
+  .gfilter{padding:12px; gap:10px}
+  .gf-q{flex-basis:100%}
+  .gf-sort{flex:1 1 10em}
+  .gf-sort select{flex:1}
+  .gf-more{display:inline-flex; flex:none; min-height:44px}
+  .gfilter:not(.gf-open) .gf-topics,.gfilter:not(.gf-open) .gf-seg{display:none}
+  .gf-seg{flex:1 1 100%; width:auto}
+  .gf-seg button{flex:1 1 auto; text-align:center}
+  .gf-count{margin-left:0}
+}
+
+/* ---------- header: logo tile, site navigation, shadow once the page scrolls ---------- */
+.topbar{transition:box-shadow .2s ease}
+body.scrolled .topbar{box-shadow:0 10px 24px -18px rgba(12,22,32,.45)}
+.logo{flex:none; width:30px; height:30px; border-radius:9px; display:grid; place-items:center; color:#fff; background:linear-gradient(135deg, var(--accent), var(--d3)); box-shadow:0 3px 10px -4px var(--accent)}
+.brand .logo svg,.ft-brand .logo svg{width:16px; height:16px; color:#fff}
+.brand{gap:10px}
+.sitenav{display:none; grid-area:tabs; align-items:center; gap:4px; justify-self:center; min-width:0}
+body.hub .sitenav{display:flex}
+.sn{display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:8px 12px; min-height:38px; box-sizing:border-box; border-radius:10px; color:var(--ink-2); text-decoration:none; font-weight:500; font-size:.92rem; white-space:nowrap; cursor:pointer; list-style:none; transition:background .15s, color .15s}
+summary.sn::-webkit-details-marker{display:none}
+summary.sn::marker{content:""}
+.sn svg{width:17px; height:17px; flex:none}
+.sn .sn-chev{width:14px; height:14px; transition:transform .2s}
+.sn-menu[open] .sn-chev{transform:rotate(180deg)}
+.sn:hover,.sn-menu[open] > .sn{color:var(--ink); background:var(--surface-2)}
+.sn[aria-current="page"]{color:var(--accent); background:var(--accent-soft); font-weight:600}
+.sn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.sn-pop{position:fixed; left:50%; top:calc(var(--hdr, 58px) + 6px); transform:translateX(-50%); width:min(36rem, calc(100vw - 32px)); max-height:calc(100vh - var(--hdr, 58px) - 24px); overflow:auto; overscroll-behavior:contain; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px 14px; padding:14px; background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); z-index:30; animation:popIn .16s ease}
+@keyframes popIn{from{opacity:0; margin-top:-4px}}
+.sn-grp{display:flex; flex-direction:column; gap:2px; min-width:0}
+.sn-gh{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); margin:0 0 4px; padding:0 10px}
+.sn-item{display:flex; flex-direction:column; gap:1px; padding:8px 10px; border-radius:10px; text-decoration:none; color:var(--ink); min-width:0}
+.sn-item b{font-family:var(--f-display); font-stretch:87.5%; font-weight:800; font-size:1rem}
+.sn-item span{font-size:.8rem; color:var(--ink-2); line-height:1.3}
+.sn-item:hover{background:var(--surface-2)}
+.sn-item:hover b{color:var(--accent)}
+@media (max-width:34em){.sn-pop{grid-template-columns:minmax(0, 1fr)}}
+/* the hub has no section tabs, so its header keeps one row on tablets and two short rows on phones */
+@media (min-width:40.01em){body.hub .topbar .wrap{grid-template-columns:auto minmax(0, 1fr) auto; grid-template-areas:"brand tabs search"; min-height:60px; padding-block:6px}}
+@media (max-width:40em){
+  body.hub .topbar .wrap{grid-template-areas:"brand search" "tabs tabs"; row-gap:6px}
+  body.hub .sitenav{justify-self:stretch; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:4px}
+  .sn{padding:7px 6px; font-size:.86rem; gap:6px; min-width:0; white-space:normal; text-align:center}
+}
+
+/* ---------- reading progress along the top edge; it also runs while a guide loads ---------- */
+.sprog{position:fixed; top:0; left:0; right:0; height:3px; z-index:40; pointer-events:none; overflow:hidden; opacity:0; transition:opacity .2s}
+.sprog.on,body.is-loading .sprog{opacity:1}
+.sprog i{display:block; height:100%; background:linear-gradient(90deg, var(--accent), var(--d3)); transform-origin:0 50%; transform:scaleX(0); transition:transform .08s linear}
+body.is-loading .sprog i{transform:none !important; width:35%; animation:sprogLoad 1.1s ease-in-out infinite}
+@keyframes sprogLoad{from{margin-left:-35%} to{margin-left:100%}}
+.totop[data-dir="down"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+
+/* ---------- page transitions and the loading screen ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .view:not([hidden]){animation:viewIn .28s ease}
+}
+@keyframes viewIn{from{opacity:0}}
+.ld-spin{display:grid; grid-template-columns:repeat(2, 18px); gap:5px; margin-bottom:8px}
+.ld-spin i{width:18px; height:18px; border-radius:5px; background:var(--accent); animation:ldPulse 1.2s ease-in-out infinite}
+.ld-spin i:nth-child(2){background:var(--d2); animation-delay:.15s}
+.ld-spin i:nth-child(4){background:var(--d3); animation-delay:.3s}
+.ld-spin i:nth-child(3){background:var(--d4); animation-delay:.45s}
+@keyframes ldPulse{0%,100%{transform:scale(.55); opacity:.35} 50%{transform:scale(1); opacity:1}}
+.loading-box.failed .ld-spin{display:none}
+@media (prefers-reduced-motion:reduce){.ld-spin i{animation:none; opacity:1; transform:none} body.is-loading .sprog i{animation:none; width:100%; opacity:.6}}
+
+/* ---------- note under the guide cards: full width, lined up with the grid ---------- */
+.hub-note{display:flex; align-items:flex-start; gap:14px; max-width:none; margin:0; padding:18px 20px; border:1px solid var(--line); border-radius:14px; background:var(--surface); font-size:.9rem; color:var(--ink-2)}
+.hn-ic{flex:none; width:36px; height:36px; border-radius:10px; display:grid; place-items:center; background:var(--accent-soft); color:var(--accent)}
+.hn-ic svg{width:20px; height:20px}
+.hn-facts{flex:1; min-width:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 14em), 1fr)); gap:12px 28px}
+.hn-facts p{margin:0; display:flex; flex-direction:column; gap:2px}
+.hn-facts b{font-family:var(--f-display); font-size:1.05rem; color:var(--ink)}
+
+/* ---------- footer ---------- */
+.site-foot{margin-top:8px; border-top:1px solid var(--line); background:var(--surface); padding-block:44px 28px; font-size:.9rem; color:var(--ink-2)}
+.ft-grid{display:grid; grid-template-columns:minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap:28px 36px}
+@media (max-width:56.25em){.ft-grid{grid-template-columns:repeat(3, minmax(0, 1fr))} .ft-about{grid-column:1 / -1}}
+@media (max-width:34em){.ft-grid{grid-template-columns:repeat(auto-fit, minmax(min(100%, 11em), 1fr))}}
+.ft-col a,.ft-link{max-width:100%; overflow-wrap:break-word}
+.ft-about{display:flex; flex-direction:column; gap:12px; max-width:34em}
+.ft-about p{margin:0}
+.ft-brand{display:inline-flex; align-items:center; gap:10px; align-self:flex-start; min-height:32px; font-family:var(--f-display); font-weight:800; font-stretch:87.5%; font-size:1.15rem; color:var(--ink); text-decoration:none}
+.ft-brand:hover{color:var(--accent)}
+.ft-col{min-width:0}
+.ft-col h2{font-family:var(--f-mono); font-size:.75rem; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2); margin:0 0 10px}
+.ft-col ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px}
+.ft-col a,.ft-link{display:inline-block; padding:4px 0; font:inherit; font-size:.9rem; color:var(--ink); text-decoration:none; background:none; border:0; cursor:pointer; text-align:left}
+.ft-col a:hover,.ft-link:hover{color:var(--accent); text-decoration:underline; text-underline-offset:2px}
+.ft-col a:focus-visible,.ft-link:focus-visible,.ft-brand:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:4px}
+@media (pointer:coarse){.ft-col a,.ft-link{padding-block:9px}}
+.ft-bottom{margin-top:30px; padding-top:18px; border-top:1px solid var(--line); font-size:.82rem}
+.ft-bottom p{margin:0; max-width:90ch}
+
+/* ---------- back to home, at the top of every page except home ---------- */
+.backbar{padding-top:16px}
+.backbar[hidden]{display:none}
+.backbar:not([hidden]) ~ .view{padding-top:16px}
+.back-home{display:inline-flex; align-items:center; gap:8px; max-width:100%; min-height:36px; box-sizing:border-box; padding:6px 14px 6px 11px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink); font-size:.88rem; font-weight:600; text-decoration:none; transition:border-color .15s, color .15s}
+.back-home svg{width:16px; height:16px; flex:none; transition:transform .15s}
+.back-home:hover{border-color:var(--accent); color:var(--accent)}
+.back-home:hover svg{transform:translateX(-3px)}
+.back-home:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+@media (pointer:coarse){.back-home{min-height:44px}}
+/* no back button while something is loading, on guides and the atlas alike */
+body.is-loading .backbar{display:none}
+
+/* ---------- breadcrumbs: each level is a step back, the last item is this page ---------- */
+.backbar ol{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px}
+.backbar li{display:flex; align-items:center; gap:8px; min-width:0; max-width:100%}
+.crumb-back{display:inline-flex; align-items:center; gap:7px; min-height:36px; box-sizing:border-box; padding:5px 13px 5px 11px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink); font-size:.875rem; font-weight:600; text-decoration:none; max-width:100%; transition:border-color .15s, color .15s}
+.crumb-back:hover{border-color:var(--accent); color:var(--accent)}
+.crumb-back:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.crumb-here{font-size:.875rem; color:var(--ink-2); font-weight:600}
+.crumb-here .crumb-ar{color:var(--line)}
+.crumb-here [aria-current]{overflow-wrap:anywhere}
+li + li:not(.crumb-here)::before{content:"\2039"; color:var(--ink-2); display:none}
+@media (pointer:coarse){.crumb-back{min-height:44px}}
+
+/* ---------- scroll / pages toggle and pager ---------- */
+.pg-off{display:none !important}
+.lay{flex:0 0 auto; max-width:100%}
+.lay button{min-width:0}
+.lay-row{display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px 12px; margin:0 0 4px}
+#qz-lay-setup{display:inline-flex}
+@media (max-width:40em){.lay{width:auto} .lay-row{justify-content:flex-start}}
+.pager{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin:18px 0 0; padding-top:16px; border-top:1px solid var(--line)}
+.pager-at{font-family:var(--f-mono); font-size:.8rem; color:var(--ink-2); font-variant-numeric:tabular-nums}
+.pager .btn:disabled{opacity:.45; cursor:default}
+.notes-tools{display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; align-items:center}
+@media (max-width:40em){.notes-tools{width:100%; justify-content:stretch} .notes-tools .seg{flex:1 1 12em; width:auto}}
+#qz-list{display:flex; flex-direction:column; gap:14px}
+#qz-list[hidden],#qz-card[hidden]{display:none}
+.qz-item{scroll-margin-top:calc(var(--hdr, 58px) + 12px)}
+.qz-end{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px}
+
+/* ---------- memory aids: full page width, an index and one page per subsection ---------- */
+.tool.mem{max-width:none}
+.mem-index{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 22em), 1fr)); gap:14px}
+.mem-index[hidden],nav.mem-jump[hidden],.mem-sec[hidden],.mem-end[hidden],.tool.mem .tool-head[hidden]{display:none}
+.mem-card{display:flex; gap:14px; align-items:flex-start; padding:18px; border:1px solid var(--line); border-radius:14px; background:var(--surface); color:var(--ink); text-decoration:none; min-width:0; transition:border-color .15s, box-shadow .15s}
+.mem-card:hover{border-color:var(--accent); box-shadow:var(--shadow)}
+.mc-t{display:flex; flex-direction:column; gap:5px; min-width:0}
+.mc-t b{font-family:var(--f-display); font-size:var(--t-h3); line-height:1.25}
+.mc-t span{color:var(--ink-2); font-size:var(--t-small)}
+.mc-t em{font-style:normal; font-family:var(--f-mono); font-size:var(--t-label); color:var(--accent)}
+nav.mem-jump a.chip{text-decoration:none}
+nav.mem-jump a[aria-current="page"]{border-color:var(--accent); background:var(--accent-soft); color:var(--accent)}
+.mem-sec{border-top:0; padding-top:4px}
+.mem-end{display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; padding-top:18px; border-top:1px solid var(--line)}
+.ms-head{align-items:center}
+.ms-head > div:not(.seg){flex:1 1 16em}
+.hooks{align-items:stretch; grid-template-columns:repeat(auto-fill, minmax(min(100%, 24em), 1fr))}
+.hooks.one{grid-template-columns:minmax(0, 1fr); max-width:52em; width:100%; margin-inline:auto}
+.flips{align-items:stretch; grid-template-columns:repeat(auto-fit, minmax(min(100%, 10.5em), 1fr))}
+.f-front,.f-back,.f-front b{min-width:0; max-width:100%; overflow-wrap:anywhere}
+.f-front{display:block; width:100%}
+.flip{overflow-wrap:break-word; hyphens:manual; align-items:stretch}
+.flip.on .f-front{display:block}
+.sorter{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 30em), 1fr)); gap:14px; align-items:start}
+.sorter > .srt-pick,.sorter > div:not(.srt-card){grid-column:1 / -1}
+.sorter .srt-card{scroll-margin-top:calc(var(--hdr, 58px) + 12px)}
+.sc-list{display:grid; grid-template-columns:minmax(0, 1fr); gap:14px; max-width:60em}
+.path-w{max-width:60em}
+.pmap{display:flex; flex-direction:column; gap:12px; margin-top:8px; scroll-margin-top:calc(var(--hdr, 58px) + 12px)}
+.pmap h3{margin:0}
+.pmap-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 20em), 1fr)); gap:12px}
+.pmap-card{display:flex; flex-direction:column; gap:8px; padding:16px; border:1px solid var(--line); border-top:4px solid var(--dc); border-radius:14px; background:var(--surface); min-width:0; overflow-wrap:break-word}
+.pmap-card p{margin:0; font-size:var(--t-small)}
+.pmap-card ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; font-size:var(--t-small)}
+.pmap-card li{display:flex; flex-direction:column; padding-left:10px; border-left:2px solid var(--line)}
+.pmap-card li span{color:var(--ink-2)}
+.pmap-t{font-family:var(--f-display); font-size:var(--t-h3); line-height:1.25}
+.pmap-card .review-link{margin-top:auto}
+
+/* ---------- one type scale for every page: grows smoothly from phones to large screens ---------- */
+:root{
+  --t-h1:clamp(1.75rem, 1.35rem + 1.8vw, 2.75rem);
+  --t-h2:clamp(1.375rem, 1.2rem + .8vw, 1.875rem);
+  --t-h3:clamp(1.125rem, 1.06rem + .3vw, 1.3rem);
+  --t-lead:clamp(1rem, .96rem + .25vw, 1.15rem);
+  --t-body:1rem;
+  --t-small:.875rem;
+  --t-label:.75rem;
+}
+main .view h1,.notes-head h1,.at-head h1,.home-intro h1,.exam-head h1,.tool-head h2{font-size:var(--t-h1); line-height:1.12}
+main .view[data-view="guides"] .hub-hero h1{font-size:clamp(2.25rem, 1.4rem + 3.6vw, 4rem)}
+.tier-h h2,.sect-h,.ms-head h2,.dhead h2,.chooser h2,.cont h2,.next h2,.weights h2,.exam-main h2,#prac h2,#notes-article .domain h2{font-size:var(--t-h2); line-height:1.2}
+.obj .ohead h3,.hc-head h3,.pstep h3,.gcard h3,.fam-h b,.at-sec-h,.panel h3{font-size:var(--t-h3); line-height:1.3}
+#notes-article h4{font-size:var(--t-body)}
+main .lead{font-size:var(--t-lead)}
+.eyebrow,.gmeta,.hc-tag,.sc-stat,.at-n,.tl-kind,.lin-meta{font-size:var(--t-label)}
+.muted.small,.small,.hc-line,.f-back,.grole{font-size:var(--t-small)}
+.qz-q,.sc-text{font-size:var(--t-h3)}
+.tool-head p,.notes-head p,.dsum,.ms-head p{max-width:70ch}
+/* toggle labels stay whole words; the toggle keeps its own width inside headings */
+.seg.lay button{white-space:nowrap; overflow-wrap:normal; word-break:normal; flex:1 0 auto; text-align:center}
+.ms-head > .seg.lay{flex:0 0 auto; width:auto}
+/* memory index: two columns when there is room, so four cards never leave one stranded */
+.mem-index{grid-template-columns:repeat(auto-fit, minmax(min(100%, max(22em, 40%)), 1fr))}
+/* nothing smaller than the label size (12px at default text size) */
+pre code .lang,main .dtag,main .gstatus,main .svc-st,main .lvl,main .day .up,main .svc-cat,#sheet-box td{font-size:max(var(--t-label), 12px)}
+#sheet-box h2,#plan-box > h2{font-size:var(--t-h2)}
+/* long giveaway phrases wrap inside the card, even on the narrowest screens at large text */
+.sc-give .tell,.sc-text .tell{min-width:0; max-width:100%; overflow-wrap:anywhere}
+.sc-list > *,.sc-card > *,.feedback > *{min-width:0; max-width:100%}
 </style>
 </head>
 <body>
@@ -1069,7 +1314,15 @@ a.sh-exam:hover{text-decoration:underline}
 
 <header class="topbar">
   <div class="wrap">
-    <div class="brandwrap"><a class="brand" href="#guides" aria-label="All study guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg><span class="bt">Study Guides</span></a><span class="crumb-sep" aria-hidden="true">/</span><a class="crumb" href="#dp-900">DP-900</a></div>
+    <div class="brandwrap"><a class="brand" href="#guides" aria-label="Study Guides home"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg></span><span class="bt">Study Guides</span></a><span class="crumb-sep" aria-hidden="true">/</span><a class="crumb" href="#dp-900">DP-900</a></div>
+    <nav class="sitenav" aria-label="Site">
+      <a class="sn" href="#guides" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+      <details class="sn-menu" id="sn-guides">
+        <summary class="sn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span>Guides</span><svg class="sn-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="sn-pop" id="sn-pop"></div>
+      </details>
+      <a class="sn" href="#services" data-nav="services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>Azure atlas</span></a>
+    </nav>
     <nav class="tabs" aria-label="Sections">
       <a class="tab" href="#dp-900" data-view="home"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tl">Overview</span><span class="ts">Home</span></a>
       <a class="tab" href="#dp-900-notes" data-view="notes"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span class="tl">Notes</span><span class="ts">Notes</span></a>
@@ -1091,6 +1344,7 @@ a.sh-exam:hover{text-decoration:underline}
 </header>
 
 <main>
+<nav class="backbar wrap" id="backbar" aria-label="Breadcrumb" hidden></nav>
 <!-- ============ LANDING ============ -->
 <section class="view wrap" data-view="guides" aria-label="All study guides">
   <div class="hub-hero">
@@ -1127,15 +1381,59 @@ a.sh-exam:hover{text-decoration:underline}
     <span class="ap-t"><span class="eyebrow">New · Azure services atlas</span><b>Every Azure service at a glance</b><span>A short glossary for <span id="g-svcn">200+</span> services: current, preview, retiring and retired, with lineage, renames and a retirement timeline.</span></span>
     <span class="btn primary ap-go">Explore the atlas →</span>
   </a>
-  <section class="tier" aria-labelledby="tier-1">
+  <div class="gfilter" id="gfilter" role="search" aria-label="Sort and filter guides">
+    <div class="gf-top">
+      <label class="filter gf-q" for="gf-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gf-q" type="search" autocomplete="off" placeholder="Filter by exam code, role or topic"></label>
+      <label class="gf-sort" for="gf-sort"><span>Sort by</span><select id="gf-sort">
+        <option value="path">Learning path</option>
+        <option value="code">Exam code</option>
+        <option value="progress">Your progress</option>
+        <option value="recent">Recently studied</option>
+        <option value="size">Shortest first</option>
+      </select></label>
+      <button type="button" class="btn gf-more" id="gf-more" aria-expanded="false" aria-controls="gf-topics gf-prog gf-lvl">Filters</button>
+    </div>
+    <div class="chips gf-topics" id="gf-topics" role="group" aria-label="Topic"></div>
+    <div class="gf-bottom">
+      <div class="seg gf-seg" id="gf-prog" role="group" aria-label="Progress">
+        <button type="button" data-v="" aria-pressed="true">All</button>
+        <button type="button" data-v="started" aria-pressed="false">In progress</button>
+        <button type="button" data-v="new" aria-pressed="false">Not started</button>
+      </div>
+      <div class="seg gf-seg" id="gf-lvl" role="group" aria-label="Level">
+        <button type="button" data-v="" aria-pressed="true">All levels</button>
+        <button type="button" data-v="Fundamentals" aria-pressed="false">Fundamentals</button>
+        <button type="button" data-v="Associate" aria-pressed="false">Associate</button>
+      </div>
+      <p class="gf-count" id="gf-count" aria-live="polite"></p>
+      <button type="button" class="linkish gf-reset" id="gf-reset" hidden>Clear filters</button>
+    </div>
+  </div>
+  <section class="tier" id="g-flat-tier" aria-labelledby="tier-flat" hidden>
+    <div class="tier-h"><h2 id="tier-flat">All guides</h2><span id="tier-flat-sub"></span></div>
+    <div class="gstack" id="g-flat"></div>
+  </section>
+  <div class="gf-empty" id="gf-empty" hidden>
+    <b>No guides match those filters.</b>
+    <span>Try another topic or clear the filters to see all nine guides.</span>
+    <button type="button" class="btn" id="gf-empty-reset">Clear filters</button>
+  </div>
+  <section class="tier" id="g-fund-tier" aria-labelledby="tier-1">
     <div class="tier-h"><h2 id="tier-1">Start here</h2><span>Fundamentals · no experience needed</span></div>
     <div class="gstack" id="g-fund"></div>
   </section>
-  <section class="tier" aria-labelledby="tier-2">
+  <section class="tier" id="g-assoc-tier" aria-labelledby="tier-2">
     <div class="tier-h"><h2 id="tier-2">Then specialise</h2><span>Associate · pick the role that fits you</span></div>
     <div class="gstack" id="g-assoc"></div>
   </section>
-  <p class="hub-note">Every exam here needs a score of 700 out of 1,000 to pass. Associate certifications expire after a year and renew with a free online assessment; Fundamentals certifications don't expire.</p>
+  <aside class="hub-note" aria-label="About these exams">
+    <span class="hn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></span>
+    <div class="hn-facts">
+      <p><b>700 / 1,000</b><span>score needed to pass every exam here</span></p>
+      <p><b>Associate</b><span>expires after a year; renew with a free online assessment</span></p>
+      <p><b>Fundamentals</b><span>never expires, no renewal needed</span></p>
+    </div>
+  </aside>
 </section>
 
 <!-- ============ EXAM DETAILS (guides not written yet) ============ -->
@@ -1174,6 +1472,7 @@ a.sh-exam:hover{text-decoration:underline}
 <!-- ============ LOADING ============ -->
 <section class="view wrap" data-view="loading" aria-label="Loading guide" hidden>
   <div class="loading-box" aria-live="polite">
+    <div class="ld-spin" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <p class="eyebrow" id="ld-code">Study guide</p>
     <h2 id="ld-title">Loading the guide…</h2>
     <p class="muted" id="ld-text">This takes a moment the first time.</p>
@@ -1337,6 +1636,7 @@ a.sh-exam:hover{text-decoration:underline}
         <h2>Practice questions</h2>
         <p class="muted">Exam-style questions with an explanation after every answer and a link to the notes that cover it. Choose how you want to practice.</p>
       </div>
+      <div class="lay-row"><span class="small muted">Show questions as</span><span id="qz-lay-setup"></span></div>
       <div class="resume" id="qz-resume" hidden>
         <div><b>You have an unfinished set.</b><p class="small muted" id="qz-resume-text"></p></div>
         <button class="btn primary" type="button" data-qmode="resume">Resume</button>
@@ -1355,7 +1655,9 @@ a.sh-exam:hover{text-decoration:underline}
     <div id="qz-run" hidden>
       <div class="qz-top"><span class="qz-count"><b id="qz-mode">Quick 10</b> · <span id="qz-count">Question 1</span></span><button class="btn ghost sm" type="button" id="qz-exit">Save and exit</button></div>
       <div class="segbar" id="qz-seg" aria-hidden="true"></div>
-      <div class="qz-card">
+      <div class="lay-row" id="qz-lay-run"></div>
+      <div id="qz-list" hidden></div>
+      <div class="qz-card" id="qz-card">
         <span class="dtag" id="qz-dtag" data-d="1">Area</span>
         <p class="qz-q" id="qz-q">Loading question…</p>
         <p class="qz-hint" id="qz-hint">Choose one.</p>
@@ -1396,9 +1698,28 @@ a.sh-exam:hover{text-decoration:underline}
 <section class="view wrap" data-view="plan" aria-label="Study plan" hidden><div id="plan-box"></div></section>
 </main>
 
-<footer>
-  <div class="wrap">Unofficial study guides, not affiliated with or endorsed by Microsoft. Each guide follows the official skills outline current when it was written. Services, names and limits change, so confirm details on Microsoft Learn before exam day.</div>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="ft-grid">
+      <div class="ft-about">
+        <a class="ft-brand" href="#guides"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg></span><span>Study Guides</span></a>
+        <p>Plain-language notes, flashcards, memory aids and practice questions for nine Microsoft cloud, data and AI exams. Your progress stays in this browser.</p>
+      </div>
+      <nav class="ft-col" aria-labelledby="ft-h1"><h2 id="ft-h1">Fundamentals</h2><ul id="ft-fund"></ul></nav>
+      <nav class="ft-col" aria-labelledby="ft-h2"><h2 id="ft-h2">Associate</h2><ul id="ft-assoc"></ul></nav>
+      <nav class="ft-col" aria-labelledby="ft-h3"><h2 id="ft-h3">Explore</h2><ul>
+        <li><a href="#guides">Home</a></li>
+        <li><a href="#services">Azure services atlas</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/" target="_blank" rel="noopener">Official study guides <span aria-hidden="true">↗</span></a></li>
+        <li><button type="button" class="ft-link" id="ft-top">Back to top <span aria-hidden="true">↑</span></button></li>
+      </ul></nav>
+    </div>
+    <div class="ft-bottom">
+      <p>Unofficial study guides, not affiliated with or endorsed by Microsoft. Each guide follows the official skills outline current when it was written. Services, names and limits change, so confirm details on Microsoft Learn before exam day.</p>
+    </div>
+  </div>
 </footer>
+<div class="sprog" id="sprog" aria-hidden="true"><i></i></div>
 
 <div class="search" id="search" hidden>
   <div class="search-box" role="dialog" aria-modal="true" aria-label="Search the guide">
@@ -1534,12 +1855,17 @@ function objName(s){ return s + " " + (SHORT[s] || ""); }
 function knownCount(list){ return (list || CARDS).filter(function(c){ return known[c.t]; }).length; }
 function answered(q){ return has(qlast, q.q); }
 
-function loadGuide(slug){
-  if (DATA[slug]) return Promise.resolve(DATA[slug]);
-  return fetch("guides/" + slug + ".json", { cache: "no-cache" }).then(function(r){
+var LOADING = {}; // requests still in flight, by file name
+function loadJSON(name){
+  if (!LOADING[name]) LOADING[name] = fetch("guides/" + name + ".json", { cache: "no-cache" }).then(function(r){
     if (!r.ok) throw new Error("the server answered " + r.status);
     return r.json();
-  }).then(function(d){ DATA[slug] = d; return d; });
+  }).then(function(d){ delete LOADING[name]; return d; }, function(e){ delete LOADING[name]; throw e; });
+  return LOADING[name];
+}
+function loadGuide(slug){
+  if (DATA[slug]) return Promise.resolve(DATA[slug]);
+  return loadJSON(slug).then(function(d){ DATA[slug] = d; return d; });
 }
 
 function activate(slug){
@@ -1550,13 +1876,14 @@ function activate(slug){
   best = gget("best", null); if (typeof best !== "number") best = null;
   QZ = loadAttempt(); qzScreen = "setup";
   store.set("hub:last", slug);
+  var seen = store.get("hub:seen", {}); if (!seen || typeof seen !== "object" || Array.isArray(seen)) seen = {}; seen[slug] = Date.now(); store.set("hub:seen", seen);
   var crumb = $(".crumb"); crumb.textContent = g.code; crumb.setAttribute("href", vHref("home"));
   $$(".tab").forEach(function(t){ t.setAttribute("href", vHref(t.getAttribute("data-view"))); });
   $("#h-notes").href = vHref("notes"); $("#h-fc").href = vHref("flashcards"); $("#h-pr").href = vHref("practice");
   $("#notes-eyebrow").textContent = "Step 1 · Learn · " + g.code;
   article.innerHTML = d.notes; buildNotes();
   sheetBox.innerHTML = d.sheet; stackTables(sheetBox); planBox.innerHTML = d.plan; paintPlan();
-  $(".tab[data-view=\"memory\"]").hidden = !d.memory; document.body.classList.toggle("has-memory", !!d.memory); buildMemory(d);
+  $(".tab[data-view=\"memory\"]").hidden = !d.memory; document.body.classList.toggle("has-memory", !!d.memory); resetMemory();
   var hm = $("#h-mem"); hm.hidden = !d.memory; hm.href = vHref("memory");
   $("#gsvc").removeAttribute("data-open"); paintGuideServices();
   if (typeof fitChrome === "function") queueFit();  // tab count may have changed (DP-900 has seven)
@@ -1568,6 +1895,68 @@ function activate(slug){
   paintOverviewStatic();
   resetIdle();
   currentKey = null;
+}
+
+/* ================= scroll or paged layout (remembered per area) ================= */
+var LAY_DEF = { notes: "scroll", quiz: "pages", mem: "scroll" };
+function layoutOf(area){ var v = store.get("hub:lay:" + area, LAY_DEF[area]); return v === "pages" || v === "scroll" ? v : LAY_DEF[area]; }
+function layToggle(area, onChange){
+  var seg = mk("div", "seg lay"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "Page layout"); seg.setAttribute("data-lay-area", area);
+  [["scroll", "Scroll"], ["pages", "Pages"]].forEach(function(x){
+    var b = mk("button", null, x[1]); b.type = "button"; b.setAttribute("data-lay", x[0]);
+    b.setAttribute("aria-pressed", layoutOf(area) === x[0] ? "true" : "false");
+    b.addEventListener("click", function(){
+      if (layoutOf(area) === x[0]) return;
+      store.set("hub:lay:" + area, x[0]);
+      $$('.lay[data-lay-area="' + area + '"] button').forEach(function(o){ o.setAttribute("aria-pressed", o.getAttribute("data-lay") === x[0] ? "true" : "false"); });
+      onChange(x[0]);
+    });
+    seg.appendChild(b);
+  });
+  return seg;
+}
+function pager(count, i, what, go){
+  var nav = mk("nav", "pager"); nav.setAttribute("aria-label", what + " pages");
+  var prev = mk("button", "btn", "← Previous"), next = mk("button", "btn primary", "Next →"), at = mk("span", "pager-at", what + " " + (i + 1) + " of " + count);
+  prev.type = next.type = "button"; prev.disabled = i <= 0; next.disabled = i >= count - 1;
+  prev.addEventListener("click", function(){ go(i - 1); }); next.addEventListener("click", function(){ go(i + 1); });
+  nav.appendChild(prev); nav.appendChild(at); nav.appendChild(next); return nav;
+}
+function keepInView(el){
+  var h = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hdr")) || 0;
+  if (el.getBoundingClientRect().top < h) instant(function(){ window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - h - 12)); });
+}
+
+/* ================= breadcrumbs: Back to home ← Back to the guide ← … ← this page ================= */
+var VIEW_NAME = { notes: "Study notes", flashcards: "Flashcards", memory: "Memory aids", practice: "Practice", cheatsheet: "Cheat sheet", plan: "Study plan" };
+var MEM_SUBS = [["hooks", "m-hooks"], ["sorts", "m-sort"], ["path", "m-path"], ["scen", "m-scen"]];
+var memSub = "", memNames = {};
+function paintCrumbs(){
+  var bar = $("#backbar"), view = current;
+  bar.hidden = !view || view === "guides" || view === "loading";
+  if (bar.hidden) return;
+  var trail = [{ t: "Back to home", h: "#guides" }], here = "";
+  if (view === "services") here = "Azure atlas";
+  else if (view === "exam") here = (guideBySlug(parseHash(rawHash()).slug) || {}).code || "Exam";
+  else if (G) {
+    if (view === "home") here = G.code + " overview";
+    else {
+      trail.push({ t: "Back to " + G.code, h: vHref("home") });
+      here = VIEW_NAME[view] || view;
+      if (view === "memory" && memSub) { trail.push({ t: "Back to memory aids", h: vHref("memory") }); here = memNames[memSub] || here; }
+      if (view === "practice" && qzScreen !== "setup") { trail.push({ t: "Back to practice", h: vHref("practice"), qz: true }); here = qzScreen === "results" ? "Results" : (QZ ? QZ.label : "Questions"); }
+    }
+  }
+  var ol = mk("ol");
+  trail.forEach(function(c, i){
+    var li = mk("li"), a = mk("a", i ? "crumb-back" : "crumb-back back-home"); a.href = c.h;
+    a.appendChild(mk("span", "crumb-ar", "←")); a.firstChild.setAttribute("aria-hidden", "true"); a.appendChild(document.createTextNode(c.t));
+    if (c.qz) a.addEventListener("click", function(){ saveAttempt(); qzView("setup"); paintSetup(); toTop(); });
+    li.appendChild(a); ol.appendChild(li);
+  });
+  var cur = mk("li", "crumb-here"), s = mk("span", null, here); s.setAttribute("aria-current", "page");
+  var ar = mk("span", "crumb-ar", "←"); ar.setAttribute("aria-hidden", "true"); cur.appendChild(ar); cur.appendChild(s); ol.appendChild(cur);
+  bar.innerHTML = ""; bar.appendChild(ol);
 }
 
 /* ================= routing ================= */
@@ -1588,6 +1977,7 @@ function parseHash(h){
       if (g.status !== "ready") return { slug: g.slug, view: "exam" };
       var rest = h.slice(g.slug.length + 1);
       if (GVIEWS.indexOf(rest) >= 0) return { slug: g.slug, view: rest };
+      if (rest.indexOf("memory-") === 0) return { slug: g.slug, view: "memory", sub: rest.slice(7) };
       if (TARGET_RE.test(rest)) return { slug: g.slug, view: "notes", target: rest };
       return { slug: g.slug, view: "home" };
     }
@@ -1602,6 +1992,9 @@ function show(view, scrollTop, key){
   $$(".tab").forEach(function(t){ if (t.getAttribute("data-view") === view) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current"); });
   document.body.classList.toggle("hub", view === "guides" || view === "exam" || view === "loading" || view === "services");
   current = view; currentKey = key;
+  document.body.classList.toggle("is-loading", view === "loading" && $("#ld-actions").hidden);
+  paintSiteNav(view);
+  paintCrumbs();
   if (view !== "services") document.body.classList.remove("sheet-open");
   if (chromeTop) fitChrome();  // the bottom bar may have just appeared: measure it now, not next frame
   if (scrollTop && changed) toTop();
@@ -1628,7 +2021,10 @@ function route(scrollTop){
     activate(g.slug);
   }
   if (r.view === "memory" && !DATA[G.slug].memory) r.view = "home";
-  show(r.view, scrollTop, G.slug + ":" + r.view);
+  memSub = r.view === "memory" && MEM_SUBS.some(function(m){ return m[0] === r.sub; }) ? r.sub : "";
+  if (r.view === "memory") { ensureMemory(); showMem(); }
+  if (r.target && r.view === "notes") notesGoTarget(r.target);
+  show(r.view, scrollTop, G.slug + ":" + r.view + (memSub ? ":" + memSub : ""));
   if (r.view === "home") paintHome();
   if (r.view === "practice") {
     if (pending && pending.slug === G.slug) { var pm = pending.mode; pending = null; qzStartMode(pm); }
@@ -1644,6 +2040,8 @@ function showLoading(g, err){
   $("#ld-title").textContent = err ? "This guide didn't load" : "Loading the " + g.code + " guide…";
   $("#ld-text").textContent = err ? "Check your connection and try again (" + (err.message || "unknown error") + ")." : "This takes a moment the first time.";
   $("#ld-actions").hidden = !err;
+  $("[data-view=\"loading\"] .loading-box").classList.toggle("failed", !!err);
+  if (err) document.body.classList.remove("is-loading");
 }
 $("#ld-retry").addEventListener("click", function(){ route(true); });
 
@@ -1685,19 +2083,19 @@ function guideTop(g){
 }
 function guideCard(g){
   var p = rawProgress(g), ready = g.status === "ready";
-  var c = mk("article", "gcard feature"); c.id = "g-" + g.slug;
+  var c = mk("article", "gcard"); c.id = "g-" + g.slug;
   var info = mk("div", "ginfo");
   info.appendChild(guideTop(g)); info.appendChild(mk("h3", null, g.title)); info.appendChild(mk("p", "grole", g.role));
   info.appendChild(weightBar(g)); info.appendChild(mk("p", "gmeta", outlineNote(g))); info.appendChild(tagList(g));
   var side = mk("div", "gside"), prog = mk("div", "gprog");
-  [[ready ? p.obj + "/" + g.counts.obj : "–", "Objectives ticked"], [ready ? p.known + "/" + g.counts.cards : "–", "Cards known"], [ready && p.best != null ? p.best + "%" : "–", "Best score"]].forEach(function(x){
+  [[ready ? p.obj + "/" + g.counts.obj : "–", "Objectives done"], [ready ? p.known + "/" + g.counts.cards : "–", "Cards known"], [ready && p.best != null ? p.best + "%" : "–", "Best score"]].forEach(function(x){
     var b = mk("div", "gstat"); b.appendChild(mk("b", null, x[0])); b.appendChild(mk("span", null, x[1])); prog.appendChild(b);
   });
   side.appendChild(prog);
   var row = mk("div", "row");
   if (ready) {
     var open = mk("a", "btn primary", hasProgress(p) ? "Continue the guide" : "Open the guide"); open.href = "#" + g.slug;
-    var quiz = mk("a", "btn", "Quick 10-question quiz"); quiz.href = "#" + g.slug + "-practice"; quiz.setAttribute("data-qmode", "quick"); quiz.setAttribute("data-qslug", g.slug);
+    var quiz = mk("a", "btn", "10-question quiz"); quiz.href = "#" + g.slug + "-practice"; quiz.setAttribute("data-qmode", "quick"); quiz.setAttribute("data-qslug", g.slug);
     row.appendChild(open); row.appendChild(quiz);
   } else {
     var see = mk("a", "btn primary", "See what's covered →"); see.href = "#" + g.slug;
@@ -1707,10 +2105,93 @@ function guideCard(g){
   c.appendChild(info); c.appendChild(side);
   return c;
 }
-function renderHub(){
-  var fund = $("#g-fund"), assoc = $("#g-assoc"); fund.innerHTML = ""; assoc.innerHTML = "";
-  GUIDES.forEach(function(g){ (g.level === "Fundamentals" ? fund : assoc).appendChild(guideCard(g)); });
+/* ---- sort and filter the guide cards ---- */
+var GF_TOPICS = [["cloud", "Cloud"], ["ai", "AI"], ["analytics", "Analytics and BI"], ["eng", "Data engineering"], ["db", "Databases"], ["fabric", "Microsoft Fabric"]];
+var GF_OF = { "az-900": ["cloud"], "dp-900": ["analytics", "db"], "ai-901": ["ai"], "pl-300": ["analytics", "fabric"], "dp-600": ["analytics", "eng", "fabric"], "dp-700": ["eng", "fabric"], "dp-750": ["eng"], "dp-300": ["db"], "dp-800": ["db", "ai"] };
+var GF_SORT = { path: "in learning-path order", code: "by exam code", progress: "most progress first", recent: "most recently studied first", size: "shortest guide first" };
+var GF = (function(){
+  var s = store.get("hub:filter", {}); if (!s || typeof s !== "object") s = {};
+  return { q: "", sort: GF_SORT[s.sort] ? s.sort : "path", topic: typeof s.topic === "string" ? s.topic : "", prog: s.prog === "started" || s.prog === "new" ? s.prog : "", lvl: s.lvl === "Fundamentals" || s.lvl === "Associate" ? s.lvl : "" };
+})();
+function gfSave(){ store.set("hub:filter", { sort: GF.sort, topic: GF.topic, prog: GF.prog, lvl: GF.lvl }); }
+function gfActive(){ return !!(GF.q || GF.topic || GF.prog || GF.lvl); }
+function gfTopicNames(g){ return (GF_OF[g.slug] || []).map(function(k){ for (var i = 0; i < GF_TOPICS.length; i++) if (GF_TOPICS[i][0] === k) return GF_TOPICS[i][1]; return k; }); }
+function gfMatch(g){
+  if (GF.topic && (GF_OF[g.slug] || []).indexOf(GF.topic) < 0) return false;
+  if (GF.lvl && g.level !== GF.lvl) return false;
+  if (GF.prog) { var started = hasProgress(rawProgress(g)); if ((GF.prog === "started") !== started) return false; }
+  if (GF.q) {
+    var hay = [g.code, g.code.replace("-", ""), g.title, g.role, g.cert || "", g.level].concat(g.tags, gfTopicNames(g)).join(" ").toLowerCase();
+    var words = GF.q.toLowerCase().split(/\s+/).filter(Boolean);
+    for (var i = 0; i < words.length; i++) if (hay.indexOf(words[i]) < 0) return false;
+  }
+  return true;
 }
+function gfScore(g){
+  var p = rawProgress(g), c = g.counts || {};
+  return ((c.obj ? p.obj / c.obj : 0) + (c.cards ? p.known / c.cards : 0) + (p.best != null ? p.best / 100 : 0)) / 3 + (hasProgress(p) ? 0.0001 : 0);
+}
+function gfSorted(list){
+  var order = {}; GUIDES.forEach(function(g, i){ order[g.slug] = i; });
+  var seen = store.get("hub:seen", {}); if (!seen || typeof seen !== "object") seen = {};
+  var key = {
+    path: function(){ return 0; },
+    code: function(a, b){ return a.code < b.code ? -1 : a.code > b.code ? 1 : 0; },
+    progress: function(a, b){ return gfScore(b) - gfScore(a); },
+    recent: function(a, b){ return (+seen[b.slug] || 0) - (+seen[a.slug] || 0); },
+    size: function(a, b){ return ((a.counts || {}).cards || 0) - ((b.counts || {}).cards || 0); }
+  }[GF.sort];
+  return list.slice().sort(function(a, b){ return key(a, b) || order[a.slug] - order[b.slug]; });
+}
+function gfPaintControls(){
+  var box = $("#gf-topics");
+  if (!box.children.length) {
+    [["", "All topics"]].concat(GF_TOPICS).forEach(function(t){
+      var b = mk("button", "chip", t[1]); b.type = "button"; b.setAttribute("data-v", t[0]);
+      b.addEventListener("click", function(){ GF.topic = t[0]; gfSave(); renderHub(); });
+      box.appendChild(b);
+    });
+  }
+  $$("#gf-topics .chip").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-v") === GF.topic ? "true" : "false"); });
+  $$("#gf-prog button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-v") === GF.prog ? "true" : "false"); });
+  $$("#gf-lvl button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-v") === GF.lvl ? "true" : "false"); });
+  $("#gf-sort").value = GF.sort;
+  if ($("#gf-q").value.trim() !== GF.q) $("#gf-q").value = GF.q;
+  $("#gf-reset").hidden = !gfActive();
+  var n = (GF.topic ? 1 : 0) + (GF.prog ? 1 : 0) + (GF.lvl ? 1 : 0);
+  $("#gf-more").textContent = n ? "Filters · " + n : "Filters";
+}
+function gfReset(){ GF.q = ""; GF.topic = ""; GF.prog = ""; GF.lvl = ""; gfSave(); renderHub(); }
+function renderHub(){
+  var fund = $("#g-fund"), assoc = $("#g-assoc"), flat = $("#g-flat");
+  fund.innerHTML = ""; assoc.innerHTML = ""; flat.innerHTML = "";
+  var list = gfSorted(GUIDES.filter(gfMatch)), grouped = GF.sort === "path";
+  list.forEach(function(g){ (grouped ? (g.level === "Fundamentals" ? fund : assoc) : flat).appendChild(guideCard(g)); });
+  $("#g-fund-tier").hidden = !grouped || !fund.children.length;
+  $("#g-assoc-tier").hidden = !grouped || !assoc.children.length;
+  $("#g-flat-tier").hidden = grouped || !list.length;
+  $("#tier-flat").textContent = gfActive() ? "Matching guides" : "All guides";
+  $("#tier-flat-sub").textContent = "Sorted " + GF_SORT[GF.sort];
+  $("#gf-empty").hidden = list.length > 0;
+  $("#gf-count").textContent = list.length === GUIDES.length ? "Showing all " + GUIDES.length + " guides" : "Showing " + list.length + " of " + GUIDES.length + " guides";
+  gfPaintControls();
+  var picked = $("#pick .chip[aria-pressed='true']");
+  if (picked) { var gc = document.getElementById("g-" + picked.getAttribute("data-pick")); if (gc) gc.classList.add("picked"); }
+}
+(function(){
+  var tmr = null, q = $("#gf-q");
+  q.addEventListener("input", function(){ clearTimeout(tmr); tmr = setTimeout(function(){ GF.q = q.value.trim(); renderHub(); }, 90); });
+  q.addEventListener("keydown", function(e){ if (e.key === "Escape" && q.value) { e.stopPropagation(); q.value = ""; GF.q = ""; renderHub(); } });
+  $("#gf-sort").addEventListener("change", function(){ GF.sort = GF_SORT[this.value] ? this.value : "path"; gfSave(); renderHub(); });
+  [["#gf-prog", "prog"], ["#gf-lvl", "lvl"]].forEach(function(x){
+    $$(x[0] + " button").forEach(function(b){ b.addEventListener("click", function(){ GF[x[1]] = b.getAttribute("data-v"); gfSave(); renderHub(); }); });
+  });
+  $("#gf-reset").addEventListener("click", gfReset);
+  $("#gf-more").addEventListener("click", function(){
+    var open = $("#gfilter").classList.toggle("gf-open"); this.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  $("#gf-empty-reset").addEventListener("click", function(){ gfReset(); $("#gf-q").focus(); });
+})();
 function paintGuides(){
   renderHub();
   var last = guideBySlug(store.get("hub:last", "")), cand = null;
@@ -1725,13 +2206,12 @@ function paintGuides(){
     $("#g-cont-text").textContent = "It covers the cloud basics behind every Azure exam. Prefer data or AI? DP-900 and AI-901 are Fundamentals exams too.";
     var b2 = $("#g-cont-btn"); b2.textContent = "Start AZ-900"; b2.href = "#az-900";
   }
-  var picked = $("#pick .chip[aria-pressed='true']");
-  if (picked) { var gc = document.getElementById("g-" + picked.getAttribute("data-pick")); if (gc) gc.classList.add("picked"); }
 }
 $$("#pick .chip").forEach(function(ch){
   ch.addEventListener("click", function(){
     var slug = ch.getAttribute("data-pick"), g = guideBySlug(slug);
     if (!g) return;
+    if (!document.getElementById("g-" + slug)) gfReset(); /* the suggested guide is filtered out: show everything again */
     $$("#pick .chip").forEach(function(o){ o.setAttribute("aria-pressed", o === ch ? "true" : "false"); });
     $$(".gcard").forEach(function(c){ c.classList.toggle("picked", c.id === "g-" + slug); });
     var why = $("#pick-why"); why.innerHTML = "";
@@ -1851,12 +2331,47 @@ function paintHome(){
 /* ================= notes ================= */
 var notesModeSet = function(m){
   article.classList.toggle("quick", m === "quick");
-  $$(".seg button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-mode") === m ? "true" : "false"); });
-  store.set("hub:mode", m);
+  $$(".seg button[data-mode]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-mode") === m ? "true" : "false"); });
+  store.set("hub:mode", m === "quick" ? "quick" : "full");
 };
-$$(".seg button").forEach(function(b){ b.addEventListener("click", function(){ notesModeSet(b.getAttribute("data-mode")); }); });
+$$(".seg button[data-mode]").forEach(function(b){ b.addEventListener("click", function(){ notesModeSet(b.getAttribute("data-mode")); }); });
 notesModeSet(store.get("hub:mode", "full") === "quick" ? "quick" : "full");
-var spy = null;
+var spy = null, noteAt = 0;
+function notesDomObjs(i){ var dom = objs[i].closest(".domain"); return $$(".obj", dom); }
+function notesPaint(){
+  if (!objs || !objs.length) return;
+  var paged = layoutOf("notes") === "pages";
+  noteAt = Math.max(0, Math.min(noteAt, objs.length - 1));
+  var cur = objs[noteAt], dom = cur.closest(".domain"), inDom = notesDomObjs(noteAt);
+  article.classList.toggle("paged", paged);
+  var off = function(el, hide){ el.classList.toggle("pg-off", paged && hide); };
+  Array.prototype.slice.call(article.children).forEach(function(el){
+    if (el.classList.contains("pager")) return;
+    if (el.classList.contains("domain")) off(el, el !== dom); else off(el, noteAt > 0);
+  });
+  objs.forEach(function(o){ off(o, o !== cur); });
+  $$(".dhead", article).forEach(function(h){ off(h, inDom[0] !== cur); });
+  $$(".dcta", article).forEach(function(c){ off(c, inDom[inDom.length - 1] !== cur); });
+  $$(".ofoot .nextlink", article).forEach(function(a){ a.classList.toggle("pg-off", paged); });
+  var old = $(".pager", article); if (old) old.parentNode.removeChild(old);
+  if (paged) {
+    article.appendChild(pager(objs.length, noteAt, "Objective", function(i){ noteAt = i; notesPaint(); keepInView(article); }));
+    var s = OBJ_IDS[noteAt];
+    $$("[data-toc-obj]").forEach(function(li){ li.classList.toggle("current", li.getAttribute("data-toc-obj") === s); });
+    gset("last", s);
+  }
+}
+/* make the objective (or domain) behind a link the visible page before scrolling to it */
+function notesGoTarget(id){
+  var el = document.getElementById(id); if (!el || !objs) return;
+  var obj = el.classList.contains("obj") ? el : (el.closest(".domain") || el).querySelector(".obj");
+  var i = objs.indexOf(obj); if (i >= 0) { noteAt = i; notesPaint(); }
+}
+(function(){
+  var head = $(".notes-head"), seg = $(".seg", head), box = mk("div", "notes-tools");
+  head.appendChild(box); box.appendChild(seg);
+  box.appendChild(layToggle("notes", function(){ notesPaint(); }));
+})();
 function buildNotes(){
   objs = $$(".obj", article);
   OBJ_IDS = objs.map(function(o){ return o.querySelector(".onum").textContent.trim(); });
@@ -1881,7 +2396,7 @@ function buildNotes(){
     var next = objs[i + 1];
     if (next) {
       var a = mk("a", "nextlink", "Next: " + objName(OBJ_IDS[i + 1]) + " →"); a.href = objHash(OBJ_IDS[i + 1]);
-      a.addEventListener("click", function(e){ e.preventDefault(); next.scrollIntoView({ behavior: smooth(), block: "start" }); });
+      a.addEventListener("click", function(e){ e.preventDefault(); notesGoTarget(next.id); next.scrollIntoView({ behavior: smooth(), block: "start" }); });
       foot.appendChild(a);
     }
     o.appendChild(foot);
@@ -1908,6 +2423,8 @@ function buildNotes(){
   }
   stackTables(article);
   paintObjectives();
+  noteAt = Math.max(0, OBJ_IDS.indexOf(gget("last", OBJ_IDS[0])));
+  notesPaint();
 }
 function paintObjectives(){
   var n = OBJ_IDS.filter(function(id){ return got[id]; }).length;
@@ -1928,6 +2445,7 @@ article.addEventListener("change", function(e){
 $("#toc-body").addEventListener("click", function(e){
   var b = e.target.closest && e.target.closest("[data-jump]"); if (!b) return;
   var el = document.getElementById(b.getAttribute("data-jump")); if (!el) return;
+  notesGoTarget(el.id);
   el.scrollIntoView({ behavior: smooth(), block: "start" });
   var td = $("#toc-details"); if (narrow.matches && td) td.open = false;
 });
@@ -2028,7 +2546,7 @@ function loadAttempt(){
   if (!a || !Array.isArray(a.order) || !a.order.length || !Array.isArray(a.results)) return null;
   if (a.order.some(function(i){ return typeof i !== "number" || i < 0 || i >= QS.length; })) return null;
   if (a.results.length >= a.order.length) return null;
-  return { mode: a.mode, label: modeLabel(a.mode), order: a.order, results: a.results, pos: a.results.length, checked: false, sel: [] };
+  return { mode: a.mode, label: modeLabel(a.mode), order: a.order, results: a.results, pos: qzOpen({ order: a.order, results: a.results }, 0), checked: false, sel: [] };
 }
 function inProgress(){ return !!(QZ && QZ.results.length < QZ.order.length); }
 function saveAttempt(){ gset("attempt", inProgress() ? { mode: QZ.mode, order: QZ.order, results: QZ.results } : null); }
@@ -2039,15 +2557,27 @@ function modeList(mode){
   if (/^d\d$/.test(mode)) { var d = parseInt(mode.charAt(1), 10); return shuffle(all.filter(function(i){ return QS[i].d === d; })); }
   return shuffle(all);
 }
-function qzView(s){ qzScreen = s; $("#qz-setup").hidden = s !== "setup"; $("#qz-run").hidden = s !== "run"; $("#qz-results").hidden = s !== "results"; }
+function qzView(s){ qzScreen = s; $("#qz-setup").hidden = s !== "setup"; $("#qz-run").hidden = s !== "run"; $("#qz-results").hidden = s !== "results"; if (current === "practice") paintCrumbs(); }
+function qzAnswered(set){ var m = {}; set.results.forEach(function(r){ m[r.i] = r; }); return m; }
+/* first unanswered position at or after "from", wrapping round; -1 when every question is answered */
+function qzOpen(set, from){
+  var done = qzAnswered(set), n = set.order.length;
+  for (var k = 0; k < n; k++) { var p = (from + k) % n; if (!done[set.order[p]]) return p; }
+  return -1;
+}
+function qzShow(){
+  var scroll = layoutOf("quiz") === "scroll";
+  $("#qz-card").hidden = scroll; $("#qz-list").hidden = !scroll;
+  if (scroll) qzRenderList(); else { QZ.pos = Math.max(0, qzOpen(QZ, QZ.pos)); $("#qz-list").innerHTML = ""; qzRenderQ(); }
+}
 function qzStartMode(mode, list){
   var order = list || modeList(mode);
   if (!order.length) return;
   QZ = { mode: mode, label: modeLabel(mode), order: order, results: [], pos: 0, checked: false, sel: [] };
-  saveAttempt(); qzView("run"); qzRenderQ();
+  saveAttempt(); qzView("run"); qzShow();
   if (current === "practice") toTop();
 }
-function qzResume(){ if (!inProgress()) { qzView("setup"); paintSetup(); return; } QZ.pos = QZ.results.length; qzView("run"); qzRenderQ(); }
+function qzResume(){ if (!inProgress()) { qzView("setup"); paintSetup(); return; } QZ.pos = Math.max(0, qzOpen(QZ, 0)); qzView("run"); qzShow(); }
 function paintSetup(){
   var ip = inProgress();
   $("#qz-resume").hidden = !ip; $("#qz-replace-note").hidden = !ip;
@@ -2058,64 +2588,110 @@ function paintSetup(){
   $("#qz-best").textContent = best != null ? "Your best full practice score: " + best + "%." : "Tip: take the full practice once you've read the notes. Your best score is saved.";
 }
 function paintSeg(){
-  var seg = $("#qz-seg"); seg.innerHTML = "";
-  QZ.order.forEach(function(_, k){ var i = mk("i"), r = QZ.results[k]; if (r) i.className = r.ok ? "ok" : "no"; else if (k === QZ.pos) i.className = "cur"; seg.appendChild(i); });
+  var seg = $("#qz-seg"), done = qzAnswered(QZ), scroll = layoutOf("quiz") === "scroll"; seg.innerHTML = "";
+  QZ.order.forEach(function(idx, k){ var i = mk("i"), r = done[idx]; if (r) i.className = r.ok ? "ok" : "no"; else if (!scroll && k === QZ.pos) i.className = "cur"; seg.appendChild(i); });
 }
 function paintRunning(){ var ok = QZ.results.filter(function(r){ return r.ok; }).length; $("#qz-running").textContent = "Score so far: " + ok + " / " + QZ.results.length; }
+function qzHint(q){ return q.a.length > 1 ? "Choose " + q.a.length + ". You need every correct option to score." : "Choose one."; }
+/* the answer options in a fresh random order; onPick receives the chosen original indexes */
+function qzOptions(box, q, name, onPick){
+  box.innerHTML = "";
+  var multi = q.a.length > 1;
+  shuffle(q.o.map(function(_, k){ return k; })).forEach(function(orig, k){
+    var lab = mk("label", "opt"); lab.setAttribute("for", name + k);
+    var inp = mk("input"); inp.type = multi ? "checkbox" : "radio"; inp.name = name; inp.id = name + k; inp.value = String(orig);
+    lab.appendChild(inp); lab.appendChild(mk("span", "letter", "ABCDEF".charAt(k))); lab.appendChild(mk("span", "otext", q.o[orig])); lab.appendChild(mk("span", "mark"));
+    inp.addEventListener("change", function(){
+      if (inp.disabled) return;
+      onPick($$("input", box).filter(function(el){ return el.checked; }).map(function(el){ return parseInt(el.value, 10); }));
+    });
+    box.appendChild(lab);
+  });
+}
+function qzMark(box, q, sel){
+  $$(".opt", box).forEach(function(lab){
+    var inp = lab.querySelector("input"), k = parseInt(inp.value, 10);
+    inp.disabled = true; lab.classList.add("locked");
+    var mark = lab.querySelector(".mark"), isAns = q.a.indexOf(k) >= 0, picked = sel.indexOf(k) >= 0;
+    inp.checked = picked;
+    if (isAns) { lab.classList.add("is-correct"); mark.textContent = picked ? "Correct" : "Answer"; }
+    else if (picked) { lab.classList.add("is-wrong"); mark.textContent = "Your pick"; }
+  });
+}
+function qzExplain(fb, q, ok){
+  fb.className = "feedback " + (ok ? "ok" : "no"); fb.innerHTML = "";
+  fb.appendChild(mk("b", null, ok ? "Correct." : "Not quite.")); fb.appendChild(mk("span", null, q.x));
+  var rl = mk("a", "review-link", "Review " + objName(q.s) + " in the notes →"); rl.href = objHash(q.s); fb.appendChild(rl);
+  fb.hidden = false;
+}
+function qzRecord(idx, sel){
+  var q = QS[idx], ok = sameSet(sel, q.a);
+  QZ.results.push({ i: idx, ok: ok, sel: sel.slice() });
+  qlast[q.q] = ok ? 1 : 0; gset("qlast", qlast); saveAttempt();
+  return ok;
+}
 function qzRenderQ(){
-  var q = QS[QZ.order[QZ.pos]], multi = q.a.length > 1;
+  var q = QS[QZ.order[QZ.pos]];
   QZ.sel = []; QZ.checked = false;
   $("#qz-mode").textContent = QZ.label;
   $("#qz-count").textContent = "Question " + (QZ.pos + 1) + " of " + QZ.order.length;
   paintSeg();
   var tag = $("#qz-dtag"); tag.textContent = dShort(q.d); tag.setAttribute("data-d", q.d);
   $("#qz-q").textContent = q.q;
-  $("#qz-hint").textContent = multi ? "Choose " + q.a.length + ". You need every correct option to score." : "Choose one.";
-  var box = $("#qz-opts"); box.innerHTML = "";
-  var perm = shuffle(q.o.map(function(_, k){ return k; }));   // show options in a fresh random order
-  perm.forEach(function(orig, k){
-    var text = q.o[orig];
-    var lab = mk("label", "opt"); lab.setAttribute("for", "qz-o" + k);
-    var inp = mk("input"); inp.type = multi ? "checkbox" : "radio"; inp.name = "qz-opt"; inp.id = "qz-o" + k; inp.value = String(orig);
-    lab.appendChild(inp); lab.appendChild(mk("span", "letter", "ABCDEF".charAt(k))); lab.appendChild(mk("span", "otext", text)); lab.appendChild(mk("span", "mark"));
-    inp.addEventListener("change", function(){
-      if (QZ.checked) return;
-      QZ.sel = $$("#qz-opts input").filter(function(el){ return el.checked; }).map(function(el){ return parseInt(el.value, 10); });
-      $("#qz-check").disabled = QZ.sel.length === 0;
-    });
-    box.appendChild(lab);
-  });
+  $("#qz-hint").textContent = qzHint(q);
+  qzOptions($("#qz-opts"), q, "qz-o", function(sel){ if (QZ.checked) return; QZ.sel = sel; $("#qz-check").disabled = sel.length === 0; });
   var fb = $("#qz-feedback"); fb.hidden = true; fb.className = "feedback"; fb.innerHTML = "";
   var btn = $("#qz-check"); btn.textContent = "Check answer"; btn.disabled = true;
   paintRunning();
 }
+function qzRenderList(){
+  var list = $("#qz-list"), done = qzAnswered(QZ), n = QZ.order.length;
+  list.innerHTML = ""; $("#qz-mode").textContent = QZ.label;
+  var finish = mk("button", "btn primary", "See results"); finish.type = "button"; finish.addEventListener("click", qzFinish);
+  var left = mk("p", "small muted");
+  function paintLeft(){
+    var open = n - QZ.results.length;
+    $("#qz-count").textContent = QZ.results.length + " of " + n + " answered";
+    left.textContent = open ? open + (open === 1 ? " question" : " questions") + " left to answer." : "All answered.";
+    finish.disabled = open > 0; paintSeg(); paintRunning();
+  }
+  QZ.order.forEach(function(idx, k){
+    var q = QS[idx], card = mk("div", "qz-card qz-item"), sel = [];
+    var tag = mk("span", "dtag", dShort(q.d)); tag.setAttribute("data-d", q.d);
+    var text = mk("p", "qz-q", (k + 1) + ". " + q.q); text.id = "qzs-q" + k;
+    var opts = mk("div", "opts"); opts.setAttribute("role", "group"); opts.setAttribute("aria-labelledby", text.id);
+    var fb = mk("div", "feedback"); fb.hidden = true; fb.setAttribute("aria-live", "polite");
+    var row = mk("div", "qz-actions"), check = mk("button", "btn primary", "Check answer"); check.type = "button"; check.disabled = true;
+    qzOptions(opts, q, "qzs" + k + "-", function(s){ sel = s; check.disabled = !s.length; });
+    check.addEventListener("click", function(){
+      if (!sel.length) return;
+      var ok = qzRecord(idx, sel); qzMark(opts, q, sel); qzExplain(fb, q, ok); row.hidden = true; paintLeft();
+    });
+    row.appendChild(check);
+    [tag, text, mk("p", "qz-hint", qzHint(q)), opts, fb, row].forEach(function(x){ card.appendChild(x); });
+    if (done[idx]) { qzMark(opts, q, done[idx].sel); qzExplain(fb, q, done[idx].ok); row.hidden = true; }
+    list.appendChild(card);
+  });
+  var end = mk("div", "qz-end"); end.appendChild(left); end.appendChild(finish); list.appendChild(end);
+  paintLeft();
+}
 function sameSet(a, b){ return a.length === b.length && a.slice().sort().join(",") === b.slice().sort().join(","); }
 function qzCheck(){
   if (QZ.checked) {
-    QZ.pos++;
-    if (QZ.pos >= QZ.order.length) { qzFinish(); return; }
-    qzRenderQ();
+    var nextAt = qzOpen(QZ, QZ.pos + 1);
+    if (nextAt < 0) { qzFinish(); return; }
+    QZ.pos = nextAt; qzRenderQ();
     var top = $("#qz-run").getBoundingClientRect().top + window.scrollY - 120;
     if (top < window.scrollY) window.scrollTo({ top: Math.max(0, top), behavior: smooth() });
     return;
   }
   if (!QZ.sel.length) return;
-  var idx = QZ.order[QZ.pos], q = QS[idx], ok = sameSet(QZ.sel, q.a);
+  var idx = QZ.order[QZ.pos], q = QS[idx];
   QZ.checked = true;
-  QZ.results.push({ i: idx, ok: ok, sel: QZ.sel.slice() });
-  qlast[q.q] = ok ? 1 : 0; gset("qlast", qlast); saveAttempt();
-  $$("#qz-opts .opt").forEach(function(lab){
-    var inp = lab.querySelector("input"), k = parseInt(inp.value, 10);
-    inp.disabled = true; lab.classList.add("locked");
-    var mark = lab.querySelector(".mark"), isAns = q.a.indexOf(k) >= 0, picked = QZ.sel.indexOf(k) >= 0;
-    if (isAns) { lab.classList.add("is-correct"); mark.textContent = picked ? "Correct" : "Answer"; }
-    else if (picked) { lab.classList.add("is-wrong"); mark.textContent = "Your pick"; }
-  });
-  var fb = $("#qz-feedback"); fb.className = "feedback " + (ok ? "ok" : "no"); fb.innerHTML = "";
-  fb.appendChild(mk("b", null, ok ? "Correct." : "Not quite.")); fb.appendChild(mk("span", null, q.x));
-  var rl = mk("a", "review-link", "Review " + objName(q.s) + " in the notes →"); rl.href = objHash(q.s); fb.appendChild(rl);
-  fb.hidden = false;
-  var btn = $("#qz-check"); btn.textContent = QZ.pos === QZ.order.length - 1 ? "See results" : "Next question"; btn.disabled = false; btn.focus({ preventScroll: true });
+  var ok = qzRecord(idx, QZ.sel);
+  qzMark($("#qz-opts"), q, QZ.sel);
+  var fb = $("#qz-feedback"); qzExplain(fb, q, ok);
+  var btn = $("#qz-check"); btn.textContent = qzOpen(QZ, 0) < 0 ? "See results" : "Next question"; btn.disabled = false; btn.focus({ preventScroll: true });
   paintSeg(); paintRunning();
   revealFeedback(fb, btn);
 }
@@ -2166,10 +2742,14 @@ function qzFinish(){
   qzView("results"); toTop();
 }
 $("#qz-check").addEventListener("click", qzCheck);
+function qzLayoutChanged(){ if (qzScreen === "run" && QZ) { qzShow(); keepInView($("#qz-run")); } }
+$("#qz-lay-setup").appendChild(layToggle("quiz", qzLayoutChanged));
+$("#qz-lay-run").appendChild(layToggle("quiz", qzLayoutChanged));
 $("#qz-exit").addEventListener("click", function(){ saveAttempt(); qzView("setup"); paintSetup(); toTop(); });
 $("#qz-choose").addEventListener("click", function(){ qzView("setup"); paintSetup(); toTop(); });
 $("#qz-retry-missed").addEventListener("click", function(){ if (QZ && QZ.missed && QZ.missed.length) qzStartMode("retry", shuffle(QZ.missed)); });
 function qzKey(e, tag){
+  if (layoutOf("quiz") === "scroll") return;
   var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
   var idx = "abcdef".indexOf(k); if (idx < 0 && /^[1-6]$/.test(k)) idx = parseInt(k, 10) - 1;
   if (k.length === 1 && idx >= 0) {
@@ -2193,7 +2773,7 @@ function resetAsk(){
 function resetAll(){
   got = {}; known = {}; planDone = {}; qlast = {}; best = null; QZ = null;
   ["got", "known", "plan", "qlast", "best", "attempt", "last", "scen", "scenmiss"].forEach(function(k){ gset(k, null); });
-  buildMemory(DATA[G.slug]);
+  resetMemory();
   paintObjectives(); paintPlan(); fcNewRound(); qzView("setup"); paintSetup(); paintHome(); resetIdle();
 }
 
@@ -2312,10 +2892,68 @@ document.addEventListener("keydown", function(e){
   if (current === "flashcards") fcKey(e, tag);
   else if (current === "practice" && qzScreen === "run") qzKey(e, tag);
 });
-var totop = $("#totop");
-function paintTop(){ totop.hidden = window.scrollY < 900; }
-window.addEventListener("scroll", paintTop, { passive: true });
-totop.addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: smooth() }); });
+/* scroll progress bar, header shadow, and a jump button that switches between "Bottom" and "Top" */
+var totop = $("#totop"), sprogBar = $("#sprog i"), topQueued = false, jumpDown = false;
+function paintTop(){
+  var de = document.documentElement, max = Math.max(0, de.scrollHeight - window.innerHeight), y = window.scrollY;
+  var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+  sprogBar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+  $("#sprog").classList.toggle("on", max > 200);
+  document.body.classList.toggle("scrolled", y > 4);
+  var show = max > 700 && y > 240;
+  totop.hidden = !show;
+  if (show) {
+    var down = p < 0.5;
+    if (down !== jumpDown || !totop.getAttribute("data-dir")) {
+      jumpDown = down; totop.setAttribute("data-dir", down ? "down" : "up");
+      totop.textContent = down ? "↓ Bottom" : "↑ Top";
+      totop.setAttribute("aria-label", down ? "Jump to the bottom of the page" : "Back to top");
+    }
+  }
+}
+function queueTop(){ if (topQueued) return; topQueued = true; requestAnimationFrame(function(){ topQueued = false; paintTop(); }); }
+window.addEventListener("scroll", queueTop, { passive: true });
+window.addEventListener("resize", queueTop);
+if (window.ResizeObserver) new ResizeObserver(queueTop).observe(document.body);
+totop.addEventListener("click", function(){
+  var de = document.documentElement;
+  window.scrollTo({ top: jumpDown ? de.scrollHeight : 0, behavior: smooth() });
+});
+$("#ft-top").addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: smooth() }); });
+
+/* site navigation (header) and guide links (header menu and footer) */
+(function(){
+  var pop = $("#sn-pop"), menu = $("#sn-guides");
+  [["Fundamentals", "ft-fund"], ["Associate", "ft-assoc"]].forEach(function(lv){
+    var grp = mk("div", "sn-grp"); grp.appendChild(mk("p", "sn-gh", lv[0]));
+    GUIDES.filter(function(g){ return g.level === lv[0]; }).forEach(function(g){
+      var a = mk("a", "sn-item"); a.href = "#" + g.slug;
+      a.appendChild(mk("b", null, g.code)); a.appendChild(mk("span", null, g.title));
+      grp.appendChild(a);
+      var li = mk("li"), fa = mk("a", null, g.code + " · " + (g.cert || g.title).replace(/^Microsoft Certified: /, "").replace(/ Associate$/, "")); fa.href = "#" + g.slug; li.appendChild(fa); $("#" + lv[1]).appendChild(li);
+    });
+    pop.appendChild(grp);
+  });
+  /* anchor the menu under its button, so it never covers the header (which scrolls away on short screens) */
+  function place(){
+    if (!menu.open) return;
+    var r = menu.querySelector("summary").getBoundingClientRect();
+    if (r.bottom < 0) { menu.open = false; return; }
+    var top = Math.max(8, r.bottom + 6);
+    pop.style.top = top + "px"; pop.style.maxHeight = Math.max(160, window.innerHeight - top - 12) + "px";
+  }
+  menu.addEventListener("toggle", place);
+  window.addEventListener("scroll", place, { passive: true });
+  window.addEventListener("resize", place);
+  pop.addEventListener("click", function(e){ if (e.target.closest("a")) menu.open = false; });
+  document.addEventListener("click", function(e){ if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
+})();
+function paintSiteNav(view){
+  var at = view === "services" ? "services" : (view === "guides" || view === "exam") ? "home" : "";
+  $$(".sitenav [data-nav]").forEach(function(a){ if (a.getAttribute("data-nav") === at) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  var m = $("#sn-guides"); if (m) m.open = false;
+}
 
 /* ================= responsive tables (re-run after content swaps) ================= */
 function stackTables(root){
@@ -2367,8 +3005,6 @@ memBox.addEventListener("click", function(e){
     tiles.forEach(function(x){ x.classList.toggle("on", show); x.setAttribute("aria-pressed", show ? "true" : "false"); });
     fa.textContent = show ? "Hide all" : "Flip all"; return;
   }
-  var j = t.closest && t.closest("[data-mem-jump]");
-  if (j) { var tg = document.getElementById(j.getAttribute("data-mem-jump")); if (tg) { fitChrome(); tg.scrollIntoView({ behavior: smooth(), block: "start" }); } }
 });
 function buildSteps(){
   var w = memJSON("steps"); if (!w) return;
@@ -2394,18 +3030,12 @@ function buildSteps(){
   box.appendChild(range); box.appendChild(stops); box.appendChild(det);
   w.el.parentNode.insertBefore(box, w.el); paint();
 }
-function buildSorts(){
-  var w = memJSON("sorts"); if (!w) return;
-  var sorts = w.v, box = mk("div", "sorter"), pick = mk("div", "chips srt-pick"), card = mk("div", "srt-card");
-  var st = { k: 0, order: [], pos: 0, ok: 0, answered: false };
-  sorts.forEach(function(t, i){ var b = memBtn("chip", null, function(){ start(i); }); b.setAttribute("data-d", t.d); b.appendChild(mk("i")); b.appendChild(document.createTextNode(t.name)); pick.appendChild(b); });
-  function start(i){
-    st.k = i; st.order = shuffle(sorts[i].items.map(function(_, n){ return n; })); st.pos = 0; st.ok = 0; st.answered = false;
-    $$(".chip", pick).forEach(function(c, n){ c.setAttribute("aria-pressed", n === i ? "true" : "false"); });
-    render();
-  }
+function sortGame(sorts, k, onNext){
+  var t = sorts[k], card = mk("div", "srt-card"), st = { order: [], pos: 0, ok: 0, answered: false };
+  card.setAttribute("data-d", t.d);
+  function start(){ st.order = shuffle(t.items.map(function(_, n){ return n; })); st.pos = 0; st.ok = 0; st.answered = false; render(); }
   function render(){
-    var t = sorts[st.k], n = st.order.length; card.innerHTML = ""; card.setAttribute("data-d", t.d);
+    var n = st.order.length; card.innerHTML = "";
     var top = mk("div", "srt-top");
     top.appendChild(mk("span", "srt-count", st.pos < n ? t.name + " · item " + (st.pos + 1) + " of " + n : t.name));
     top.appendChild(mk("span", "srt-score", st.ok + " right")); card.appendChild(top);
@@ -2414,8 +3044,8 @@ function buildSorts(){
       var end = mk("div", "srt-end"), row = mk("div", "row");
       end.appendChild(mk("b", null, st.ok + " of " + n + " sorted correctly"));
       end.appendChild(mk("p", "muted", st.ok === n ? "Perfect. Try another sorter, or move on to the scenario drill." : "Run it again until every item lands first time."));
-      row.appendChild(memBtn("btn primary", "Sort again", function(){ start(st.k); }));
-      row.appendChild(memBtn("btn", "Next sorter →", function(){ start((st.k + 1) % sorts.length); }));
+      row.appendChild(memBtn("btn primary", "Sort again", start));
+      if (sorts.length > 1) row.appendChild(memBtn("btn", "Next sorter →", function(){ onNext((k + 1) % sorts.length); }));
       end.appendChild(row);
       var rv = mk("a", "review-link", "Review " + objName(t.s) + " in the notes →"); rv.href = objHash(t.s); end.appendChild(rv);
       card.appendChild(end); return;
@@ -2430,7 +3060,7 @@ function buildSorts(){
   }
   function answer(bi){
     if (st.answered) return;
-    var t = sorts[st.k], it = t.items[st.order[st.pos]], right = bi === it[1];
+    var it = t.items[st.order[st.pos]], right = bi === it[1];
     st.answered = true; if (right) st.ok++;
     $$(".srt-b", card).forEach(function(b, n){ b.disabled = true; if (n === it[1]) b.classList.add("is-correct"); else if (n === bi) b.classList.add("is-wrong"); });
     var fb = $(".srt-fb", card); fb.className = "srt-fb " + (right ? "ok" : "no");
@@ -2441,7 +3071,25 @@ function buildSorts(){
     });
     card.appendChild(nx); nx.focus({ preventScroll: true });
   }
-  box.appendChild(pick); box.appendChild(card); w.el.parentNode.insertBefore(box, w.el); start(0);
+  start(); return card;
+}
+function buildSorts(){
+  var w = memJSON("sorts"); if (!w) return;
+  var sorts = w.v, box = mk("div", "sorter");
+  w.el.parentNode.insertBefore(box, w.el);
+  if (layoutOf("mem") === "scroll") {
+    var cards = sorts.map(function(_, i){ return sortGame(sorts, i, function(n){ cards[n].scrollIntoView({ behavior: smooth(), block: "start" }); }); });
+    cards.forEach(function(c){ box.appendChild(c); });
+    return;
+  }
+  var pick = mk("div", "chips srt-pick"), holder = mk("div"), foot = mk("div");
+  sorts.forEach(function(t, i){ var b = memBtn("chip", null, function(){ open(i); }); b.setAttribute("data-d", t.d); b.appendChild(mk("i")); b.appendChild(document.createTextNode(t.name)); pick.appendChild(b); });
+  function open(i){
+    $$(".chip", pick).forEach(function(c, n){ c.setAttribute("aria-pressed", n === i ? "true" : "false"); });
+    holder.innerHTML = ""; holder.appendChild(sortGame(sorts, i, open));
+    foot.innerHTML = ""; foot.appendChild(pager(sorts.length, i, "Sorter", function(n){ open(n); keepInView(box); }));
+  }
+  box.appendChild(pick); box.appendChild(holder); box.appendChild(foot); open(0);
 }
 function buildPath(){
   var w = memJSON("path"); if (!w) return;
@@ -2467,16 +3115,42 @@ function buildPath(){
     box.appendChild(opts);
   }
   w.el.parentNode.insertBefore(box, w.el); render(v.start);
+
+  /* every route through the questions, as a map you can scroll or page through */
+  var routes = [];
+  (function walk(node, steps){
+    if (node.indexOf("r:") === 0) { routes.push({ r: v.results[node.slice(2)], steps: steps }); return; }
+    var nd = v.nodes[node]; nd.o.forEach(function(opt){ walk(opt[1], steps.concat([[nd.q, opt[0]]])); });
+  })(v.start, []);
+  function routeCard(x){
+    var c = mk("div", "pmap-card"), ol = mk("ol");
+    c.setAttribute("data-d", String(x.r.s).split(".")[0]);
+    c.appendChild(mk("b", "pmap-t", x.r.t));
+    x.steps.forEach(function(s){ var li = mk("li"); li.appendChild(mk("span", null, s[0])); li.appendChild(mk("strong", null, s[1])); ol.appendChild(li); });
+    c.appendChild(ol); c.appendChild(mk("p", null, x.r.x));
+    var rv = mk("a", "review-link", "Review " + objName(x.r.s) + " →"); rv.href = objHash(x.r.s); c.appendChild(rv);
+    return c;
+  }
+  var map = mk("div", "pmap"); map.appendChild(mk("h3", null, "All the answers and how to reach them"));
+  if (layoutOf("mem") === "scroll") {
+    var grid = mk("div", "pmap-grid"); routes.forEach(function(x){ grid.appendChild(routeCard(x)); }); map.appendChild(grid);
+  } else {
+    var holder = mk("div");
+    (function open(i){ holder.innerHTML = ""; holder.appendChild(routeCard(routes[i])); holder.appendChild(pager(routes.length, i, "Answer", function(n){ open(n); keepInView(map); })); })(0);
+    map.appendChild(holder);
+  }
+  w.el.parentNode.insertBefore(map, w.el);
 }
 function buildScen(d){
   var app = $("#scen-app", memBox); if (!app || !d.scen || !d.scen.length) return;
   var list = d.scen, mastered = toSet(gget("scen", [])), missed = toSet(gget("scenmiss", []));
-  var S = { dom: 0, missedOnly: false, order: [], pos: 0, ok: 0, answered: false };
-  var bar = mk("div", "sc-bar"), chips = mk("div", "chips"), stat = mk("span", "sc-stat"), card = mk("div", "sc-card");
+  var S = { dom: 0, missedOnly: false, order: [], pos: 0, ok: 0, done: 0 };
+  var bar = mk("div", "sc-bar"), chips = mk("div", "chips"), stat = mk("span", "sc-stat"), holder = mk("div", "sc-list");
+  var scroll = layoutOf("mem") === "scroll";
   var defs = [["All", 0]].concat(G.domains.map(function(dm, i){ return [dm.short, i + 1]; }));
   defs.forEach(function(df){ var b = memBtn("chip", null, function(){ S.dom = df[1]; S.missedOnly = false; start(); }); if (df[1]) { b.setAttribute("data-d", df[1]); b.appendChild(mk("i")); } b.appendChild(document.createTextNode(df[0])); b.setAttribute("data-sd", df[1]); chips.appendChild(b); });
   var mb = memBtn("chip sc-missed", "My misses", function(){ S.missedOnly = true; start(); }); chips.appendChild(mb);
-  bar.appendChild(chips); bar.appendChild(stat); app.innerHTML = ""; app.appendChild(bar); app.appendChild(card);
+  bar.appendChild(chips); bar.appendChild(stat); app.innerHTML = ""; app.appendChild(bar); app.appendChild(holder);
   function save(){ gset("scen", Object.keys(mastered)); gset("scenmiss", Object.keys(missed)); }
   function paintBar(){
     $$(".chip", chips).forEach(function(c){ var on = c === mb ? S.missedOnly : (!S.missedOnly && +c.getAttribute("data-sd") === S.dom); c.setAttribute("aria-pressed", on ? "true" : "false"); });
@@ -2485,55 +3159,108 @@ function buildScen(d){
   }
   function start(){
     S.order = shuffle(list.map(function(_, i){ return i; }).filter(function(i){ return S.missedOnly ? missed[i] : (!S.dom || list[i].d === S.dom); }));
-    S.pos = 0; S.ok = 0; S.answered = false; paintBar(); render();
+    S.pos = 0; S.ok = 0; S.done = 0; paintBar(); render();
   }
   function tellText(t, into){
     var parts = t.split(/(\[\[|\]\])/), inTell = false, tells = [];
     parts.forEach(function(p){ if (p === "[[") { inTell = true; return; } if (p === "]]") { inTell = false; return; } if (!p) return; if (inTell) { into.appendChild(mk("mark", "tell", p)); tells.push(p); } else into.appendChild(document.createTextNode(p)); });
     return tells;
   }
+  function summary(){
+    var card = mk("div", "sc-card"), end = mk("div", "srt-end"), row = mk("div", "row"), n = S.order.length;
+    end.appendChild(mk("b", null, S.ok + " of " + n + " right"));
+    end.appendChild(mk("p", "muted", S.ok === n ? "Every giveaway spotted. Try another area or a full practice test." : "Retry your misses until the keywords feel obvious."));
+    row.appendChild(memBtn("btn primary", "Drill again", function(){ start(); keepInView(app); }));
+    if (Object.keys(missed).length) row.appendChild(memBtn("btn", "Retry my misses", function(){ S.missedOnly = true; start(); keepInView(app); }));
+    end.appendChild(row); card.appendChild(end); return card;
+  }
   function render(){
-    card.innerHTML = ""; card.classList.remove("revealed"); var n = S.order.length;
-    if (!n) { card.appendChild(mk("p", "muted sc-empty", S.missedOnly ? "No misses saved. Scenarios you get wrong collect here." : "No scenarios in this area.")); return; }
-    if (S.pos >= n) {
-      var end = mk("div", "srt-end"), row = mk("div", "row");
-      end.appendChild(mk("b", null, S.ok + " of " + n + " right"));
-      end.appendChild(mk("p", "muted", S.ok === n ? "Every giveaway spotted. Try another area or a full practice test." : "Retry your misses until the keywords feel obvious."));
-      row.appendChild(memBtn("btn primary", "Drill again", start));
-      if (Object.keys(missed).length) row.appendChild(memBtn("btn", "Retry my misses", function(){ S.missedOnly = true; start(); }));
-      end.appendChild(row); card.appendChild(end); return;
-    }
-    var i = S.order[S.pos], sc = list[i], top = mk("div", "srt-top");
+    holder.innerHTML = ""; var n = S.order.length;
+    if (!n) { var empty = mk("div", "sc-card"); empty.appendChild(mk("p", "muted sc-empty", S.missedOnly ? "No misses saved. Scenarios you get wrong collect here." : "No scenarios in this area.")); holder.appendChild(empty); return; }
+    if (scroll) { S.order.forEach(function(i, pos){ holder.appendChild(scCard(i, pos)); }); return; }
+    holder.appendChild(S.pos >= n ? summary() : scCard(S.order[S.pos], S.pos));
+  }
+  function scCard(i, pos){
+    var sc = list[i], card = mk("div", "sc-card"), top = mk("div", "srt-top"), n = S.order.length, answered = false;
     card.setAttribute("data-d", sc.d);
     var tag = mk("span", "sc-tag"); tag.appendChild(mk("i")); tag.appendChild(document.createTextNode(objName(sc.s))); top.appendChild(tag);
-    top.appendChild(mk("span", "srt-score", "Scenario " + (S.pos + 1) + " of " + n + " · " + S.ok + " right")); card.appendChild(top);
-    var prog = mk("div", "srt-prog"), fill = mk("span"); fill.style.width = (S.pos / n * 100) + "%"; prog.appendChild(fill); card.appendChild(prog);
+    var count = mk("span", "srt-score", "Scenario " + (pos + 1) + " of " + n + (scroll ? "" : " · " + S.ok + " right")); top.appendChild(count); card.appendChild(top);
+    if (!scroll) { var prog = mk("div", "srt-prog"), fill = mk("span"); fill.style.width = (S.pos / n * 100) + "%"; prog.appendChild(fill); card.appendChild(prog); }
     var txt = mk("p", "sc-text"), tells = tellText(sc.t, txt); card.appendChild(txt);
-    var opts = mk("div", "sc-opts"), perm = shuffle(sc.o.map(function(_, k){ return k; }));
-    perm.forEach(function(k){ opts.appendChild(memBtn("sc-o", sc.o[k], function(){ answer(i, k, tells); })).setAttribute("data-k", k); });
+    var opts = mk("div", "sc-opts");
+    shuffle(sc.o.map(function(_, k){ return k; })).forEach(function(k){ opts.appendChild(memBtn("sc-o", sc.o[k], function(){ answer(k); })).setAttribute("data-k", k); });
     card.appendChild(opts);
-  }
-  function answer(i, k, tells){
-    if (S.answered) return; S.answered = true;
-    var sc = list[i], right = k === sc.a; if (right) { S.ok++; mastered[i] = true; delete missed[i]; } else { missed[i] = true; delete mastered[i]; }
-    save(); paintBar(); card.classList.add("revealed");
-    $(".srt-score", card).textContent = "Scenario " + (S.pos + 1) + " of " + S.order.length + " · " + S.ok + " right";
-    $$(".sc-o", card).forEach(function(b){ var kk = +b.getAttribute("data-k"); b.disabled = true; if (kk === sc.a) b.classList.add("is-correct"); else if (kk === k) b.classList.add("is-wrong"); });
-    var fb = mk("div", "feedback " + (right ? "ok" : "no"));
-    fb.appendChild(mk("b", null, right ? "Correct." : "Not quite: " + sc.o[sc.a] + "."));
-    var give = mk("span", "sc-give"); give.appendChild(mk("span", "sc-give-k", "Giveaway")); tells.forEach(function(t){ give.appendChild(mk("mark", "tell", t)); }); fb.appendChild(give);
-    fb.appendChild(mk("span", null, sc.x));
-    var rv = mk("a", "review-link", "Review " + objName(sc.s) + " in the notes →"); rv.href = objHash(sc.s); fb.appendChild(rv);
-    card.appendChild(fb);
-    var nx = memBtn("btn primary srt-next", S.pos === S.order.length - 1 ? "See result" : "Next scenario →", function(){ S.pos++; S.answered = false; render(); var f = card.querySelector(".sc-o, .srt-end .btn"); if (f) f.focus({ preventScroll: true }); });
-    card.appendChild(nx); nx.focus({ preventScroll: true }); revealFeedback(fb, nx);
+    function answer(k){
+      if (answered) return; answered = true;
+      var right = k === sc.a; if (right) { S.ok++; mastered[i] = true; delete missed[i]; } else { missed[i] = true; delete mastered[i]; }
+      S.done++; save(); paintBar(); card.classList.add("revealed");
+      if (!scroll) count.textContent = "Scenario " + (pos + 1) + " of " + n + " · " + S.ok + " right";
+      $$(".sc-o", card).forEach(function(b){ var kk = +b.getAttribute("data-k"); b.disabled = true; if (kk === sc.a) b.classList.add("is-correct"); else if (kk === k) b.classList.add("is-wrong"); });
+      var fb = mk("div", "feedback " + (right ? "ok" : "no"));
+      fb.appendChild(mk("b", null, right ? "Correct." : "Not quite: " + sc.o[sc.a] + "."));
+      var give = mk("span", "sc-give"); give.appendChild(mk("span", "sc-give-k", "Giveaway")); tells.forEach(function(t){ give.appendChild(mk("mark", "tell", t)); }); fb.appendChild(give);
+      fb.appendChild(mk("span", null, sc.x));
+      var rv = mk("a", "review-link", "Review " + objName(sc.s) + " in the notes →"); rv.href = objHash(sc.s); fb.appendChild(rv);
+      card.appendChild(fb);
+      if (scroll) { if (S.done === n) holder.appendChild(summary()); return; }
+      var nx = memBtn("btn primary srt-next", pos === n - 1 ? "See result" : "Next scenario →", function(){ S.pos++; render(); var f = holder.querySelector(".sc-o, .srt-end .btn"); if (f) f.focus({ preventScroll: true }); });
+      card.appendChild(nx); nx.focus({ preventScroll: true }); revealFeedback(fb, nx);
+    }
+    return card;
   }
   start();
 }
+function buildHooks(){
+  var wrap = $("#m-hooks .hooks", memBox); if (!wrap || layoutOf("mem") !== "pages") return;
+  var cards = $$(".hook-card", wrap), foot = mk("div"), at = 0;
+  wrap.classList.add("one"); wrap.parentNode.insertBefore(foot, wrap.nextSibling);
+  (function open(i){
+    at = i; cards.forEach(function(c, k){ c.classList.toggle("pg-off", k !== i); });
+    foot.innerHTML = ""; foot.appendChild(pager(cards.length, at, "Card", function(n){ open(n); keepInView(wrap); }));
+  })(0);
+}
+/* index page with one tile per subsection; each subsection is its own page */
+function buildMemPages(d){
+  var tool = $(".tool", memBox); if (!tool) return;
+  var jump = $(".mem-jump", tool), index = mk("div", "mem-index"), tabs = mk("nav", "mem-jump"), ends = mk("div", "mem-ends");
+  tabs.setAttribute("aria-label", "Memory aids pages"); memNames = {};
+  var subs = MEM_SUBS.filter(function(m){ return $("#" + m[1], tool); });
+  var counts = { hooks: $$(".flip", tool).length + " tap-to-reveal tiles", sorts: ((memJSON("sorts") || {}).v || []).length + " sorting games", path: "Step-by-step questions to the right answer", scen: (d.scen || []).length + " exam-style scenarios" };
+  subs.forEach(function(m, i){
+    var sec = $("#" + m[1], tool), name = $(".ms-head h2", sec).textContent, desc = $(".ms-head p", sec).textContent;
+    memNames[m[0]] = name; $(".ms-n", sec).textContent = String(i + 1);
+    var card = mk("a", "mem-card"); card.href = vHref("memory") + "-" + m[0];
+    card.appendChild(mk("span", "ms-n", String(i + 1)));
+    var tx = mk("span", "mc-t"); tx.appendChild(mk("b", null, name)); tx.appendChild(mk("span", null, desc)); tx.appendChild(mk("em", null, counts[m[0]])); card.appendChild(tx);
+    index.appendChild(card);
+    var tab = mk("a", "chip", null); tab.href = card.href; tab.setAttribute("data-sub", m[0]); tab.appendChild(mk("span", "mj-n", String(i + 1))); tab.appendChild(document.createTextNode(name)); tabs.appendChild(tab);
+    $(".ms-head", sec).appendChild(layToggle("mem", function(){ buildMemory(d); showMem(); }));
+    var end = mk("nav", "mem-end"); end.setAttribute("data-sub", m[0]); end.setAttribute("aria-label", "Next memory aid");
+    var prev = subs[i - 1], next = subs[i + 1];
+    var a = mk("a", "btn", prev ? "← " + "Previous section" : "← All memory aids"); a.href = vHref("memory") + (prev ? "-" + prev[0] : ""); end.appendChild(a);
+    var b = mk("a", "btn primary", next ? "Next section →" : "All memory aids"); b.href = vHref("memory") + (next ? "-" + next[0] : ""); end.appendChild(b);
+    ends.appendChild(end);
+  });
+  if (jump) jump.parentNode.removeChild(jump);
+  var head = $(".tool-head", tool);
+  tool.insertBefore(tabs, head.nextSibling); tool.insertBefore(index, tabs.nextSibling); tool.appendChild(ends);
+}
+function showMem(){
+  var tool = $(".tool", memBox); if (!tool) return;
+  var head = $(".tool-head", tool);
+  head.hidden = !!memSub; $(".mem-index", tool).hidden = !!memSub; $("nav.mem-jump", tool).hidden = !memSub;
+  MEM_SUBS.forEach(function(m){ var sec = $("#" + m[1], tool); if (sec) sec.hidden = m[0] !== memSub; });
+  $$("nav.mem-jump a", tool).forEach(function(a){ if (a.getAttribute("data-sub") === memSub) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  $$(".mem-end", tool).forEach(function(n){ n.hidden = n.getAttribute("data-sub") !== memSub; });
+}
+/* the memory aids are about a third of a guide's page elements, so they are built on first visit */
+var memBuilt = false;
+function resetMemory(){ memBox.innerHTML = ""; memBuilt = false; }
+function ensureMemory(){ if (!memBuilt && DATA[G.slug].memory) { buildMemory(DATA[G.slug]); memBuilt = true; } }
 function buildMemory(d){
   memBox.innerHTML = d.memory || "";
   if (!d.memory) return;
-  buildSteps(); buildSorts(); buildPath(); buildScen(d);
+  buildSteps(); buildMemPages(d); buildSorts(); buildPath(); buildScen(d); buildHooks();
 }
 
 /* ================= Azure services atlas (#services, #services-<id>) ================= */
@@ -2559,7 +3286,7 @@ function atPrep(a){
 }
 function loadAtlas(){
   if (ATLAS) return Promise.resolve(ATLAS);
-  return fetch("guides/services.json", { cache: "no-cache" }).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(atPrep);
+  return loadJSON("services").then(function(a){ return ATLAS || atPrep(a); }); // prepare the shared data once
 }
 function atColor(c){ return "var(" + (CAT_COLOR[c] || "--accent") + ")"; }
 /* original icon set: a category pictogram (24x24 stroke paths) plus a short monogram per service */
@@ -2835,13 +3562,28 @@ function atClose(fromRoute){
   if (fromRoute !== true && /^services-/.test(rawHash())) location.hash = "services";
   var back = atlasLastId && atlasEl.querySelector('.at-body [data-id="' + atlasLastId + '"]'); if (back) back.focus({ preventScroll: true });
 }
+/* the same loading screen as a guide: pulsing tiles, title and the sliding bar along the top */
+function atlasLoading(failed){
+  atlasEl.innerHTML = "";
+  var box = mk("div", "loading-box" + (failed ? " failed" : "")); box.setAttribute("aria-live", "polite");
+  var spin = mk("div", "ld-spin"); spin.setAttribute("aria-hidden", "true"); for (var i = 0; i < 4; i++) spin.appendChild(mk("i"));
+  box.appendChild(spin);
+  box.appendChild(mk("p", "eyebrow", "Azure services atlas"));
+  box.appendChild(mk("h2", null, failed ? "The atlas didn't load" : "Loading the atlas…"));
+  box.appendChild(mk("p", "muted", failed ? "Check your connection and try again." : "This takes a moment the first time."));
+  atlasEl.appendChild(box);
+  document.body.classList.toggle("is-loading", !failed);
+  return box;
+}
 function showAtlas(svc, exam){
   if (exam != null) AT.ex = exam;
   if (!ATLAS) {
-    atlasEl.innerHTML = ""; var box = mk("div", "loading-box"); box.appendChild(mk("p", "muted", "Loading the Azure services atlas…")); atlasEl.appendChild(box);
-    loadAtlas().then(function(){ if (current === "services") { atBuild(); atRender(); if (svc) atOpen(svc); } })["catch"](function(){
-      atlasEl.innerHTML = ""; var err = mk("div", "loading-box"); err.appendChild(mk("p", null, "The atlas couldn't load. Check your connection and try again."));
-      var b = mk("button", "btn primary", "Try again"); b.type = "button"; b.addEventListener("click", function(){ showAtlas(svc); }); err.appendChild(b); atlasEl.appendChild(err);
+    atlasLoading(false);
+    loadAtlas().then(function(){ if (current === "services") { document.body.classList.remove("is-loading"); atBuild(); atRender(); if (svc) atOpen(svc); } })["catch"](function(){
+      if (current !== "services") return;
+      var box = atlasLoading(true), row = mk("div", "row"), b = mk("button", "btn primary", "Try again"), home = mk("a", "btn", "All study guides");
+      b.type = "button"; b.addEventListener("click", function(){ showAtlas(svc, exam); }); home.href = "#guides";
+      row.appendChild(b); row.appendChild(home); box.appendChild(row);
     });
     return;
   }

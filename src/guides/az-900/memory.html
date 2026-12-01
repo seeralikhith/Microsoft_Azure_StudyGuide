@@ -1,0 +1,207 @@
+<div class="tool mem">
+  <div class="tool-head">
+    <p class="eyebrow">Memory aids · AZ-900</p>
+    <h2 style="margin-bottom:0">Remember it, then spot it</h2>
+    <p class="muted">AZ-900 is about vocabulary and matching: which model, which benefit, which tool. Learn the hooks, sort a few rounds, then drill scenarios until the keywords jump out at you.</p>
+  </div>
+  <div class="mem-jump" role="navigation" aria-label="Memory aids sections">
+    <button type="button" class="chip" data-mem-jump="m-hooks"><span class="mj-n">1</span>Memory hooks</button>
+    <button type="button" class="chip" data-mem-jump="m-sort"><span class="mj-n">2</span>Sort it</button>
+    <button type="button" class="chip" data-mem-jump="m-path"><span class="mj-n">3</span>Pick the compute service</button>
+    <button type="button" class="chip" data-mem-jump="m-scen"><span class="mj-n">4</span>Scenario drill</button>
+  </div>
+
+  <section class="mem-sec" id="m-hooks">
+    <div class="ms-head"><span class="ms-n">1</span><div><h2>Memory hooks</h2><p class="muted">Tap a tile to flip it. Say the answer before you look.</p></div><button type="button" class="btn ghost sm" data-flip-all>Flip all</button></div>
+    <div class="hooks">
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.1 · Shared responsibility</span><h3>Always you · Always Microsoft · It depends</h3><p class="hc-line">Who owns what in the cloud?</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Always you</b><small>Your side</small></span><span class="f-back">Data, devices, accounts and identities, even in SaaS.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Always Microsoft</b><small>Provider side</small></span><span class="f-back">Physical datacenter, physical network and physical hosts.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>It depends</b><small>IaaS → PaaS → SaaS</small></span><span class="f-back">OS, apps and network controls move to Microsoft as you go from IaaS to SaaS.</span></button>
+        </div>
+        <a class="hc-more" href="#az-900-o-1-1">Notes 1.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.1 · Cloud models</span><h3>Public · Private · Hybrid · Multi</h3><p class="hc-line">Who uses it, and where does it run?</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Public</b><small>Shared provider</small></span><span class="f-back">Run by a provider, used by many customers. No up-front cost.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Private</b><small>One organization</small></span><span class="f-back">Used by one organization, on-premises or hosted. Full control.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Hybrid</b><small>Public + private</small></span><span class="f-back">Public and private clouds connected and working together.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Multi-cloud</b><small>Several providers</small></span><span class="f-back">More than one public cloud; Azure Arc helps manage it.</span></button>
+        </div>
+        <a class="hc-more" href="#az-900-o-1-1">Notes 1.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.1 · Paying</span><h3>CapEx up front, OpEx as you go</h3><p class="hc-line">The cloud turns buying into renting.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>CapEx</b><small>Capital expense</small></span><span class="f-back">Buy hardware up front and own it.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>OpEx</b><small>Operational expense</small></span><span class="f-back">Pay for what you use, when you use it: the cloud model.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Serverless</b><small>Pay per run</small></span><span class="f-back">No servers to manage; you pay only while code runs (Functions, Logic Apps).</span></button>
+        </div>
+        <a class="hc-more" href="#az-900-o-1-1">Notes 1.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.2 · Benefits</span><h3>Up, out and automatic</h3><p class="hc-line">Scale up = bigger; scale out = more; elastic = automatic.</p></div>
+        <div class="flips pipe">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>High availability</b><small>Stays up</small></span><span class="f-back">Keeps running despite failures, backed by SLAs (uptime %).</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Scalability</b><small>Up or out</small></span><span class="f-back">Vertical: bigger machine. Horizontal: more machines.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Elasticity</b><small>Automatic</small></span><span class="f-back">Scales out and back in on its own as demand changes.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Reliability</b><small>Recovers</small></span><span class="f-back">Recovers from failures; spread across zones and regions.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Predictability</b><small>No surprises</small></span><span class="f-back">Predictable performance and predictable cost.</span></button>
+        </div>
+        <a class="hc-more" href="#az-900-o-1-2">Notes 1.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.3 · Service types</span><h3>Rent the land · the kitchen · the meal</h3><p class="hc-line">IaaS, PaaS, SaaS: how much you manage.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>IaaS</b><small>Infrastructure</small></span><span class="f-back">You manage the OS and up. Example: Azure Virtual Machines.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>PaaS</b><small>Platform</small></span><span class="f-back">You manage the app and data. Examples: App Service, Azure SQL Database.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>SaaS</b><small>Software</small></span><span class="f-back">You just use it. Examples: Microsoft 365, Dynamics 365.</span></button>
+        </div>
+        <a class="hc-more" href="#az-900-o-1-3">Notes 1.3 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.1 · Hierarchy</span><h3>MG → Sub → RG → Resource</h3><p class="hc-line">Policies and access flow down this ladder.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Management group</b><small>Top</small></span><span class="f-back">Groups subscriptions for policy and access at scale.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Subscription</b><small>Billing + limits</small></span><span class="f-back">A billing and access boundary.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Resource group</b><small>Lifecycle</small></span><span class="f-back">A container for resources you deploy and delete together.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Resource</b><small>The thing</small></span><span class="f-back">A VM, database, storage account and so on.</span></button>
+        </div>
+        <a class="hc-more" href="#az-900-o-2-1">Notes 2.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.1 · Geography</span><h3>Region · Zone · Pair · Sovereign</h3><p class="hc-line">From one datacenter to the whole world.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Region</b><small>Geography</small></span><span class="f-back">One or more datacenters close together, such as West Europe.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Availability zone</b><small>Datacenter</small></span><span class="f-back">Separate datacenters in a region with their own power, cooling and network.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Region pair</b><small>Disaster recovery</small></span><span class="f-back">Two regions in the same geography, updated one at a time.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Sovereign region</b><small>Isolated</small></span><span class="f-back">Separate clouds for government or legal needs (Azure Government, Azure China).</span></button>
+        </div>
+        <a class="hc-more" href="#az-900-o-2-1">Notes 2.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.2 · Networking</span><h3>Peer · Tunnel · Private line · Endpoint</h3><p class="hc-line">How things connect.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>VNet peering</b><small>VNet ↔ VNet</small></span><span class="f-back">Connect two virtual networks over Microsoft's backbone.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>VPN Gateway</b><small>Encrypted tunnel</small></span><span class="f-back">Site-to-site or point-to-site over the public internet.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>ExpressRoute</b><small>Private line</small></span><span class="f-back">Dedicated private connection that doesn't use the internet.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Private endpoint</b><small>Private IP</small></span><span class="f-back">Reach a PaaS service through a private IP in your VNet.</span></button>
+        </div>
+        <a class="hc-more" href="#az-900-o-2-2">Notes 2.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.3 · Redundancy</span><h3>Local · Zone · Geo · Geo-zone</h3><p class="hc-line">LRS &lt; ZRS &lt; GRS &lt; GZRS in resilience.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>LRS</b><small>One datacenter</small></span><span class="f-back">Three copies in one datacenter. Cheapest.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>ZRS</b><small>Three zones</small></span><span class="f-back">Copies across three zones in one region. Survives a datacenter loss.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>GRS</b><small>Plus a pair</small></span><span class="f-back">LRS here plus LRS in the paired region. Survives a regional outage.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>GZRS</b><small>Zones + pair</small></span><span class="f-back">ZRS here plus LRS in the paired region. Highest resilience.</span></button>
+        </div>
+        <a class="hc-more" href="#az-900-o-2-3">Notes 2.3 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.3 · Access tiers</span><h3>Hot · Cool · Cold · Archive</h3><p class="hc-line">Less access, lower storage cost, higher read cost.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Hot</b><small>Frequent</small></span><span class="f-back">Read often. Highest storage cost, lowest access cost.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Cool</b><small>30+ days</small></span><span class="f-back">Infrequent access, kept at least 30 days.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Cold</b><small>90+ days</small></span><span class="f-back">Rarely accessed but still instantly available.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Archive</b><small>180+ days, offline</small></span><span class="f-back">Cheapest; must be rehydrated, which can take hours.</span></button>
+        </div>
+        <a class="hc-more" href="#az-900-o-2-3">Notes 2.3 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.4 · Identity</span><h3>Who are you? What can you do?</h3><p class="hc-line">Authentication proves identity; authorization grants access.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Authentication</b><small>Who you are</small></span><span class="f-back">Proving identity: passwords, MFA, passwordless.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Authorization</b><small>What you can do</small></span><span class="f-back">Permissions after sign-in, such as Azure RBAC roles.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Conditional Access</b><small>If-then rules</small></span><span class="f-back">If risky sign-in or unknown device, then require MFA or block.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>SSO</b><small>Sign in once</small></span><span class="f-back">One identity for many apps.</span></button>
+        </div>
+        <a class="hc-more" href="#az-900-o-2-4">Notes 2.4 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.4 · Security</span><h3>Verify · Least · Breach</h3><p class="hc-line">Zero Trust in three words, plus defense in depth.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Verify explicitly</b><small>Zero Trust 1</small></span><span class="f-back">Always authenticate and authorize using all signals.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Least privilege</b><small>Zero Trust 2</small></span><span class="f-back">Give just-enough, just-in-time access.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Assume breach</b><small>Zero Trust 3</small></span><span class="f-back">Limit blast radius and segment access.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Defense in depth</b><small>Layers</small></span><span class="f-back">Physical, identity, perimeter, network, compute, app and data layers.</span></button>
+        </div>
+        <a class="hc-more" href="#az-900-o-2-4">Notes 2.4 →</a>
+      </div>
+
+      <div class="hook-card" data-d="3">
+        <div class="hc-head"><span class="hc-tag">3.1 · Cost tools</span><h3>Estimate before, track after</h3><p class="hc-line">Pricing and TCO before; Cost Management after.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Pricing calculator</b><small>Estimate new</small></span><span class="f-back">Estimate the monthly cost of services you plan to use.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>TCO calculator</b><small>On-prem vs Azure</small></span><span class="f-back">Compare running on-premises with running in Azure.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Cost Management</b><small>Track actual</small></span><span class="f-back">See actual spend, set budgets and get alerts.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Tags</b><small>Group costs</small></span><span class="f-back">Name-value labels to report costs by department or project.</span></button>
+        </div>
+        <a class="hc-more" href="#az-900-o-3-1">Notes 3.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="3">
+        <div class="hc-head"><span class="hc-tag">3.2 · Governance</span><h3>Rules · Locks · Data · Trust</h3><p class="hc-line">Policy enforces, locks protect, Purview governs data.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Azure Policy</b><small>Enforce rules</small></span><span class="f-back">Allowed regions, required tags, audit or deny non-compliant resources.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Resource lock</b><small>Prevent mistakes</small></span><span class="f-back">CanNotDelete or ReadOnly, even for owners.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Microsoft Purview</b><small>Data governance</small></span><span class="f-back">Discover, classify and catalog data across sources.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Service Trust Portal</b><small>Compliance docs</small></span><span class="f-back">Microsoft's audit reports and compliance documents.</span></button>
+        </div>
+        <a class="hc-more" href="#az-900-o-3-2">Notes 3.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="3">
+        <div class="hc-head"><span class="hc-tag">3.3 · Manage and deploy</span><h3>Click · Type · Code · Anywhere</h3><p class="hc-line">Portal, shells, templates and Arc.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Azure portal</b><small>Click</small></span><span class="f-back">Web interface to create and manage resources.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Cloud Shell</b><small>Type</small></span><span class="f-back">Browser-based Bash or PowerShell with tools preinstalled.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>ARM templates and Bicep</b><small>Code</small></span><span class="f-back">Infrastructure as code: declarative, repeatable deployments.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Azure Arc</b><small>Anywhere</small></span><span class="f-back">Manage servers and Kubernetes outside Azure from Azure.</span></button>
+        </div>
+        <a class="hc-more" href="#az-900-o-3-3">Notes 3.3 →</a>
+      </div>
+
+      <div class="hook-card" data-d="3">
+        <div class="hc-head"><span class="hc-tag">3.4 · Monitoring</span><h3>Advise · Is Azure OK? · Is my app OK?</h3><p class="hc-line">Advisor, Service Health, Monitor.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Azure Advisor</b><small>Advise</small></span><span class="f-back">Recommendations for cost, security, reliability and performance.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Service Health</b><small>Is Azure OK?</small></span><span class="f-back">Outages and planned maintenance affecting your resources.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Azure Monitor</b><small>Is my app OK?</small></span><span class="f-back">Metrics, logs and alerts for your resources.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Application Insights</b><small>App detail</small></span><span class="f-back">Requests, failures and dependencies for an application.</span></button>
+        </div>
+        <a class="hc-more" href="#az-900-o-3-4">Notes 3.4 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mem-sec" id="m-sort">
+    <div class="ms-head"><span class="ms-n">2</span><div><h2>Sort it</h2><p class="muted">One item at a time: tap the bucket it belongs in. Wrong answers show why.</p></div></div>
+    <script type="application/json" data-widget="sorts">[{"name":"IaaS, PaaS or SaaS","d":1,"s":"1.3","buckets":["IaaS","PaaS","SaaS"],"items":[["Azure Virtual Machines",0,"You manage the OS."],["Microsoft 365",2,"Ready-made software you just use."],["Azure App Service",1,"You deploy code; Azure runs the platform."],["Azure SQL Database",1,"Managed database platform."],["Microsoft Teams",2,"Software as a service."],["SQL Server on a VM you patch",0,"You patch the OS and SQL Server."],["Azure Functions",1,"Serverless platform for your code."],["Dynamics 365",2,"Business apps as a service."]]},{"name":"Shared responsibility in IaaS","d":1,"s":"1.1","buckets":["You","Microsoft"],"items":[["Physical datacenter",1,"Always the provider."],["Operating system patches",0,"In IaaS you manage the OS."],["Data and accounts",0,"Always the customer."],["Physical network",1,"Always the provider."],["Installed applications",0,"You manage apps in IaaS."],["Physical hosts",1,"Always the provider."]]},{"name":"Which redundancy?","d":2,"s":"2.3","buckets":["LRS","ZRS","GRS","GZRS"],"items":[["Cheapest: three copies in one datacenter",0,"Locally redundant."],["Survive a datacenter failure, stay in one region",1,"Zone-redundant."],["Survive a regional outage at the lowest geo cost",2,"Geo-redundant."],["Survive both zone and regional failures",3,"Geo-zone-redundant."],["Dev data that's easy to re-create",0,"No need to pay for more."],["Data must stay in the region but survive a zone outage",1,"ZRS keeps data in-region."]]},{"name":"Access tier","d":2,"s":"2.3","buckets":["Hot","Cool","Cold","Archive"],"items":[["Website images read all day",0,"Frequent access."],["Backups read rarely, kept 30+ days",1,"Infrequent access."],["Rarely used data that must open instantly, kept 90+ days",2,"Cold is online but cheaper."],["Compliance records kept for years; retrieval can wait hours",3,"Archive is offline."],["This month's logs",0,"Actively used."],["Last year's tax files, rarely opened but needed immediately",2,"Cold, not Archive: Archive takes hours."]]},{"name":"Cost tool","d":3,"s":"3.1","buckets":["Pricing calculator","TCO calculator","Cost Management","Tags"],"items":[["Estimate a planned VM's monthly cost",0,"Estimate before you build."],["Compare on-premises costs with Azure",1,"Total cost of ownership."],["See last month's actual spend",2,"Track actual cost."],["Report costs by department",3,"Tag resources, then group by tag."],["Alert when spend reaches 80% of budget",2,"Budgets and alerts."],["Quote a new architecture for a customer",0,"Estimate."]]},{"name":"Governance tool","d":3,"s":"3.2","buckets":["Azure Policy","Resource lock","Azure RBAC","Microsoft Purview"],"items":[["Only allow resources in EU regions",0,"Policy enforces rules."],["Stop anyone deleting the production database",1,"CanNotDelete lock."],["Help desk can restart VMs but not delete them",2,"Role-based access."],["Discover and classify sensitive data",3,"Data governance."],["Require a cost-center tag on every resource",0,"Policy can require tags."],["Make a resource group read-only during an audit",1,"ReadOnly lock."]]},{"name":"Monitoring tool","d":3,"s":"3.4","buckets":["Azure Advisor","Service Health","Azure Monitor","Application Insights"],"items":[["Recommendations to cut cost",0,"Advisor advises."],["Is an Azure outage affecting my region?",1,"Service Health."],["Alert when VM CPU is above 90%",2,"Metric alert in Azure Monitor."],["Web app response times and failures",3,"App performance monitoring."],["Planned maintenance notices",1,"Service Health."],["Find underused VMs",0,"Advisor cost recommendations."]]},{"name":"Connectivity","d":2,"s":"2.2","buckets":["VNet peering","VPN Gateway","ExpressRoute","Private endpoint"],"items":[["Connect two Azure virtual networks",0,"Peering."],["Encrypted tunnel from an office over the internet",1,"Site-to-site VPN."],["Private connection that never touches the internet",2,"ExpressRoute."],["Reach a storage account privately from your VNet",3,"Private endpoint."],["Remote laptops connecting from home",1,"Point-to-site VPN."],["High bandwidth with predictable latency to Azure",2,"ExpressRoute."]]}]</script>
+  </section>
+
+  <section class="mem-sec" id="m-path">
+    <div class="ms-head"><span class="ms-n">3</span><div><h2>Pick the compute service</h2><p class="muted">Answer one or two questions to land on the compute service an exam scenario wants.</p></div></div>
+    <script type="application/json" data-widget="path">{"start":"start","nodes":{"start":{"q":"What are you running?","o":[["A whole server where I control the OS","r:vm"],["Many identical VMs that scale with demand","r:vmss"],["A web app or API, no servers to manage","r:appservice"],["Small pieces of code triggered by events","r:functions"],["Containers","cont"],["Windows desktops for my staff","r:avd"]]},"cont":{"q":"How much orchestration do you need?","o":[["One container, quickly, no cluster","r:aci"],["Microservices that autoscale, without managing Kubernetes","r:aca"],["Full Kubernetes control","r:aks"]]}},"results":{"vm":{"t":"Azure Virtual Machines","x":"IaaS: you control the OS. Good for lift-and-shift and custom software.","s":"2.2"},"vmss":{"t":"Virtual Machine Scale Sets","x":"Identical VMs that scale out and in automatically.","s":"2.2"},"appservice":{"t":"Azure App Service","x":"PaaS hosting for web apps and APIs with autoscale and deployment slots.","s":"2.2"},"functions":{"t":"Azure Functions","x":"Serverless code that runs on events; pay per execution.","s":"2.2"},"aci":{"t":"Azure Container Instances","x":"Run a single container on demand with no orchestrator.","s":"2.2"},"aca":{"t":"Azure Container Apps","x":"Serverless containers and microservices, scaling to zero.","s":"2.2"},"aks":{"t":"Azure Kubernetes Service (AKS)","x":"Managed Kubernetes for complex container workloads.","s":"2.2"},"avd":{"t":"Azure Virtual Desktop","x":"Virtual Windows desktops and apps delivered from Azure.","s":"2.2"}}}</script>
+  </section>
+
+  <section class="mem-sec" id="m-scen">
+    <div class="ms-head"><span class="ms-n">4</span><div><h2>Scenario drill</h2><p class="muted">Exam questions hide one or two giveaway words. Answer, then see them light up.</p></div></div>
+    <div id="scen-app"></div>
+  </section>
+</div>

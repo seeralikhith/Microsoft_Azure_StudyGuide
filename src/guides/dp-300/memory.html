@@ -1,0 +1,218 @@
+<div class="tool mem">
+  <div class="tool-head">
+    <p class="eyebrow">Memory aids · DP-300</p>
+    <h2 style="margin-bottom:0">Remember it, then spot it</h2>
+    <p class="muted">DP-300 is full of “which option meets the requirement at the lowest cost or effort” questions. Learn the hooks, sort a few rounds, then drill scenarios until the giveaway words jump out at you.</p>
+  </div>
+  <div class="mem-jump" role="navigation" aria-label="Memory aids sections">
+    <button type="button" class="chip" data-mem-jump="m-hooks"><span class="mj-n">1</span>Memory hooks</button>
+    <button type="button" class="chip" data-mem-jump="m-sort"><span class="mj-n">2</span>Sort it</button>
+    <button type="button" class="chip" data-mem-jump="m-path"><span class="mj-n">3</span>Pick the Azure SQL option</button>
+    <button type="button" class="chip" data-mem-jump="m-scen"><span class="mj-n">4</span>Scenario drill</button>
+  </div>
+
+  <section class="mem-sec" id="m-hooks">
+    <div class="ms-head"><span class="ms-n">1</span><div><h2>Memory hooks</h2><p class="muted">Tap a tile to flip it. Say the answer before you look.</p></div><button type="button" class="btn ghost sm" data-flip-all>Flip all</button></div>
+    <div class="hooks">
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.1 · Platforms</span><h3>Database · Instance · VM</h3><p class="hc-line">Less management ↔ more control.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>SQL Database</b><small>PaaS database</small></span><span class="f-back">Fully managed; single database or elastic pool.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Managed Instance</b><small>PaaS instance</small></span><span class="f-back">SQL Agent, cross-database queries, CLR, Database Mail.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>SQL Server on VM</b><small>IaaS</small></span><span class="f-back">OS access, any version, SSRS, third-party software.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-300-o-1-1">Notes 1.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.1 · Service tiers</span><h3>General Purpose · Business Critical · Hyperscale</h3><p class="hc-line">Balanced, fastest, biggest.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>General Purpose</b><small>Balanced</small></span><span class="f-back">Remote storage; most workloads.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Business Critical</b><small>Fastest</small></span><span class="f-back">Local SSD, four replicas, free read replica, In-Memory OLTP.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Hyperscale</b><small>Biggest</small></span><span class="f-back">Up to 128 TB, fast scaling, snapshot backups.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Serverless</b><small>Auto-pause</small></span><span class="f-back">Scales automatically; General Purpose can pause when idle.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-300-o-1-1">Notes 1.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.2 · Scale</span><h3>Up · Pool · Read replica · Partition</h3><p class="hc-line">More power, shared power, or split the work.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Scale up</b><small>Bigger</small></span><span class="f-back">More vCores or a higher tier.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Elastic pool</b><small>Shared</small></span><span class="f-back">Databases share resources; varied peaks.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Read scale-out</b><small>Offload reads</small></span><span class="f-back">ApplicationIntent=ReadOnly to a replica (Premium, BC, Hyperscale).</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Partitioning</b><small>Split a table</small></span><span class="f-back">Partition function + scheme; switch partitions in and out.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-300-o-1-2">Notes 1.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.3 · Migration</span><h3>Assess · Move online · Move offline</h3><p class="hc-line">Downtime decides the tool.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Azure Migrate</b><small>Discover and assess</small></span><span class="f-back">Inventory and target recommendations.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>DMS online</b><small>Minimal downtime</small></span><span class="f-back">Continuous sync, short cutover (MI, VM).</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Managed Instance link</b><small>Near real time</small></span><span class="f-back">Distributed availability group to MI.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>BACPAC</b><small>Offline export</small></span><span class="f-back">Schema + data file via SqlPackage.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-300-o-1-3">Notes 1.3 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.1 · Identity</span><h3>Entra-only · Contained users · Roles</h3><p class="hc-line">Who signs in and what they can do.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Entra-only auth</b><small>No SQL logins</small></span><span class="f-back">Disables SQL authentication on the server.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Contained user</b><small>Travels with DB</small></span><span class="f-back">CREATE USER … FROM EXTERNAL PROVIDER.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>DENY wins</b><small>Permissions</small></span><span class="f-back">An explicit DENY overrides any GRANT.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Azure RBAC ≠ data</b><small>Separate</small></span><span class="f-back">Contributor manages the resource, not the data.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-300-o-2-1">Notes 2.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.2 · Encryption</span><h3>TDE at rest · Always Encrypted from admins · TLS in transit</h3><p class="hc-line">Which one stops whom?</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>TDE</b><small>Files and backups</small></span><span class="f-back">On by default; protects stolen files, not data from admins.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Always Encrypted</b><small>From the server</small></span><span class="f-back">Client holds the key; DBAs never see plaintext.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Deterministic</b><small>Searchable</small></span><span class="f-back">Same value → same ciphertext; equality lookups.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>TLS 1.2+</b><small>On the wire</small></span><span class="f-back">Set a minimum TLS version.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-300-o-2-2">Notes 2.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.2 · Network</span><h3>Server rule · Database rule · Private endpoint</h3><p class="hc-line">Who can reach it.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Server-level rule</b><small>All databases</small></span><span class="f-back">Portal, CLI or sp_set_firewall_rule in master.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Database-level rule</b><small>One database</small></span><span class="f-back">sp_set_database_firewall_rule only; checked first.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Private endpoint</b><small>Private IP</small></span><span class="f-back">Pair with public access disabled.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-300-o-2-2">Notes 2.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.3 · Compliance</span><h3>Classify · Mask · Filter · Audit · Ledger</h3><p class="hc-line">Label it, hide it, limit it, record it, prove it.</p></div>
+        <div class="flips pipe">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Data classification</b><small>Label</small></span><span class="f-back">Sensitivity labels and information types on columns.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Dynamic data masking</b><small>Hide in results</small></span><span class="f-back">partial(), email(); not encryption.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Row-level security</b><small>Limit rows</small></span><span class="f-back">Predicate function + security policy.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Auditing</b><small>Record</small></span><span class="f-back">To Storage, Log Analytics or Event Hubs.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Ledger</b><small>Prove</small></span><span class="f-back">Tamper-evident tables with digests.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-300-o-2-3">Notes 2.3 →</a>
+      </div>
+
+      <div class="hook-card" data-d="3">
+        <div class="hc-head"><span class="hc-tag">3.1 · Monitoring</span><h3>15 seconds for an hour · 5 minutes for 14 days</h3><p class="hc-line">Two resource DMVs to tell apart.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>sys.dm_db_resource_stats</b><small>Last hour</small></span><span class="f-back">15-second samples per database.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>sys.resource_stats</b><small>14 days</small></span><span class="f-back">Five-minute averages in master.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Extended Events</b><small>Trace</small></span><span class="f-back">Lightweight tracing, such as deadlocks.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Database watcher</b><small>Fleet view</small></span><span class="f-back">Central monitoring store for many databases.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-300-o-3-1">Notes 3.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="3">
+        <div class="hc-head"><span class="hc-tag">3.2 · Query tuning</span><h3>Query Store remembers · Waits explain</h3><p class="hc-line">Find regressions, force a good plan.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Query Store</b><small>History</small></span><span class="f-back">Plans and runtime stats over time; force a plan.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>PAGEIOLATCH</b><small>I/O</small></span><span class="f-back">Reading pages from disk.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>LCK_M_*</b><small>Blocking</small></span><span class="f-back">Waiting on locks.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Parameter sniffing</b><small>Wrong plan reused</small></span><span class="f-back">Fix with hints, RECOMPILE or PSP optimization.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-300-o-3-2">Notes 3.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="3">
+        <div class="hc-head"><span class="hc-tag">3.3 · Configuration</span><h3>Reorganize light · Rebuild full · Tune per DB</h3><p class="hc-line">Index care and database settings.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>REORGANIZE</b><small>Light, online</small></span><span class="f-back">Defragments; doesn't update statistics.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>REBUILD (RESUMABLE)</b><small>Full</small></span><span class="f-back">Recreates the index; can pause and resume.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Automatic tuning</b><small>FORCE_LAST_GOOD_PLAN</small></span><span class="f-back">On by default in Azure SQL Database.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Database scoped config</b><small>Per database</small></span><span class="f-back">MAXDOP, legacy cardinality estimation.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-300-o-3-3">Notes 3.3 →</a>
+      </div>
+
+      <div class="hook-card" data-d="4">
+        <div class="hc-head"><span class="hc-tag">4.1 · SQL Agent</span><h3>Job · Step · Schedule · Operator</h3><p class="hc-line">VMs and Managed Instance only.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Job</b><small>Container</small></span><span class="f-back">Steps, schedules and history in msdb.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Operator</b><small>Who to tell</small></span><span class="f-back">Receives notifications via Database Mail.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Alert</b><small>When to react</small></span><span class="f-back">Fires on errors, severity or performance conditions.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Proxy</b><small>Run as</small></span><span class="f-back">Lets a step run under a credential.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-300-o-4-1">Notes 4.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="4">
+        <div class="hc-head"><span class="hc-tag">4.2 · Deploy as code</span><h3>Bicep builds · DACPAC deploys schema</h3><p class="hc-line">Resources versus database contents.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>ARM / Bicep</b><small>Resources</small></span><span class="f-back">Servers and databases as infrastructure as code.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>What-if</b><small>Preview</small></span><span class="f-back">See changes before deploying.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>DACPAC + SqlPackage</b><small>Schema</small></span><span class="f-back">Publish schema changes into a database.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-300-o-4-2">Notes 4.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="4">
+        <div class="hc-head"><span class="hc-tag">4.3 · Azure tasks</span><h3>Elastic jobs for SQL Database</h3><p class="hc-line">The SQL Agent replacement in PaaS.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Elastic job agent</b><small>Scheduler</small></span><span class="f-back">Runs T-SQL across many databases.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Job database</b><small>State</small></span><span class="f-back">Stores job definitions and history.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Target group</b><small>Where</small></span><span class="f-back">Servers, pools or databases, evaluated at run time.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Automation runbook</b><small>Beyond T-SQL</small></span><span class="f-back">Scheduled PowerShell, such as scaling a database.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-300-o-4-3">Notes 4.3 →</a>
+      </div>
+
+      <div class="hook-card" data-d="5">
+        <div class="hc-head"><span class="hc-tag">5.1 · HA/DR</span><h3>Zone · Geo-replica · Failover group · Geo-restore</h3><p class="hc-line">RPO and RTO pick the option.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Zone redundancy</b><small>Datacenter loss</small></span><span class="f-back">Replicas across zones in one region.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Active geo-replication</b><small>SQL Database only</small></span><span class="f-back">Up to four readable secondaries, per database.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Failover group</b><small>Group + listener</small></span><span class="f-back">Databases fail over together; SQL DB and MI.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Geo-restore</b><small>Cheapest DR</small></span><span class="f-back">Restore from geo-redundant backups; hours of downtime.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-300-o-5-1">Notes 5.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="5">
+        <div class="hc-head"><span class="hc-tag">5.2 · Backups</span><h3>Full weekly · Diff 12–24 h · Log ~10 min</h3><p class="hc-line">PITR 1–35 days; LTR up to 10 years.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Point-in-time restore</b><small>1–35 days</small></span><span class="f-back">Restore to a new database at any moment in retention.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Long-term retention</b><small>Up to 10 years</small></span><span class="f-back">Weekly, monthly or yearly fulls.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>COPY_ONLY</b><small>Managed Instance</small></span><span class="f-back">Ad hoc backup to URL without breaking the chain.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Tail-log backup</b><small>Before restore</small></span><span class="f-back">Capture the last transactions first.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-300-o-5-2">Notes 5.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="5">
+        <div class="hc-head"><span class="hc-tag">5.3 · Failover</span><h3>Planned syncs · Forced may lose data</h3><p class="hc-line">And how VM availability groups find quorum.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Planned failover</b><small>No data loss</small></span><span class="f-back">Synchronizes before switching roles.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Forced failover</b><small>Primary down</small></span><span class="f-back">Immediate; recent data may be lost.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Cloud witness</b><small>Quorum</small></span><span class="f-back">An Azure Storage account as the cluster witness.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>DNN listener</b><small>No load balancer</small></span><span class="f-back">Distributed network name for AG listeners on VMs.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-300-o-5-3">Notes 5.3 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mem-sec" id="m-sort">
+    <div class="ms-head"><span class="ms-n">2</span><div><h2>Sort it</h2><p class="muted">One item at a time: tap the bucket it belongs in. Wrong answers show why.</p></div></div>
+    <script type="application/json" data-widget="sorts">[{"name":"Which platform?","d":1,"s":"1.1","buckets":["SQL Database","Managed Instance","SQL Server on VM"],"items":[["New cloud app, least admin",0,"PaaS database."],["Lift-and-shift needing SQL Agent and cross-database queries",1,"Managed Instance."],["Vendor app needs SSRS and OS access",2,"VM."],["300 tenant databases in an elastic pool",0,"Pools are SQL Database."],["Database Mail and Service Broker, no OS management",1,"Managed Instance."]]},{"name":"Which tier?","d":1,"s":"1.1","buckets":["General Purpose","Business Critical","Hyperscale","Serverless"],"items":[["Lowest latency and a free read replica",1,"Business Critical."],["Database growing to 60 TB with fast restores",2,"Hyperscale."],["Dev database idle most of the day",3,"Auto-pause."],["Typical business workload at a balanced price",0,"General Purpose."]]},{"name":"Encryption or masking?","d":2,"s":"2.2","buckets":["TDE","Always Encrypted","Dynamic data masking","TLS"],"items":[["Protect stolen backup files",0,"At rest."],["DBAs must not see salaries",1,"Client-side keys."],["Support sees only last four card digits",2,"Mask in results."],["Encrypt traffic between app and server",3,"In transit."]]},{"name":"Compliance control","d":2,"s":"2.3","buckets":["Classification","Row-level security","Auditing","Defender for SQL","Ledger"],"items":[["Label columns containing personal data",0,"Classify."],["Reps see only their customers",1,"RLS."],["Record who read sensitive data",2,"Audit."],["Alert on SQL injection attempts",3,"Threat protection."],["Prove financial rows weren't altered",4,"Ledger."]]},{"name":"Which DMV or tool?","d":3,"s":"3.1","buckets":["sys.dm_db_resource_stats","sys.resource_stats","Extended Events","Query Store"],"items":[["CPU every 15 seconds for the last hour",0,"Per database, recent."],["Resource history for the last 10 days",1,"Master, 14 days."],["Capture deadlock graphs",2,"Tracing."],["Find a query that regressed after a plan change",3,"Plan history."]]},{"name":"Scheduling","d":4,"s":"4.1","buckets":["SQL Server Agent","Elastic jobs","Automation runbook"],"items":[["Nightly T-SQL job on a SQL Server VM",0,"Agent."],["Same T-SQL across 50 Azure SQL databases",1,"Elastic jobs."],["Scale a database up at 7 AM, down at 7 PM",2,"PowerShell runbook."],["Job with an operator email on Managed Instance",0,"Agent on MI."]]},{"name":"HA/DR option","d":5,"s":"5.1","buckets":["Zone redundancy","Active geo-replication","Failover group","Geo-restore"],"items":[["Survive a datacenter outage in one region",0,"Zones."],["Four readable secondaries for one SQL database",1,"Geo-replication."],["Several databases fail over together with one connection string",2,"Failover group."],["Cheapest regional DR, hours of downtime OK",3,"Geo-restore."],["Regional DR for Managed Instance",2,"MI uses failover groups."]]},{"name":"Restore need","d":5,"s":"5.2","buckets":["Point-in-time restore","Long-term retention","Geo-restore","COPY_ONLY backup"],"items":[["Undo a bad update from 20 minutes ago",0,"PITR."],["Monthly backups kept for 7 years",1,"LTR."],["Region down, no geo-replica",2,"Geo-restore."],["Ad hoc backup on Managed Instance",3,"COPY_ONLY to URL."]]}]</script>
+  </section>
+
+  <section class="mem-sec" id="m-path">
+    <div class="ms-head"><span class="ms-n">3</span><div><h2>Pick the Azure SQL option</h2><p class="muted">Answer one or two questions to land on the platform, tier or HA/DR feature a DP-300 scenario wants.</p></div></div>
+    <script type="application/json" data-widget="path">{"start":"start","nodes":{"start":{"q":"What are you deciding?","o":[["Which Azure SQL platform","plat"],["Regional disaster recovery","dr"],["Where to schedule maintenance jobs","jobs"],["How to migrate with little downtime","mig"]]},"plat":{"q":"What does the workload need?","o":[["Least admin for a new app","r:sqldb"],["SQL Agent, cross-database queries, near-full compatibility","r:sqlmi"],["OS access or features PaaS lacks","r:sqlvm"]]},"dr":{"q":"What matters most?","o":[["Several databases fail over together, stable connection string","r:fog"],["Readable secondaries for one SQL Database","r:geo"],["Lowest cost; hours of downtime acceptable","r:georestore"]]},"jobs":{"q":"Which platform?","o":[["SQL Server VM or Managed Instance","r:agent"],["Azure SQL Database","r:elastic"]]},"mig":{"q":"Which target?","o":[["Managed Instance","r:milink"],["SQL Server on a VM","r:dms"],["SQL Database (offline is fine)","r:bacpac"]]}},"results":{"sqldb":{"t":"Azure SQL Database","x":"Fully managed PaaS: single database or elastic pool, serverless or Hyperscale.","s":"1.1"},"sqlmi":{"t":"Azure SQL Managed Instance","x":"Near-100% SQL Server compatibility without managing the OS.","s":"1.1"},"sqlvm":{"t":"SQL Server on Azure VMs","x":"IaaS: full control of OS and SQL Server.","s":"1.1"},"fog":{"t":"Failover group","x":"Group failover with read-write and read-only listeners; SQL DB and MI.","s":"5.1"},"geo":{"t":"Active geo-replication","x":"Up to four readable secondaries for a SQL Database.","s":"5.1"},"georestore":{"t":"Geo-restore","x":"Restore from geo-redundant backups; cheapest, highest RPO and RTO.","s":"5.1"},"agent":{"t":"SQL Server Agent","x":"Jobs, schedules, alerts and operators in msdb.","s":"4.1"},"elastic":{"t":"Elastic jobs","x":"Scheduled T-SQL across many Azure SQL databases.","s":"4.3"},"milink":{"t":"Managed Instance link (or DMS online)","x":"Near-real-time replication with a short cutover.","s":"1.3"},"dms":{"t":"Azure Database Migration Service (online)","x":"Continuous sync to SQL Server on VMs with minimal downtime.","s":"1.3"},"bacpac":{"t":"BACPAC export and import, or DMS offline","x":"Offline migration of schema and data into SQL Database.","s":"1.3"}}}</script>
+  </section>
+
+  <section class="mem-sec" id="m-scen">
+    <div class="ms-head"><span class="ms-n">4</span><div><h2>Scenario drill</h2><p class="muted">Exam questions hide one or two giveaway words. Answer, then see them light up.</p></div></div>
+    <div id="scen-app"></div>
+  </section>
+</div>

@@ -138,5 +138,332 @@ qs: [
  {d:3,s:"3.3",q:"A DataFrame is used by four later actions in the same notebook and is recomputed each time. What helps?",o:["cache() the DataFrame","VACUUM the source","Add a parameter cell","Use a tumbling window"],a:[0],x:"Caching keeps it in memory after the first computation."},
  {d:3,s:"3.3",q:"Analysts mostly query the last 7 days of eventhouse data and want those queries fastest. What should you configure?",o:["A hot cache policy covering 7 days","A 7-day VACUUM","A deployment rule","A larger starter pool"],a:[0],x:"The caching policy keeps recent data in hot cache for fast queries."},
  {d:3,s:"3.3",q:"Which TWO settings increase Copy activity throughput for many tables?",o:["Degree of copy parallelism","ForEach batch count with parallel execution","Sequential ForEach","A Fail activity"],a:[0,1],x:"Parallel copies and parallel ForEach iterations move more data at once."}
-]
+],
+ scen: [
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "Notebook sessions take minutes to start; the team wants them [[ready in seconds]].",
+   "o": [
+    "Use the starter pool",
+    "Add more partitions",
+    "Enable VACUUM",
+    "Use a deployment pipeline"
+   ],
+   "a": 0,
+   "x": "Starter pools have pre-warmed nodes."
+  },
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "Several notebooks should [[share one Spark session]] to avoid start-up time.",
+   "o": [
+    "High concurrency mode",
+    "Custom pool only",
+    "Mirroring",
+    "Eventstream"
+   ],
+   "a": 0,
+   "x": "High concurrency lets notebooks share a session."
+  },
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "All notebooks must use [[the same libraries and Spark settings]].",
+   "o": [
+    "An environment attached to the workspace",
+    "A shortcut",
+    "A Copy job",
+    "A KQL queryset"
+   ],
+   "a": 0,
+   "x": "Environments hold libraries and Spark properties."
+  },
+  {
+   "d": 1,
+   "s": "1.2",
+   "t": "Warehouse [[schema changes must be versioned and deployed as code]].",
+   "o": [
+    "Database projects (DACPAC)",
+    "Dataflow Gen2",
+    "Shortcuts",
+    "Activator"
+   ],
+   "a": 0,
+   "x": "SQL database projects manage schema as code."
+  },
+  {
+   "d": 1,
+   "s": "1.3",
+   "t": "Support staff should see [[email addresses as xxxx@xxxx.com]].",
+   "o": [
+    "Dynamic data masking",
+    "Row-level security",
+    "Workspace Viewer role",
+    "Sensitivity label"
+   ],
+   "a": 0,
+   "x": "Masking hides values from non-privileged users."
+  },
+  {
+   "d": 1,
+   "s": "1.3",
+   "t": "A user needs to [[read one lakehouse]] but [[nothing else in the workspace]].",
+   "o": [
+    "Share the item (item permissions)",
+    "Workspace Member role",
+    "Workspace Admin role",
+    "Capacity admin"
+   ],
+   "a": 0,
+   "x": "Item permissions grant access to a single item."
+  },
+  {
+   "d": 1,
+   "s": "1.4",
+   "t": "Steps must run [[in order]], [[retry on failure]] and run [[every night at 2:00]].",
+   "o": [
+    "Data pipeline with a schedule",
+    "Dataflow Gen2 only",
+    "A shortcut",
+    "Eventhouse"
+   ],
+   "a": 0,
+   "x": "Pipelines orchestrate, retry and schedule."
+  },
+  {
+   "d": 1,
+   "s": "1.4",
+   "t": "A load must start [[as soon as a file lands]] in storage.",
+   "o": [
+    "Storage event trigger on a pipeline",
+    "Daily schedule",
+    "Manual run",
+    "Mirroring"
+   ],
+   "a": 0,
+   "x": "Event triggers react to file arrival."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "Only rows [[changed since the last run]] should load, using a [[LastModified column]].",
+   "o": [
+    "Incremental load with a watermark",
+    "Full load",
+    "SCD Type 1",
+    "VACUUM"
+   ],
+   "a": 0,
+   "x": "A high-water mark tracks what was loaded."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "Reports need [[every historical value]] of a customer's segment, with [[start and end dates]].",
+   "o": [
+    "SCD Type 2",
+    "SCD Type 1",
+    "Full load",
+    "Shortcut"
+   ],
+   "a": 0,
+   "x": "Type 2 keeps history rows."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "[[Raw data lands as-is]], is [[cleaned next]], then [[shaped for reports]]. Which design is this?",
+   "o": [
+    "Medallion architecture (bronze, silver, gold)",
+    "Star schema only",
+    "Lambda architecture",
+    "Mirroring"
+   ],
+   "a": 0,
+   "x": "Bronze raw, silver cleaned, gold business-ready."
+  },
+  {
+   "d": 2,
+   "s": "2.2",
+   "t": "Data in [[Amazon S3]] must be used in Fabric [[without copying]].",
+   "o": [
+    "Shortcut",
+    "Copy activity",
+    "Dataflow Gen2",
+    "Mirroring"
+   ],
+   "a": 0,
+   "x": "Shortcuts reference external storage in place."
+  },
+  {
+   "d": 2,
+   "s": "2.2",
+   "t": "An [[Azure Cosmos DB]] database must be [[available in OneLake in near real time]].",
+   "o": [
+    "Mirroring",
+    "Shortcut",
+    "Daily Copy activity",
+    "Notebook export"
+   ],
+   "a": 0,
+   "x": "Mirroring replicates supported databases continuously."
+  },
+  {
+   "d": 2,
+   "s": "2.2",
+   "t": "[[Terabytes]] must be copied [[on a schedule]] with [[high throughput]].",
+   "o": [
+    "Copy activity or Copy job",
+    "Dataflow Gen2",
+    "Activator",
+    "KQL queryset"
+   ],
+   "a": 0,
+   "x": "Copy is built for scale."
+  },
+  {
+   "d": 2,
+   "s": "2.2",
+   "t": "Files need [[complex parsing with custom Python]] before loading.",
+   "o": [
+    "Notebook",
+    "Dataflow Gen2",
+    "Shortcut",
+    "Eventstream"
+   ],
+   "a": 0,
+   "x": "Notebooks run code for complex logic."
+  },
+  {
+   "d": 2,
+   "s": "2.3",
+   "t": "IoT events must be [[ingested, filtered and routed without code]].",
+   "o": [
+    "Eventstream",
+    "Notebook",
+    "Copy job",
+    "Deployment pipeline"
+   ],
+   "a": 0,
+   "x": "Eventstream is the no-code streaming tool."
+  },
+  {
+   "d": 2,
+   "s": "2.3",
+   "t": "Analysts want [[KQL queries]] over [[the last hour of telemetry]].",
+   "o": [
+    "Eventhouse (KQL database)",
+    "Warehouse",
+    "Dataflow Gen2",
+    "Shortcut"
+   ],
+   "a": 0,
+   "x": "Eventhouses are built for KQL on events."
+  },
+  {
+   "d": 2,
+   "s": "2.3",
+   "t": "Operations wants an [[alert in Teams when a value crosses a threshold]].",
+   "o": [
+    "Activator",
+    "VACUUM",
+    "Mirroring",
+    "Git integration"
+   ],
+   "a": 0,
+   "x": "Activator triggers actions on conditions."
+  },
+  {
+   "d": 2,
+   "s": "2.3",
+   "t": "Report a [[5-minute average every minute]].",
+   "o": [
+    "Hopping window",
+    "Tumbling window",
+    "Session window",
+    "Snapshot window"
+   ],
+   "a": 0,
+   "x": "Hopping windows overlap: fixed size, smaller hop."
+  },
+  {
+   "d": 2,
+   "s": "2.3",
+   "t": "Count events in [[fixed, non-overlapping 10-minute blocks]].",
+   "o": [
+    "Tumbling window",
+    "Hopping window",
+    "Sliding window",
+    "Session window"
+   ],
+   "a": 0,
+   "x": "Tumbling windows are fixed and back to back."
+  },
+  {
+   "d": 3,
+   "s": "3.1",
+   "t": "You need to know whether [[last night's pipeline runs succeeded]].",
+   "o": [
+    "Monitor hub",
+    "Capacity Metrics app",
+    "Git history",
+    "Sensitivity labels"
+   ],
+   "a": 0,
+   "x": "The Monitor hub shows run history."
+  },
+  {
+   "d": 3,
+   "s": "3.1",
+   "t": "Jobs slow down; you suspect the [[capacity is throttled]].",
+   "o": [
+    "Capacity Metrics app",
+    "Monitor hub only",
+    "Deployment pipeline",
+    "Dataflow Gen2"
+   ],
+   "a": 0,
+   "x": "Capacity Metrics shows CU usage and throttling."
+  },
+  {
+   "d": 3,
+   "s": "3.2",
+   "t": "A pipeline fails sometimes due to [[transient network errors]].",
+   "o": [
+    "Set a retry policy on the activity",
+    "Delete the pipeline",
+    "Turn off V-Order",
+    "Use a shortcut"
+   ],
+   "a": 0,
+   "x": "Retries handle transient failures."
+  },
+  {
+   "d": 3,
+   "s": "3.3",
+   "t": "A Delta table has [[thousands of tiny files]] and reads are slow.",
+   "o": [
+    "Run OPTIMIZE",
+    "Run VACUUM only",
+    "Add more columns",
+    "Disable V-Order"
+   ],
+   "a": 0,
+   "x": "OPTIMIZE compacts small files."
+  },
+  {
+   "d": 3,
+   "s": "3.3",
+   "t": "Old Delta files [[waste storage]] after many updates.",
+   "o": [
+    "Run VACUUM",
+    "Run OPTIMIZE",
+    "Add a shortcut",
+    "Enable mirroring"
+   ],
+   "a": 0,
+   "x": "VACUUM removes unreferenced files past retention."
+  }
+ ]
 };

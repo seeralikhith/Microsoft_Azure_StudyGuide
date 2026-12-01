@@ -117,10 +117,14 @@ if (problems.length) {
 
 const title = "Cloud, Data and AI Study Guides";
 const css = read(src, "base.css") + read(src, "extra.css");
-const engine = read(src, "engine.js")
+// the app script is one closure split into files by feature; they are joined in filename order
+const jsDir = path.join(src, "js");
+const engine = fs.readdirSync(jsDir).filter((f) => f.endsWith(".js")).sort().map((f) => read(jsDir, f)).join("")
   .replace('/*@READY@*/["dp-900"]', JSON.stringify(READY))
   .replace("/*@COUNTS@*/{}", JSON.stringify(COUNTS))
   .replace("/*@SVCN@*/0", String(SVC_COUNT));
+try { new (require("vm").Script)(engine, { filename: "src/js (joined)" }); }
+catch (e) { console.error("Build stopped. The app script has a syntax error: " + e.message); process.exit(1); }
 const early = '<script>\n(function(){ try { var r = document.documentElement; window.__dp900HostTheme = r.getAttribute("data-theme"); var t = JSON.parse(localStorage.getItem("dp900:theme") || "null"); if (t === "light" || t === "dark") r.setAttribute("data-theme", t); } catch (e) {} try { var h = location.hash.slice(1); if (!h || h === "guides" || h.indexOf("services") === 0) document.body.classList.add("hub"); } catch (e) {} })();\n</script>\n';
 const body = early + "\n" + read(src, "shell.html") + "\n<script>\n" + engine + "</script>\n";
 

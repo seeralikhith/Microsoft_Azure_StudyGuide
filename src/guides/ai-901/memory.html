@@ -1,0 +1,156 @@
+<div class="tool mem">
+  <div class="tool-head">
+    <p class="eyebrow">Memory aids · AI-901</p>
+    <h2 style="margin-bottom:0">Remember it, then spot it</h2>
+    <p class="muted">AI-901 asks you to match scenarios to principles, workloads, model settings and Foundry features. Learn the hooks, sort a few rounds, then drill scenarios until the giveaway words jump out at you.</p>
+  </div>
+  <div class="mem-jump" role="navigation" aria-label="Memory aids sections">
+    <button type="button" class="chip" data-mem-jump="m-hooks"><span class="mj-n">1</span>Memory hooks</button>
+    <button type="button" class="chip" data-mem-jump="m-sort"><span class="mj-n">2</span>Sort it</button>
+    <button type="button" class="chip" data-mem-jump="m-path"><span class="mj-n">3</span>Pick the AI service</button>
+    <button type="button" class="chip" data-mem-jump="m-scen"><span class="mj-n">4</span>Scenario drill</button>
+  </div>
+
+  <section class="mem-sec" id="m-hooks">
+    <div class="ms-head"><span class="ms-n">1</span><div><h2>Memory hooks</h2><p class="muted">Tap a tile to flip it. Say the answer before you look.</p></div><button type="button" class="btn ghost sm" data-flip-all>Flip all</button></div>
+    <div class="hooks">
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.1 · Responsible AI</span><h3>Fair · Reliable · Private · Inclusive · Transparent · Accountable</h3><p class="hc-line">Six principles; match each to one example.</p></div>
+        <div class="flips pipe">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Fairness</b><small>No group bias</small></span><span class="f-back">Same outcomes for people with the same qualifications, whatever their group.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Reliability and safety</b><small>Works safely</small></span><span class="f-back">Performs consistently, including in unusual conditions.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Privacy and security</b><small>Protects data</small></span><span class="f-back">Keeps personal data safe and resists attacks.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Inclusiveness</b><small>For everyone</small></span><span class="f-back">Works for people of all abilities, accents and backgrounds.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Transparency</b><small>Explain it</small></span><span class="f-back">People know it's AI, what it does and its limits.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Accountability</b><small>Own it</small></span><span class="f-back">People stay responsible for how the system behaves.</span></button>
+        </div>
+        <a class="hc-more" href="#ai-901-o-1-1">Notes 1.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.1 · Generative AI harms</span><h3>Identify · Measure · Mitigate · Operate</h3><p class="hc-line">The responsible generative AI process.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Identify</b><small>Find harms</small></span><span class="f-back">List what could go wrong, such as harmful or false output.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Measure</b><small>Test</small></span><span class="f-back">Red-team and evaluate how often harms happen.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Mitigate</b><small>Layers</small></span><span class="f-back">Model choice, content filters, system messages and UX.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Operate</b><small>Monitor</small></span><span class="f-back">Watch in production and respond to incidents.</span></button>
+        </div>
+        <a class="hc-more" href="#ai-901-o-1-1">Notes 1.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.2 · Model settings</span><h3>Temperature · Top P · Max tokens · System message</h3><p class="hc-line">Low temperature = focused; high = creative.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Temperature</b><small>Randomness</small></span><span class="f-back">Low for consistent, factual answers; high for varied, creative ones.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Top P</b><small>Token pool</small></span><span class="f-back">Limits choices to the most likely tokens adding up to P.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Max tokens</b><small>Length</small></span><span class="f-back">Caps how long the response can be.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>System message</b><small>Role and rules</small></span><span class="f-back">Sets the assistant's behavior, tone and output format.</span></button>
+        </div>
+        <a class="hc-more" href="#ai-901-o-1-2">Notes 1.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.2 · Deployment types</span><h3>Standard · Data Zone · Provisioned · Batch</h3><p class="hc-line">Pay per token, keep data in a zone, reserve capacity, or run cheaply offline.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Global Standard</b><small>Pay per token</small></span><span class="f-back">Routes requests to available capacity worldwide.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Data Zone</b><small>Stay in a geography</small></span><span class="f-back">Processing stays within a zone such as the EU or US.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Provisioned</b><small>Reserved</small></span><span class="f-back">Reserved throughput (PTUs) for steady volume and latency.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Batch</b><small>Cheap, offline</small></span><span class="f-back">Large asynchronous jobs at lower cost.</span></button>
+        </div>
+        <a class="hc-more" href="#ai-901-o-1-2">Notes 1.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.2 · Model concepts</span><h3>Tokens · Embeddings · Context window</h3><p class="hc-line">How language models read and remember.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Token</b><small>Unit of text</small></span><span class="f-back">About four characters of English; usage is billed in tokens.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Embedding</b><small>Meaning as numbers</small></span><span class="f-back">A vector; similar meanings have nearby vectors.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Context window</b><small>Working memory</small></span><span class="f-back">Max tokens of prompt plus response the model can handle.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Reasoning model</b><small>Thinks first</small></span><span class="f-back">Spends extra steps on complex problems before answering.</span></button>
+        </div>
+        <a class="hc-more" href="#ai-901-o-1-2">Notes 1.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.3 · Workloads</span><h3>Text · Speech · Vision · Generate · Act</h3><p class="hc-line">Name the workload from the verb in the scenario.</p></div>
+        <div class="flips pipe">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Text analysis</b><small>Understand text</small></span><span class="f-back">Sentiment, key phrases, entities, PII, summaries.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Speech</b><small>Hear and speak</small></span><span class="f-back">Speech to text and text to speech.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Computer vision</b><small>See</small></span><span class="f-back">Classify, detect objects, read text (OCR).</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Generative AI</b><small>Create</small></span><span class="f-back">Write text, code or images from prompts.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Agentic AI</b><small>Act</small></span><span class="f-back">Plan and use tools to complete tasks.</span></button>
+        </div>
+        <a class="hc-more" href="#ai-901-o-1-3">Notes 1.3 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.1 · Prompting</span><h3>Instruct · Show · Ground</h3><p class="hc-line">Clear instructions, a few examples, trusted data.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Instructions</b><small>Say exactly</small></span><span class="f-back">State the task, audience and output format.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Few-shot</b><small>Show examples</small></span><span class="f-back">Include sample inputs and ideal outputs.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Grounding</b><small>Use trusted data</small></span><span class="f-back">Give source content and tell the model to answer only from it.</span></button>
+        </div>
+        <a class="hc-more" href="#ai-901-o-2-1">Notes 2.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.1 · Agents</span><h3>Model + instructions + tools</h3><p class="hc-line">An agent answers and acts.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Instructions</b><small>Agent's brief</small></span><span class="f-back">Goal, behavior, tone and limits.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Knowledge tools</b><small>Look things up</small></span><span class="f-back">File search, web grounding or Azure AI Search.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Action tools</b><small>Do things</small></span><span class="f-back">Code interpreter, functions or OpenAPI calls.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Thread and run</b><small>Conversation</small></span><span class="f-back">A thread holds messages; a run processes them.</span></button>
+        </div>
+        <a class="hc-more" href="#ai-901-o-2-1">Notes 2.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.2 · Text and speech</span><h3>Language reads · Speech hears and talks</h3><p class="hc-line">Azure Language and Azure Speech.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Azure Language</b><small>Text in</small></span><span class="f-back">Sentiment, entities, key phrases, PII, summarization, CLU.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Speech to text</b><small>Transcribe</small></span><span class="f-back">Turn audio into text.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Text to speech</b><small>Speak</small></span><span class="f-back">Natural neural voices; control with SSML.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Speech translation</b><small>Translate audio</small></span><span class="f-back">Spoken input to text or speech in another language.</span></button>
+        </div>
+        <a class="hc-more" href="#ai-901-o-2-2">Notes 2.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.3 · Vision</span><h3>Understand · Read · Create</h3><p class="hc-line">Multimodal models, Azure Vision, image generation.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Multimodal model</b><small>Ask about an image</small></span><span class="f-back">Send an image with a question and get an answer.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Azure Vision</b><small>Prebuilt analysis</small></span><span class="f-back">Captions, tags, objects and OCR (Read).</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Image generation</b><small>Create images</small></span><span class="f-back">New images from text prompts.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Face</b><small>Detect vs identify</small></span><span class="f-back">Detection is open; identification is Limited Access.</span></button>
+        </div>
+        <a class="hc-more" href="#ai-901-o-2-3">Notes 2.3 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.4 · Extraction</span><h3>Fields from anything</h3><p class="hc-line">Content Understanding and Document Intelligence.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Content Understanding</b><small>Any content</small></span><span class="f-back">Fields from documents, images, audio and video using analyzers.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Analyzer schema</b><small>What to extract</small></span><span class="f-back">Named fields with types and descriptions.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Document Intelligence</b><small>Forms and invoices</small></span><span class="f-back">Prebuilt and custom models for documents.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Confidence</b><small>Trust check</small></span><span class="f-back">Send low-confidence values to a person.</span></button>
+        </div>
+        <a class="hc-more" href="#ai-901-o-2-4">Notes 2.4 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mem-sec" id="m-sort">
+    <div class="ms-head"><span class="ms-n">2</span><div><h2>Sort it</h2><p class="muted">One item at a time: tap the bucket it belongs in. Wrong answers show why.</p></div></div>
+    <script type="application/json" data-widget="sorts">[{"name":"Responsible AI principle","d":1,"s":"1.1","buckets":["Fairness","Reliability and safety","Privacy and security","Inclusiveness","Transparency","Accountability"],"items":[["Loan approvals differ by ethnic group for equal applicants",0,"Bias between groups."],["Users are told they're chatting with an AI",4,"Explaining the system."],["Speech app works for people with speech impairments",3,"Designed for everyone."],["A named owner reviews AI decisions",5,"People stay responsible."],["Medical model is tested on rare edge cases",1,"Safe in unusual conditions."],["Personal data is encrypted and access is restricted",2,"Protecting data."]]},{"name":"Workload","d":1,"s":"1.3","buckets":["Text analysis","Speech","Computer vision","Generative AI","Agentic AI"],"items":[["Classify reviews as positive or negative",0,"Sentiment."],["Transcribe call recordings",1,"Speech to text."],["Find products on shelf photos",2,"Object detection."],["Draft a marketing email from bullet points",3,"Create new content."],["Book meetings by checking calendars",4,"Plans and uses tools."],["Read handwritten notes in scans",2,"OCR."]]},{"name":"Model setting","d":1,"s":"1.2","buckets":["Low temperature","High temperature","Max tokens","System message"],"items":[["Consistent answers to policy questions",0,"Focused, repeatable output."],["Brainstorm many different slogans",1,"More variety."],["Keep replies under 200 tokens",2,"Caps response length."],["Always answer as a polite support agent in JSON",3,"Role and format."]]},{"name":"Deployment type","d":1,"s":"1.2","buckets":["Global Standard","Data Zone","Provisioned","Batch"],"items":[["Pay per token, any region's capacity",0,"Global routing."],["Processing must stay in the EU",1,"Data Zone EU."],["Steady high volume with predictable latency",2,"Reserved PTUs."],["Summarize millions of archived documents overnight cheaply",3,"Asynchronous batch."]]},{"name":"Agent tool","d":2,"s":"2.1","buckets":["File search","Code interpreter","OpenAPI or function","Web grounding"],"items":[["Answer from uploaded product manuals",0,"Knowledge from files."],["Calculate statistics from a CSV",1,"Runs code."],["Check order status in your REST API",2,"Calls an API."],["Answer questions about today's news",3,"Grounding with web search."]]},{"name":"Which Foundry Tool?","d":2,"s":"2.2","buckets":["Azure Language","Azure Speech","Azure Vision","Azure Translator","Content Understanding"],"items":[["Detect PII in support tickets",0,"Text analysis."],["Read order confirmations aloud",1,"Text to speech."],["Caption every catalog image",2,"Image analysis."],["Translate product descriptions into 12 languages",3,"Translation."],["Pull totals and dates from invoices and call recordings",4,"Structured extraction from mixed content."],["Extract key phrases from reviews",0,"Text analysis."]]}]</script>
+  </section>
+
+  <section class="mem-sec" id="m-path">
+    <div class="ms-head"><span class="ms-n">3</span><div><h2>Pick the AI service</h2><p class="muted">Answer one or two questions to land on the Foundry feature or Foundry Tool an exam scenario wants.</p></div></div>
+    <script type="application/json" data-widget="path">{"start":"start","nodes":{"start":{"q":"What should the solution do?","o":[["Generate text or chat","gen"],["Analyze text","r:language"],["Work with speech","r:speech"],["Understand or create images","img"],["Extract fields from documents, audio or video","r:cu"],["Search my own content","r:search"]]},"gen":{"q":"Does it need to take actions with tools?","o":[["Yes: call APIs, run code or search files","r:agent"],["No: answer or write from a prompt","r:aoai"]]},"img":{"q":"Which kind of image task?","o":[["Answer questions about an image","r:mm"],["Captions, tags or OCR from a prebuilt API","r:vision"],["Create new images from text","r:imagegen"]]}},"results":{"language":{"t":"Azure Language in Foundry Tools","x":"Sentiment, entities, key phrases, PII and summarization through simple APIs.","s":"2.2"},"speech":{"t":"Azure Speech in Foundry Tools","x":"Speech to text, text to speech and speech translation.","s":"2.2"},"cu":{"t":"Azure Content Understanding","x":"Analyzers extract named fields from documents, images, audio and video.","s":"2.4"},"search":{"t":"Azure AI Search","x":"Keyword, vector and hybrid search over your content, the backbone of RAG.","s":"2.1"},"agent":{"t":"Foundry Agent Service","x":"A model plus instructions plus tools that can act on the user's behalf.","s":"2.1"},"aoai":{"t":"A chat model deployed in Microsoft Foundry","x":"Use a system message, grounding and parameters to shape answers.","s":"2.1"},"mm":{"t":"A multimodal model","x":"Send the image with the question in the prompt.","s":"2.3"},"vision":{"t":"Azure Vision in Foundry Tools","x":"Prebuilt captions, tags, object detection and OCR.","s":"2.3"},"imagegen":{"t":"An image-generation model","x":"Creates images from prompts, protected by content filters.","s":"2.3"}}}</script>
+  </section>
+
+  <section class="mem-sec" id="m-scen">
+    <div class="ms-head"><span class="ms-n">4</span><div><h2>Scenario drill</h2><p class="muted">Exam questions hide one or two giveaway words. Answer, then see them light up.</p></div></div>
+    <div id="scen-app"></div>
+  </section>
+</div>

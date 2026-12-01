@@ -129,5 +129,293 @@ qs: [
  {d:3,s:"3.2",q:"A semantic model on capacity needs to grow beyond 10 GB. What should you turn on?",o:["Large semantic model storage format","Auto date/time","Publish to web","Personal gateway"],a:[0],x:"The large semantic model storage format removes the 10 GB limit on capacity."},
  {d:3,s:"3.2",q:"Which TWO tools help you find inefficient DAX and model design?",o:["DAX Studio","Tabular Editor's Best Practice Analyzer","Deployment rules","Sensitivity labels"],a:[0,1],x:"DAX Studio times queries and shows model size; Best Practice Analyzer flags rule violations."},
  {d:3,s:"3.2",q:"You must refresh only the most recent partition of a large table on demand, from an automated process. What should you use?",o:["The enhanced refresh REST API (or XMLA)","A full scheduled refresh","Query scale-out","A .pbids file"],a:[0],x:"Enhanced refresh and XMLA let you refresh specific tables or partitions."}
-]
+],
+ scen: [
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "A developer must [[create and edit items]] but [[not share them or change access]].",
+   "o": [
+    "Contributor",
+    "Member",
+    "Admin",
+    "Viewer"
+   ],
+   "a": 0,
+   "x": "Contributors edit content without managing access."
+  },
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "Managers must see [[only rows for their region]] in a warehouse.",
+   "o": [
+    "Row-level security",
+    "Column-level security",
+    "Sensitivity label",
+    "Workspace Viewer role"
+   ],
+   "a": 0,
+   "x": "RLS filters rows per user."
+  },
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "Most users must [[not see the Salary column]], but HR must.",
+   "o": [
+    "Column-level security",
+    "Row-level security",
+    "Endorsement",
+    "Deployment rules"
+   ],
+   "a": 0,
+   "x": "CLS restricts access to specific columns."
+  },
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "Exported reports must [[stay protected as Confidential]] outside Fabric.",
+   "o": [
+    "Sensitivity labels",
+    "RLS",
+    "Git integration",
+    "Shortcuts"
+   ],
+   "a": 0,
+   "x": "Purview labels travel with exported data."
+  },
+  {
+   "d": 1,
+   "s": "1.2",
+   "t": "Teams want [[branches, pull requests and history]] for Fabric items.",
+   "o": [
+    "Git integration",
+    "Deployment pipelines only",
+    "XMLA endpoint",
+    "Sensitivity labels"
+   ],
+   "a": 0,
+   "x": "Git integration connects workspaces to source control."
+  },
+  {
+   "d": 1,
+   "s": "1.2",
+   "t": "Content must [[move from Test to Production]] with [[a different data source per stage]].",
+   "o": [
+    "Deployment pipelines with deployment rules",
+    "Git commit",
+    "Shortcuts",
+    "Mirroring"
+   ],
+   "a": 0,
+   "x": "Deployment rules change parameters and sources per stage."
+  },
+  {
+   "d": 1,
+   "s": "1.2",
+   "t": "A modeler wants to [[edit a published semantic model in Tabular Editor]].",
+   "o": [
+    "XMLA read-write endpoint",
+    "Dataflow Gen2",
+    "SQL analytics endpoint",
+    "Eventstream"
+   ],
+   "a": 0,
+   "x": "XMLA endpoints allow external tools to edit models."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "Engineers [[use Spark notebooks]] on [[raw files and Delta tables]].",
+   "o": [
+    "Lakehouse",
+    "Warehouse",
+    "Eventhouse",
+    "Semantic model"
+   ],
+   "a": 0,
+   "x": "Lakehouses are built for Spark and files."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "SQL developers need [[UPDATE, DELETE and multi-table transactions]] in T-SQL.",
+   "o": [
+    "Warehouse",
+    "Lakehouse SQL analytics endpoint",
+    "Eventhouse",
+    "Dataflow Gen2"
+   ],
+   "a": 0,
+   "x": "The warehouse supports full T-SQL DML; the lakehouse endpoint is read only."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "Use data in [[ADLS Gen2]] [[without copying it]] into Fabric.",
+   "o": [
+    "OneLake shortcut",
+    "Pipeline Copy",
+    "Mirroring",
+    "Dataflow Gen2"
+   ],
+   "a": 0,
+   "x": "Shortcuts reference data in place."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "An [[Azure SQL Database]] must be [[replicated into OneLake in near real time]] for analytics.",
+   "o": [
+    "Mirroring",
+    "Shortcut",
+    "Manual export",
+    "Notebook only"
+   ],
+   "a": 0,
+   "x": "Mirroring continuously replicates supported databases."
+  },
+  {
+   "d": 2,
+   "s": "2.2",
+   "t": "An analyst with [[no coding skills]] must [[clean and shape]] a source before loading it.",
+   "o": [
+    "Dataflow Gen2",
+    "PySpark notebook",
+    "T-SQL stored procedure",
+    "KQL"
+   ],
+   "a": 0,
+   "x": "Dataflow Gen2 offers low-code Power Query."
+  },
+  {
+   "d": 2,
+   "s": "2.2",
+   "t": "Reports must show sales by the region a customer [[was in at the time of the sale]].",
+   "o": [
+    "SCD Type 2",
+    "SCD Type 1",
+    "A shortcut",
+    "Direct Lake"
+   ],
+   "a": 0,
+   "x": "Type 2 keeps history with validity dates."
+  },
+  {
+   "d": 2,
+   "s": "2.3",
+   "t": "Analysts want to [[query lakehouse tables with T-SQL]].",
+   "o": [
+    "SQL analytics endpoint",
+    "KQL queryset",
+    "Dataflow Gen2",
+    "Deployment pipeline"
+   ],
+   "a": 0,
+   "x": "Every lakehouse exposes a read-only SQL analytics endpoint."
+  },
+  {
+   "d": 2,
+   "s": "2.3",
+   "t": "A modeler wants to [[write and test DAX queries]] inside Power BI Desktop.",
+   "o": [
+    "DAX query view",
+    "Visual query editor",
+    "KQL queryset",
+    "SQL analytics endpoint"
+   ],
+   "a": 0,
+   "x": "DAX query view runs DAX queries against the model."
+  },
+  {
+   "d": 3,
+   "s": "3.1",
+   "t": "A model over [[large Delta tables in OneLake]] must be fast [[without waiting for import refresh]].",
+   "o": [
+    "Direct Lake",
+    "Import",
+    "DirectQuery",
+    "Live connection to Excel"
+   ],
+   "a": 0,
+   "x": "Direct Lake reads Delta tables directly."
+  },
+  {
+   "d": 3,
+   "s": "3.1",
+   "t": "YTD, prior year and growth must apply to [[dozens of measures]] [[without duplicating them]].",
+   "o": [
+    "Calculation group",
+    "Field parameters",
+    "Calculated columns",
+    "Bookmarks"
+   ],
+   "a": 0,
+   "x": "Calculation groups reuse logic across measures."
+  },
+  {
+   "d": 3,
+   "s": "3.1",
+   "t": "Users want to [[choose which measure a chart shows]] from a slicer.",
+   "o": [
+    "Field parameters",
+    "Calculation group",
+    "RLS",
+    "Perspective"
+   ],
+   "a": 0,
+   "x": "Field parameters let users switch measures or dimensions."
+  },
+  {
+   "d": 3,
+   "s": "3.2",
+   "t": "A Direct Lake model [[falls back to DirectQuery]] and slows down. What should you check first?",
+   "o": [
+    "Guardrails exceeded or unsupported features such as SQL views",
+    "The theme",
+    "Bookmarks",
+    "Workspace name"
+   ],
+   "a": 0,
+   "x": "Fallback happens when guardrails are exceeded or features need DirectQuery."
+  },
+  {
+   "d": 3,
+   "s": "3.2",
+   "t": "You want [[automated rules]] that flag [[model design anti-patterns]].",
+   "o": [
+    "Best Practice Analyzer in Tabular Editor",
+    "Performance analyzer",
+    "Git integration",
+    "Deployment rules"
+   ],
+   "a": 0,
+   "x": "BPA checks models against best-practice rules."
+  },
+  {
+   "d": 3,
+   "s": "3.2",
+   "t": "An Import table holds [[five years of data]]; only [[recent days change]].",
+   "o": [
+    "Incremental refresh",
+    "Direct Lake fallback",
+    "Bidirectional filters",
+    "Sensitivity labels"
+   ],
+   "a": 0,
+   "x": "Incremental refresh updates recent partitions only."
+  },
+  {
+   "d": 3,
+   "s": "3.2",
+   "t": "A semantic model must grow [[beyond 10 GB]] in Premium capacity.",
+   "o": [
+    "Large semantic model storage format",
+    "DirectQuery only",
+    "More visuals",
+    "A smaller theme"
+   ],
+   "a": 0,
+   "x": "The large model format lifts the default size limit."
+  }
+ ]
 };

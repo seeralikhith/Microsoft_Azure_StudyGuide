@@ -160,5 +160,371 @@ qs: [
  {d:4,s:"4.2",q:"An analyst needs to build a new report on a shared semantic model in another workspace. Which permission do they need on the model?",o:["Build","Reshare","Read only","Write on the workspace"],a:[0],x:"Build permission allows creating reports and composite models on a semantic model."},
  {d:4,s:"4.2",q:"Which TWO statements about endorsement are true?",o:["Certified content can only be endorsed by users the Power BI admin authorizes","Promoted content can be set by people who can edit the item","Promotion requires Premium capacity","Certification hides content from other users"],a:[0,1],x:"Anyone with edit rights can promote; certification is restricted to admin-authorized reviewers."},
  {d:4,s:"4.2",q:"Reports must carry a Confidential classification that stays with data exported to Excel. What should you apply?",o:["A Microsoft Purview sensitivity label","A report theme","Row-level security","An app audience"],a:[0],x:"Sensitivity labels classify items and follow data into supported exports."}
-]
+],
+ scen: [
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "Reports must show sales [[current to the minute]] from a [[10-billion-row]] SQL table.",
+   "o": [
+    "DirectQuery",
+    "Import",
+    "Excel export",
+    "Manual refresh"
+   ],
+   "a": 0,
+   "x": "DirectQuery queries the source live without copying it."
+  },
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "Visuals must be [[as fast as possible]] and a [[nightly refresh]] is acceptable.",
+   "o": [
+    "Import",
+    "DirectQuery",
+    "Live connection to a spreadsheet",
+    "Dual only"
+   ],
+   "a": 0,
+   "x": "Import stores data in the model for the fastest queries."
+  },
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "The Power BI service must refresh data from an [[on-premises SQL Server]].",
+   "o": [
+    "On-premises data gateway",
+    "Sensitivity label",
+    "Row-level security",
+    "Bookmarks"
+   ],
+   "a": 0,
+   "x": "The gateway connects the service to on-premises sources."
+  },
+  {
+   "d": 1,
+   "s": "1.1",
+   "t": "Developers must [[switch from the test server to production]] without editing each query.",
+   "o": [
+    "Parameters",
+    "Bookmarks",
+    "Drillthrough",
+    "Calculated columns"
+   ],
+   "a": 0,
+   "x": "Parameters hold values such as server names."
+  },
+  {
+   "d": 1,
+   "s": "1.2",
+   "t": "You need the [[percentage of errors and empty values]] in each column.",
+   "o": [
+    "Column quality",
+    "Column distribution",
+    "Performance analyzer",
+    "Q&A"
+   ],
+   "a": 0,
+   "x": "Column quality shows valid, error and empty percentages."
+  },
+  {
+   "d": 1,
+   "s": "1.3",
+   "t": "Monthly files with the [[same columns]] must be [[combined into one table]].",
+   "o": [
+    "Append queries",
+    "Merge queries",
+    "Unpivot",
+    "Pivot"
+   ],
+   "a": 0,
+   "x": "Append stacks rows from tables with matching columns."
+  },
+  {
+   "d": 1,
+   "s": "1.3",
+   "t": "Order rows need the [[customer's name from another table]], matched on CustomerID.",
+   "o": [
+    "Merge queries",
+    "Append queries",
+    "Group By",
+    "Transpose"
+   ],
+   "a": 0,
+   "x": "Merge joins tables side by side on a key."
+  },
+  {
+   "d": 1,
+   "s": "1.3",
+   "t": "A table has [[one column per month]]; analysis needs [[Month and Amount columns]].",
+   "o": [
+    "Unpivot columns",
+    "Pivot column",
+    "Merge queries",
+    "Split column"
+   ],
+   "a": 0,
+   "x": "Unpivot turns columns into attribute-value rows."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "A Date table relates to Sales by [[OrderDate (active)]] and [[ShipDate]]. One measure must use ShipDate.",
+   "o": [
+    "USERELATIONSHIP in the measure",
+    "Make both relationships active",
+    "Bidirectional filtering",
+    "A many-to-many relationship"
+   ],
+   "a": 0,
+   "x": "Inactive relationships are activated per measure with USERELATIONSHIP."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "Each product has [[many sales rows]]; each sale has [[one product]].",
+   "o": [
+    "One-to-many from Product to Sales",
+    "Many-to-many",
+    "One-to-one",
+    "No relationship"
+   ],
+   "a": 0,
+   "x": "Dimension to fact is one-to-many."
+  },
+  {
+   "d": 2,
+   "s": "2.1",
+   "t": "Time intelligence functions return wrong results; the model has [[no continuous date table]].",
+   "o": [
+    "Create and mark a date table",
+    "Add a bookmark",
+    "Use DirectQuery",
+    "Add a slicer"
+   ],
+   "a": 0,
+   "x": "Time intelligence needs a marked, continuous date table."
+  },
+  {
+   "d": 2,
+   "s": "2.2",
+   "t": "Total Sales must [[respond to slicers and filters]] in every visual.",
+   "o": [
+    "A measure",
+    "A calculated column",
+    "A calculated table",
+    "A parameter"
+   ],
+   "a": 0,
+   "x": "Measures evaluate in the current filter context."
+  },
+  {
+   "d": 2,
+   "s": "2.2",
+   "t": "Revenue must be computed as [[Price × Quantity for each row]], then summed.",
+   "o": [
+    "SUMX",
+    "SUM",
+    "COUNTROWS",
+    "DISTINCT"
+   ],
+   "a": 0,
+   "x": "SUMX iterates rows, then sums the results."
+  },
+  {
+   "d": 2,
+   "s": "2.2",
+   "t": "A card should show sales [[for the same period last year]].",
+   "o": [
+    "SAMEPERIODLASTYEAR",
+    "TOTALYTD",
+    "RELATED",
+    "USERELATIONSHIP"
+   ],
+   "a": 0,
+   "x": "SAMEPERIODLASTYEAR shifts dates back one year."
+  },
+  {
+   "d": 2,
+   "s": "2.2",
+   "t": "A measure must show sales [[only for the Bikes category]], ignoring the category slicer.",
+   "o": [
+    "CALCULATE with a filter",
+    "A calculated column",
+    "SUMX",
+    "A bookmark"
+   ],
+   "a": 0,
+   "x": "CALCULATE modifies filter context."
+  },
+  {
+   "d": 2,
+   "s": "2.3",
+   "t": "A report page is slow; you need [[which visual takes longest]].",
+   "o": [
+    "Performance analyzer",
+    "Q&A",
+    "Key influencers",
+    "Sync slicers"
+   ],
+   "a": 0,
+   "x": "Performance analyzer times each visual."
+  },
+  {
+   "d": 2,
+   "s": "2.3",
+   "t": "The model is too big; many [[columns are never used]] in reports.",
+   "o": [
+    "Remove unused columns",
+    "Add calculated columns",
+    "Enable bidirectional filters",
+    "Add more visuals"
+   ],
+   "a": 0,
+   "x": "Fewer columns and lower cardinality shrink the model."
+  },
+  {
+   "d": 3,
+   "s": "3.1",
+   "t": "Executives want [[one big number]] for revenue against a [[target]].",
+   "o": [
+    "KPI visual",
+    "Scatter chart",
+    "Matrix",
+    "Map"
+   ],
+   "a": 0,
+   "x": "KPI shows a value with a target and status."
+  },
+  {
+   "d": 3,
+   "s": "3.2",
+   "t": "Users should [[right-click a customer]] to open a [[page about that customer]].",
+   "o": [
+    "Drillthrough",
+    "Bookmarks",
+    "Sync slicers",
+    "Q&A"
+   ],
+   "a": 0,
+   "x": "Drillthrough opens a filtered detail page."
+  },
+  {
+   "d": 3,
+   "s": "3.2",
+   "t": "A [[button]] must switch between [[a chart view and a table view]].",
+   "o": [
+    "Bookmarks",
+    "Drillthrough",
+    "Report page tooltip",
+    "Gateway"
+   ],
+   "a": 0,
+   "x": "Bookmarks save visibility; buttons apply them."
+  },
+  {
+   "d": 3,
+   "s": "3.2",
+   "t": "A [[year slicer]] should apply to [[every page]] of the report.",
+   "o": [
+    "Sync slicers",
+    "Drillthrough",
+    "Bookmarks only",
+    "Row-level security"
+   ],
+   "a": 0,
+   "x": "Sync slicers share a slicer across pages."
+  },
+  {
+   "d": 3,
+   "s": "3.3",
+   "t": "Managers ask [[what drives customer churn]].",
+   "o": [
+    "Key influencers",
+    "Decomposition tree",
+    "Card",
+    "Gauge"
+   ],
+   "a": 0,
+   "x": "Key influencers finds factors behind a metric."
+  },
+  {
+   "d": 3,
+   "s": "3.3",
+   "t": "Analysts want to [[break revenue down by any dimension, in any order]].",
+   "o": [
+    "Decomposition tree",
+    "Key influencers",
+    "Line chart",
+    "KPI"
+   ],
+   "a": 0,
+   "x": "The decomposition tree supports ad hoc drill-down."
+  },
+  {
+   "d": 4,
+   "s": "4.1",
+   "t": "A colleague must [[edit reports but not share or manage access]].",
+   "o": [
+    "Contributor",
+    "Member",
+    "Admin",
+    "Viewer"
+   ],
+   "a": 0,
+   "x": "Contributors edit content but can't share."
+  },
+  {
+   "d": 4,
+   "s": "4.1",
+   "t": "Reports must reach [[500 users as one curated package]].",
+   "o": [
+    "Publish an app",
+    "Share each report",
+    "Export to PDF",
+    "Email the .pbix"
+   ],
+   "a": 0,
+   "x": "Apps distribute curated content to audiences."
+  },
+  {
+   "d": 4,
+   "s": "4.1",
+   "t": "A large fact table should [[refresh only the last few days]] each night.",
+   "o": [
+    "Incremental refresh",
+    "DirectQuery",
+    "Q&A",
+    "Drillthrough"
+   ],
+   "a": 0,
+   "x": "Incremental refresh updates recent partitions only."
+  },
+  {
+   "d": 4,
+   "s": "4.2",
+   "t": "Sales reps must [[see only their own region's rows]], based on [[who signs in]].",
+   "o": [
+    "Dynamic row-level security with USERPRINCIPALNAME",
+    "Workspace Viewer role",
+    "Sensitivity label",
+    "Bookmarks"
+   ],
+   "a": 0,
+   "x": "Dynamic RLS filters rows by the signed-in user."
+  },
+  {
+   "d": 4,
+   "s": "4.2",
+   "t": "A semantic model has been [[reviewed by authorized people]] and should show that it's [[trusted]].",
+   "o": [
+    "Certified endorsement",
+    "Promoted endorsement",
+    "Sensitivity label",
+    "Featured app"
+   ],
+   "a": 0,
+   "x": "Certified means authorized reviewers vouch for it."
+  }
+ ]
 };

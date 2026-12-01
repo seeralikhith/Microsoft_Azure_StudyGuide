@@ -1,0 +1,196 @@
+<div class="tool mem">
+  <div class="tool-head">
+    <p class="eyebrow">Memory aids · DP-750</p>
+    <h2 style="margin-bottom:0">Remember it, then spot it</h2>
+    <p class="muted">DP-750 tests whether you pick the right Databricks feature: compute, Unity Catalog object, ingestion method, quality rule or job setting. Learn the hooks, sort a few rounds, then drill scenarios until the giveaway words jump out at you.</p>
+  </div>
+  <div class="mem-jump" role="navigation" aria-label="Memory aids sections">
+    <button type="button" class="chip" data-mem-jump="m-hooks"><span class="mj-n">1</span>Memory hooks</button>
+    <button type="button" class="chip" data-mem-jump="m-sort"><span class="mj-n">2</span>Sort it</button>
+    <button type="button" class="chip" data-mem-jump="m-path"><span class="mj-n">3</span>Pick the Databricks feature</button>
+    <button type="button" class="chip" data-mem-jump="m-scen"><span class="mj-n">4</span>Scenario drill</button>
+  </div>
+
+  <section class="mem-sec" id="m-hooks">
+    <div class="ms-head"><span class="ms-n">1</span><div><h2>Memory hooks</h2><p class="muted">Tap a tile to flip it. Say the answer before you look.</p></div><button type="button" class="btn ghost sm" data-flip-all>Flip all</button></div>
+    <div class="hooks">
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.1 · Compute</span><h3>Serverless · All-purpose · Job · SQL warehouse</h3><p class="hc-line">Interactive, scheduled or SQL?</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Serverless</b><small>Default choice</small></span><span class="f-back">Starts in seconds; Databricks manages it.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>All-purpose</b><small>Interactive</small></span><span class="f-back">Development and exploration; set auto-termination.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Job compute</b><small>Per run</small></span><span class="f-back">Created for a job and terminated after; cheaper.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>SQL warehouse</b><small>SQL and BI</small></span><span class="f-back">For SQL queries and dashboards.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-750-o-1-1">Notes 1.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.1 · Access modes</span><h3>Standard shares · Dedicated owns</h3><p class="hc-line">Both work with Unity Catalog.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Standard</b><small>Many users</small></span><span class="f-back">Shared compute with Unity Catalog isolation (formerly shared).</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Dedicated</b><small>One user or group</small></span><span class="f-back">Assigned compute (formerly single user).</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Compute policy</b><small>Guardrails</small></span><span class="f-back">Limit sizes and enforce tags for cost control.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-750-o-1-1">Notes 1.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.2 · Unity Catalog</span><h3>Metastore → Catalog → Schema → Table</h3><p class="hc-line">Three-level names: catalog.schema.table.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Metastore</b><small>Top</small></span><span class="f-back">One per region, attached to workspaces.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Catalog</b><small>Environment or domain</small></span><span class="f-back">First level, often dev / prod or a business unit.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Schema</b><small>Layer</small></span><span class="f-back">Groups tables, views, volumes and functions (bronze, silver, gold).</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Volume</b><small>Files</small></span><span class="f-back">Governed storage for non-tabular files.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-750-o-1-2">Notes 1.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.2 · Tables</span><h3>Managed deletes data · External keeps it</h3><p class="hc-line">And how storage is reached.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Managed table</b><small>UC owns storage</small></span><span class="f-back">Dropping it deletes the data files.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>External table</b><small>Your path</small></span><span class="f-back">Dropping it removes only metadata.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Storage credential</b><small>Identity</small></span><span class="f-back">Managed identity (Access Connector) to reach storage.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>External location</b><small>Path + credential</small></span><span class="f-back">Governs access to an ADLS path.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-750-o-1-2">Notes 1.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.1 · Privileges</span><h3>USE CATALOG + USE SCHEMA + SELECT</h3><p class="hc-line">All three to read a table.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>USE CATALOG</b><small>Enter catalog</small></span><span class="f-back">Needed to access anything inside it.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>USE SCHEMA</b><small>Enter schema</small></span><span class="f-back">Needed to access objects inside it.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>SELECT / MODIFY</b><small>Read / write</small></span><span class="f-back">Table-level data access.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Inheritance</b><small>Flows down</small></span><span class="f-back">Grants on a catalog apply to everything inside.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-750-o-2-1">Notes 2.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.1 · Fine-grained</span><h3>Row filter · Column mask · Secrets</h3><p class="hc-line">Hide rows, mask values, keep keys out of code.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Row filter</b><small>Which rows</small></span><span class="f-back">A function attached to a table returns TRUE for visible rows.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Column mask</b><small>Which values</small></span><span class="f-back">A function returns the real or masked value per user.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Secret scope</b><small>Credentials</small></span><span class="f-back">Key Vault-backed secrets read with dbutils.secrets.get.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-750-o-2-1">Notes 2.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.2 · Governance</span><h3>Lineage · Audit · Tags · Sharing</h3><p class="hc-line">Know where data flows and who touched it.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Lineage</b><small>Automatic</small></span><span class="f-back">Table and column dependencies across notebooks, jobs and dashboards.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>System tables</b><small>Audit and cost</small></span><span class="f-back">system.access.audit and system.billing.usage.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Tags and comments</b><small>Discoverability</small></span><span class="f-back">Label and describe data for search and policies.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Delta Sharing</b><small>Share live data</small></span><span class="f-back">Share tables securely without copying, even outside Databricks.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-750-o-2-2">Notes 2.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="3">
+        <div class="hc-head"><span class="hc-tag">3.1 · Modeling</span><h3>Bronze · Silver · Gold + liquid clustering</h3><p class="hc-line">Medallion layers and modern layout.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Bronze</b><small>Raw</small></span><span class="f-back">As ingested, append-only.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Silver</b><small>Clean</small></span><span class="f-back">Deduplicated, typed, conformed.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Gold</b><small>Business</small></span><span class="f-back">Star schemas and aggregates.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Liquid clustering</b><small>Flexible layout</small></span><span class="f-back">CLUSTER BY keys you can change; replaces partitioning and Z-ORDER for most tables.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-750-o-3-1">Notes 3.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="3">
+        <div class="hc-head"><span class="hc-tag">3.2 · Ingestion</span><h3>Auto Loader streams · COPY INTO batches</h3><p class="hc-line">Plus Lakeflow Connect for SaaS and databases.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Auto Loader</b><small>New files, incrementally</small></span><span class="f-back">cloudFiles source with schema evolution and checkpoints.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>COPY INTO</b><small>Idempotent batch</small></span><span class="f-back">SQL load that skips files already loaded.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Lakeflow Connect</b><small>Managed connectors</small></span><span class="f-back">CDC from databases and data from SaaS apps.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>availableNow trigger</b><small>Batch-style streaming</small></span><span class="f-back">Process all new data, then stop.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-750-o-3-2">Notes 3.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="3">
+        <div class="hc-head"><span class="hc-tag">3.3 · Transform</span><h3>MERGE · AUTO CDC · Change Data Feed</h3><p class="hc-line">Upsert, apply CDC, read changes.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>MERGE INTO</b><small>Upsert</small></span><span class="f-back">Update matches and insert new rows atomically.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>AUTO CDC</b><small>CDC to SCD</small></span><span class="f-back">Pipeline flow (formerly APPLY CHANGES) for SCD Type 1 or 2.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Change Data Feed</b><small>Read changes</small></span><span class="f-back">Row-level changes of a Delta table via table_changes().</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Schema evolution</b><small>New columns</small></span><span class="f-back">mergeSchema lets new columns join the table.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-750-o-3-3">Notes 3.3 →</a>
+      </div>
+
+      <div class="hook-card" data-d="3">
+        <div class="hc-head"><span class="hc-tag">3.4 · Data quality</span><h3>Warn · Drop · Fail</h3><p class="hc-line">Expectation actions in pipelines.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Expectation (default)</b><small>Warn</small></span><span class="f-back">Keep the row; record the violation.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>ON VIOLATION DROP ROW</b><small>Drop</small></span><span class="f-back">Discard bad rows and count them.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>ON VIOLATION FAIL UPDATE</b><small>Fail</small></span><span class="f-back">Stop the update on any bad row.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>CHECK constraint</b><small>Table rule</small></span><span class="f-back">Rejects the whole write if any row violates it.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-750-o-3-4">Notes 3.4 →</a>
+      </div>
+
+      <div class="hook-card" data-d="4">
+        <div class="hc-head"><span class="hc-tag">4.1 · Pipelines</span><h3>Streaming table · Materialized view</h3><p class="hc-line">Lakeflow Spark Declarative Pipelines (formerly DLT).</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Streaming table</b><small>Each row once</small></span><span class="f-back">Incremental ingestion and append-only transforms.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Materialized view</b><small>Always correct</small></span><span class="f-back">Results reflect current inputs; good for aggregates.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Triggered mode</b><small>Run then stop</small></span><span class="f-back">Process available data on a schedule.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Continuous mode</b><small>Always on</small></span><span class="f-back">Low latency, keeps running.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-750-o-4-1">Notes 4.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="4">
+        <div class="hc-head"><span class="hc-tag">4.2 · Lakeflow Jobs</span><h3>Trigger · Tasks · Values · Repair</h3><p class="hc-line">Orchestrate work (formerly Workflows).</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Triggers</b><small>When</small></span><span class="f-back">Schedule, file arrival, table update or continuous.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Tasks</b><small>What</small></span><span class="f-back">Notebooks, SQL, pipelines, If/else and For each.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Task values</b><small>Pass data</small></span><span class="f-back">Small values from one task to another.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Repair run</b><small>Fix</small></span><span class="f-back">Rerun only failed and skipped tasks.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-750-o-4-2">Notes 4.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="4">
+        <div class="hc-head"><span class="hc-tag">4.3 · Lifecycle</span><h3>Git folders · Asset Bundles · Service principal</h3><p class="hc-line">Branch, define, deploy.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Git folders</b><small>Source control</small></span><span class="f-back">Branches and pull requests in the workspace.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Asset Bundles</b><small>Deploy as code</small></span><span class="f-back">databricks.yml defines jobs and pipelines per target.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>bundle deploy</b><small>CLI</small></span><span class="f-back">databricks bundle deploy -t prod.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Service principal</b><small>Robot identity</small></span><span class="f-back">Runs jobs and CI/CD without a person's account.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-750-o-4-3">Notes 4.3 →</a>
+      </div>
+
+      <div class="hook-card" data-d="4">
+        <div class="hc-head"><span class="hc-tag">4.4 · Optimize</span><h3>Skew · Spill · Small files · Broadcast</h3><p class="hc-line">Read the Spark UI, then fix.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Data skew</b><small>One slow task</small></span><span class="f-back">Fix with adaptive query execution, salting or better keys.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Spill</b><small>Out of memory</small></span><span class="f-back">Bigger or memory-optimized nodes, more partitions.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Small files</b><small>OPTIMIZE</small></span><span class="f-back">Compact files; predictive optimization automates it.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Broadcast join</b><small>Small table</small></span><span class="f-back">Send the small table to every executor to avoid a shuffle.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-750-o-4-4">Notes 4.4 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mem-sec" id="m-sort">
+    <div class="ms-head"><span class="ms-n">2</span><div><h2>Sort it</h2><p class="muted">One item at a time: tap the bucket it belongs in. Wrong answers show why.</p></div></div>
+    <script type="application/json" data-widget="sorts">[{"name":"Compute type","d":1,"s":"1.1","buckets":["Serverless","All-purpose","Job compute","SQL warehouse"],"items":[["Fast-starting compute with nothing to configure",0,"Serverless."],["Data scientists explore interactively",1,"All-purpose."],["Nightly production job on classic compute, cheapest rate",2,"Job compute."],["BI dashboards with many SQL users",3,"SQL warehouse."]]},{"name":"Managed or external table?","d":1,"s":"1.2","buckets":["Managed table","External table"],"items":[["Files must remain when the table is dropped",1,"External."],["Let Unity Catalog manage storage and lifecycle",0,"Managed."],["Other tools read the same ADLS path directly",1,"External."],["Use predictive optimization automatically",0,"Managed tables only."]]},{"name":"Security feature","d":2,"s":"2.1","buckets":["GRANT","Row filter","Column mask","Secret scope"],"items":[["Analysts can read the gold schema",0,"Privileges."],["Managers see only their region",1,"Row filter."],["Only HR sees full email addresses",2,"Column mask."],["A notebook needs a database password",3,"Secrets."]]},{"name":"Ingestion method","d":3,"s":"3.2","buckets":["Auto Loader","COPY INTO","Lakeflow Connect","Lakehouse Federation"],"items":[["Millions of JSON files arriving all day",0,"Incremental file ingestion."],["Occasional batch of CSVs, safe to rerun",1,"Idempotent SQL load."],["CDC from an on-premises SQL Server",2,"Managed connector."],["Query an Azure SQL database without copying",3,"Federation."]]},{"name":"Expectation action","d":3,"s":"3.4","buckets":["Warn (default)","DROP ROW","FAIL UPDATE"],"items":[["Keep processing but discard rows with a null ID",1,"Drop."],["Stop if any transaction date is in the future",2,"Fail."],["Keep every row but count negative amounts",0,"Warn."],["Remove malformed emails from silver",1,"Drop."]]},{"name":"Pipeline object","d":4,"s":"4.1","buckets":["Streaming table","Materialized view"],"items":[["Append-only ingestion of new files",0,"Each row once."],["Daily revenue aggregate that must reflect updates",1,"Always correct."],["Bronze landing table from Auto Loader",0,"Streaming table."],["Gold join of customers and orders",1,"Materialized view."]]},{"name":"Job feature","d":4,"s":"4.2","buckets":["File arrival trigger","Task values","For each task","Repair run"],"items":[["Start when files land in a volume",0,"Trigger."],["Pass a row count from task A to task B",1,"Task values."],["Run the same notebook per country",2,"Loop."],["Rerun only the failed task",3,"Repair."]]},{"name":"Performance fix","d":4,"s":"4.4","buckets":["OPTIMIZE","Broadcast join","Fix skew","Liquid clustering"],"items":[["Thousands of tiny files",0,"Compact."],["Huge shuffle joining a 10 MB lookup table",1,"Broadcast."],["One task runs 40× longer than the rest",2,"Skew."],["Queries filter by customer and date but scan everything",3,"Data skipping."]]}]</script>
+  </section>
+
+  <section class="mem-sec" id="m-path">
+    <div class="ms-head"><span class="ms-n">3</span><div><h2>Pick the Databricks feature</h2><p class="muted">Answer one or two questions to land on the Databricks feature a DP-750 scenario wants.</p></div></div>
+    <script type="application/json" data-widget="path">{"start":"start","nodes":{"start":{"q":"What do you need?","o":[["Bring data in","ingest"],["Restrict access","sec"],["Transform or apply changes","tx"],["Schedule and orchestrate","r:jobs"],["Deploy to dev, test and prod","r:bundles"]]},"ingest":{"q":"What's the source?","o":[["Files arriving continuously","r:autoloader"],["A batch of files, rerun-safe","r:copyinto"],["A database (CDC) or SaaS app","r:connect"],["Query an external database in place","r:fed"]]},"sec":{"q":"What should be restricted?","o":[["Which tables or schemas a group can read","r:grant"],["Which rows each user sees","r:rowfilter"],["Which values each user sees","r:mask"]]},"tx":{"q":"What kind of change?","o":[["Upsert updates by key","r:merge"],["Apply CDC as SCD Type 2 in a pipeline","r:autocdc"],["Read only rows that changed","r:cdf"]]}},"results":{"jobs":{"t":"Lakeflow Jobs","x":"Tasks in a DAG with triggers, parameters, retries and repair runs.","s":"4.2"},"bundles":{"t":"Databricks Asset Bundles","x":"Jobs and pipelines as code with per-environment targets.","s":"4.3"},"autoloader":{"t":"Auto Loader","x":"Incremental file ingestion with schema evolution.","s":"3.2"},"copyinto":{"t":"COPY INTO","x":"Idempotent SQL batch loads that skip loaded files.","s":"3.2"},"connect":{"t":"Lakeflow Connect","x":"Managed connectors for database CDC and SaaS apps.","s":"3.2"},"fed":{"t":"Lakehouse Federation","x":"Foreign catalogs query external databases in place.","s":"1.2"},"grant":{"t":"GRANT privileges","x":"USE CATALOG, USE SCHEMA and SELECT to account groups.","s":"2.1"},"rowfilter":{"t":"Row filter","x":"A SQL function attached to the table filters rows per user.","s":"2.1"},"mask":{"t":"Column mask","x":"A SQL function returns real or masked values per user.","s":"2.1"},"merge":{"t":"MERGE INTO","x":"Update matches and insert new rows atomically.","s":"3.3"},"autocdc":{"t":"AUTO CDC flow","x":"Applies CDC with KEYS and SEQUENCE BY as SCD Type 1 or 2.","s":"3.3"},"cdf":{"t":"Change Data Feed","x":"Read row-level changes with table_changes().","s":"3.3"}}}</script>
+  </section>
+
+  <section class="mem-sec" id="m-scen">
+    <div class="ms-head"><span class="ms-n">4</span><div><h2>Scenario drill</h2><p class="muted">Exam questions hide one or two giveaway words. Answer, then see them light up.</p></div></div>
+    <div id="scen-app"></div>
+  </section>
+</div>

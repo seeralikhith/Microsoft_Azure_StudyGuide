@@ -1,0 +1,175 @@
+<div class="tool mem">
+  <div class="tool-head">
+    <p class="eyebrow">Memory aids · DP-800</p>
+    <h2 style="margin-bottom:0">Remember it, then spot it</h2>
+    <p class="muted">DP-800 mixes T-SQL design with AI features: which table or index, which T-SQL function, how to ship schema, and how embeddings, vector search and RAG fit together. Learn the hooks, sort a few rounds, then drill scenarios until the giveaway words jump out at you.</p>
+  </div>
+  <div class="mem-jump" role="navigation" aria-label="Memory aids sections">
+    <button type="button" class="chip" data-mem-jump="m-hooks"><span class="mj-n">1</span>Memory hooks</button>
+    <button type="button" class="chip" data-mem-jump="m-sort"><span class="mj-n">2</span>Sort it</button>
+    <button type="button" class="chip" data-mem-jump="m-path"><span class="mj-n">3</span>Pick the SQL feature</button>
+    <button type="button" class="chip" data-mem-jump="m-scen"><span class="mj-n">4</span>Scenario drill</button>
+  </div>
+
+  <section class="mem-sec" id="m-hooks">
+    <div class="ms-head"><span class="ms-n">1</span><div><h2>Memory hooks</h2><p class="muted">Tap a tile to flip it. Say the answer before you look.</p></div><button type="button" class="btn ghost sm" data-flip-all>Flip all</button></div>
+    <div class="hooks">
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.1 · Special tables</span><h3>Temporal · Ledger · JSON · Vector</h3><p class="hc-line">Tables that do more than store rows.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Temporal table</b><small>History built in</small></span><span class="f-back">System-versioned; query past values with FOR SYSTEM_TIME.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Ledger table</b><small>Tamper-evident</small></span><span class="f-back">Cryptographic proof that rows weren't altered.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>json type</b><small>Native JSON</small></span><span class="f-back">Stores and validates JSON documents efficiently.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>vector(n)</b><small>Embeddings</small></span><span class="f-back">Stores an embedding of n dimensions for similarity search.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-800-o-1-1">Notes 1.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.1 · Indexes</span><h3>Clustered · Nonclustered · Filtered · Columnstore</h3><p class="hc-line">Pick by the query pattern.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Clustered</b><small>Table order</small></span><span class="f-back">The table itself, sorted by the key.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Nonclustered + INCLUDE</b><small>Lookups</small></span><span class="f-back">Covers a query so no key lookup is needed.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Filtered</b><small>A subset</small></span><span class="f-back">Indexes only rows matching a WHERE, such as active orders.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Columnstore</b><small>Analytics</small></span><span class="f-back">Compressed columns for big scans and aggregates.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-800-o-1-1">Notes 1.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.2 · Programmability</span><h3>View · Function · Procedure · Trigger</h3><p class="hc-line">Reuse queries, logic and reactions.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>View</b><small>Saved query</small></span><span class="f-back">Simplify and secure access to joined data.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Inline TVF</b><small>Parameterized view</small></span><span class="f-back">Single SELECT; expanded into the calling query for good plans.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Stored procedure</b><small>Logic + transactions</small></span><span class="f-back">Parameters, TRY/CATCH and multiple statements.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Trigger</b><small>React to changes</small></span><span class="f-back">Runs on INSERT, UPDATE or DELETE; use sparingly.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-800-o-1-2">Notes 1.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.3 · Advanced T-SQL</span><h3>Window · CTE · APPLY · MERGE</h3><p class="hc-line">Rank, recurse, per-row, upsert.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Window functions</b><small>Rank and running totals</small></span><span class="f-back">ROW_NUMBER, RANK, LAG and SUM OVER (PARTITION BY …).</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Recursive CTE</b><small>Hierarchies</small></span><span class="f-back">Walk org charts or bill-of-materials trees.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>CROSS APPLY</b><small>Per-row function</small></span><span class="f-back">Run a TVF or OPENJSON for each row.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>MERGE</b><small>Upsert</small></span><span class="f-back">Insert, update and delete in one statement.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-800-o-1-3">Notes 1.3 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.3 · Text and JSON</span><h3>OPENJSON · REGEXP_LIKE · EDIT_DISTANCE</h3><p class="hc-line">Shred JSON, match patterns, fuzzy match.</p></div>
+        <div class="flips">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>OPENJSON / JSON_VALUE</b><small>Read JSON</small></span><span class="f-back">Shred arrays into rows or pick a scalar value.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>REGEXP_LIKE</b><small>Patterns</small></span><span class="f-back">Validate or find text with regular expressions.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>EDIT_DISTANCE</b><small>Fuzzy matching</small></span><span class="f-back">How many edits apart two strings are; catch typos.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-800-o-1-3">Notes 1.3 →</a>
+      </div>
+
+      <div class="hook-card" data-d="1">
+        <div class="hc-head"><span class="hc-tag">1.4 · AI-assisted development</span><h3>Generate · Review · Verify</h3><p class="hc-line">Copilot writes; you check.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>GitHub Copilot</b><small>Write T-SQL</small></span><span class="f-back">Suggests queries and procedures from comments and context.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Copilot in SSMS / Fabric</b><small>Explain and fix</small></span><span class="f-back">Explains queries and suggests fixes in the tool.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>MCP server</b><small>Tool access</small></span><span class="f-back">Lets AI agents query schema and data through a defined protocol.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Human review</b><small>Always</small></span><span class="f-back">Check generated code for correctness, security and performance.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-800-o-1-4">Notes 1.4 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.1 · Security</span><h3>Encrypt · Mask · Filter · Prove</h3><p class="hc-line">Which control stops what?</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Always Encrypted</b><small>From admins</small></span><span class="f-back">Client-side keys; the server never sees plaintext.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Dynamic data masking</b><small>In results</small></span><span class="f-back">Hide parts of values from non-privileged users.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Row-level security</b><small>Rows per user</small></span><span class="f-back">Predicate function + security policy.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Managed identity</b><small>No secrets</small></span><span class="f-back">Apps and the database authenticate with Microsoft Entra.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-800-o-2-1">Notes 2.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.2 · Performance</span><h3>Query Store · Plans · Stats · IQP</h3><p class="hc-line">Find the slow query, read its plan, fix it.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Query Store</b><small>History</small></span><span class="f-back">Regressed queries; force a good plan.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Execution plan</b><small>How it runs</small></span><span class="f-back">Scans, seeks, key lookups, estimate vs actual rows.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Statistics</b><small>Estimates</small></span><span class="f-back">Stale stats cause bad estimates; update them.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Intelligent query processing</b><small>Auto-adapt</small></span><span class="f-back">Memory grant feedback, adaptive joins, PSP optimization.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-800-o-2-2">Notes 2.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.3 · CI/CD</span><h3>Project → DACPAC → Publish</h3><p class="hc-line">SQL Database Projects in a pipeline.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>SQL Database Project</b><small>Schema as code</small></span><span class="f-back">SDK-style .sqlproj with one file per object.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Build</b><small>DACPAC</small></span><span class="f-back">Compiles and validates into a deployable package.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>SqlPackage publish</b><small>Deploy</small></span><span class="f-back">Compares and updates the target schema.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Pre/post-deployment scripts</b><small>Data steps</small></span><span class="f-back">Reference data and one-off fixes around a deploy.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-800-o-2-3">Notes 2.3 →</a>
+      </div>
+
+      <div class="hook-card" data-d="2">
+        <div class="hc-head"><span class="hc-tag">2.4 · Integration</span><h3>REST in · REST out · Events out</h3><p class="hc-line">Expose data, call services, stream changes.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Data API builder</b><small>REST and GraphQL</small></span><span class="f-back">Expose tables and procedures as APIs without writing code.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>sp_invoke_external_rest_endpoint</b><small>Call out</small></span><span class="f-back">Call Azure OpenAI, Functions or any REST API from T-SQL.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Azure Functions SQL bindings</b><small>Code reacts</small></span><span class="f-back">Read, write or trigger on table changes from Functions.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Change event streaming</b><small>Events out</small></span><span class="f-back">Stream row changes to Azure Event Hubs.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-800-o-2-4">Notes 2.4 →</a>
+      </div>
+
+      <div class="hook-card" data-d="3">
+        <div class="hc-head"><span class="hc-tag">3.1 · Embeddings</span><h3>Model · Chunk · Embed · Store</h3><p class="hc-line">Turn text into searchable vectors.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>CREATE EXTERNAL MODEL</b><small>Register a model</small></span><span class="f-back">Points SQL at an embedding model endpoint.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>AI_GENERATE_CHUNKS</b><small>Split text</small></span><span class="f-back">Breaks long documents into chunks.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>AI_GENERATE_EMBEDDINGS</b><small>Embed</small></span><span class="f-back">Returns a vector for text using the registered model.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>vector(n)</b><small>Store</small></span><span class="f-back">Column type sized to the model's dimensions.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-800-o-3-1">Notes 3.1 →</a>
+      </div>
+
+      <div class="hook-card" data-d="3">
+        <div class="hc-head"><span class="hc-tag">3.2 · Search</span><h3>Exact · Approximate · Hybrid</h3><p class="hc-line">VECTOR_DISTANCE, VECTOR_SEARCH, full-text + RRF.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>VECTOR_DISTANCE</b><small>Exact kNN</small></span><span class="f-back">Compare every row: accurate, slower at scale.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Vector index + VECTOR_SEARCH</b><small>Approximate</small></span><span class="f-back">DiskANN index for fast nearest neighbours.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Full-text search</b><small>Keywords</small></span><span class="f-back">Exact words, phrases and inflections.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Hybrid + RRF</b><small>Best of both</small></span><span class="f-back">Combine keyword and vector ranks with reciprocal rank fusion.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-800-o-3-2">Notes 3.2 →</a>
+      </div>
+
+      <div class="hook-card" data-d="3">
+        <div class="hc-head"><span class="hc-tag">3.3 · RAG</span><h3>Retrieve · Augment · Generate</h3><p class="hc-line">Ground the model in your rows.</p></div>
+        <div class="flips four">
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Retrieve</b><small>Find context</small></span><span class="f-back">Vector or hybrid search for relevant chunks.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Augment</b><small>Build the prompt</small></span><span class="f-back">Add retrieved text and instructions to the prompt.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Generate</b><small>Call the model</small></span><span class="f-back">sp_invoke_external_rest_endpoint to a chat model.</span></button>
+          <button type="button" class="flip" aria-pressed="false"><span class="f-front"><b>Ground</b><small>Cite sources</small></span><span class="f-back">Tell the model to answer only from the provided context.</span></button>
+        </div>
+        <a class="hc-more" href="#dp-800-o-3-3">Notes 3.3 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mem-sec" id="m-sort">
+    <div class="ms-head"><span class="ms-n">2</span><div><h2>Sort it</h2><p class="muted">One item at a time: tap the bucket it belongs in. Wrong answers show why.</p></div></div>
+    <script type="application/json" data-widget="sorts">[{"name":"Table type","d":1,"s":"1.1","buckets":["Temporal","Ledger","json column","vector column"],"items":[["Query prices as they were last March",0,"System-versioned history."],["Prove payment rows were never tampered with",1,"Ledger."],["Store flexible product attributes per item",2,"Native JSON."],["Store embeddings for similarity search",3,"vector(n)."]]},{"name":"Index type","d":1,"s":"1.1","buckets":["Nonclustered + INCLUDE","Filtered","Columnstore","Vector index"],"items":[["Avoid key lookups for a frequent query",0,"Covering index."],["Index only open orders",1,"Filtered."],["Aggregate billions of sales rows",2,"Columnstore."],["Fast approximate nearest-neighbour search",3,"DiskANN vector index."]]},{"name":"Programmability object","d":1,"s":"1.2","buckets":["View","Inline TVF","Stored procedure","Trigger"],"items":[["Reusable SELECT with no parameters",0,"View."],["Parameterized query that keeps good plans",1,"Inline table-valued function."],["Multi-step logic with a transaction and TRY/CATCH",2,"Procedure."],["Write an audit row whenever a price changes",3,"Trigger."]]},{"name":"T-SQL technique","d":1,"s":"1.3","buckets":["Window function","Recursive CTE","OPENJSON","EDIT_DISTANCE"],"items":[["Running total of sales per customer",0,"SUM OVER."],["Walk an employee hierarchy",1,"Recursive CTE."],["Turn a JSON array into rows",2,"Shred JSON."],["Match “Jon Smtih” to “John Smith”",3,"Fuzzy match."]]},{"name":"Security control","d":2,"s":"2.1","buckets":["Always Encrypted","Dynamic data masking","Row-level security","Managed identity"],"items":[["DBAs must never see national IDs",0,"Client-side encryption."],["Agents see only the last four card digits",1,"Masking."],["Tenants see only their own rows",2,"RLS."],["App connects without a password in config",3,"Managed identity."]]},{"name":"Integration feature","d":2,"s":"2.4","buckets":["Data API builder","sp_invoke_external_rest_endpoint","Azure Functions SQL trigger","Change event streaming"],"items":[["Expose a table as REST and GraphQL with no code",0,"Data API builder."],["Call Azure OpenAI from a stored procedure",1,"REST call from T-SQL."],["Run code when rows change in a table",2,"Functions trigger binding."],["Publish every row change to Event Hubs",3,"Change streaming."]]},{"name":"Search type","d":3,"s":"3.2","buckets":["VECTOR_DISTANCE (exact)","VECTOR_SEARCH (approximate)","Full-text","Hybrid with RRF"],"items":[["Accurate similarity over 5,000 rows",0,"Exact is fine at small scale."],["Fast similarity over 50 million rows",1,"Vector index."],["Find the exact product code “XJ-900”",2,"Keywords."],["Combine meaning and exact terms in one ranking",3,"Hybrid."]]}]</script>
+  </section>
+
+  <section class="mem-sec" id="m-path">
+    <div class="ms-head"><span class="ms-n">3</span><div><h2>Pick the SQL feature</h2><p class="muted">Answer one or two questions to land on the T-SQL or Azure feature a DP-800 scenario wants.</p></div></div>
+    <script type="application/json" data-widget="path">{"start":"start","nodes":{"start":{"q":"What are you building?","o":[["Semantic search over text","search"],["An AI answer grounded in my data (RAG)","r:rag"],["Expose or connect the database","integ"],["Ship schema changes safely","r:dacpac"]]},"search":{"q":"What does search need?","o":[["Turn text into vectors first","r:embed"],["Exact similarity, small data","r:vd"],["Fast similarity at large scale","r:vs"],["Meaning plus exact keywords","r:hybrid"]]},"integ":{"q":"Which direction?","o":[["Apps call the database as REST or GraphQL","r:dab"],["The database calls an API or model","r:rest"],["Row changes flow to other systems","r:ces"]]}},"results":{"rag":{"t":"RAG in T-SQL","x":"Retrieve with vector or hybrid search, build the prompt, then call a chat model with sp_invoke_external_rest_endpoint.","s":"3.3"},"dacpac":{"t":"SQL Database Project → DACPAC → SqlPackage","x":"Build and publish schema changes from a CI/CD pipeline.","s":"2.3"},"embed":{"t":"CREATE EXTERNAL MODEL + AI_GENERATE_EMBEDDINGS","x":"Register the model, chunk text, and store vectors in vector(n) columns.","s":"3.1"},"vd":{"t":"VECTOR_DISTANCE","x":"Exact k-nearest-neighbour comparison across rows.","s":"3.2"},"vs":{"t":"Vector index + VECTOR_SEARCH","x":"Approximate nearest-neighbour search with a DiskANN index.","s":"3.2"},"hybrid":{"t":"Hybrid search with RRF","x":"Combine full-text and vector rankings using reciprocal rank fusion.","s":"3.2"},"dab":{"t":"Data API builder","x":"REST and GraphQL endpoints over tables and procedures.","s":"2.4"},"rest":{"t":"sp_invoke_external_rest_endpoint","x":"Call REST APIs, Functions or Azure OpenAI from T-SQL.","s":"2.4"},"ces":{"t":"Change event streaming","x":"Stream row changes to Azure Event Hubs.","s":"2.4"}}}</script>
+  </section>
+
+  <section class="mem-sec" id="m-scen">
+    <div class="ms-head"><span class="ms-n">4</span><div><h2>Scenario drill</h2><p class="muted">Exam questions hide one or two giveaway words. Answer, then see them light up.</p></div></div>
+    <div id="scen-app"></div>
+  </section>
+</div>
