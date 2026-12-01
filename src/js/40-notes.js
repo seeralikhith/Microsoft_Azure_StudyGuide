@@ -212,6 +212,7 @@ article.addEventListener("change", function(e){
   var id = el.getAttribute("data-obj");
   if (el.checked) got[id] = true; else delete got[id];
   gset("got", Object.keys(got)); paintObjectives();
+  if (el.checked) actAdd("obj");
   if (el.checked && syncPlan(G, DATA[G.slug])) paintPlan(); // a plan day whose objectives are all ticked is done
 });
 $("#toc-body").addEventListener("click", function(e){

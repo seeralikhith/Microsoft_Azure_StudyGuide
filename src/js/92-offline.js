@@ -44,4 +44,14 @@ function startOffline(){
   navigator.serviceWorker.addEventListener("controllerchange", offlineCheck); // an updated worker has taken over
   if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) keepStorage();
 }
+/* a short notice when the connection drops or comes back; offline it stays until dismissed or back online */
+var netTimer = null;
+function netSay(text, stay){
+  var n = $("#net-note"); $("#net-text").textContent = text; n.hidden = false; n.classList.toggle("off", !!stay);
+  clearTimeout(netTimer); if (!stay) netTimer = setTimeout(function(){ n.hidden = true; }, 4000);
+}
+window.addEventListener("offline", function(){ netSay("You're offline. Guides saved on this device still work.", true); });
+window.addEventListener("online", function(){ netSay("Back online.", false); });
+$("#net-x").addEventListener("click", function(){ clearTimeout(netTimer); $("#net-note").hidden = true; });
+if (navigator.onLine === false) netSay("You're offline. Guides saved on this device still work.", true);
 $("#off-retry").addEventListener("click", function(){ offlineSay("Saving the guides for offline use…", false); keepStorage(); offlineCheck(); });

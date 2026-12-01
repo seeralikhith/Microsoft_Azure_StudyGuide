@@ -32,7 +32,7 @@ async () => {
     await lay("mem", "pages"); expect("hooks pages", shown(".hook-card").length, 1); await lay("mem", "scroll");
     await go("dp-300-memory-sorts");
     expect("sorters scroll", shown(".srt-card").length > 1, true);
-    await lay("mem", "pages"); expect("sorters pages", shown(".srt-card").length, 1); await lay("mem", "scroll");
+    await lay("games", "pages"); expect("sorters pages", shown(".srt-card").length, 1); await lay("games", "scroll");
     await go("dp-300-memory-path");
     expect("no list of all the answers", qa(".pmap, .pmap-card").length, 0);
     expect("picker asks a question", shown(".pw-o").length > 1, true);
@@ -327,6 +327,42 @@ async () => {
     expect("atlas filters folded", q("#at-filters").hidden, true);
     q("#at-filter-btn").click(); await wait(80);
     expect("atlas filters open", q("#at-filters").hidden, false);
+
+    // phones get compact guide cards (the Details toggle shows only there); the atlas puts retiring services first
+    await go("guides", 600);
+    expect("every guide card has a Details toggle for phones", qa(".gcard .gmore").length + " " + (q(".gcard .gmore").offsetParent === null), "9 true");
+    await go("services", 1500);
+    expect("retiring services come first", q("#atlas .at-sec").getAttribute("data-cat") + " " + q("#atlas .at-sec .at-sec-h").textContent.indexOf("Retiring soon"), "_retiring 0");
+
+    // flashcards: swipe the turned card; a finished round says when the cards come back
+    await go("dp-750-flashcards", 1500);
+    q("#fc-show").click(); await wait(80);
+    const card = q("#fc-card"), r0 = card.getBoundingClientRect(), y0 = r0.top + r0.height / 2, x0 = r0.left + 40;
+    const ptr = (type, x) => card.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 7, pointerType: "touch", isPrimary: true, clientX: x, clientY: y0, button: 0 }));
+    ptr("pointerdown", x0); ptr("pointermove", x0 + 60); ptr("pointermove", x0 + 200); ptr("pointerup", x0 + 200); card.click(); await wait(80);
+    expect("swiping right marks the card known, and isn't also a tap", q("#fc-k").textContent + " · " + q("#fc-count").textContent.split(" of ")[0], "1 knew · Card 2");
+    await go("ai-901-flashcards", 1500);
+    for (let n = 0; n < 200 && q("#fc-done").hidden; n++) { q("#fc-show").click(); q("#fc-knew").click(); }
+    await wait(100);
+    expect("a finished round says when the cards come back", /come back from \d+ \w{3}\./.test(q("#fc-done-text").textContent) + " " + q("#fc-shuffle").hidden, "true true");
+
+    // Today: done for today, and days in a row; the connection notice
+    localStorage.clear();
+    const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+    localStorage.setItem("hub:last", '"dp-900"'); localStorage.setItem("dp900:got", '["1.1"]');
+    localStorage.setItem("dp900:act", JSON.stringify({ d: day, obj: 1, cards: 3, qs: 10 }));
+    localStorage.setItem("hub:days", JSON.stringify([day - 2, day - 1, day]));
+    await go("guides", 1200);
+    expect("done for today", q(".cont").classList.contains("done-today") + " " + q("#g-done").textContent.indexOf("Done for today: you ticked 1 objective"), "true 0");
+    expect("days in a row", q("#g-streak").textContent, "Studied today · 3 days in a row");
+    q("#g-more").click();
+    expect("keep going shows the next steps", qa("#g-plan-steps a").filter((a) => a.offsetParent).length > 0, true);
+    window.dispatchEvent(new Event("offline")); await wait(30);
+    expect("offline is announced", !q("#net-note").hidden && /offline/.test(q("#net-text").textContent), true);
+    window.dispatchEvent(new Event("online")); await wait(30);
+    expect("back online is announced", q("#net-text").textContent, "Back online.");
+    q("#net-x").click();
+    localStorage.clear();
 
     // offline copy
     const reg = await Promise.race([navigator.serviceWorker.ready, wait(8000).then(() => null)]);

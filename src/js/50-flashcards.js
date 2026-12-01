@@ -34,6 +34,7 @@ function fcRender(instantFlip){
   var empty = FC.deck.length === 0, done = !empty && FC.pos >= FC.deck.length;
   $("#fc-empty").hidden = !empty; $("#fc-run").hidden = empty || done; $("#fc-done").hidden = !done;
   $("#fc-shuffle").disabled = empty || done;
+  $("#fc-shuffle").hidden = empty || done; $("#fc-known-n").hidden = done; // nothing to shuffle, and the round summary says it
   if (current === "flashcards") paintSession(); // a finished or empty round brings the page's navigation back
   $("#fc-known-n").textContent = knownCount() + " of " + CARDS.length + " cards known overall.";
   paintDueChip();
@@ -65,18 +66,50 @@ function fcMark(kind){
   if (!FC.flipped || FC.pos >= FC.deck.length) return;
   var c = CARDS[FC.deck[FC.pos]]; FC.marks[FC.pos] = kind;
   if (kind === "k") known[c.t] = true; else delete known[c.t];
-  gset("known", Object.keys(known)); srsMark(c.t, kind === "k"); fcGo(FC.pos + 1);
+  gset("known", Object.keys(known)); srsMark(c.t, kind === "k"); actAdd("cards"); fcGo(FC.pos + 1);
 }
 function fcSummary(){
   var k = 0, l = 0; FC.learning = [];
   Object.keys(FC.marks).forEach(function(p){ if (FC.marks[p] === "k") k++; else { l++; FC.learning.push(FC.deck[p]); } });
   $("#fc-done-title").textContent = l === 0 ? "You knew all " + k + " cards in this round." : "Round complete.";
-  $("#fc-done-text").textContent = l === 0 ? "Try another area, or check yourself with practice questions." : "You knew " + k + " and are still learning " + l + ". Go through those " + l + " again while they're fresh.";
+  // when this round's cards come back: the review schedule, said in plain words
+  var srs = srsAll(G.key), now = today(), next = null;
+  Object.keys(FC.marks).forEach(function(p){ if (FC.marks[p] !== "k") return; var e = srs[CARDS[FC.deck[p]].t]; if (e && e[1] > now && (next == null || e[1] < next)) next = e[1]; });
+  var back = (next != null ? " The cards you knew come back from " + dayLabel(next - now) + "." : "") + (l ? " The ones you're still learning are due again today." : "");
+  $("#fc-done-text").textContent = (l === 0 ? "Try another area, or check yourself with practice questions." : "You knew " + k + " and are still learning " + l + ". Go through those " + l + " again while they're fresh.") + back;
   var again = $("#fc-again"); again.hidden = l === 0; again.textContent = "Review the " + l + " I'm still learning";
   var qz = $("#fc-quiz"); qz.setAttribute("data-qmode", FC.d > 0 ? "d" + FC.d : "quick"); qz.href = vHref("practice");
   var a = document.activeElement; if (!a || a === document.body || a.offsetParent === null) (l ? again : $("#fc-restart")).focus({ preventScroll: true });
 }
-fcCard.addEventListener("click", fcFlip);
+/* swipe the turned card: right for "I knew it", left for "still learning" (the buttons and keys stay).
+   The card follows the finger; a short drag springs back; a drag never also counts as a tap. */
+var fcSwiped = false;
+(function(){
+  var sx = 0, sy = 0, dx = 0, down = false, moved = false, pid = null;
+  function reset(){ fcCard.style.transform = ""; fcCard.style.transition = ""; fcCard.classList.remove("swipe-k", "swipe-l"); }
+  fcCard.addEventListener("pointerdown", function(e){
+    if (!FC.flipped || e.button > 0) return;
+    down = true; moved = false; dx = 0; sx = e.clientX; sy = e.clientY; pid = e.pointerId;
+  });
+  fcCard.addEventListener("pointermove", function(e){
+    if (!down || e.pointerId !== pid) return;
+    dx = e.clientX - sx; var dy = e.clientY - sy;
+    if (!moved) { if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { down = false; return; } if (Math.abs(dx) < 12) return; moved = true; try { fcCard.setPointerCapture(pid); } catch (err) {} }
+    fcCard.style.transition = "none";
+    fcCard.style.transform = "translateX(" + dx + "px) rotate(" + (dx / 30).toFixed(2) + "deg)";
+    fcCard.classList.toggle("swipe-k", dx > 70); fcCard.classList.toggle("swipe-l", dx < -70);
+  });
+  function end(e){
+    if (!down || (e && e.pointerId !== pid)) return;
+    down = false; var d = dx; reset();
+    if (!moved) return;
+    fcSwiped = true; setTimeout(function(){ fcSwiped = false; }, 400); // the click that follows a drag is not a tap
+    if (Math.abs(d) > 90) fcMark(d > 0 ? "k" : "l");
+  }
+  fcCard.addEventListener("pointerup", end);
+  fcCard.addEventListener("pointercancel", function(){ down = false; reset(); });
+})();
+fcCard.addEventListener("click", function(){ if (fcSwiped) { fcSwiped = false; return; } fcFlip(); });
 $("#fc-show").addEventListener("click", fcFlip);
 $("#fc-prev").addEventListener("click", function(){ if (FC.pos > 0) fcGo(FC.pos - 1); });
 $("#fc-learn").addEventListener("click", function(){ fcMark("l"); });

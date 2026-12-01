@@ -1,7 +1,8 @@
 /* ================= Azure services atlas (#services, #services-<id>) ================= */
 var SVC_N = /*@SVCN@*/0;
 var ATLAS = null, atlasEl = $("#atlas"), atlasBuilt = false, atlasLastId = null;
-var AT = { q: "", cat: "", st: "", ex: "", show: false, open: {}, view: store.get("atlas:view", "cards") };
+var AT = { q: "", cat: "", st: "", ex: "", show: false, open: {}, unfold: {}, view: store.get("atlas:view", "cards") };
+var atPhone = window.matchMedia ? window.matchMedia("(max-width: 40em)") : { matches: false };
 if (["cards", "timeline", "lineage"].indexOf(AT.view) < 0) AT.view = "cards";
 var ST_LABEL = { ga: "Current", preview: "Preview", retiring: "Retiring", retired: "Retired" };
 var ST_HELP = { ga: "Generally available", preview: "In preview or newly announced", retiring: "Retirement announced", retired: "No longer available" };
@@ -187,13 +188,32 @@ function atRender(){
 function atCards(body, list){
   var a = ATLAS;
   if (AT.q || AT.cat || AT.ex) { var g = mk("div", "at-grid"); list.slice().sort(function(x, y){ return x.n.localeCompare(y.n); }).forEach(function(v){ g.appendChild(atCard(v)); }); body.appendChild(g); return; }
+  // what changes soonest comes first: services being retired, by date (only in the unfiltered view)
+  var groups = [];
+  if (!AT.st) {
+    var soon = list.filter(function(v){ return v.es === "retiring" && v.r; }).sort(function(x, y){ return atDate(x.r) - atDate(y.r); });
+    if (soon.length) groups.push(["_retiring", "Retiring soon", "var(--trap)", soon]);
+  }
   a.cats.forEach(function(c){
-    var items = list.filter(function(v){ return v.c === c[0]; }); if (!items.length) return;
-    var sec = mk("section", "at-sec"), h = mk("h2", "at-sec-h"); h.style.setProperty("--cc", atColor(c[0]));
-    h.appendChild(mk("i")); h.appendChild(document.createTextNode(c[1])); h.appendChild(mk("span", "at-n", String(items.length)));
+    var items = list.filter(function(v){ return v.c === c[0]; }).sort(function(x, y){ return x.n.localeCompare(y.n); });
+    if (items.length) groups.push([c[0], c[1], atColor(c[0]), items]);
+  });
+  // phones: each group folds to a heading with its count (Retiring soon starts open); larger screens show them all
+  var phone = atPhone.matches;
+  groups.forEach(function(gr){
+    var key = gr[0], name = gr[1], items = gr[3], c = [key, name];
+    var shown = !phone || (has(AT.unfold, key) ? AT.unfold[key] : key === "_retiring");
+    var sec = mk("section", "at-sec"), h = mk("h2", "at-sec-h"); h.style.setProperty("--cc", gr[2]); sec.setAttribute("data-cat", key);
+    var hl = h;
+    if (phone) {
+      hl = mk("button", "at-sec-t"); hl.type = "button"; hl.setAttribute("aria-expanded", shown ? "true" : "false");
+      hl.addEventListener("click", function(){ AT.unfold[key] = !shown; atRender(); var nb = $('[data-cat="' + key + '"] .at-sec-t', atlasEl); if (nb) nb.focus({ preventScroll: true }); });
+      h.appendChild(hl);
+    }
+    hl.appendChild(mk("i")); hl.appendChild(document.createTextNode(name)); hl.appendChild(mk("span", "at-n", String(items.length)));
     sec.appendChild(h);
+    if (!shown) { body.appendChild(sec); return; }
     var FIRST = 6, g = mk("div", "at-grid"), open = !!AT.open[c[0]];
-    items.sort(function(x, y){ return x.n.localeCompare(y.n); });
     (open ? items : items.slice(0, FIRST)).forEach(function(v){ g.appendChild(atCard(v)); });
     sec.appendChild(g);
     if (items.length > FIRST) {
@@ -223,7 +243,7 @@ function atTimeline(body, list){
   ev.forEach(function(e){
     if (!todayShown && e.t > now) { todayShown = true; var td = mk("div", "tl-today"); td.appendChild(mk("span", null, "Today · " + MONTHS[now.getMonth()] + " " + now.getFullYear())); tl.appendChild(td); year = null; }
     if (e.y !== year) { year = e.y; var yh = mk("div", "tl-year"); yh.appendChild(mk("h3", null, String(year))); ul = mk("ul", "tl-list"); yh.appendChild(ul); tl.appendChild(yh); }
-    var li = mk("li", "tl-ev k-" + e.k), btn = mk("button", "tl-btn"); btn.type = "button"; btn.setAttribute("data-id", e.v.id);
+    var li = mk("li", "tl-ev k-" + e.k + (e.when === String(e.y) ? " same-year" : "")), btn = mk("button", "tl-btn"); btn.type = "button"; btn.setAttribute("data-id", e.v.id);
     btn.appendChild(mk("span", "tl-when", e.when)); btn.appendChild(mk("span", "tl-kind", e.k === "renamed" ? "Renamed" : e.k === "retired" ? "Retired" : "Retiring"));
     var txw = mk("span", "tl-txt"); txw.appendChild(atIcon(e.v, "sm")); txw.appendChild(mk("span", null, e.txt)); btn.appendChild(txw); li.appendChild(btn); ul.appendChild(li);
   });

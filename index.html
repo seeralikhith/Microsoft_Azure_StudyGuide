@@ -1464,6 +1464,56 @@ body[data-page="notes"] .backbar ol{padding-right:9rem}
 #cs-table thead th{position:sticky; top:calc(env(safe-area-inset-top, 0px) + var(--hdr, 0px)); z-index:2; background:var(--surface-2); box-shadow:0 1px 0 var(--line)}
 .sr-g{margin:14px 0 4px; padding:0 12px; font-family:var(--f-mono); font-size:var(--t-label, .75rem); letter-spacing:.06em; text-transform:uppercase; color:var(--ink); font-weight:500}
 .sr-kinds{margin-bottom:8px}
+.gmore{display:none}
+@media (max-width:40em){
+.gstack .gcard{padding:14px 16px; gap:10px}
+.gstack .gcard .gstatus{display:none}
+.gstack .gcard .gcode{font-size:1.35rem}
+.gstack .gcard .ginfo h3{font-size:1.02rem}
+.gstack .gcard:not(.open) .grole,.gstack .gcard:not(.open) .gbar,.gstack .gcard:not(.open) .gmeta,.gstack .gcard:not(.open) .gtags,.gstack .gcard:not(.open) .row a:not(.primary){display:none}
+.gstack .gcard:not(.open) .gprog{display:flex; flex-wrap:wrap; gap:2px 14px; background:none; border:0; border-radius:0}
+.gstack .gcard:not(.open) .gstat{flex-direction:row; justify-content:flex-start; align-items:baseline; gap:5px; padding:0; background:none}
+.gstack .gcard:not(.open) .gstat span{order:0; font-size:.78rem}
+.gstack .gcard:not(.open) .gstat b{font-size:.98rem}
+.gstack .gcard .row{align-items:center}
+.gmore{display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:6px 12px; margin-left:auto; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink-2); font:inherit; font-size:.85rem; font-weight:600; cursor:pointer}
+.gmore:hover{color:var(--ink); border-color:var(--ink-2)}
+.tools-grid{grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px}
+.tool-tile{padding:12px; gap:6px}
+.tool-tile > .small.muted:not(#off-status):not(#install-text){display:none}
+.tools-grid .atlas-promo{grid-column:1 / -1; padding:12px 14px; gap:4px}
+.tools-grid .atlas-promo .eyebrow,.tools-grid .atlas-promo .ap-t > span:last-child{display:none}
+.backup .bk-head p{display:none}
+.ft-col:has(#ft-fund),.ft-col:has(#ft-assoc),.ft-about p{display:none}
+.flips{grid-template-columns:repeat(auto-fill, minmax(min(100%, 8.5em), 1fr))}
+.hook-card{padding:14px}
+}
+.at-sec-t{font:inherit; display:flex; align-items:center; gap:8px; width:100%; min-height:44px; padding:6px 2px; border:0; background:none; color:var(--ink); text-align:left; cursor:pointer}
+.at-sec-t i{width:12px; height:12px; border-radius:3px; background:var(--cc); flex:none}
+.at-sec-t::after{content:"▾"; margin-left:auto; color:var(--ink-2); font-size:.9rem}
+.at-sec-t[aria-expanded="true"]::after{content:"▴"}
+@media (max-width:40em){
+.at-sec{margin-top:0; gap:6px; padding-bottom:6px; border-bottom:1px solid var(--line)}
+.at-sec-h{margin:0}
+.svc .svc-d,.svc .svc-lin{display:none}
+.svc{padding:9px 12px 9px 14px; gap:0}
+.at-grid{gap:6px}
+.tl-year h3{position:sticky; top:calc(env(safe-area-inset-top, 0px) + var(--hdr, 0px)); z-index:2; margin:0 0 4px; padding:4px 0; background:var(--bg); font-size:1.15rem}
+.tl-btn{padding:8px 10px}
+.tl-ev.same-year .tl-when{display:none}
+.fam{padding:10px; gap:6px}
+.lin-node{padding:7px 10px}
+}
+.fc{touch-action:pan-y; transition:transform .2s ease}
+.fc.swipe-k .face.back{box-shadow:0 0 0 3px var(--good)}
+.fc.swipe-l .face.back{box-shadow:0 0 0 3px var(--trap)}
+.done-note{margin:0; font-weight:600; color:var(--good)}
+.streak{margin:0; color:var(--ink-2)}
+.done-today:not(.show-more) .plan-steps,.done-today:not(.show-more) .plan-time,.done-today:not(.show-more) #g-study,.done-today:not(.show-more) #next-btn{display:none}
+.net-note{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(var(--cover-bottom, var(--navh, 0px)) + 12px); z-index:35; display:flex; align-items:center; gap:8px; width:max-content; max-width:calc(100vw - 24px); padding:6px 6px 6px 16px; border-radius:999px; background:var(--ink); color:var(--bg); font-size:.9rem; box-shadow:var(--shadow)}
+.net-note[hidden]{display:none}
+.net-x{font:inherit; font-size:1.15rem; line-height:1; width:32px; height:32px; flex:none; border:0; border-radius:50%; background:transparent; color:inherit; cursor:pointer}
+.net-x:focus-visible{outline:2px solid var(--bg); outline-offset:-3px}
 .day.day-target{outline:3px solid var(--accent); outline-offset:3px; border-radius:12px; transition:outline-color 2s}
 .plan-note{margin-top:2px}
 @media (max-height:32.5em){
@@ -1660,8 +1710,10 @@ forced-color-adjust:none; background:Highlight; color:HighlightText; border-colo
         <span class="eyebrow next-eyebrow" id="g-cont-eyebrow">Start here</span>
         <h3 id="g-cont-title">New here? Start with AZ-900</h3>
         <p id="g-cont-text">It covers the cloud basics behind every Azure exam. Prefer data or AI? DP-900 and AI-901 are Fundamentals exams too.</p>
+        <p class="done-note" id="g-done" hidden></p>
+        <p class="small streak" id="g-streak" hidden></p>
         <div class="plan" id="g-plan" hidden><ol class="plan-steps" id="g-plan-steps"></ol><p class="small muted plan-time" id="g-plan-time"></p></div>
-        <div class="row"><button class="btn primary" type="button" id="g-study" hidden>Start today's study</button><a class="btn primary" id="g-start" href="#az-900">Start AZ-900</a><button class="btn" type="button" id="g-pick">Not sure which exam?</button></div>
+        <div class="row"><button class="btn primary" type="button" id="g-study" hidden>Start today's study</button><button class="btn" type="button" id="g-more" aria-expanded="false" hidden>Keep going</button><a class="btn primary" id="g-start" href="#az-900">Start AZ-900</a><button class="btn" type="button" id="g-pick">Not sure which exam?</button></div>
         <p class="small cont-more" id="g-tour-row">First time here? <button class="linkish" type="button" id="tour-start">Take the one-minute tour</button></p>
         <p class="cont-resume" id="g-resume" hidden><a class="nextlink" id="g-cont-btn" href="#guides">Continue where you left off</a> <span class="small muted" id="g-cont-where"></span></p>
         <div class="due" id="g-due" hidden><b id="g-due-title"></b><div class="chips" id="g-due-list"></div></div>
@@ -1829,9 +1881,10 @@ forced-color-adjust:none; background:Highlight; color:HighlightText; border-colo
       <span class="eyebrow next-eyebrow" id="next-eyebrow">Today's study</span>
       <h2 id="next-title">Today in this guide</h2>
       <p id="next-text" hidden></p>
+      <p class="done-note" id="next-done" hidden></p>
       <ol class="plan-steps" id="next-steps"></ol>
       <p class="small muted plan-time" id="next-time"></p>
-      <div class="row"><button class="btn primary" type="button" id="next-btn">Start today's study</button></div>
+      <div class="row"><button class="btn primary" type="button" id="next-btn">Start today's study</button><button class="btn" type="button" id="next-more" aria-expanded="false" hidden>Keep going</button></div>
     </div>
   </div>
   <section class="exdate" aria-labelledby="ex-count">
@@ -1942,7 +1995,7 @@ forced-color-adjust:none; background:Highlight; color:HighlightText; border-colo
             <span class="face back">
               <span class="top"><span class="back-term" id="fc-term2">Term</span><span class="hint">Answer</span></span>
               <span class="def" id="fc-def">Definition</span>
-              <span class="hint center">How did you do?</span>
+              <span class="hint center"><span class="h-mouse">How did you do?</span><span class="h-touch">Swipe right if you knew it, left if not</span></span>
             </span>
           </span>
         </button>
@@ -2117,6 +2170,7 @@ forced-color-adjust:none; background:Highlight; color:HighlightText; border-colo
   </div>
 </div>
 <button class="totop" type="button" id="totop" hidden aria-label="Back to top">↑ Top</button>
+<div class="net-note" id="net-note" role="status" hidden><span id="net-text"></span><button type="button" class="net-x" id="net-x" aria-label="Dismiss">×</button></div>
 
 <script>
 (function(){
@@ -2292,7 +2346,8 @@ function activate(slug){
 }
 
 /* ================= scroll or paged layout (remembered per area) ================= */
-var LAY_DEF = { notes: "scroll", quiz: "pages", mem: "scroll" };
+// the sorting games and scenario drill are a game flow: one at a time on phones, all at once on larger screens
+var LAY_DEF = { notes: "scroll", quiz: "pages", mem: "scroll", games: window.matchMedia && window.matchMedia("(max-width: 40em)").matches ? "pages" : "scroll" };
 function layoutOf(area){ var v = store.get("hub:lay:" + area, LAY_DEF[area]); return v === "pages" || v === "scroll" ? v : LAY_DEF[area]; }
 function layToggle(area, onChange){
   var seg = mk("div", "seg lay"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "Page layout"); seg.setAttribute("data-lay-area", area);
@@ -2562,6 +2617,10 @@ function guideCard(g){
     row.appendChild(see);
   }
   side.appendChild(row);
+  // phones show a compact card (code, name, progress, Open); the rest is one tap away
+  var more = mk("button", "gmore", "Details"); more.type = "button"; more.setAttribute("aria-expanded", "false"); more.setAttribute("aria-label", "Details for " + g.code);
+  more.addEventListener("click", function(){ var open = c.classList.toggle("open"); more.setAttribute("aria-expanded", open ? "true" : "false"); more.textContent = open ? "Less" : "Details"; });
+  row.appendChild(more);
   c.appendChild(info); c.appendChild(side);
   return c;
 }
@@ -2921,6 +2980,7 @@ article.addEventListener("change", function(e){
   var id = el.getAttribute("data-obj");
   if (el.checked) got[id] = true; else delete got[id];
   gset("got", Object.keys(got)); paintObjectives();
+  if (el.checked) actAdd("obj");
   if (el.checked && syncPlan(G, DATA[G.slug])) paintPlan(); // a plan day whose objectives are all ticked is done
 });
 $("#toc-body").addEventListener("click", function(e){
@@ -2975,6 +3035,7 @@ function fcRender(instantFlip){
   var empty = FC.deck.length === 0, done = !empty && FC.pos >= FC.deck.length;
   $("#fc-empty").hidden = !empty; $("#fc-run").hidden = empty || done; $("#fc-done").hidden = !done;
   $("#fc-shuffle").disabled = empty || done;
+  $("#fc-shuffle").hidden = empty || done; $("#fc-known-n").hidden = done; // nothing to shuffle, and the round summary says it
   if (current === "flashcards") paintSession(); // a finished or empty round brings the page's navigation back
   $("#fc-known-n").textContent = knownCount() + " of " + CARDS.length + " cards known overall.";
   paintDueChip();
@@ -3006,18 +3067,50 @@ function fcMark(kind){
   if (!FC.flipped || FC.pos >= FC.deck.length) return;
   var c = CARDS[FC.deck[FC.pos]]; FC.marks[FC.pos] = kind;
   if (kind === "k") known[c.t] = true; else delete known[c.t];
-  gset("known", Object.keys(known)); srsMark(c.t, kind === "k"); fcGo(FC.pos + 1);
+  gset("known", Object.keys(known)); srsMark(c.t, kind === "k"); actAdd("cards"); fcGo(FC.pos + 1);
 }
 function fcSummary(){
   var k = 0, l = 0; FC.learning = [];
   Object.keys(FC.marks).forEach(function(p){ if (FC.marks[p] === "k") k++; else { l++; FC.learning.push(FC.deck[p]); } });
   $("#fc-done-title").textContent = l === 0 ? "You knew all " + k + " cards in this round." : "Round complete.";
-  $("#fc-done-text").textContent = l === 0 ? "Try another area, or check yourself with practice questions." : "You knew " + k + " and are still learning " + l + ". Go through those " + l + " again while they're fresh.";
+  // when this round's cards come back: the review schedule, said in plain words
+  var srs = srsAll(G.key), now = today(), next = null;
+  Object.keys(FC.marks).forEach(function(p){ if (FC.marks[p] !== "k") return; var e = srs[CARDS[FC.deck[p]].t]; if (e && e[1] > now && (next == null || e[1] < next)) next = e[1]; });
+  var back = (next != null ? " The cards you knew come back from " + dayLabel(next - now) + "." : "") + (l ? " The ones you're still learning are due again today." : "");
+  $("#fc-done-text").textContent = (l === 0 ? "Try another area, or check yourself with practice questions." : "You knew " + k + " and are still learning " + l + ". Go through those " + l + " again while they're fresh.") + back;
   var again = $("#fc-again"); again.hidden = l === 0; again.textContent = "Review the " + l + " I'm still learning";
   var qz = $("#fc-quiz"); qz.setAttribute("data-qmode", FC.d > 0 ? "d" + FC.d : "quick"); qz.href = vHref("practice");
   var a = document.activeElement; if (!a || a === document.body || a.offsetParent === null) (l ? again : $("#fc-restart")).focus({ preventScroll: true });
 }
-fcCard.addEventListener("click", fcFlip);
+/* swipe the turned card: right for "I knew it", left for "still learning" (the buttons and keys stay).
+   The card follows the finger; a short drag springs back; a drag never also counts as a tap. */
+var fcSwiped = false;
+(function(){
+  var sx = 0, sy = 0, dx = 0, down = false, moved = false, pid = null;
+  function reset(){ fcCard.style.transform = ""; fcCard.style.transition = ""; fcCard.classList.remove("swipe-k", "swipe-l"); }
+  fcCard.addEventListener("pointerdown", function(e){
+    if (!FC.flipped || e.button > 0) return;
+    down = true; moved = false; dx = 0; sx = e.clientX; sy = e.clientY; pid = e.pointerId;
+  });
+  fcCard.addEventListener("pointermove", function(e){
+    if (!down || e.pointerId !== pid) return;
+    dx = e.clientX - sx; var dy = e.clientY - sy;
+    if (!moved) { if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { down = false; return; } if (Math.abs(dx) < 12) return; moved = true; try { fcCard.setPointerCapture(pid); } catch (err) {} }
+    fcCard.style.transition = "none";
+    fcCard.style.transform = "translateX(" + dx + "px) rotate(" + (dx / 30).toFixed(2) + "deg)";
+    fcCard.classList.toggle("swipe-k", dx > 70); fcCard.classList.toggle("swipe-l", dx < -70);
+  });
+  function end(e){
+    if (!down || (e && e.pointerId !== pid)) return;
+    down = false; var d = dx; reset();
+    if (!moved) return;
+    fcSwiped = true; setTimeout(function(){ fcSwiped = false; }, 400); // the click that follows a drag is not a tap
+    if (Math.abs(d) > 90) fcMark(d > 0 ? "k" : "l");
+  }
+  fcCard.addEventListener("pointerup", end);
+  fcCard.addEventListener("pointercancel", function(){ down = false; reset(); });
+})();
+fcCard.addEventListener("click", function(){ if (fcSwiped) { fcSwiped = false; return; } fcFlip(); });
 $("#fc-show").addEventListener("click", fcFlip);
 $("#fc-prev").addEventListener("click", function(){ if (FC.pos > 0) fcGo(FC.pos - 1); });
 $("#fc-learn").addEventListener("click", function(){ fcMark("l"); });
@@ -3133,7 +3226,7 @@ function qzExplain(fb, q, ok){
 function qzRecord(idx, sel){
   var q = QS[idx], ok = sameSet(sel, q.a);
   QZ.results.push({ i: idx, ok: ok, sel: sel.slice() });
-  qlast[q.q] = ok ? 1 : 0; gset("qlast", qlast); saveAttempt();
+  qlast[q.q] = ok ? 1 : 0; gset("qlast", qlast); saveAttempt(); actAdd("qs");
   return ok;
 }
 function qzRenderQ(){
@@ -3309,7 +3402,7 @@ function resetAsk(){
 }
 function resetAll(){
   got = {}; known = {}; planDone = {}; qlast = {}; best = null; QZ = null;
-  ["got", "known", "plan", "planoff", "qlast", "best", "attempt", "last", "scen", "scenmiss", "srs", "mock", "mockbest", "mockhist", "examdate", "openobj"].forEach(function(k){ gset(k, null); });
+  ["got", "known", "plan", "planoff", "act", "qlast", "best", "attempt", "last", "scen", "scenmiss", "srs", "mock", "mockbest", "mockhist", "examdate", "openobj"].forEach(function(k){ gset(k, null); });
   var res = store.get("hub:resume", null); if (res && parseHash(res.hash).slug === G.slug) store.set("hub:resume", null);
   MK = null; mockStop();
   resetMemory();
@@ -3645,12 +3738,12 @@ function buildSorts(){
   var w = memJSON("sorts"); if (!w) return;
   var sorts = w.v, box = mk("div", "sorter");
   w.el.parentNode.insertBefore(box, w.el);
-  if (layoutOf("mem") === "scroll") {
+  if (layoutOf("games") === "scroll") {
     var cards = sorts.map(function(_, i){ return sortGame(sorts, i, function(n){ cards[n].scrollIntoView({ behavior: smooth(), block: "start" }); }); });
     cards.forEach(function(c){ box.appendChild(c); });
     return;
   }
-  var pick = mk("div", "chips srt-pick"), holder = mk("div"), foot = mk("div");
+  var pick = mk("div", "chips srt-pick chip-row"), holder = mk("div"), foot = mk("div");
   sorts.forEach(function(t, i){ var b = memBtn("chip", null, function(){ open(i); }); b.setAttribute("data-d", t.d); b.appendChild(mk("i")); b.appendChild(document.createTextNode(t.name)); pick.appendChild(b); });
   function open(i){
     $$(".chip", pick).forEach(function(c, n){ c.setAttribute("aria-pressed", n === i ? "true" : "false"); });
@@ -3689,7 +3782,7 @@ function buildScen(d){
   var list = d.scen, mastered = toSet(gget("scen", [])), missed = toSet(gget("scenmiss", []));
   var S = { dom: 0, missedOnly: false, order: [], pos: 0, ok: 0, done: 0 };
   var bar = mk("div", "sc-bar"), chips = mk("div", "chips chip-row"), stat = mk("span", "sc-stat"), holder = mk("div", "sc-list");
-  var scroll = layoutOf("mem") === "scroll";
+  var scroll = layoutOf("games") === "scroll";
   var defs = [["All", 0]].concat(G.domains.map(function(dm, i){ return [dm.short, i + 1]; }));
   defs.forEach(function(df){ var b = memBtn("chip", null, function(){ S.dom = df[1]; S.missedOnly = false; start(); }); if (df[1]) { b.setAttribute("data-d", df[1]); b.appendChild(mk("i")); } b.appendChild(document.createTextNode(df[0])); b.setAttribute("data-sd", df[1]); chips.appendChild(b); });
   var mb = memBtn("chip sc-missed", "My misses", function(){ S.missedOnly = true; start(); }); chips.appendChild(mb);
@@ -3788,7 +3881,7 @@ function buildMemPages(d){
     var tx = mk("span", "mc-t"); tx.appendChild(mk("b", null, name)); tx.appendChild(mk("span", null, desc)); tx.appendChild(mk("em", null, counts[m[0]])); card.appendChild(tx);
     index.appendChild(card);
     var tab = mk("a", "chip", null); tab.href = card.href; tab.setAttribute("data-sub", m[0]); tab.appendChild(mk("span", "mj-n", String(i + 1))); tab.appendChild(document.createTextNode(name)); tabs.appendChild(tab);
-    if (m[0] !== "path") $(".ms-head", sec).appendChild(layToggle("mem", function(){ buildMemory(d); showMem(); }));
+    if (m[0] !== "path") $(".ms-head", sec).appendChild(layToggle(m[0] === "hooks" ? "mem" : "games", function(){ buildMemory(d); showMem(); }));
     var end = mk("nav", "mem-end"); end.setAttribute("data-sub", m[0]); end.setAttribute("aria-label", "Next memory aid");
     var prev = subs[i - 1], next = subs[i + 1];
     var a = mk("a", "btn", prev ? "← " + "Previous section" : "← All memory aids"); a.href = vHref("memory") + (prev ? "-" + prev[0] : ""); end.appendChild(a);
@@ -4147,6 +4240,7 @@ function mockSubmit(){
     return { i: idx, ok: ok, sel: sel };
   });
   mockStop(); MK = null; gset("mock", null); gset("qlast", qlast);
+  actAdd("qs", results.filter(function(r){ return r.sel.length; }).length);
   var keep = gget("attempt", null); // an unfinished practice set must survive the mock
   var pct = Math.round(results.filter(function(r){ return r.ok; }).length / results.length * 100), top = gget("mockbest", null);
   if (typeof top !== "number" || pct > top) gset("mockbest", pct);
@@ -4466,7 +4560,8 @@ $("#search-tool").addEventListener("click", openSearch);
 /* ================= Azure services atlas (#services, #services-<id>) ================= */
 var SVC_N = 214;
 var ATLAS = null, atlasEl = $("#atlas"), atlasBuilt = false, atlasLastId = null;
-var AT = { q: "", cat: "", st: "", ex: "", show: false, open: {}, view: store.get("atlas:view", "cards") };
+var AT = { q: "", cat: "", st: "", ex: "", show: false, open: {}, unfold: {}, view: store.get("atlas:view", "cards") };
+var atPhone = window.matchMedia ? window.matchMedia("(max-width: 40em)") : { matches: false };
 if (["cards", "timeline", "lineage"].indexOf(AT.view) < 0) AT.view = "cards";
 var ST_LABEL = { ga: "Current", preview: "Preview", retiring: "Retiring", retired: "Retired" };
 var ST_HELP = { ga: "Generally available", preview: "In preview or newly announced", retiring: "Retirement announced", retired: "No longer available" };
@@ -4652,13 +4747,32 @@ function atRender(){
 function atCards(body, list){
   var a = ATLAS;
   if (AT.q || AT.cat || AT.ex) { var g = mk("div", "at-grid"); list.slice().sort(function(x, y){ return x.n.localeCompare(y.n); }).forEach(function(v){ g.appendChild(atCard(v)); }); body.appendChild(g); return; }
+  // what changes soonest comes first: services being retired, by date (only in the unfiltered view)
+  var groups = [];
+  if (!AT.st) {
+    var soon = list.filter(function(v){ return v.es === "retiring" && v.r; }).sort(function(x, y){ return atDate(x.r) - atDate(y.r); });
+    if (soon.length) groups.push(["_retiring", "Retiring soon", "var(--trap)", soon]);
+  }
   a.cats.forEach(function(c){
-    var items = list.filter(function(v){ return v.c === c[0]; }); if (!items.length) return;
-    var sec = mk("section", "at-sec"), h = mk("h2", "at-sec-h"); h.style.setProperty("--cc", atColor(c[0]));
-    h.appendChild(mk("i")); h.appendChild(document.createTextNode(c[1])); h.appendChild(mk("span", "at-n", String(items.length)));
+    var items = list.filter(function(v){ return v.c === c[0]; }).sort(function(x, y){ return x.n.localeCompare(y.n); });
+    if (items.length) groups.push([c[0], c[1], atColor(c[0]), items]);
+  });
+  // phones: each group folds to a heading with its count (Retiring soon starts open); larger screens show them all
+  var phone = atPhone.matches;
+  groups.forEach(function(gr){
+    var key = gr[0], name = gr[1], items = gr[3], c = [key, name];
+    var shown = !phone || (has(AT.unfold, key) ? AT.unfold[key] : key === "_retiring");
+    var sec = mk("section", "at-sec"), h = mk("h2", "at-sec-h"); h.style.setProperty("--cc", gr[2]); sec.setAttribute("data-cat", key);
+    var hl = h;
+    if (phone) {
+      hl = mk("button", "at-sec-t"); hl.type = "button"; hl.setAttribute("aria-expanded", shown ? "true" : "false");
+      hl.addEventListener("click", function(){ AT.unfold[key] = !shown; atRender(); var nb = $('[data-cat="' + key + '"] .at-sec-t', atlasEl); if (nb) nb.focus({ preventScroll: true }); });
+      h.appendChild(hl);
+    }
+    hl.appendChild(mk("i")); hl.appendChild(document.createTextNode(name)); hl.appendChild(mk("span", "at-n", String(items.length)));
     sec.appendChild(h);
+    if (!shown) { body.appendChild(sec); return; }
     var FIRST = 6, g = mk("div", "at-grid"), open = !!AT.open[c[0]];
-    items.sort(function(x, y){ return x.n.localeCompare(y.n); });
     (open ? items : items.slice(0, FIRST)).forEach(function(v){ g.appendChild(atCard(v)); });
     sec.appendChild(g);
     if (items.length > FIRST) {
@@ -4688,7 +4802,7 @@ function atTimeline(body, list){
   ev.forEach(function(e){
     if (!todayShown && e.t > now) { todayShown = true; var td = mk("div", "tl-today"); td.appendChild(mk("span", null, "Today · " + MONTHS[now.getMonth()] + " " + now.getFullYear())); tl.appendChild(td); year = null; }
     if (e.y !== year) { year = e.y; var yh = mk("div", "tl-year"); yh.appendChild(mk("h3", null, String(year))); ul = mk("ul", "tl-list"); yh.appendChild(ul); tl.appendChild(yh); }
-    var li = mk("li", "tl-ev k-" + e.k), btn = mk("button", "tl-btn"); btn.type = "button"; btn.setAttribute("data-id", e.v.id);
+    var li = mk("li", "tl-ev k-" + e.k + (e.when === String(e.y) ? " same-year" : "")), btn = mk("button", "tl-btn"); btn.type = "button"; btn.setAttribute("data-id", e.v.id);
     btn.appendChild(mk("span", "tl-when", e.when)); btn.appendChild(mk("span", "tl-kind", e.k === "renamed" ? "Renamed" : e.k === "retired" ? "Retired" : "Retiring"));
     var txw = mk("span", "tl-txt"); txw.appendChild(atIcon(e.v, "sm")); txw.appendChild(mk("span", null, e.txt)); btn.appendChild(txw); li.appendChild(btn); ul.appendChild(li);
   });
@@ -4982,6 +5096,39 @@ function planSteps(st){
   if (prac) steps.push(prac);
   return steps;
 }
+/* ---- what was studied today (per guide), the days studied, and "done for today" ---- */
+function actGet(g){ var a = store.get(g.key + ":act", null); return a && a.d === today() ? a : { d: today(), obj: 0, cards: 0, qs: 0 }; }
+function actAdd(kind, n){
+  if (!G || !(n === undefined || n > 0)) return;
+  var a = actGet(G); a[kind] = (a[kind] || 0) + (n || 1); store.set(G.key + ":act", a);
+  var days = store.get("hub:days", []); if (!Array.isArray(days)) days = [];
+  if (days.indexOf(a.d) < 0) { days.push(a.d); store.set("hub:days", days.slice(-120)); }
+}
+/* days in a row, ending today (or yesterday, while today is still open) */
+function studyStreak(){
+  var days = toSet(store.get("hub:days", [])), t = today(), n = 0, d = days[t] ? t : t - 1;
+  while (days[d]) { n++; d--; }
+  return { n: n, today: !!days[t] };
+}
+/* today's study is done once nothing is due, something was read (unless all is read) and ten questions were answered */
+function doneToday(g, st){
+  if (!st.d || st.due || st.att || st.mock) return null;
+  var a = actGet(g), allRead = st.objs.length > 0 && st.objs.every(function(o){ return st.got[o.id]; });
+  if (!(a.obj > 0 || allRead) || a.qs < 10) return null;
+  var parts = [];
+  if (a.obj) parts.push("ticked " + plural(a.obj, "objective"));
+  if (a.cards) parts.push("reviewed " + plural(a.cards, "flashcard"));
+  parts.push("answered " + plural(a.qs, "question"));
+  return "Done for today: you " + parts.slice(0, -1).join(", ") + (parts.length > 1 ? " and " : "") + parts[parts.length - 1] + ".";
+}
+/* the done state folds the plan behind "Keep going" */
+function paintDone(card, note, more, text){
+  card.classList.toggle("done-today", !!text); card.classList.remove("show-more");
+  note.hidden = !text; note.textContent = text || ""; more.hidden = !text; more.setAttribute("aria-expanded", "false");
+}
+$$("#g-more, #next-more").forEach(function(b){ b.addEventListener("click", function(){
+  var card = b.closest(".cont, .next"), open = card.classList.toggle("show-more"); b.setAttribute("aria-expanded", open ? "true" : "false");
+}); });
 function planTime(min){
   if (min < 60) return plural(min, "minute");
   var h = Math.floor(min / 60), m = min % 60; return plural(h, "hour") + (m ? " " + plural(m, "minute") : "");
@@ -5004,6 +5151,7 @@ function drawPlan(g, steps, list, time){
 function paintToday(){
   var g = todayGuide(), ask = ++todayAsk, starter = !g;
   $(".cont").classList.toggle("starter", starter);
+  paintStreak(); paintDone($(".cont"), $("#g-done"), $("#g-more"), null);
   $("#g-plan").hidden = $("#g-study").hidden = starter;
   $("#g-start").hidden = $("#g-pick").hidden = $("#g-tour-row").hidden = !starter;
   paintResume();
@@ -5020,13 +5168,22 @@ function paintToday(){
   // the plan already lists this guide's due cards; the separate row is for cards due elsewhere
   if (!GUIDES.some(function(x){ return x !== g && srsDueCount(x) > 0; })) $("#g-due").hidden = true;
   var list = $("#g-plan-steps"), time = $("#g-plan-time");
-  drawPlan(g, planSteps(planState(g, DATA[g.slug] || null)), list, time);
-  if (!DATA[g.slug]) loadGuide(g.slug).then(function(d){ if (ask === todayAsk) drawPlan(g, planSteps(planState(g, d)), list, time); })["catch"](function(){});
+  function draw(d){ var st = planState(g, d); drawPlan(g, planSteps(st), list, time); paintDone($(".cont"), $("#g-done"), $("#g-more"), doneToday(g, st)); }
+  draw(DATA[g.slug] || null);
+  if (!DATA[g.slug]) loadGuide(g.slug).then(function(d){ if (ask === todayAsk) draw(d); })["catch"](function(){});
+}
+/* days in a row, under the Today card */
+function paintStreak(){
+  var s = studyStreak(), el = $("#g-streak");
+  el.hidden = s.n < 2 && !s.today;
+  el.textContent = s.today ? (s.n > 1 ? "Studied today · " + s.n + " days in a row" : "Studied today") : "Study today to make it " + (s.n + 1) + " days in a row";
 }
 /* the guide overview: the same plan for the guide that is open */
 function paintPlanOverview(){
   $("#next-title").textContent = "Today in " + G.code;
-  drawPlan(G, planSteps(planState(G, DATA[G.slug])), $("#next-steps"), $("#next-time"));
+  var st = planState(G, DATA[G.slug]);
+  drawPlan(G, planSteps(st), $("#next-steps"), $("#next-time"));
+  paintDone($(".next"), $("#next-done"), $("#next-more"), doneToday(G, st));
 }
 $("#g-study").addEventListener("click", function(){ var first = $("#g-plan-steps a"); if (first) first.click(); });
 $("#next-btn").addEventListener("click", function(){ var first = $("#next-steps a"); if (first) first.click(); });
@@ -5076,6 +5233,16 @@ function startOffline(){
   navigator.serviceWorker.addEventListener("controllerchange", offlineCheck); // an updated worker has taken over
   if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) keepStorage();
 }
+/* a short notice when the connection drops or comes back; offline it stays until dismissed or back online */
+var netTimer = null;
+function netSay(text, stay){
+  var n = $("#net-note"); $("#net-text").textContent = text; n.hidden = false; n.classList.toggle("off", !!stay);
+  clearTimeout(netTimer); if (!stay) netTimer = setTimeout(function(){ n.hidden = true; }, 4000);
+}
+window.addEventListener("offline", function(){ netSay("You're offline. Guides saved on this device still work.", true); });
+window.addEventListener("online", function(){ netSay("Back online.", false); });
+$("#net-x").addEventListener("click", function(){ clearTimeout(netTimer); $("#net-note").hidden = true; });
+if (navigator.onLine === false) netSay("You're offline. Guides saved on this device still work.", true);
 $("#off-retry").addEventListener("click", function(){ offlineSay("Saving the guides for offline use…", false); keepStorage(); offlineCheck(); });
 /* ================= study sessions: a running quiz, mock exam or flashcard round =================
    While a round runs, the back buttons, introduction and layout toggle give way to one slim bar

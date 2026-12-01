@@ -11,24 +11,28 @@ node tests/run.js --screens f  # audit the screens listed in file f instead
 Needs Node.js 20 or later and Microsoft Edge or Google Chrome. There are no packages to install.
 The runner serves the repository root itself and drives a headless browser. Set `BROWSER` to the
 browser's path if it isn't found, and use `--workers N` to change how many browsers run at once.
-It has been run on Windows with Edge; other systems are untested.
+It runs on Windows with Edge and on Linux with Chrome (both on GitHub, see below); macOS is untested.
 
 | File | What it does |
 |---|---|
 | `run.js` | Starts the server and browsers, runs the tests and reports |
-| `features.js` | Navigation, memory pages, Scroll/Pages toggles, filters, practice and study sessions, mock exam time, today's plan, the More menu, theme menu and the atlas |
+| `features.js` | Navigation, memory pages, Scroll/Pages toggles, filters, practice and study sessions, mock exam time, today's plan and the study plan, done for today and days in a row, flashcard swipe, grouped search, the More menu, theme menu, the connection notice and the atlas |
 | `a11y.js` | Text contrast (WCAG AA) and screen-reader basics: control names, references, unique ids, heading order; keyboard focus never under the header or bottom bar (WCAG 2.2, 2.4.11); with forced colours (Windows high contrast), selected and filled states stay visible. It does not replace testing with a real screen reader |
 | `offline.js` | Offline copy: a failed download, no server, an update, a returning visitor with an older worker, a slow connection |
-| `browser.js` | Starts headless Edge or Chrome for the tests |
+| `browser.js` | Starts headless Edge or Chrome for the tests. The browser picks a free port itself, and afterwards it is closed through its own control channel and anything still using its temporary profile is ended, so no test browser is left running (on Windows, Edge can hand over to a second process) |
+| `report.js` | Turns a run's output and `results.jsonl` into a short Markdown report (the GitHub run summary) |
 | `layout-audit.js` | On each screen: sideways scrolling, off-screen or clipped text, tiny text, cut-off placeholders, small tap targets, covered controls, deep links, and that the next button of a quiz, mock exam or flashcard round (and the question, once checked) is on screen without scrolling |
 | `screens.json` | Screen sizes, from 280px folding phones to 4K and wider, with touch, dark theme and enlarged text, plus real browser-window heights (the screen minus the browser's toolbars, `real-*`) |
 
 ## On GitHub
 
 [.github/workflows/tests.yml](../.github/workflows/tests.yml) runs on every push and pull request:
-it checks that the committed site matches the sources, then runs the features, accessibility,
-offline and five-screen layout checks. The full audit runs every Monday, or from the Actions tab
-(**Tests → Run workflow**). A slow machine can raise the per-screen limit with `TEST_TIMEOUT_MS`.
+it checks that the committed site matches the sources, then runs the quick tests (features,
+accessibility, offline and the five-screen layout check) on Linux with Chrome and on Windows with
+Edge, and checks that no test browser is left running. The full 138-screen audit runs every Monday,
+or from the Actions tab (**Tests → Run workflow**). Each run writes its totals and any problems to its
+summary page; failed quick runs, and every full audit, keep `results.jsonl` as an artifact. A slow
+machine can raise the per-screen limit with `TEST_TIMEOUT_MS`.
 
 The workflow reports problems; it does not by itself stop a host that deploys from `main`.
 

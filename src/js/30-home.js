@@ -55,6 +55,10 @@ function guideCard(g){
     row.appendChild(see);
   }
   side.appendChild(row);
+  // phones show a compact card (code, name, progress, Open); the rest is one tap away
+  var more = mk("button", "gmore", "Details"); more.type = "button"; more.setAttribute("aria-expanded", "false"); more.setAttribute("aria-label", "Details for " + g.code);
+  more.addEventListener("click", function(){ var open = c.classList.toggle("open"); more.setAttribute("aria-expanded", open ? "true" : "false"); more.textContent = open ? "Less" : "Details"; });
+  row.appendChild(more);
   c.appendChild(info); c.appendChild(side);
   return c;
 }

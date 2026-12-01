@@ -138,6 +138,39 @@ function planSteps(st){
   if (prac) steps.push(prac);
   return steps;
 }
+/* ---- what was studied today (per guide), the days studied, and "done for today" ---- */
+function actGet(g){ var a = store.get(g.key + ":act", null); return a && a.d === today() ? a : { d: today(), obj: 0, cards: 0, qs: 0 }; }
+function actAdd(kind, n){
+  if (!G || !(n === undefined || n > 0)) return;
+  var a = actGet(G); a[kind] = (a[kind] || 0) + (n || 1); store.set(G.key + ":act", a);
+  var days = store.get("hub:days", []); if (!Array.isArray(days)) days = [];
+  if (days.indexOf(a.d) < 0) { days.push(a.d); store.set("hub:days", days.slice(-120)); }
+}
+/* days in a row, ending today (or yesterday, while today is still open) */
+function studyStreak(){
+  var days = toSet(store.get("hub:days", [])), t = today(), n = 0, d = days[t] ? t : t - 1;
+  while (days[d]) { n++; d--; }
+  return { n: n, today: !!days[t] };
+}
+/* today's study is done once nothing is due, something was read (unless all is read) and ten questions were answered */
+function doneToday(g, st){
+  if (!st.d || st.due || st.att || st.mock) return null;
+  var a = actGet(g), allRead = st.objs.length > 0 && st.objs.every(function(o){ return st.got[o.id]; });
+  if (!(a.obj > 0 || allRead) || a.qs < 10) return null;
+  var parts = [];
+  if (a.obj) parts.push("ticked " + plural(a.obj, "objective"));
+  if (a.cards) parts.push("reviewed " + plural(a.cards, "flashcard"));
+  parts.push("answered " + plural(a.qs, "question"));
+  return "Done for today: you " + parts.slice(0, -1).join(", ") + (parts.length > 1 ? " and " : "") + parts[parts.length - 1] + ".";
+}
+/* the done state folds the plan behind "Keep going" */
+function paintDone(card, note, more, text){
+  card.classList.toggle("done-today", !!text); card.classList.remove("show-more");
+  note.hidden = !text; note.textContent = text || ""; more.hidden = !text; more.setAttribute("aria-expanded", "false");
+}
+$$("#g-more, #next-more").forEach(function(b){ b.addEventListener("click", function(){
+  var card = b.closest(".cont, .next"), open = card.classList.toggle("show-more"); b.setAttribute("aria-expanded", open ? "true" : "false");
+}); });
 function planTime(min){
   if (min < 60) return plural(min, "minute");
   var h = Math.floor(min / 60), m = min % 60; return plural(h, "hour") + (m ? " " + plural(m, "minute") : "");
@@ -160,6 +193,7 @@ function drawPlan(g, steps, list, time){
 function paintToday(){
   var g = todayGuide(), ask = ++todayAsk, starter = !g;
   $(".cont").classList.toggle("starter", starter);
+  paintStreak(); paintDone($(".cont"), $("#g-done"), $("#g-more"), null);
   $("#g-plan").hidden = $("#g-study").hidden = starter;
   $("#g-start").hidden = $("#g-pick").hidden = $("#g-tour-row").hidden = !starter;
   paintResume();
@@ -176,13 +210,22 @@ function paintToday(){
   // the plan already lists this guide's due cards; the separate row is for cards due elsewhere
   if (!GUIDES.some(function(x){ return x !== g && srsDueCount(x) > 0; })) $("#g-due").hidden = true;
   var list = $("#g-plan-steps"), time = $("#g-plan-time");
-  drawPlan(g, planSteps(planState(g, DATA[g.slug] || null)), list, time);
-  if (!DATA[g.slug]) loadGuide(g.slug).then(function(d){ if (ask === todayAsk) drawPlan(g, planSteps(planState(g, d)), list, time); })["catch"](function(){});
+  function draw(d){ var st = planState(g, d); drawPlan(g, planSteps(st), list, time); paintDone($(".cont"), $("#g-done"), $("#g-more"), doneToday(g, st)); }
+  draw(DATA[g.slug] || null);
+  if (!DATA[g.slug]) loadGuide(g.slug).then(function(d){ if (ask === todayAsk) draw(d); })["catch"](function(){});
+}
+/* days in a row, under the Today card */
+function paintStreak(){
+  var s = studyStreak(), el = $("#g-streak");
+  el.hidden = s.n < 2 && !s.today;
+  el.textContent = s.today ? (s.n > 1 ? "Studied today · " + s.n + " days in a row" : "Studied today") : "Study today to make it " + (s.n + 1) + " days in a row";
 }
 /* the guide overview: the same plan for the guide that is open */
 function paintPlanOverview(){
   $("#next-title").textContent = "Today in " + G.code;
-  drawPlan(G, planSteps(planState(G, DATA[G.slug])), $("#next-steps"), $("#next-time"));
+  var st = planState(G, DATA[G.slug]);
+  drawPlan(G, planSteps(st), $("#next-steps"), $("#next-time"));
+  paintDone($(".next"), $("#next-done"), $("#next-more"), doneToday(G, st));
 }
 $("#g-study").addEventListener("click", function(){ var first = $("#g-plan-steps a"); if (first) first.click(); });
 $("#next-btn").addEventListener("click", function(){ var first = $("#next-steps a"); if (first) first.click(); });

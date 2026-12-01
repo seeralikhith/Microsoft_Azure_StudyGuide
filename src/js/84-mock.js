@@ -98,6 +98,7 @@ function mockSubmit(){
     return { i: idx, ok: ok, sel: sel };
   });
   mockStop(); MK = null; gset("mock", null); gset("qlast", qlast);
+  actAdd("qs", results.filter(function(r){ return r.sel.length; }).length);
   var keep = gget("attempt", null); // an unfinished practice set must survive the mock
   var pct = Math.round(results.filter(function(r){ return r.ok; }).length / results.length * 100), top = gget("mockbest", null);
   if (typeof top !== "number" || pct > top) gset("mockbest", pct);

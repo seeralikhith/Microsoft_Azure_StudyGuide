@@ -203,7 +203,7 @@ async (opts) => {
     }
     if (!$('.tab[data-view="memory"]').hidden) {
       await go(g + '-memory', 250); await check(g + '-memory');
-      const press = async v => { const bt = $$('.lay[data-lay-area="mem"] button[data-lay="' + v + '"]').find(x => x.offsetParent); if (bt) { bt.click(); await wait(80); } };
+      const press = async v => { const bt = $$('.lay[data-lay-area="mem"] button[data-lay="' + v + '"], .lay[data-lay-area="games"] button[data-lay="' + v + '"]').find(x => x.offsetParent); if (bt) { bt.click(); await wait(80); } };
       await go(g + '-memory-hooks', 150); await check(g + '-memory hooks');
       if (deep) {
         $('[data-flip-all]').click(); await wait(60); await check(g + '-memory all tiles open');

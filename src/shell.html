@@ -55,8 +55,10 @@
         <span class="eyebrow next-eyebrow" id="g-cont-eyebrow">Start here</span>
         <h3 id="g-cont-title">New here? Start with AZ-900</h3>
         <p id="g-cont-text">It covers the cloud basics behind every Azure exam. Prefer data or AI? DP-900 and AI-901 are Fundamentals exams too.</p>
+        <p class="done-note" id="g-done" hidden></p>
+        <p class="small streak" id="g-streak" hidden></p>
         <div class="plan" id="g-plan" hidden><ol class="plan-steps" id="g-plan-steps"></ol><p class="small muted plan-time" id="g-plan-time"></p></div>
-        <div class="row"><button class="btn primary" type="button" id="g-study" hidden>Start today's study</button><a class="btn primary" id="g-start" href="#az-900">Start AZ-900</a><button class="btn" type="button" id="g-pick">Not sure which exam?</button></div>
+        <div class="row"><button class="btn primary" type="button" id="g-study" hidden>Start today's study</button><button class="btn" type="button" id="g-more" aria-expanded="false" hidden>Keep going</button><a class="btn primary" id="g-start" href="#az-900">Start AZ-900</a><button class="btn" type="button" id="g-pick">Not sure which exam?</button></div>
         <p class="small cont-more" id="g-tour-row">First time here? <button class="linkish" type="button" id="tour-start">Take the one-minute tour</button></p>
         <p class="cont-resume" id="g-resume" hidden><a class="nextlink" id="g-cont-btn" href="#guides">Continue where you left off</a> <span class="small muted" id="g-cont-where"></span></p>
         <div class="due" id="g-due" hidden><b id="g-due-title"></b><div class="chips" id="g-due-list"></div></div>
@@ -224,9 +226,10 @@
       <span class="eyebrow next-eyebrow" id="next-eyebrow">Today's study</span>
       <h2 id="next-title">Today in this guide</h2>
       <p id="next-text" hidden></p>
+      <p class="done-note" id="next-done" hidden></p>
       <ol class="plan-steps" id="next-steps"></ol>
       <p class="small muted plan-time" id="next-time"></p>
-      <div class="row"><button class="btn primary" type="button" id="next-btn">Start today's study</button></div>
+      <div class="row"><button class="btn primary" type="button" id="next-btn">Start today's study</button><button class="btn" type="button" id="next-more" aria-expanded="false" hidden>Keep going</button></div>
     </div>
   </div>
   <section class="exdate" aria-labelledby="ex-count">
@@ -337,7 +340,7 @@
             <span class="face back">
               <span class="top"><span class="back-term" id="fc-term2">Term</span><span class="hint">Answer</span></span>
               <span class="def" id="fc-def">Definition</span>
-              <span class="hint center">How did you do?</span>
+              <span class="hint center"><span class="h-mouse">How did you do?</span><span class="h-touch">Swipe right if you knew it, left if not</span></span>
             </span>
           </span>
         </button>
@@ -512,3 +515,4 @@
   </div>
 </div>
 <button class="totop" type="button" id="totop" hidden aria-label="Back to top">↑ Top</button>
+<div class="net-note" id="net-note" role="status" hidden><span id="net-text"></span><button type="button" class="net-x" id="net-x" aria-label="Dismiss">×</button></div>

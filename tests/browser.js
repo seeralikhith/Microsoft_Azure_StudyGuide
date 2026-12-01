@@ -49,23 +49,55 @@ async function openTab(port) {
   return session;
 }
 
-// start a browser with a fresh profile, run the job, then shut it down and remove the profile
-async function withBrowser(n, job) {
-  const port = 9600 + n, profile = fs.mkdtempSync(path.join(os.tmpdir(), "site-test-"));
-  const br = spawn(BROWSER, ["--headless=new", "--remote-debugging-port=" + port, "--user-data-dir=" + profile, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-sync", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", ...(process.env.CI ? ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"] : []), "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
-  // keep the end of what the browser says, to explain a browser that never starts
-  let said = ""; br.stderr.on("data", (d) => { said = (said + d).slice(-2000); });
-  let exited = null; br.on("exit", (code) => { exited = code; });
+// ask the browser itself to quit (it may be running as a different process from the one we started)
+function closeBrowser(wsUrl) {
+  return new Promise((done) => {
+    let ws; const t = setTimeout(() => { try { ws.close(); } catch (e) {} done(); }, 3000);
+    try {
+      ws = new WebSocket(wsUrl);
+      ws.onopen = () => ws.send(JSON.stringify({ id: 1, method: "Browser.close" }));
+      ws.onclose = ws.onerror = () => { clearTimeout(t); done(); };
+    } catch (e) { clearTimeout(t); done(); }
+  });
+}
+// last resort: end every process still using this run's profile folder
+function killByProfile(profile) {
+  const name = path.basename(profile);
   try {
-    let ver;
-    // a cold CI machine can take a while to start a browser the first time: up to 60 seconds
-    for (let i = 0; i < 300 && !ver && exited === null; i++) { try { ver = await (await fetch("http://127.0.0.1:" + port + "/json/version")).json(); } catch (e) { await sleep(200); } }
+    if (process.platform === "win32") spawnSync("powershell", ["-NoProfile", "-NonInteractive", "-Command",
+      "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*" + name + "*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"], { stdio: "ignore", timeout: 20000 });
+    else spawnSync("pkill", ["-9", "-f", name], { stdio: "ignore" });
+  } catch (e) {}
+}
+
+// start a browser with a fresh profile, run the job, then shut it down and remove the profile.
+// The browser picks a free port itself (so a browser left over from another run can never answer
+// instead) and says which on its error output, or in the DevToolsActivePort file in the profile.
+async function withBrowser(n, job) {
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), "site-test-"));
+  const br = spawn(BROWSER, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + profile, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-sync", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", ...(process.env.CI ? ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"] : []), "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+  // keep the end of what the browser says, to find its port and to explain a browser that never starts
+  let said = ""; br.stderr.on("data", (d) => { said = (said + d).slice(-4000); });
+  let exited = null; br.on("exit", (code) => { exited = code; });
+  let ver = null;
+  try {
+    let port = null;
+    // a cold CI machine can take a while to start a browser the first time: up to 60 seconds.
+    // The process we started may hand over to another and end with code 0; only a failure code stops the wait.
+    for (let i = 0; i < 300 && !ver && !(exited !== null && exited !== 0); i++) {
+      if (!port) { const m = /DevTools listening on ws:\/\/[^:]+:(\d+)\//.exec(said); if (m) port = +m[1]; }
+      if (!port) { try { port = parseInt(fs.readFileSync(path.join(profile, "DevToolsActivePort"), "utf8").split("\n")[0], 10) || null; } catch (e) {} }
+      if (port) { try { ver = await (await fetch("http://127.0.0.1:" + port + "/json/version")).json(); } catch (e) {} }
+      if (!ver) await sleep(200);
+    }
     if (!ver) throw new Error("the browser did not start (" + BROWSER + (exited !== null ? ", exited with code " + exited : ", no answer in 60s") + ")" + (said.trim() ? "\n" + said.trim().split("\n").slice(-12).join("\n") : ""));
     return await job(port, ver["User-Agent"].replace("HeadlessChrome", "Chrome"));
   } finally {
+    if (ver && ver.webSocketDebuggerUrl) await closeBrowser(ver.webSocketDebuggerUrl);
     try { if (process.platform === "win32") spawnSync("taskkill", ["/pid", String(br.pid), "/T", "/F"], { stdio: "ignore" }); else br.kill("SIGKILL"); } catch (e) {}
     await sleep(500);
-    try { fs.rmSync(profile, { recursive: true, force: true }); } catch (e) {} // the temporary browser profile made above
+    killByProfile(profile);
+    for (let i = 0; i < 5; i++) { try { fs.rmSync(profile, { recursive: true, force: true }); break; } catch (e) { await sleep(400); } } // the temporary profile made above
   }
 }
 

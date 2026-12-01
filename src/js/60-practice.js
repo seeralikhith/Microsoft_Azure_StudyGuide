@@ -94,7 +94,7 @@ function qzExplain(fb, q, ok){
 function qzRecord(idx, sel){
   var q = QS[idx], ok = sameSet(sel, q.a);
   QZ.results.push({ i: idx, ok: ok, sel: sel.slice() });
-  qlast[q.q] = ok ? 1 : 0; gset("qlast", qlast); saveAttempt();
+  qlast[q.q] = ok ? 1 : 0; gset("qlast", qlast); saveAttempt(); actAdd("qs");
   return ok;
 }
 function qzRenderQ(){

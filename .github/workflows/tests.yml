@@ -1,7 +1,14 @@
 name: Tests
 
-# Every push and pull request: the committed site matches the sources, then the feature,
-# accessibility and a five-screen layout check. The full 138-screen audit runs weekly and on demand.
+# Every push to main and every pull request:
+#   1. the committed site matches its sources (index.html, guides/, sw.js are built from src/);
+#   2. quick tests, on Linux with Chrome and on Windows with Edge: the feature tests (navigation, study
+#      sessions, today's plan, mock exam time, flashcard swipe, search), accessibility (contrast and names
+#      on a phone and on a dark desktop, keyboard focus never under the pinned bars, Windows high
+#      contrast), the offline copy, and the layout audit on five screens, one of them a real phone
+#      window height. Afterwards, no test browser may be left running.
+# Every Monday, and on demand: the full layout audit on all 138 screens.
+# Each run writes its totals and any problems to the run's summary page.
 on:
   push:
     branches: [main]
@@ -11,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       full:
-        description: Run the full 138-screen layout audit
+        description: Run the full 138-screen layout audit (otherwise the quick tests)
         type: boolean
         default: true
 
@@ -22,23 +29,60 @@ concurrency:
   group: tests-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    timeout-minutes: 75
-    env:
-      FULL: ${{ github.event_name == 'schedule' || inputs.full == true }}
-      # shared runners are slower than a desktop
-      TEST_TIMEOUT_MS: "480000"
-    steps:
-      - uses: actions/checkout@v5
+env:
+  # shared runners are slower than a desktop
+  TEST_TIMEOUT_MS: "480000"
 
-      - uses: actions/setup-node@v5
+jobs:
+  site:
+    name: Built site is up to date
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
 
-      # a known Chrome for the tests, rather than whichever browser the runner image has
-      - uses: browser-actions/setup-chrome@v1
+      - name: Build
+        run: node build.js
+
+      - name: Compare with what is committed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short
+            echo "::error::index.html, guides/ or other built files are out of date. Run 'node build.js' and commit the result."
+            exit 1
+          fi
+
+  quick:
+    name: Quick tests (${{ matrix.name }})
+    needs: site
+    if: github.event_name == 'push' || github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.full)
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux, Chrome
+            os: ubuntu-latest
+          - name: Windows, Edge
+            os: windows-latest
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      # Linux: a known stable Chrome rather than whichever browser the image has; Windows uses its Edge
+      - uses: browser-actions/setup-chrome@v2
+        if: runner.os == 'Linux'
         id: chrome
         with:
           chrome-version: stable
@@ -47,36 +91,83 @@ jobs:
       - name: Build
         run: node build.js
 
-      - name: Check the committed site matches the sources
+      - name: Features, accessibility, offline, five screens
+        env:
+          BROWSER: ${{ steps.chrome.outputs.chrome-path }}
+        run: node tests/run.js --smoke --workers 2 | tee test-output.txt
+
+      - name: No test browser left behind
+        if: always()
         run: |
-          if [ -n "$(git status --porcelain)" ]; then
-            git status --short
-            echo "::error::index.html, guides/ or other built files are out of date. Run 'node build.js' and commit the result."
-            exit 1
+          # each test browser runs with its own temporary profile folder, named site-test-…
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            left=$(powershell -NoProfile -NonInteractive -Command "@(Get-CimInstance Win32_Process | Where-Object { \$_.ProcessId -ne \$PID -and \$_.CommandLine -like '*site-test-*' }).Count")
+          else
+            left=$(pgrep -fc 'site-test-' || true)
           fi
+          left=$(echo "${left:-0}" | tr -d '[:space:]')
+          if [ "$left" != "0" ]; then echo "::error::$left test browser processes are still running after the tests."; exit 1; fi
+          folders=$(node -e "console.log(require('fs').readdirSync(require('os').tmpdir()).filter((f) => f.startsWith('site-test-')).length)")
+          if [ "$folders" != "0" ]; then echo "::warning::$folders temporary test profile folders were left behind."; fi
+          echo "No test browser is still running."
 
-      - name: Test (short)
-        if: env.FULL != 'true'
-        env:
-          BROWSER: ${{ steps.chrome.outputs.chrome-path }}
-        run: node tests/run.js --smoke --workers 2
+      - name: Summary
+        if: always()
+        run: node tests/report.js test-output.txt "Quick tests (${{ matrix.name }})" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Test (every screen)
-        if: env.FULL == 'true'
-        env:
-          BROWSER: ${{ steps.chrome.outputs.chrome-path }}
-        run: node tests/run.js --workers 3
-
-      - name: Show the layout problems
+      - name: Keep the results
         if: failure()
-        run: |
-          [ -f tests/results.jsonl ] || exit 0
-          node -e 'require("fs").readFileSync("tests/results.jsonl","utf8").trim().split("\n").filter(Boolean).map(JSON.parse).filter(r=>r.n||r.err).forEach(r=>{console.log(r.run.w+"x"+r.run.h+" "+(r.run.tag||"")+" "+(r.err||""));(r.issues||[]).slice(0,10).forEach(i=>console.log("  "+i));})'
-
-      - name: Keep the layout results
-        if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          name: layout-results
-          path: tests/results.jsonl
+          name: quick-results-${{ runner.os }}
+          path: |
+            test-output.txt
+            tests/results.jsonl
           if-no-files-found: ignore
+          retention-days: 14
+
+  full:
+    name: Full layout audit (138 screens)
+    needs: site
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.full)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - uses: browser-actions/setup-chrome@v2
+        id: chrome
+        with:
+          chrome-version: stable
+          install-dependencies: true
+
+      - name: Build
+        run: node build.js
+
+      - name: Features, accessibility, offline, all 138 screens
+        env:
+          BROWSER: ${{ steps.chrome.outputs.chrome-path }}
+        run: node tests/run.js --workers 3 | tee test-output.txt
+
+      - name: Summary
+        if: always()
+        run: node tests/report.js test-output.txt "Full layout audit" >> "$GITHUB_STEP_SUMMARY"
+
+      # kept every time: the weekly audit's per-screen results are worth a look even when it passes
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: full-audit-results
+          path: |
+            test-output.txt
+            tests/results.jsonl
+          if-no-files-found: ignore
+          retention-days: 30

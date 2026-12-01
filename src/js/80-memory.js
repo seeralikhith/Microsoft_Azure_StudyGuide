@@ -89,12 +89,12 @@ function buildSorts(){
   var w = memJSON("sorts"); if (!w) return;
   var sorts = w.v, box = mk("div", "sorter");
   w.el.parentNode.insertBefore(box, w.el);
-  if (layoutOf("mem") === "scroll") {
+  if (layoutOf("games") === "scroll") {
     var cards = sorts.map(function(_, i){ return sortGame(sorts, i, function(n){ cards[n].scrollIntoView({ behavior: smooth(), block: "start" }); }); });
     cards.forEach(function(c){ box.appendChild(c); });
     return;
   }
-  var pick = mk("div", "chips srt-pick"), holder = mk("div"), foot = mk("div");
+  var pick = mk("div", "chips srt-pick chip-row"), holder = mk("div"), foot = mk("div");
   sorts.forEach(function(t, i){ var b = memBtn("chip", null, function(){ open(i); }); b.setAttribute("data-d", t.d); b.appendChild(mk("i")); b.appendChild(document.createTextNode(t.name)); pick.appendChild(b); });
   function open(i){
     $$(".chip", pick).forEach(function(c, n){ c.setAttribute("aria-pressed", n === i ? "true" : "false"); });
@@ -133,7 +133,7 @@ function buildScen(d){
   var list = d.scen, mastered = toSet(gget("scen", [])), missed = toSet(gget("scenmiss", []));
   var S = { dom: 0, missedOnly: false, order: [], pos: 0, ok: 0, done: 0 };
   var bar = mk("div", "sc-bar"), chips = mk("div", "chips chip-row"), stat = mk("span", "sc-stat"), holder = mk("div", "sc-list");
-  var scroll = layoutOf("mem") === "scroll";
+  var scroll = layoutOf("games") === "scroll";
   var defs = [["All", 0]].concat(G.domains.map(function(dm, i){ return [dm.short, i + 1]; }));
   defs.forEach(function(df){ var b = memBtn("chip", null, function(){ S.dom = df[1]; S.missedOnly = false; start(); }); if (df[1]) { b.setAttribute("data-d", df[1]); b.appendChild(mk("i")); } b.appendChild(document.createTextNode(df[0])); b.setAttribute("data-sd", df[1]); chips.appendChild(b); });
   var mb = memBtn("chip sc-missed", "My misses", function(){ S.missedOnly = true; start(); }); chips.appendChild(mb);
@@ -232,7 +232,7 @@ function buildMemPages(d){
     var tx = mk("span", "mc-t"); tx.appendChild(mk("b", null, name)); tx.appendChild(mk("span", null, desc)); tx.appendChild(mk("em", null, counts[m[0]])); card.appendChild(tx);
     index.appendChild(card);
     var tab = mk("a", "chip", null); tab.href = card.href; tab.setAttribute("data-sub", m[0]); tab.appendChild(mk("span", "mj-n", String(i + 1))); tab.appendChild(document.createTextNode(name)); tabs.appendChild(tab);
-    if (m[0] !== "path") $(".ms-head", sec).appendChild(layToggle("mem", function(){ buildMemory(d); showMem(); }));
+    if (m[0] !== "path") $(".ms-head", sec).appendChild(layToggle(m[0] === "hooks" ? "mem" : "games", function(){ buildMemory(d); showMem(); }));
     var end = mk("nav", "mem-end"); end.setAttribute("data-sub", m[0]); end.setAttribute("aria-label", "Next memory aid");
     var prev = subs[i - 1], next = subs[i + 1];
     var a = mk("a", "btn", prev ? "← " + "Previous section" : "← All memory aids"); a.href = vHref("memory") + (prev ? "-" + prev[0] : ""); end.appendChild(a);
