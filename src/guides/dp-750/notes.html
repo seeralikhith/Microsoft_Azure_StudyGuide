@@ -35,7 +35,7 @@
       <div class="box"><span class="k">Libraries</span><p>Install at compute level, notebook-scoped with <code>%pip</code>, or in serverless environments.</p></div>
     </div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Production jobs shouldn't run on all-purpose compute; use job compute or serverless.</li><li>Unity Catalog needs Standard or Dedicated access mode; “no isolation” compute can't access it.</li><li>Auto-termination applies to all-purpose compute; job compute stops on its own.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-1-1" data-obj="1.1"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-1-1" data-obj="1.1"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-1-2" data-short="Unity Catalog objects">
@@ -69,7 +69,7 @@ CREATE EXTERNAL LOCATION raw_zone
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Dropping an external table leaves the files; dropping a managed table removes them (UNDROP works for a limited time).</li><li>Use volumes, not DBFS mounts, for governed file access.</li><li>“Restrict the prod catalog to the prod workspace” → workspace-catalog binding.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-1-2" data-obj="1.2"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-1-2" data-obj="1.2"> I can explain this</label>
   </div>
 </section>
 
@@ -116,7 +116,7 @@ ALTER TABLE sales.gold.customers ALTER COLUMN email SET MASK sales.gov.mask_emai
     </table></div>
     <div class="callout tip"><span class="lbl">Remember</span><p>Run production jobs as a <strong>service principal</strong>, not a person, so access doesn't break when someone leaves.</p></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>SELECT on a table is useless without USE CATALOG and USE SCHEMA on its parents.</li><li>Grant to groups, not individuals; groups sync from Microsoft Entra ID.</li><li>Never put keys in notebooks; use secret scopes.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-2-1" data-obj="2.1"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-2-1" data-obj="2.1"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-2-2" data-short="Govern objects">
@@ -152,7 +152,7 @@ WHERE service_name = 'unityCatalog' AND event_date &gt;= current_date() - 7;</co
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>VACUUM with a short retention breaks time travel to older versions.</li><li>Delta Sharing doesn't copy data; recipients read the provider's current version.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-2-2" data-obj="2.2"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-2-2" data-obj="2.2"> I can explain this</label>
   </div>
 </section>
 
@@ -200,7 +200,7 @@ CREATE TABLE sales.gold.fact_sales (
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Primary and foreign keys in Databricks are informational; they aren't enforced. NOT NULL and CHECK are.</li><li>Over-partitioning by a high-cardinality column creates millions of small files.</li><li>SCD Type 2 adds a row with validity dates; Type 1 overwrites.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-3-1" data-obj="3.1"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-3-1" data-obj="3.1"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-3-2" data-short="Ingest data">
@@ -239,7 +239,7 @@ COPY_OPTIONS ('mergeSchema' = 'true');</code></pre>
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Auto Loader puts unexpected fields in the <code>_rescued_data</code> column instead of failing.</li><li>Each stream needs its own checkpoint location; never share them.</li><li><code>trigger(availableNow=True)</code> gives incremental batch processing on a schedule.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-3-2" data-obj="3.2"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-3-2" data-obj="3.2"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-3-3" data-short="Cleanse and transform">
@@ -278,7 +278,7 @@ SELECT * FROM table_changes('sales.silver.orders', 12);   <span class="c">-- cha
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>MERGE fails if several source rows match one target row; deduplicate the source first.</li><li>Delta enforces the schema by default; extra columns fail unless you enable schema evolution.</li><li><code>dropDuplicates()</code> on a stream needs a watermark to bound state.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-3-3" data-obj="3.3"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-3-3" data-obj="3.3"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-3-4" data-short="Data quality">
@@ -308,7 +308,7 @@ CREATE OR REFRESH STREAMING TABLE silver_orders (
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>“Keep processing but drop invalid rows” → ON VIOLATION DROP ROW.</li><li>“Stop if any row is invalid” → FAIL UPDATE (or a table CHECK constraint).</li><li>Expectation metrics are in the pipeline event log.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-3-4" data-obj="3.4"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-3-4" data-obj="3.4"> I can explain this</label>
   </div>
 </section>
 
@@ -353,7 +353,7 @@ STORED AS SCD TYPE 2;</code></pre>
     </table></div>
     <div class="callout tip"><span class="lbl">Remember</span><p>In Structured Streaming, a <strong>watermark</strong> tells Spark how late data can arrive, so it can finalize windows and drop old state.</p></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>A pipeline that should run every hour is triggered mode on a schedule, not continuous.</li><li>Streaming tables expect append-only sources; changes to existing source rows need a full refresh or a CDC flow.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-4-1" data-obj="4.1"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-4-1" data-obj="4.1"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-4-2" data-short="Lakeflow Jobs">
@@ -390,7 +390,7 @@ run_date = dbutils.widgets.get("run_date")     <span class="c"># job parameter</
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Repair runs rerun failed and skipped tasks only, saving time and cost.</li><li>Set max concurrent runs to 1 to stop overlapping runs of the same job.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-4-2" data-obj="4.2"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-4-2" data-obj="4.2"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-4-3" data-short="Development lifecycle">
@@ -429,7 +429,7 @@ databricks bundle run nightly_sales -t prod</code></pre>
       <div class="step"><b>Release</b><span>Deploy target prod as a service principal</span></div>
     </div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Development mode in a bundle prefixes resource names and pauses schedules, so dev deployments don't clash with prod.</li><li>Put shared logic in Python files or wheels you can import and unit test, rather than chaining notebooks with %run.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-4-3" data-obj="4.3"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-4-3" data-obj="4.3"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-4-4" data-short="Monitor and optimize">
@@ -461,6 +461,6 @@ DESCRIBE HISTORY sales.silver.orders;              <span class="c">-- who change
 SELECT * FROM event_log(TABLE(sales.silver.silver_orders))
 WHERE event_type = 'flow_progress';                 <span class="c">-- pipeline metrics and expectations</span></code></pre>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Predictive optimization runs OPTIMIZE, VACUUM and ANALYZE automatically on Unity Catalog managed tables only.</li><li>Recover from a bad write with time travel: <code>RESTORE TABLE … TO VERSION AS OF n</code>.</li><li>Use system.billing.usage to attribute cost to jobs and tags.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-4-4" data-obj="4.4"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-4-4" data-obj="4.4"> I can explain this</label>
   </div>
 </section>

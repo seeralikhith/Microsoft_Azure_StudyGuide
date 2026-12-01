@@ -28,7 +28,7 @@
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Libraries go in an environment, not in each notebook, when they must be consistent across jobs.</li><li>Starter pools start fastest; custom pools take longer to start but can be sized for the job.</li><li>High concurrency shares sessions; it doesn't add nodes.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-1-1" data-obj="1.1"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-1-1" data-obj="1.1"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-1-2" data-short="Lifecycle management">
@@ -57,7 +57,7 @@
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Git handles history and collaboration; deployment pipelines handle promotion between stages.</li><li>Lakehouse data isn't stored in Git, only item definitions and metadata.</li><li>Changing a connection per stage is a deployment rule or variable library job, not a code edit.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-1-2" data-obj="1.2"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-1-2" data-obj="1.2"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-1-3" data-short="Security and governance">
@@ -86,7 +86,7 @@
       <li>Network options include managed private endpoints and a <strong>workspace identity</strong> for trusted access to firewall-protected storage.</li>
     </ul>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Restricting lakehouse folders for Spark users is a OneLake data access role, not T-SQL RLS.</li><li>Masking isn't encryption; privileged users can still see real values.</li><li>Viewers can query SQL endpoints but can't run Spark against the lakehouse.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-1-3" data-obj="1.3"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-1-3" data-obj="1.3"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-1-4" data-short="Orchestrate processes">
@@ -122,7 +122,7 @@ result = notebookutils.notebook.run("Load_Silver", 600, {"table_name": table_nam
 notebookutils.notebook.exit("done")</code></pre>
     <div class="callout tip"><span class="lbl">Remember</span><p>A <strong>metadata-driven</strong> pipeline is the classic pattern: Lookup reads a list of tables from a control table, ForEach loops over them, and a parameterized Copy activity loads each one.</p></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>To run a step only if the previous one fails, use the on-failure path.</li><li>ForEach runs in parallel by default; tick Sequential when order matters.</li><li>“When a file lands in storage” points to an event-based trigger, not a schedule.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-1-4" data-obj="1.4"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-1-4" data-obj="1.4"> I can explain this</label>
   </div>
 </section>
 
@@ -167,7 +167,7 @@ SELECT * FROM dbo.Orders WHERE ModifiedDate &gt; '@{activity('GetWatermark').out
 <span class="c">-- 3. Stored procedure: move the watermark forward</span>
 UPDATE ctl.Watermark SET LastValue = @NewMax WHERE TableName = 'Orders';</code></pre>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>A watermark can't see deleted rows; use CDC or soft deletes for those.</li><li>Facts loaded before dimensions get missing keys; load dimensions first or use inferred members.</li><li>Type 2 needs surrogate keys because the business key repeats.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-2-1" data-obj="2.1"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-2-1" data-obj="2.1"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-2-2" data-short="Batch data">
@@ -215,7 +215,7 @@ target = DeltaTable.forName(spark, "gold_dim_customer")
       <li><strong>Schema evolution</strong>: mergeSchema adds new columns; schema enforcement rejects mismatched writes by default.</li>
     </ul>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Partitioning on a high-cardinality column (such as CustomerID) creates millions of tiny files; partition by date or another low-cardinality column.</li><li>Inferring schema on large CSVs is slow and error-prone; define the schema.</li><li>mode("overwrite") replaces the table; mode("append") adds to it.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-2-2" data-obj="2.2"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-2-2" data-obj="2.2"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-2-3" data-short="Streaming data">
@@ -256,7 +256,7 @@ agg = (stream.withWatermark("EventTime", "10 minutes")
       <li>Turn on <strong>OneLake availability</strong> to expose eventhouse tables as Delta in OneLake for Spark, SQL and Power BI.</li>
     </ul>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Without a checkpoint location, a restarted stream can't resume where it left off.</li><li>Tumbling windows don't overlap; hopping windows do.</li><li>A watermark in Structured Streaming bounds how late data can arrive and still be counted.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-2-3" data-obj="2.3"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-2-3" data-obj="2.3"> I can explain this</label>
   </div>
 </section>
 
@@ -290,7 +290,7 @@ agg = (stream.withWatermark("EventTime", "10 minutes")
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Job status lives in the Monitoring hub; capacity usage and throttling live in the Capacity Metrics app.</li><li>Throttling is a capacity problem; tuning one query may not fix it if other workloads saturate the capacity.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-3-1" data-obj="3.1"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-3-1" data-obj="3.1"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-3-2" data-short="Resolve errors">
@@ -315,7 +315,7 @@ agg = (stream.withWatermark("EventTime", "10 minutes")
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>A pipeline that should alert on failure needs an activity on the on-failure path, not on-success.</li><li>Retries help with transient errors, not with bad credentials or wrong paths.</li><li>collect() pulls all data to the driver and is a common cause of out-of-memory errors.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-3-2" data-obj="3.2"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-3-2" data-obj="3.2"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-3-3" data-short="Optimize performance">
@@ -347,6 +347,6 @@ VACUUM silver_orders RETAIN 168 HOURS;
 from pyspark.sql.functions import broadcast
 joined = facts.join(broadcast(dim_product), "ProductID")</code></pre>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Too many partitions is a performance problem, not a fix.</li><li>VACUUM doesn't compact files; OPTIMIZE does.</li><li>Broadcast only small tables; broadcasting a large one can exhaust executor memory.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-3-3" data-obj="3.3"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-3-3" data-obj="3.3"> I can explain this</label>
   </div>
 </section>

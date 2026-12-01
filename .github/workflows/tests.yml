@@ -3,7 +3,7 @@ name: Tests
 # Every push to main and every pull request:
 #   1. the committed site matches its sources (index.html, guides/, sw.js are built from src/);
 #   2. quick tests, on Linux with Chrome and on Windows with Edge: the feature tests (navigation, study
-#      sessions, today's plan, mock exam time, flashcard swipe, search), accessibility (contrast and names
+#      sessions, today's plan, mock exam time, flashcard rounds and swipe, search), accessibility (contrast and names
 #      on a phone and on a dark desktop, keyboard focus never under the pinned bars, Windows high
 #      contrast), the offline copy, and the layout audit on five screens, one of them a real phone
 #      window height. Afterwards, no test browser may be left running.

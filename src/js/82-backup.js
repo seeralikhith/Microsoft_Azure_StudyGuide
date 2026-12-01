@@ -39,6 +39,7 @@ function applyStoredSettings(){
   themePref = savedTheme(); applyTheme();
   notesModeSet(store.get("hub:mode", "full") === "quick" ? "quick" : "full");
   applyReading();
+  FC.size = fcSizeSaved(); $("#fc-size").value = String(FC.size);
   AT.view = store.get("atlas:view", "cards"); if (["cards", "timeline", "lineage"].indexOf(AT.view) < 0) AT.view = "cards";
 }
 function backupRestore(b){

@@ -26,8 +26,8 @@ document.addEventListener("keydown", function(e){
   if (current === "flashcards") fcKey(e, tag);
   else if (current === "practice" && qzScreen === "run") qzKey(e, tag);
 });
-/* scroll progress bar, header shadow, and a jump button that switches between "Bottom" and "Top" */
-var totop = $("#totop"), sprogBar = $("#sprog i"), topQueued = false, jumpDown = false, totopRoom = false;
+/* scroll progress bar, header shadow, and a button back to the top of a long page */
+var totop = $("#totop"), sprogBar = $("#sprog i"), topQueued = false, totopRoom = false;
 function paintTop(){
   var de = document.documentElement, max = Math.max(0, de.scrollHeight - window.innerHeight), y = window.scrollY;
   var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
@@ -36,30 +36,24 @@ function paintTop(){
   document.body.classList.toggle("scrolled", y > 4);
   // while answering or flipping cards the button would sit next to "Next", so it stays away
   var busy = current === "flashcards" || (current === "practice" && (qzScreen === "run" || qzScreen === "mock"));
-  // phones: a small ↑ that appears only well down a long page (never "Bottom"), so it rarely covers text
+  // one way only, back to the top, and only well down a long page (two screens), so it rarely covers text;
+  // phones get a small round ↑
   var phone = window.matchMedia && window.matchMedia("(max-width: 40em)").matches;
-  var show = !busy && max > 700 && y > (phone ? window.innerHeight * 2 : 240);
+  var show = !busy && max > 700 && y > window.innerHeight * 2;
   totop.hidden = !show; totop.classList.toggle("mini", phone);
   // on a page long enough for the button, its corner is kept clear for keyboard focus before it appears
   // (it shows only after the browser has scrolled a newly focused control into view)
   if (totopRoom !== (!busy && max > 700)) { totopRoom = !busy && max > 700; queueFit(); }
-  if (show) {
-    var down = !phone && p < 0.5;
-    if (down !== jumpDown || !totop.getAttribute("data-dir") || totop.getAttribute("data-mini") !== String(phone)) {
-      jumpDown = down; totop.setAttribute("data-dir", down ? "down" : "up"); totop.setAttribute("data-mini", String(phone));
-      totop.textContent = down ? "↓ Bottom" : phone ? "↑" : "↑ Top";
-      totop.setAttribute("aria-label", down ? "Jump to the bottom of the page" : "Back to top");
-    }
+  if (show && totop.getAttribute("data-mini") !== String(phone)) {
+    totop.setAttribute("data-mini", String(phone)); totop.textContent = phone ? "↑" : "↑ Top"; totop.setAttribute("aria-label", "Back to top");
   }
 }
 function queueTop(){ if (topQueued) return; topQueued = true; requestAnimationFrame(function(){ topQueued = false; paintTop(); }); }
 window.addEventListener("scroll", queueTop, { passive: true });
 window.addEventListener("resize", queueTop);
 if (window.ResizeObserver) new ResizeObserver(queueTop).observe(document.body);
-totop.addEventListener("click", function(){
-  var de = document.documentElement;
-  window.scrollTo({ top: jumpDown ? de.scrollHeight : 0, behavior: smooth() });
-});
+// the button goes once the page is back at the top, so keyboard focus moves to the page heading
+totop.addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: smooth() }); focusView(); });
 $("#ft-top").addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: smooth() }); });
 
 /* site navigation (header) and guide links (header menu and footer) */

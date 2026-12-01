@@ -123,7 +123,7 @@ function planSteps(st){
     }
     if (!st.due && unknown && (studyDays || !untick.length)) {
       var n = studyDays ? Math.ceil(unknown / studyDays) : Math.min(unknown, 10);
-      lead.push({ t: "Learn " + plural(n, "new flashcard"), href: href("flashcards"), fresh: true, min: Math.max(2, Math.ceil(n / 4)) });
+      lead.push({ t: "Learn " + plural(n, "new flashcard"), href: href("flashcards"), fresh: n, min: Math.max(2, Math.ceil(n / 4)) });
     }
     if (!untick.length && mostKnown && st.best != null && st.best >= 80 && !st.due && !weak) lead.unshift({ t: "Skim the cheat sheet", href: href("cheatsheet"), min: 10 });
     if (!busy) {
@@ -181,7 +181,7 @@ function drawPlan(g, steps, list, time){
     var li = mk("li"), a = mk("a", null, s.t); a.href = s.href;
     if (s.qmode) { a.setAttribute("data-qmode", s.qmode); a.setAttribute("data-qslug", g.slug); }
     if (s.due || s.fresh || s.planDay) a.addEventListener("click", function(){
-      if (s.due) pendingDue = g.slug; else if (s.fresh) pendingNew = g.slug; else pendingPlanDay = { slug: g.slug, id: s.planDay };
+      if (s.due) pendingDue = g.slug; else if (s.fresh) pendingNew = { slug: g.slug, n: s.fresh }; else pendingPlanDay = { slug: g.slug, id: s.planDay };
       if (location.hash === a.getAttribute("href")) route(true);
     });
     li.appendChild(a); list.appendChild(li);
@@ -196,6 +196,8 @@ function paintToday(){
   paintStreak(); paintDone($(".cont"), $("#g-done"), $("#g-more"), null);
   $("#g-plan").hidden = $("#g-study").hidden = starter;
   $("#g-start").hidden = $("#g-pick").hidden = $("#g-tour-row").hidden = !starter;
+  // the starter card asks "Not sure which exam?" itself; the picker under Your guides waits until that is pressed
+  var ch = $("#chooser"); ch.hidden = starter && !ch.classList.contains("open");
   paintResume();
   if (starter) {
     $("#g-cont-eyebrow").textContent = "Start here";

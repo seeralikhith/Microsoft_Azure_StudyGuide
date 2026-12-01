@@ -249,11 +249,15 @@ async (opts) => {
   }
   if (deep) {
     await go('ai-901-flashcards');
+    const per = $('#fc-size'); per.value = '0'; per.dispatchEvent(new Event('change', { bubbles: true })); await wait(40); // one round of the whole set, so all of it ends up known
     for (let n = 0; n < 200 && $('#fc-done').hidden; n++) { $('#fc-show').click(); $('#fc-knew').click(); }
     await wait(450); await check('flashcards round done');
     const hk = $('#fc-hide'); hk.checked = true; hk.dispatchEvent(new Event('change', { bubbles: true })); await wait(60); await check('flashcards all known');
+    per.value = '20'; per.dispatchEvent(new Event('change', { bubbles: true }));
     await go('guides'); await check('hub with progress');
-    await go('dp-300-notes', 250); scrollTo({ top: 2500, behavior: 'instant' }); for (let i = 0; i < 20 && $('#totop').hidden; i++) await wait(100); if ($('#totop').hidden) add('dp-300-notes', 'state', 'back-to-top button not shown after scrolling'); await check('notes scrolled', { noCover: true });
+    // the back-to-top button appears two screens down a long page
+    await go('dp-300-notes', 250); scrollTo({ top: Math.max(2500, H * 2.5), behavior: 'instant' }); for (let i = 0; i < 20 && $('#totop').hidden; i++) await wait(100);
+    if ($('#totop').hidden && scrollY > H * 2) add('dp-300-notes', 'state', 'back-to-top button not shown after scrolling'); await check('notes scrolled', { noCover: true });
   }
   $('#search-open').click(); const q = $('#search-q'); q.value = 'data'; q.dispatchEvent(new Event('input')); await wait(120);
   await check('search results', { noCover: true });

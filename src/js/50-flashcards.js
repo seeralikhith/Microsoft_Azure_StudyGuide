@@ -1,6 +1,12 @@
-/* ================= flashcards ================= */
-var FC = { d: 0, hide: false, deck: [], pos: 0, flipped: false, marks: {}, learning: [] };
+/* ================= flashcards =================
+   A round is a short batch (20 cards unless you choose otherwise): due cards first, then cards you
+   haven't seen, then the rest of the set. Once the first card is marked, the card choices fold into
+   one button in the slim bar, so the round has the screen. */
+var FC_SIZES = [10, 20, 50, 0];
+function fcSizeSaved(){ var n = store.get("hub:fcsize", 20); return FC_SIZES.indexOf(n) >= 0 ? n : 20; }
+var FC = { d: 0, hide: false, deck: [], pos: 0, flipped: false, marks: {}, learning: [], size: fcSizeSaved(), once: 0, pick: false };
 var fcCard = $("#fc-card");
+$("#fc-size").value = String(FC.size);
 function buildChips(){
   var f = $("#fc-filter"); f.innerHTML = "";
   var all = mk("button", "chip", "All cards"); all.type = "button"; all.setAttribute("data-fd", "0"); f.appendChild(all);
@@ -24,15 +30,36 @@ function fcShowChip(){
   var left = on.getBoundingClientRect().left - row.getBoundingClientRect().left, over = left + on.offsetWidth - row.clientWidth;
   if (left < 0) row.scrollLeft += left - 8; else if (over > 0) row.scrollLeft += over + 8;
 }
-function fcSetDomain(d){ FC.d = d; fcChips(); fcNewRound(); }
+// the new round first: it shows the card choices again, so the chosen chip can be scrolled into sight
+function fcSetDomain(d){ FC.d = d; fcNewRound(); fcChips(); }
+/* the chosen set in the order rounds take it: due cards (still learning, or known and back for review),
+   then cards not seen yet, then the rest, each in the order of the notes; "Due today" is shuffled */
+function fcPool(){
+  if (FC.d === -1) return shuffle(srsDue());
+  var srs = srsAll(G.key), now = today();
+  function rank(c){ var e = srs[c.t]; return e && e[1] <= now ? 0 : e || known[c.t] ? 2 : 1; }
+  return CARDS.map(function(c, i){ return i; })
+    .filter(function(i){ return (FC.d === 0 || CARDS[i].d === FC.d) && (!FC.hide || !known[CARDS[i].t]); })
+    .map(function(i, n){ return [rank(CARDS[i]), n, i]; })
+    .sort(function(a, b){ return a[0] - b[0] || a[1] - b[1]; })
+    .map(function(x){ return x[2]; });
+}
 function fcNewRound(list){
-  FC.deck = list || (FC.d === -1 ? shuffle(srsDue()) : CARDS.map(function(c, i){ return i; }).filter(function(i){ return (FC.d === 0 || CARDS[i].d === FC.d) && (!FC.hide || !known[CARDS[i].t]); }));
-  FC.pos = 0; FC.marks = {}; FC.flipped = false;
+  var pool = list || fcPool(), size = FC.once || FC.size;
+  FC.once = 0;
+  FC.deck = size && pool.length > size ? pool.slice(0, size) : pool;
+  FC.pos = 0; FC.marks = {}; FC.flipped = false; FC.pick = false;
   fcRender(true);
 }
+function fcDeckName(){ return FC.d === 0 ? "All cards" : FC.d === -1 ? "Due today" : dShort(FC.d); }
 function fcRender(instantFlip){
   var empty = FC.deck.length === 0, done = !empty && FC.pos >= FC.deck.length;
   $("#fc-empty").hidden = !empty; $("#fc-run").hidden = empty || done; $("#fc-done").hidden = !done;
+  // once a card is marked, the choices give way to one button in the slim bar (it brings them back)
+  var going = !empty && !done && Object.keys(FC.marks).length > 0, deck = $("#fc-deck");
+  $("#fc-pick").hidden = going && !FC.pick;
+  deck.hidden = !going; deck.setAttribute("aria-expanded", going && FC.pick ? "true" : "false");
+  $("#fc-deck-n").textContent = fcDeckName();
   $("#fc-shuffle").disabled = empty || done;
   $("#fc-shuffle").hidden = empty || done; $("#fc-known-n").hidden = done; // nothing to shuffle, and the round summary says it
   if (current === "flashcards") paintSession(); // a finished or empty round brings the page's navigation back
@@ -64,7 +91,7 @@ function fcFlip(){ if (!FC.deck.length || FC.pos >= FC.deck.length) return; FC.f
 function fcGo(p){ FC.pos = Math.max(0, p); FC.flipped = false; fcRender(true); keepFocus(); }
 function fcMark(kind){
   if (!FC.flipped || FC.pos >= FC.deck.length) return;
-  var c = CARDS[FC.deck[FC.pos]]; FC.marks[FC.pos] = kind;
+  var c = CARDS[FC.deck[FC.pos]]; FC.marks[FC.pos] = kind; FC.pick = false;
   if (kind === "k") known[c.t] = true; else delete known[c.t];
   gset("known", Object.keys(known)); srsMark(c.t, kind === "k"); actAdd("cards"); fcGo(FC.pos + 1);
 }
@@ -78,8 +105,13 @@ function fcSummary(){
   var back = (next != null ? " The cards you knew come back from " + dayLabel(next - now) + "." : "") + (l ? " The ones you're still learning are due again today." : "");
   $("#fc-done-text").textContent = (l === 0 ? "Try another area, or check yourself with practice questions." : "You knew " + k + " and are still learning " + l + ". Go through those " + l + " again while they're fresh.") + back;
   var again = $("#fc-again"); again.hidden = l === 0; again.textContent = "Review the " + l + " I'm still learning";
+  // the next round of this set (the cards still being learned come first in it); none if those are all that is left
+  var pool = fcPool(), mine = toSet(FC.learning.map(String)), more = pool.filter(function(i){ return !mine[i]; }).length;
+  var next = $("#fc-restart"), n = FC.size ? Math.min(FC.size, pool.length) : pool.length;
+  next.hidden = !more; next.textContent = FC.size ? "Next " + plural(n, "card") : "Start a new round";
+  next.classList.toggle("primary", l === 0);
   var qz = $("#fc-quiz"); qz.setAttribute("data-qmode", FC.d > 0 ? "d" + FC.d : "quick"); qz.href = vHref("practice");
-  var a = document.activeElement; if (!a || a === document.body || a.offsetParent === null) (l ? again : $("#fc-restart")).focus({ preventScroll: true });
+  var a = document.activeElement; if (!a || a === document.body || a.offsetParent === null) (l ? again : more ? next : qz).focus({ preventScroll: true });
 }
 /* swipe the turned card: right for "I knew it", left for "still learning" (the buttons and keys stay).
    The card follows the finger; a short drag springs back; a drag never also counts as a tap. */
@@ -118,6 +150,14 @@ $("#fc-again").addEventListener("click", function(){ fcNewRound(FC.learning.slic
 $("#fc-restart").addEventListener("click", function(){ fcNewRound(); });
 $("#fc-shuffle").addEventListener("click", function(){ FC.deck = shuffle(FC.deck); FC.pos = 0; FC.marks = {}; FC.flipped = false; fcRender(true); });
 $("#fc-hide").addEventListener("change", function(e){ FC.hide = e.target.checked; fcNewRound(); });
+$("#fc-size").addEventListener("change", function(e){ var n = parseInt(e.target.value, 10); FC.size = FC_SIZES.indexOf(n) >= 0 ? n : 20; store.set("hub:fcsize", FC.size); fcNewRound(); });
+/* the slim bar's card button: the card choices come back (to change set, which starts a new round) */
+$("#fc-deck").addEventListener("click", function(){
+  FC.pick = !FC.pick; fcRender(false);
+  if (!FC.pick) return;
+  var pick = $("#fc-pick"), on = $('#fc-filter .chip[aria-pressed="true"]') || $("#fc-filter .chip");
+  pick.scrollIntoView({ block: "nearest" }); fcShowChip(); if (on) on.focus({ preventScroll: true });
+});
 $("#fc-show-all").addEventListener("click", function(){ $("#fc-hide").checked = false; FC.hide = false; fcNewRound(); });
 function fcKey(e, tag){
   if ($("#fc-run").hidden) return;

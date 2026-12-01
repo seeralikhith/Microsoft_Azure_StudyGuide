@@ -16,7 +16,7 @@ It runs on Windows with Edge and on Linux with Chrome (both on GitHub, see below
 | File | What it does |
 |---|---|
 | `run.js` | Starts the server and browsers, runs the tests and reports |
-| `features.js` | Navigation, memory pages, Scroll/Pages toggles, filters, practice and study sessions, mock exam time, today's plan and the study plan, done for today and days in a row, flashcard swipe, grouped search, the More menu, theme menu, the connection notice and the atlas |
+| `features.js` | Navigation, memory pages, Scroll/Pages toggles, guide filters, practice and study sessions, mock exam time, today's plan and the study plan, done for today and days in a row, flashcard rounds (size, order, the next round, the card choices folding into the slim bar) and swipe, grouped search, the More menu, theme menu, the first-visit and returning home page, the connection notice and offline badge, the back-to-top button and the atlas |
 | `a11y.js` | Text contrast (WCAG AA) and screen-reader basics: control names, references, unique ids, heading order; keyboard focus never under the header or bottom bar (WCAG 2.2, 2.4.11); with forced colours (Windows high contrast), selected and filled states stay visible. It does not replace testing with a real screen reader |
 | `offline.js` | Offline copy: a failed download, no server, an update, a returning visitor with an older worker, a slow connection |
 | `browser.js` | Starts headless Edge or Chrome for the tests. The browser picks a free port itself, and afterwards it is closed through its own control channel and anything still using its temporary profile is ended, so no test browser is left running (on Windows, Edge can hand over to a second process) |

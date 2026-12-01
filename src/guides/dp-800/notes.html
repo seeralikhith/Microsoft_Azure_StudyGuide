@@ -46,7 +46,7 @@ SELECT * FROM hr.Salary FOR SYSTEM_TIME AS OF '2026-01-01';
 CREATE TABLE fin.AuditEvent (EventID int, Detail nvarchar(400))
 WITH (LEDGER = ON (APPEND_ONLY = ON));</code></pre>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Temporal tables keep history; ledger tables prove history wasn't tampered with. Different goals.</li><li>Append-only ledger tables block UPDATE and DELETE.</li><li>The vector type stores embeddings; size it to the model's dimensions (for example 1536).</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-1-1" data-obj="1.1"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-1-1" data-obj="1.1"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-1-2" data-short="Programmability objects">
@@ -88,7 +88,7 @@ END;</code></pre>
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Triggers fire once per statement, not per row; use the inserted and deleted tables set-based.</li><li>Prefer inline TVFs over multi-statement TVFs for performance.</li><li>THROW without arguments inside CATCH re-raises the original error.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-1-2" data-obj="1.2"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-1-2" data-obj="1.2"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-1-3" data-short="Advanced T-SQL">
@@ -139,7 +139,7 @@ SELECT Name FROM crm.Contact WHERE JARO_WINKLER_SIMILARITY(Name, N'Jon Smyth') &
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>JSON_VALUE returns scalars; use JSON_QUERY for objects and arrays.</li><li>CROSS APPLY drops outer rows with no results; OUTER APPLY keeps them.</li><li>A MERGE statement must end with a semicolon.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-1-3" data-obj="1.3"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-1-3" data-obj="1.3"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-1-4" data-short="AI-assisted development">
@@ -161,7 +161,7 @@ SELECT Name FROM crm.Contact WHERE JARO_WINKLER_SIMILARITY(Name, N'Jon Smyth') &
     </table></div>
     <div class="callout tip"><span class="lbl">Good practice</span><ul class="list"><li>Give the assistant context: the schema, sample data shapes and the expected output.</li><li>Ask for explanations and edge cases, not only code.</li><li>Run generated code against a development database first; check plans and permissions.</li><li>Never paste secrets or production personal data into prompts.</li><li>Connect agents with an identity that has only the permissions they need.</li></ul></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>AI output is a draft: you're responsible for correctness, security and performance.</li><li>An agent connected as db_owner is a security risk; use a least-privilege role.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-1-4" data-obj="1.4"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-1-4" data-obj="1.4"> I can explain this</label>
   </div>
 </section>
 
@@ -206,7 +206,7 @@ CREATE SECURITY POLICY sec.TenantPolicy
     ADD BLOCK PREDICATE  sec.fn_tenant(TenantID) ON sales.Orders AFTER INSERT
 WITH (STATE = ON);</code></pre>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>TDE doesn't stop a DBA reading data; Always Encrypted does.</li><li>Deterministic encryption supports equality lookups and joins; randomized doesn't (without an enclave).</li><li>A FILTER predicate hides rows on read; a BLOCK predicate stops writing rows for other tenants.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-2-1" data-obj="2.1"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-2-1" data-obj="2.1"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-2-2" data-short="Optimize performance">
@@ -240,7 +240,7 @@ ALTER DATABASE CURRENT SET QUERY_STORE = ON;
 EXEC sp_query_store_force_plan @query_id = 42, @plan_id = 7;
 ALTER DATABASE CURRENT SET AUTOMATIC_TUNING (FORCE_LAST_GOOD_PLAN = ON);</code></pre>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Wrapping a column in a function (WHERE YEAR(OrderDate) = 2026) prevents index seeks; use a date range.</li><li>Every index speeds reads and slows writes; don't index everything.</li><li>Query Store must be on to compare historic plans or force one.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-2-2" data-obj="2.2"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-2-2" data-obj="2.2"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-2-3" data-short="CI/CD with database projects">
@@ -283,7 +283,7 @@ SqlPackage /Action:Publish /SourceFile:bin/Release/SalesDb.dacpac /TargetConnect
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Projects are declarative: you edit the CREATE script, and the deployment works out the ALTER.</li><li>Reference data belongs in post-deployment scripts (written to be rerunnable), not in table definitions.</li><li>BlockOnPossibleDataLoss protects production from destructive changes; don't turn it off casually.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-2-3" data-obj="2.3"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-2-3" data-obj="2.3"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-2-4" data-short="Integrate with Azure services">
@@ -317,7 +317,7 @@ SELECT JSON_VALUE(@resp, '$.result.score') AS Score;</code></pre>
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Prefer managed identities over keys stored in code or tables.</li><li>The Azure Functions SQL trigger needs change tracking enabled on the database and table.</li><li>Data API builder applies permissions per entity and role; it isn't an open door to the database.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-2-4" data-obj="2.4"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-2-4" data-obj="2.4"> I can explain this</label>
   </div>
 </section>
 
@@ -363,7 +363,7 @@ CROSS APPLY AI_GENERATE_CHUNKS(source = d.Body, chunk_type = FIXED, chunk_size =
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Never compare vectors produced by different embedding models.</li><li>An embedding model creates vectors; a chat model writes answers. RAG uses both.</li><li>Embedding whole long documents loses detail; chunk them first.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-3-1" data-obj="3.1"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-3-1" data-obj="3.1"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-3-2" data-short="Intelligent search">
@@ -405,7 +405,7 @@ FROM CONTAINSTABLE(sales.Product, Name, N'waterproof AND boots') AS ft;</code></
     </table></div>
     <div class="callout tip"><span class="lbl">Remember</span><p><strong>Distance</strong> is lower for closer vectors; <strong>similarity</strong> is higher. Cosine distance = 1 − cosine similarity. Sort distances ascending.</p></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Product codes and exact names are a keyword problem; descriptions and questions are a vector problem. Hybrid covers both.</li><li>Approximate search trades a little recall for big speed gains.</li><li>The query vector must come from the same model as the stored vectors.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-3-2" data-obj="3.2"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-3-2" data-obj="3.2"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-3-3" data-short="Retrieval-augmented generation">
@@ -457,6 +457,6 @@ SELECT JSON_VALUE(@resp, '$.result.choices[0].message.content') AS Answer;</code
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>RAG doesn't retrain the model; it adds retrieved context to each prompt.</li><li>If answers ignore your data, fix retrieval (chunking, filters, top-k) before blaming the model.</li><li>Retrieved documents can contain malicious instructions (prompt injection); the system message and output checks must guard against it.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-3-3" data-obj="3.3"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-3-3" data-obj="3.3"> I can explain this</label>
   </div>
 </section>

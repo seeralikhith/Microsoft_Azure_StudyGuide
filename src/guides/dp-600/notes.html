@@ -55,7 +55,7 @@ ADD FILTER PREDICATE sec.fn_region(SalesRegion) ON dbo.Sales WITH (STATE = ON);<
       <li><strong>Lineage view</strong> and <strong>impact analysis</strong> show what depends on an item before you change it. <strong>Domains</strong> group workspaces by business area.</li>
     </ul>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Workspace Viewers can query SQL data but can't open lakehouse files with Spark; that needs ReadAll or a higher role.</li><li>Masking hides values from casual queries; it isn't encryption and privileged users still see the data.</li><li>Semantic model RLS doesn't restrict workspace Admins, Members or Contributors.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-1-1" data-obj="1.1"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-1-1" data-obj="1.1"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-1-2" data-short="Development lifecycle">
@@ -87,7 +87,7 @@ ADD FILTER PREDICATE sec.fn_region(SalesRegion) ON dbo.Sales WITH (STATE = ON);<
     </table></div>
     <div class="callout tip"><span class="lbl">Remember</span><p>Git is about <strong>history and collaboration</strong>; deployment pipelines are about <strong>promoting content between environments</strong>. Many teams use both.</p></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>.pbit is a template, .pbids is a connection file, .pbip is a project for source control.</li><li>Deployment rules change data sources or parameters per stage; they don't change report visuals.</li><li>Editing models with Tabular Editor in the service requires the XMLA endpoint set to read/write.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-1-2" data-obj="1.2"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-1-2" data-obj="1.2"> I can explain this</label>
   </div>
 </section>
 
@@ -138,7 +138,7 @@ FROM 'https://contosodata.blob.core.windows.net/sales/2026/*.parquet'
 WITH (FILE_TYPE = 'PARQUET');</code></pre>
     <p>Discover existing items through the <strong>OneLake catalog</strong>, and connect Power BI to them directly, for example with a Direct Lake semantic model on a lakehouse.</p>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>A shortcut is a reference; mirroring is a replicated copy.</li><li>You can't INSERT, UPDATE or DELETE lakehouse tables through the SQL analytics endpoint; use Spark or a warehouse.</li><li>Real-time telemetry points to an eventstream and an eventhouse, not a nightly pipeline.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-2-1" data-obj="2.1"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-2-1" data-obj="2.1"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-2-2" data-short="Transform data">
@@ -190,7 +190,7 @@ JOIN gold.DimProduct AS p ON p.ProductID = s.ProductID;</code></pre>
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>V-Order is a Fabric write optimization for reads; Z-Order clusters data by columns. They're different features.</li><li>VACUUM removes the history that time travel needs.</li><li>Type 2 dimensions need surrogate keys, because the business key repeats.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-2-2" data-obj="2.2"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-2-2" data-obj="2.2"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-2-3" data-short="Query and analyze data">
@@ -230,7 +230,7 @@ ORDER BY Sales DESC;</code></pre>
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>RANK leaves gaps after ties (1, 1, 3); DENSE_RANK doesn't (1, 1, 2).</li><li>Three-part names work across items in the same workspace.</li><li>In KQL, summarize groups and aggregates; extend adds a column; project picks columns.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-2-3" data-obj="2.3"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-2-3" data-obj="2.3"> I can explain this</label>
   </div>
 </section>
 
@@ -285,7 +285,7 @@ YTD = CALCULATE ( SELECTEDMEASURE (), DATESYTD ( 'Date'[Date] ) )</code></pre>
       <li>Implement <strong>RLS</strong> (DAX roles) and <strong>OLS</strong> (hidden tables/columns), often edited in Tabular Editor through the XMLA endpoint.</li>
     </ul>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Direct Lake can't read CSV files or non-Delta data.</li><li>A Direct Lake refresh doesn't copy data; it reframes.</li><li>If a question says queries suddenly got slower after adding SQL views or RLS in the warehouse, think DirectQuery fallback.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-3-1" data-obj="3.1"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-3-1" data-obj="3.1"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-3-2" data-short="Optimize enterprise-scale models">
@@ -315,6 +315,6 @@ Red Sales = CALCULATE ( [Total Sales], FILTER ( Sales, RELATED ( Product[Color] 
 <span class="c">-- faster: filter argument on a column</span>
 Red Sales = CALCULATE ( [Total Sales], Product[Color] = "Red" )</code></pre>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Query scale-out helps with many readers, not with slow refreshes.</li><li>Aggregations answer summary queries; detail queries still go to the detailed table.</li><li>Managing partitions with external tools needs the XMLA endpoint enabled for read/write.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-3-2" data-obj="3.2"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-3-2" data-obj="3.2"> I can explain this</label>
   </div>
 </section>

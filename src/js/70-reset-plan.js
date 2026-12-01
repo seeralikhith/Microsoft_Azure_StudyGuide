@@ -14,6 +14,7 @@ function resetAll(){
   var res = store.get("hub:resume", null); if (res && parseHash(res.hash).slug === G.slug) store.set("hub:resume", null);
   MK = null; mockStop();
   resetMemory();
+  FC.hide = false; $("#fc-hide").checked = false;
   paintObjectives(); paintPlan(); fcNewRound(); qzView("setup"); paintSetup(); paintHome(); resetIdle();
 }
 

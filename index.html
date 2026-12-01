@@ -950,7 +950,8 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .gf-bottom{display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center}
 .gf-seg{flex-wrap:wrap; max-width:100%}
 .gf-seg button{padding:7px 12px; font-size:.85rem; overflow-wrap:normal; word-break:normal} 
-.gf-more{display:none}
+.gf-more{display:inline-flex; flex:none; min-height:44px}
+.gfilter:not(.gf-open) .gf-topics,.gfilter:not(.gf-open) .gf-seg{display:none}
 .gf-count{margin-left:auto; font-size:.82rem; color:var(--ink-2); font-variant-numeric:tabular-nums}
 .gf-reset{font-size:.85rem}
 .gf-reset[hidden],.gf-empty[hidden],.tier[hidden]{display:none}
@@ -962,8 +963,6 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .gf-q{flex-basis:100%}
 .gf-sort{flex:1 1 10em}
 .gf-sort select{flex:1}
-.gf-more{display:inline-flex; flex:none; min-height:44px}
-.gfilter:not(.gf-open) .gf-topics,.gfilter:not(.gf-open) .gf-seg{display:none}
 .gf-seg{flex:1 1 100%; width:auto}
 .gf-seg button{flex:1 1 auto; text-align:center}
 .gf-count{margin-left:0}
@@ -1005,7 +1004,6 @@ body.hub .sitenav{justify-self:stretch; display:grid; grid-template-columns:repe
 .sprog i{display:block; height:100%; background:linear-gradient(90deg, var(--accent), var(--d3)); transform-origin:0 50%; transform:scaleX(0); transition:transform .08s linear}
 body.is-loading .sprog i{transform:none !important; width:35%; animation:sprogLoad 1.1s ease-in-out infinite}
 @keyframes sprogLoad{from{margin-left:-35%} to{margin-left:100%}}
-.totop[data-dir="down"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
 @media (prefers-reduced-motion:no-preference){
 .view:not([hidden]){animation:viewIn .28s ease}
 }
@@ -1385,6 +1383,7 @@ body.in-session .qz-card{gap:12px}
 }
 @media (max-width:22.5em){.mk-nav .xs-hide{display:none}}
 body.in-session[data-page="flashcards"] .tool-head{margin-bottom:-12px}
+@media (min-width:40.0625em) and (min-height:45.0625em){body.in-session[data-page="flashcards"] .tool-head{margin-bottom:-4px}}
 @media (max-height:45em) and (min-width:40.0625em){
 .face{min-height:200px}
 body.in-session[data-page="flashcards"] .tool-head h2{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
@@ -1403,11 +1402,10 @@ body.in-session[data-page="flashcards"] .tool-head h2{position:absolute; width:1
 #fc-run .fc-actions{grid-area:act; grid-template-columns:minmax(0, 1fr); position:static; padding:0; background:none}
 #fc-run > .fc-sub{grid-area:sub}
 .face{min-height:140px}
-[data-view="flashcards"] .tool{display:grid; grid-template-columns:minmax(0, 1fr) auto; column-gap:16px; align-items:center}
-[data-view="flashcards"] .tool > *{grid-column:1 / -1}
-[data-view="flashcards"] #fc-filter{grid-column:1; flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; padding:3px 3px 5px}
+[data-view="flashcards"] .fc-pick:not([hidden]){display:grid; grid-template-columns:minmax(0, 1fr) auto; column-gap:16px; align-items:center}
+[data-view="flashcards"] #fc-filter{flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; padding:3px 3px 5px}
 [data-view="flashcards"] #fc-filter .chip{flex:none}
-[data-view="flashcards"] .check-inline{grid-column:2}
+[data-view="flashcards"] .fc-opts{flex-wrap:nowrap; gap:12px}
 .view-opts{display:inline-flex; align-self:flex-start}
 .notes-head .notes-tools:not(.open){display:none}
 .notes-head{gap:8px; padding-bottom:8px; margin-bottom:8px}
@@ -1444,8 +1442,15 @@ body[data-page="notes"] .backbar ol{padding-right:9rem}
 .otick input{accent-color:var(--good); width:16px; height:16px; margin:0}
 .otick:has(input:checked){border-color:var(--good); background:var(--good-soft); color:var(--good)}
 .otick + .ofold{margin-left:8px}
-@media (max-width:21em){.otick span{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}}
 #notes-article.paged .otick{display:inline-flex}
+@media (max-width:40em){
+.ohead{display:grid; grid-template-columns:auto minmax(0, 1fr) auto; grid-template-areas:"num title fold" ". tick ."; column-gap:10px; row-gap:6px}
+.ohead > .onum{grid-area:num}
+.ohead > h3{grid-area:title; min-width:0}
+.ohead > .ofold{grid-area:fold}
+.ohead > .otick{grid-area:tick; justify-self:start; margin-left:0}
+.otick + .ofold{margin-left:0}
+}
 .area-focus{grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 12px; padding:8px 12px; border-left:3px solid var(--dc); border-radius:6px; background:var(--surface-2)}
 .area-focus .wk-t{display:flex; flex-direction:column; min-width:0}
 .area-focus .wk-t span{font-size:var(--t-small, .875rem); color:var(--ink-2)}
@@ -1507,6 +1512,28 @@ body[data-page="notes"] .backbar ol{padding-right:9rem}
 .fc{touch-action:pan-y; transition:transform .2s ease}
 .fc.swipe-k .face.back{box-shadow:0 0 0 3px var(--good)}
 .fc.swipe-l .face.back{box-shadow:0 0 0 3px var(--trap)}
+.fc-pick{display:flex; flex-direction:column; gap:12px; min-width:0}
+.fc-pick[hidden]{display:none}
+.fc-opts{display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px}
+.fc-size{display:inline-flex; align-items:center; gap:8px; font-size:.9rem; color:var(--ink-2)}
+.fc-size select{font:inherit; font-size:.9rem; font-weight:600; color:var(--ink); background-color:var(--surface); border:1px solid var(--line); border-radius:8px; padding:6px 30px 6px 10px; min-height:36px; cursor:pointer; appearance:none; -webkit-appearance:none;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 8px center; background-size:14px}
+.fc-size select:focus-visible{outline:2px solid var(--accent); outline-offset:1px}
+@media (pointer:coarse){.fc-size select{min-height:40px}}
+.fc-deck{font:inherit; display:inline-flex; align-items:center; gap:4px; max-width:12em; min-height:32px; padding:3px 10px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink); font-size:.82rem; font-weight:600; cursor:pointer}
+.fc-deck[hidden]{display:none}
+.fc-deck::after{content:"▾"; flex:none; color:var(--ink-2)}
+.fc-deck[aria-expanded="true"]{border-color:var(--accent); color:var(--accent)}
+.fc-deck[aria-expanded="true"]::after{content:"▴"; color:inherit}
+.fc-deck:hover{border-color:var(--ink-2)}
+.fc-deck:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.fc-deck-n{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+@media (pointer:coarse){.fc-deck{min-height:36px}}
+@media (max-width:30em){.fc-progress .fc-stats{display:none} .fc-progress .fc-sub{gap:6px 10px} .fc-deck{max-width:9em}}
+#fc-front-actions{grid-template-columns:auto minmax(0, 1fr)}
+#fc-front-actions .fc-prev{padding-inline:16px}
+@media (max-width:22.5em){.fc-actions .xs-hide{display:none}}
+.face .def{width:fit-content; max-width:100%; margin:auto; text-align:left}
 .done-note{margin:0; font-weight:600; color:var(--good)}
 .streak{margin:0; color:var(--ink-2)}
 .done-today:not(.show-more) .plan-steps,.done-today:not(.show-more) .plan-time,.done-today:not(.show-more) #g-study,.done-today:not(.show-more) #next-btn{display:none}
@@ -1514,6 +1541,12 @@ body[data-page="notes"] .backbar ol{padding-right:9rem}
 .net-note[hidden]{display:none}
 .net-x{font:inherit; font-size:1.15rem; line-height:1; width:32px; height:32px; flex:none; border:0; border-radius:50%; background:transparent; color:inherit; cursor:pointer}
 .net-x:focus-visible{outline:2px solid var(--bg); outline-offset:-3px}
+.net-badge{font:inherit; display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:4px 11px 4px 9px; border:1px solid var(--trap-line); border-radius:999px; background:var(--trap-soft); color:var(--trap); font-size:.8rem; font-weight:600; white-space:nowrap; cursor:pointer}
+.net-badge[hidden]{display:none}
+.net-badge svg{width:16px; height:16px; flex:none}
+.net-badge:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+@media (pointer:coarse){.net-badge{min-height:40px}}
+@media (max-width:24em){.net-badge{padding-inline:9px} .net-badge .nb-t{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}}
 .day.day-target{outline:3px solid var(--accent); outline-offset:3px; border-radius:12px; transition:outline-color 2s}
 .plan-note{margin-top:2px}
 @media (max-height:32.5em){
@@ -1602,6 +1635,9 @@ body.hub .sitenav .sn svg{width:18px; height:18px}
 .zone-today .tour h3{font-size:var(--t-h3, 1.15rem)}
 body.returning .hub-hero .lead{display:none}
 body.returning .hub-hero{padding-bottom:16px}
+.chooser[hidden]{display:none}
+@media (min-width:64em) and (max-width:99.99em){.view[data-view="guides"] > .zone-today{max-width:46rem}}
+.gfilter:not(.gf-open):has(.gf-count:empty) .gf-bottom{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
 @media (min-width:100em){
 .view[data-view="guides"]:not([hidden]){display:grid; grid-template-columns:minmax(0, 26rem) minmax(0, 1fr); column-gap:40px; align-items:start}
 .view[data-view="guides"] > .hub-hero,.view[data-view="guides"] > .zone-tools,.view[data-view="guides"] > .hub-note{grid-column:1 / -1}
@@ -1677,6 +1713,7 @@ forced-color-adjust:none; background:Highlight; color:HighlightText; border-colo
     </nav>
     <div class="more-menu" id="more-menu" hidden></div>
     <div class="tools">
+      <button class="net-badge" type="button" id="net-badge" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10.5a4 4 0 0 0 .9-7.9A6 6 0 0 0 7.2 8.6 4.8 4.8 0 0 0 7 18z"/><path d="M3 3l18 18"/></svg><span class="nb-t">Offline</span><span class="sr-only">: guides saved on this device still work</span></button>
       <div class="settings" id="settings">
         <button class="icon-btn" type="button" id="set-open" aria-expanded="false" aria-controls="set-pop" title="Theme"><span class="set-ic" id="set-ic" aria-hidden="true"></span><span class="sr-only">Theme</span></button>
         <div class="set-pop" id="set-pop" hidden>
@@ -1699,7 +1736,7 @@ forced-color-adjust:none; background:Highlight; color:HighlightText; border-colo
 <section class="view wrap" data-view="guides" aria-label="All study guides">
   <div class="hub-hero">
     <p class="eyebrow">Unofficial study guides · Microsoft cloud, data and AI certifications</p>
-    <h1>Pick your exam</h1>
+    <h1 id="hub-h1">Pick your exam</h1>
     <p class="lead">Nine exams in one place, from cloud and AI fundamentals to data and database roles. Each guide follows Microsoft's current skills outline with plain-language notes, flashcards and practice questions, and saves your progress in this browser.</p>
     <p class="lead lead-short">Notes, flashcards and practice for nine Microsoft exams.</p>
   </div>
@@ -1977,11 +2014,16 @@ forced-color-adjust:none; background:Highlight; color:HighlightText; border-colo
       <h2>Flashcards</h2>
       <p class="muted">Read the term and say the answer out loud before you look. Then be honest: cards you mark <strong>Still learning</strong> come back in your next round.</p>
     </div>
-    <div class="chips" id="fc-filter" role="group" aria-label="Which cards"></div>
-    <label class="check-inline"><input type="checkbox" id="fc-hide"> Skip cards I already know</label>
+    <div class="fc-pick" id="fc-pick">
+      <div class="chips" id="fc-filter" role="group" aria-label="Which cards"></div>
+      <div class="fc-opts">
+        <label class="check-inline"><input type="checkbox" id="fc-hide"> Skip known cards</label>
+        <label class="fc-size" for="fc-size">Cards per round <select id="fc-size"><option value="10">10</option><option value="20">20</option><option value="50">50</option><option value="0">All</option></select></label>
+      </div>
+    </div>
     <div class="fc-run" id="fc-run">
       <div class="fc-progress sbar">
-        <div class="fc-sub"><span class="fc-count" id="fc-count">Card 1</span><span class="fc-stats"><span class="k" id="fc-k">0 knew</span><span class="l" id="fc-l">0 still learning</span></span><a class="btn ghost sm sbar-exit" id="fc-exit" href="#guides">Exit</a></div>
+        <div class="fc-sub"><button class="fc-deck" type="button" id="fc-deck" aria-expanded="false" aria-controls="fc-pick" hidden><span class="sr-only">Change cards: </span><span class="fc-deck-n" id="fc-deck-n">All cards</span></button><span class="fc-count" id="fc-count">Card 1</span><span class="fc-stats"><span class="k" id="fc-k">0 knew</span><span class="l" id="fc-l">0 still learning</span></span><a class="btn ghost sm sbar-exit" id="fc-exit" href="#guides">Exit</a></div>
         <div class="qz-track"><div class="qz-fill" id="fc-fill"></div></div>
       </div>
       <div class="fc-wrap">
@@ -2001,7 +2043,7 @@ forced-color-adjust:none; background:Highlight; color:HighlightText; border-colo
         </button>
       </div>
       <div class="fc-actions" id="fc-front-actions">
-        <button class="btn" type="button" id="fc-prev">← Previous</button>
+        <button class="btn fc-prev" type="button" id="fc-prev" aria-label="Previous card">← <span class="xs-hide">Previous</span></button>
         <button class="btn primary" type="button" id="fc-show">Show answer</button>
       </div>
       <div class="fc-actions" id="fc-back-actions" hidden>
@@ -2019,7 +2061,7 @@ forced-color-adjust:none; background:Highlight; color:HighlightText; border-colo
       <p class="muted" id="fc-done-text"></p>
       <div class="row">
         <button class="btn primary" type="button" id="fc-again">Review the cards I'm still learning</button>
-        <button class="btn" type="button" id="fc-restart">Start a new round</button>
+        <button class="btn" type="button" id="fc-restart">Next 20 cards</button>
         <a class="btn ghost" id="fc-quiz" href="#guides" data-qmode="quick">Try practice questions</a>
       </div>
     </div>
@@ -2336,7 +2378,8 @@ function activate(slug){
   $("#gsvc").removeAttribute("data-open"); paintGuideServices();
   if (typeof fitChrome === "function") queueFit();  // tab count may have changed (DP-900 has seven)
   buildChips();
-  FC.d = 0; FC.hide = false; $("#fc-hide").checked = false; fcChips(); fcNewRound();
+  // known cards come back through "Due today", so once there are any, rounds skip them unless you say otherwise
+  FC.d = 0; FC.hide = knownCount() > 0; $("#fc-hide").checked = FC.hide; fcChips(); fcNewRound();
   $("#full-text").textContent = "All " + QS.length + " questions, shuffled. About " + Math.max(10, Math.round(QS.length / 2)) + " minutes. Your best score is saved.";
   qzView("setup"); paintSetup();
   buildSearchIndex(); closeSearch();
@@ -2529,7 +2572,9 @@ function route(scrollTop){
   if (r.view === "home") paintHome();
   if (r.view === "flashcards") {
     if (pendingDue === G.slug) { pendingDue = null; fcSetDomain(-1); }
-    else if (pendingNew === G.slug) { pendingNew = null; FC.hide = true; $("#fc-hide").checked = true; fcSetDomain(0); } // "learn new flashcards": skip the known ones
+    else if (pendingNew && pendingNew.slug === G.slug) { // "learn N new flashcards": a round of those N, skipping known ones
+      FC.once = pendingNew.n || 0; pendingNew = null; FC.hide = true; $("#fc-hide").checked = true; fcSetDomain(0);
+    }
     else paintDueChip();
     fcShowChip(); // the row can only be measured once the view is shown
     paintSession();
@@ -2685,6 +2730,9 @@ function gfReset(){ GF.q = ""; GF.topic = ""; GF.prog = ""; GF.lvl = ""; gfSave(
 function renderHub(){
   var fund = $("#g-fund"), assoc = $("#g-assoc"), flat = $("#g-flat");
   fund.innerHTML = ""; assoc.innerHTML = ""; flat.innerHTML = "";
+  // "In progress / Not started" means nothing until a guide is started
+  var started = GUIDES.some(function(g){ return hasProgress(rawProgress(g)); });
+  $("#gf-prog").hidden = !started; if (!started && GF.prog) GF.prog = "";
   var list = gfSorted(GUIDES.filter(gfMatch)), grouped = GF.sort === "path";
   list.forEach(function(g){ (grouped ? (g.level === "Fundamentals" ? fund : assoc) : flat).appendChild(guideCard(g)); });
   $("#g-fund-tier").hidden = !grouped || !fund.children.length;
@@ -2693,7 +2741,8 @@ function renderHub(){
   $("#tier-flat").textContent = gfActive() ? "Matching guides" : "All guides";
   $("#tier-flat-sub").textContent = "Sorted " + GF_SORT[GF.sort];
   $("#gf-empty").hidden = list.length > 0;
-  $("#gf-count").textContent = list.length === GUIDES.length ? "Showing all " + GUIDES.length + " guides" : "Showing " + list.length + " of " + GUIDES.length + " guides";
+  // said only once something is filtered: "Showing all 9 guides" on its own is noise
+  $("#gf-count").textContent = !gfActive() ? "" : list.length === GUIDES.length ? "Showing all " + GUIDES.length + " guides" : "Showing " + list.length + " of " + GUIDES.length + " guides";
   gfPaintControls();
   var picked = $("#pick .chip[aria-pressed='true']");
   if (picked) { var gc = document.getElementById("g-" + picked.getAttribute("data-pick")); if (gc) gc.classList.add("picked"); }
@@ -2716,8 +2765,14 @@ function paintGuides(){
   renderHub();
   paintDueHome();
   paintExamsHome();
-  // the introduction is for new visitors; someone with progress or a page to return to goes straight to Today
-  document.body.classList.toggle("returning", GUIDES.some(function(g){ return hasProgress(rawProgress(g)); }) || !!store.get("hub:resume", null));
+  // the introduction is for new visitors; someone with progress or a page to return to goes straight to Today,
+  // and the exam picker moves below their guides
+  var back = GUIDES.some(function(g){ return hasProgress(rawProgress(g)); }) || !!store.get("hub:resume", null);
+  document.body.classList.toggle("returning", back);
+  $("#hub-h1").textContent = back ? "Welcome back" : "Pick your exam";
+  var zone = $(".zone-guides"), ch = $("#chooser");
+  if (back) { if (zone.lastElementChild !== ch) zone.appendChild(ch); }
+  else if (ch.nextElementSibling !== $("#gfilter")) zone.insertBefore(ch, $("#gfilter"));
   paintToday();
 }
 $("#pick-toggle").addEventListener("click", function(){
@@ -2932,9 +2987,11 @@ function buildNotes(){
     var b = mk("button", "ofold"); b.type = "button"; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-label", "Show or hide objective " + OBJ_IDS[i]);
     b.addEventListener("click", function(){ setFold(o, !o.classList.contains("folded")); saveOpen(); });
     // the tick that drives progress and the plan is in the heading too, not only at the end of a long objective
-    var tk = mk("label", "otick"), ti = mk("input"); ti.type = "checkbox"; ti.setAttribute("data-obj", OBJ_IDS[i]); ti.setAttribute("aria-label", "I can explain objective " + OBJ_IDS[i]);
-    tk.appendChild(ti); tk.appendChild(mk("span", null, "Explained")); tk.title = "Tick when you can explain this objective";
-    var head = o.querySelector(".ohead"); head.appendChild(tk); head.appendChild(b);
+    var head = o.querySelector(".ohead"), h3 = head.querySelector("h3");
+    var tk = mk("label", "otick"), ti = mk("input"); ti.type = "checkbox"; ti.setAttribute("data-obj", OBJ_IDS[i]);
+    ti.setAttribute("aria-label", "I can explain this: " + OBJ_IDS[i] + " " + (h3 ? h3.textContent : "")); // the same words as the label, plus which objective
+    tk.appendChild(ti); tk.appendChild(mk("span", null, "I can explain this"));
+    head.appendChild(tk); head.appendChild(b);
     head.addEventListener("click", function(e){ if (o.classList.contains("folded") && !e.target.closest("button, a, label, input")) { setFold(o, false); saveOpen(); } });
   });
   /* phones: every objective starts closed (except ones you opened before), so the page is short */
@@ -2999,9 +3056,15 @@ $$(".fold-t").forEach(function(b){
     b.setAttribute("aria-expanded", open ? "true" : "false");
   });
 });
-/* ================= flashcards ================= */
-var FC = { d: 0, hide: false, deck: [], pos: 0, flipped: false, marks: {}, learning: [] };
+/* ================= flashcards =================
+   A round is a short batch (20 cards unless you choose otherwise): due cards first, then cards you
+   haven't seen, then the rest of the set. Once the first card is marked, the card choices fold into
+   one button in the slim bar, so the round has the screen. */
+var FC_SIZES = [10, 20, 50, 0];
+function fcSizeSaved(){ var n = store.get("hub:fcsize", 20); return FC_SIZES.indexOf(n) >= 0 ? n : 20; }
+var FC = { d: 0, hide: false, deck: [], pos: 0, flipped: false, marks: {}, learning: [], size: fcSizeSaved(), once: 0, pick: false };
 var fcCard = $("#fc-card");
+$("#fc-size").value = String(FC.size);
 function buildChips(){
   var f = $("#fc-filter"); f.innerHTML = "";
   var all = mk("button", "chip", "All cards"); all.type = "button"; all.setAttribute("data-fd", "0"); f.appendChild(all);
@@ -3025,15 +3088,36 @@ function fcShowChip(){
   var left = on.getBoundingClientRect().left - row.getBoundingClientRect().left, over = left + on.offsetWidth - row.clientWidth;
   if (left < 0) row.scrollLeft += left - 8; else if (over > 0) row.scrollLeft += over + 8;
 }
-function fcSetDomain(d){ FC.d = d; fcChips(); fcNewRound(); }
+// the new round first: it shows the card choices again, so the chosen chip can be scrolled into sight
+function fcSetDomain(d){ FC.d = d; fcNewRound(); fcChips(); }
+/* the chosen set in the order rounds take it: due cards (still learning, or known and back for review),
+   then cards not seen yet, then the rest, each in the order of the notes; "Due today" is shuffled */
+function fcPool(){
+  if (FC.d === -1) return shuffle(srsDue());
+  var srs = srsAll(G.key), now = today();
+  function rank(c){ var e = srs[c.t]; return e && e[1] <= now ? 0 : e || known[c.t] ? 2 : 1; }
+  return CARDS.map(function(c, i){ return i; })
+    .filter(function(i){ return (FC.d === 0 || CARDS[i].d === FC.d) && (!FC.hide || !known[CARDS[i].t]); })
+    .map(function(i, n){ return [rank(CARDS[i]), n, i]; })
+    .sort(function(a, b){ return a[0] - b[0] || a[1] - b[1]; })
+    .map(function(x){ return x[2]; });
+}
 function fcNewRound(list){
-  FC.deck = list || (FC.d === -1 ? shuffle(srsDue()) : CARDS.map(function(c, i){ return i; }).filter(function(i){ return (FC.d === 0 || CARDS[i].d === FC.d) && (!FC.hide || !known[CARDS[i].t]); }));
-  FC.pos = 0; FC.marks = {}; FC.flipped = false;
+  var pool = list || fcPool(), size = FC.once || FC.size;
+  FC.once = 0;
+  FC.deck = size && pool.length > size ? pool.slice(0, size) : pool;
+  FC.pos = 0; FC.marks = {}; FC.flipped = false; FC.pick = false;
   fcRender(true);
 }
+function fcDeckName(){ return FC.d === 0 ? "All cards" : FC.d === -1 ? "Due today" : dShort(FC.d); }
 function fcRender(instantFlip){
   var empty = FC.deck.length === 0, done = !empty && FC.pos >= FC.deck.length;
   $("#fc-empty").hidden = !empty; $("#fc-run").hidden = empty || done; $("#fc-done").hidden = !done;
+  // once a card is marked, the choices give way to one button in the slim bar (it brings them back)
+  var going = !empty && !done && Object.keys(FC.marks).length > 0, deck = $("#fc-deck");
+  $("#fc-pick").hidden = going && !FC.pick;
+  deck.hidden = !going; deck.setAttribute("aria-expanded", going && FC.pick ? "true" : "false");
+  $("#fc-deck-n").textContent = fcDeckName();
   $("#fc-shuffle").disabled = empty || done;
   $("#fc-shuffle").hidden = empty || done; $("#fc-known-n").hidden = done; // nothing to shuffle, and the round summary says it
   if (current === "flashcards") paintSession(); // a finished or empty round brings the page's navigation back
@@ -3065,7 +3149,7 @@ function fcFlip(){ if (!FC.deck.length || FC.pos >= FC.deck.length) return; FC.f
 function fcGo(p){ FC.pos = Math.max(0, p); FC.flipped = false; fcRender(true); keepFocus(); }
 function fcMark(kind){
   if (!FC.flipped || FC.pos >= FC.deck.length) return;
-  var c = CARDS[FC.deck[FC.pos]]; FC.marks[FC.pos] = kind;
+  var c = CARDS[FC.deck[FC.pos]]; FC.marks[FC.pos] = kind; FC.pick = false;
   if (kind === "k") known[c.t] = true; else delete known[c.t];
   gset("known", Object.keys(known)); srsMark(c.t, kind === "k"); actAdd("cards"); fcGo(FC.pos + 1);
 }
@@ -3079,8 +3163,13 @@ function fcSummary(){
   var back = (next != null ? " The cards you knew come back from " + dayLabel(next - now) + "." : "") + (l ? " The ones you're still learning are due again today." : "");
   $("#fc-done-text").textContent = (l === 0 ? "Try another area, or check yourself with practice questions." : "You knew " + k + " and are still learning " + l + ". Go through those " + l + " again while they're fresh.") + back;
   var again = $("#fc-again"); again.hidden = l === 0; again.textContent = "Review the " + l + " I'm still learning";
+  // the next round of this set (the cards still being learned come first in it); none if those are all that is left
+  var pool = fcPool(), mine = toSet(FC.learning.map(String)), more = pool.filter(function(i){ return !mine[i]; }).length;
+  var next = $("#fc-restart"), n = FC.size ? Math.min(FC.size, pool.length) : pool.length;
+  next.hidden = !more; next.textContent = FC.size ? "Next " + plural(n, "card") : "Start a new round";
+  next.classList.toggle("primary", l === 0);
   var qz = $("#fc-quiz"); qz.setAttribute("data-qmode", FC.d > 0 ? "d" + FC.d : "quick"); qz.href = vHref("practice");
-  var a = document.activeElement; if (!a || a === document.body || a.offsetParent === null) (l ? again : $("#fc-restart")).focus({ preventScroll: true });
+  var a = document.activeElement; if (!a || a === document.body || a.offsetParent === null) (l ? again : more ? next : qz).focus({ preventScroll: true });
 }
 /* swipe the turned card: right for "I knew it", left for "still learning" (the buttons and keys stay).
    The card follows the finger; a short drag springs back; a drag never also counts as a tap. */
@@ -3119,6 +3208,14 @@ $("#fc-again").addEventListener("click", function(){ fcNewRound(FC.learning.slic
 $("#fc-restart").addEventListener("click", function(){ fcNewRound(); });
 $("#fc-shuffle").addEventListener("click", function(){ FC.deck = shuffle(FC.deck); FC.pos = 0; FC.marks = {}; FC.flipped = false; fcRender(true); });
 $("#fc-hide").addEventListener("change", function(e){ FC.hide = e.target.checked; fcNewRound(); });
+$("#fc-size").addEventListener("change", function(e){ var n = parseInt(e.target.value, 10); FC.size = FC_SIZES.indexOf(n) >= 0 ? n : 20; store.set("hub:fcsize", FC.size); fcNewRound(); });
+/* the slim bar's card button: the card choices come back (to change set, which starts a new round) */
+$("#fc-deck").addEventListener("click", function(){
+  FC.pick = !FC.pick; fcRender(false);
+  if (!FC.pick) return;
+  var pick = $("#fc-pick"), on = $('#fc-filter .chip[aria-pressed="true"]') || $("#fc-filter .chip");
+  pick.scrollIntoView({ block: "nearest" }); fcShowChip(); if (on) on.focus({ preventScroll: true });
+});
 $("#fc-show-all").addEventListener("click", function(){ $("#fc-hide").checked = false; FC.hide = false; fcNewRound(); });
 function fcKey(e, tag){
   if ($("#fc-run").hidden) return;
@@ -3406,6 +3503,7 @@ function resetAll(){
   var res = store.get("hub:resume", null); if (res && parseHash(res.hash).slug === G.slug) store.set("hub:resume", null);
   MK = null; mockStop();
   resetMemory();
+  FC.hide = false; $("#fc-hide").checked = false;
   paintObjectives(); paintPlan(); fcNewRound(); qzView("setup"); paintSetup(); paintHome(); resetIdle();
 }
 
@@ -3529,8 +3627,8 @@ document.addEventListener("keydown", function(e){
   if (current === "flashcards") fcKey(e, tag);
   else if (current === "practice" && qzScreen === "run") qzKey(e, tag);
 });
-/* scroll progress bar, header shadow, and a jump button that switches between "Bottom" and "Top" */
-var totop = $("#totop"), sprogBar = $("#sprog i"), topQueued = false, jumpDown = false, totopRoom = false;
+/* scroll progress bar, header shadow, and a button back to the top of a long page */
+var totop = $("#totop"), sprogBar = $("#sprog i"), topQueued = false, totopRoom = false;
 function paintTop(){
   var de = document.documentElement, max = Math.max(0, de.scrollHeight - window.innerHeight), y = window.scrollY;
   var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
@@ -3539,30 +3637,24 @@ function paintTop(){
   document.body.classList.toggle("scrolled", y > 4);
   // while answering or flipping cards the button would sit next to "Next", so it stays away
   var busy = current === "flashcards" || (current === "practice" && (qzScreen === "run" || qzScreen === "mock"));
-  // phones: a small ↑ that appears only well down a long page (never "Bottom"), so it rarely covers text
+  // one way only, back to the top, and only well down a long page (two screens), so it rarely covers text;
+  // phones get a small round ↑
   var phone = window.matchMedia && window.matchMedia("(max-width: 40em)").matches;
-  var show = !busy && max > 700 && y > (phone ? window.innerHeight * 2 : 240);
+  var show = !busy && max > 700 && y > window.innerHeight * 2;
   totop.hidden = !show; totop.classList.toggle("mini", phone);
   // on a page long enough for the button, its corner is kept clear for keyboard focus before it appears
   // (it shows only after the browser has scrolled a newly focused control into view)
   if (totopRoom !== (!busy && max > 700)) { totopRoom = !busy && max > 700; queueFit(); }
-  if (show) {
-    var down = !phone && p < 0.5;
-    if (down !== jumpDown || !totop.getAttribute("data-dir") || totop.getAttribute("data-mini") !== String(phone)) {
-      jumpDown = down; totop.setAttribute("data-dir", down ? "down" : "up"); totop.setAttribute("data-mini", String(phone));
-      totop.textContent = down ? "↓ Bottom" : phone ? "↑" : "↑ Top";
-      totop.setAttribute("aria-label", down ? "Jump to the bottom of the page" : "Back to top");
-    }
+  if (show && totop.getAttribute("data-mini") !== String(phone)) {
+    totop.setAttribute("data-mini", String(phone)); totop.textContent = phone ? "↑" : "↑ Top"; totop.setAttribute("aria-label", "Back to top");
   }
 }
 function queueTop(){ if (topQueued) return; topQueued = true; requestAnimationFrame(function(){ topQueued = false; paintTop(); }); }
 window.addEventListener("scroll", queueTop, { passive: true });
 window.addEventListener("resize", queueTop);
 if (window.ResizeObserver) new ResizeObserver(queueTop).observe(document.body);
-totop.addEventListener("click", function(){
-  var de = document.documentElement;
-  window.scrollTo({ top: jumpDown ? de.scrollHeight : 0, behavior: smooth() });
-});
+// the button goes once the page is back at the top, so keyboard focus moves to the page heading
+totop.addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: smooth() }); focusView(); });
 $("#ft-top").addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: smooth() }); });
 
 /* site navigation (header) and guide links (header menu and footer) */
@@ -3952,6 +4044,7 @@ function applyStoredSettings(){
   themePref = savedTheme(); applyTheme();
   notesModeSet(store.get("hub:mode", "full") === "quick" ? "quick" : "full");
   applyReading();
+  FC.size = fcSizeSaved(); $("#fc-size").value = String(FC.size);
   AT.view = store.get("atlas:view", "cards"); if (["cards", "timeline", "lineage"].indexOf(AT.view) < 0) AT.view = "cards";
 }
 function backupRestore(b){
@@ -4548,7 +4641,7 @@ function tourClose(){ $("#tour").hidden = true; store.set("hub:tour", "done"); }
 function tourShow(){ tourOpen(); $("#tour").scrollIntoView({ behavior: smooth(), block: "nearest" }); $("#tour-next").focus({ preventScroll: true }); }
 $("#tour-start").addEventListener("click", tourShow);
 $("#g-pick").addEventListener("click", function(){
-  var c = $("#chooser"); c.classList.add("open"); $("#pick-toggle").setAttribute("aria-expanded", "true");
+  var c = $("#chooser"); c.hidden = false; c.classList.add("open"); $("#pick-toggle").setAttribute("aria-expanded", "true");
   c.scrollIntoView({ behavior: smooth(), block: "start" });
   var first = $("#pick .chip"); if (first) first.focus({ preventScroll: true });
 });
@@ -4758,7 +4851,7 @@ function atCards(body, list){
     if (items.length) groups.push([c[0], c[1], atColor(c[0]), items]);
   });
   // phones: each group folds to a heading with its count (Retiring soon starts open); larger screens show them all
-  var phone = atPhone.matches;
+  var phone = atPhone.matches, cols = 0;
   groups.forEach(function(gr){
     var key = gr[0], name = gr[1], items = gr[3], c = [key, name];
     var shown = !phone || (has(AT.unfold, key) ? AT.unfold[key] : key === "_retiring");
@@ -4771,10 +4864,14 @@ function atCards(body, list){
     }
     hl.appendChild(mk("i")); hl.appendChild(document.createTextNode(name)); hl.appendChild(mk("span", "at-n", String(items.length)));
     sec.appendChild(h);
-    if (!shown) { body.appendChild(sec); return; }
-    var FIRST = 6, g = mk("div", "at-grid"), open = !!AT.open[c[0]];
-    (open ? items : items.slice(0, FIRST)).forEach(function(v){ g.appendChild(atCard(v)); });
+    body.appendChild(sec);
+    if (!shown) return;
+    var g = mk("div", "at-grid"), open = !!AT.open[c[0]];
     sec.appendChild(g);
+    // two full rows at first (at least six cards); if the rest would fit in one more row, everything
+    cols = cols || atCols(g); var FIRST = Math.max(6, cols * 2); // every group is as wide as the first
+    if (items.length - FIRST <= cols) FIRST = items.length;
+    (open ? items : items.slice(0, FIRST)).forEach(function(v){ g.appendChild(atCard(v)); });
     if (items.length > FIRST) {
       var b = mk("button", "btn sm at-more", open ? "Show fewer" : "Show all " + items.length + " in " + c[1]); b.type = "button";
       b.setAttribute("aria-expanded", open ? "true" : "false"); b.setAttribute("data-cat-more", c[0]);
@@ -4784,8 +4881,12 @@ function atCards(body, list){
       });
       sec.appendChild(b);
     }
-    body.appendChild(sec);
   });
+}
+/* how many cards fit across a grid as it is laid out now (three if it isn't laid out yet) */
+function atCols(grid){
+  var t = getComputedStyle(grid).gridTemplateColumns, n = t && t !== "none" ? t.split(" ").filter(Boolean).length : 0;
+  return n || 3;
 }
 function atTimeline(body, list){
   var a = ATLAS, ev = [], now = new Date();
@@ -5081,7 +5182,7 @@ function planSteps(st){
     }
     if (!st.due && unknown && (studyDays || !untick.length)) {
       var n = studyDays ? Math.ceil(unknown / studyDays) : Math.min(unknown, 10);
-      lead.push({ t: "Learn " + plural(n, "new flashcard"), href: href("flashcards"), fresh: true, min: Math.max(2, Math.ceil(n / 4)) });
+      lead.push({ t: "Learn " + plural(n, "new flashcard"), href: href("flashcards"), fresh: n, min: Math.max(2, Math.ceil(n / 4)) });
     }
     if (!untick.length && mostKnown && st.best != null && st.best >= 80 && !st.due && !weak) lead.unshift({ t: "Skim the cheat sheet", href: href("cheatsheet"), min: 10 });
     if (!busy) {
@@ -5139,7 +5240,7 @@ function drawPlan(g, steps, list, time){
     var li = mk("li"), a = mk("a", null, s.t); a.href = s.href;
     if (s.qmode) { a.setAttribute("data-qmode", s.qmode); a.setAttribute("data-qslug", g.slug); }
     if (s.due || s.fresh || s.planDay) a.addEventListener("click", function(){
-      if (s.due) pendingDue = g.slug; else if (s.fresh) pendingNew = g.slug; else pendingPlanDay = { slug: g.slug, id: s.planDay };
+      if (s.due) pendingDue = g.slug; else if (s.fresh) pendingNew = { slug: g.slug, n: s.fresh }; else pendingPlanDay = { slug: g.slug, id: s.planDay };
       if (location.hash === a.getAttribute("href")) route(true);
     });
     li.appendChild(a); list.appendChild(li);
@@ -5154,6 +5255,8 @@ function paintToday(){
   paintStreak(); paintDone($(".cont"), $("#g-done"), $("#g-more"), null);
   $("#g-plan").hidden = $("#g-study").hidden = starter;
   $("#g-start").hidden = $("#g-pick").hidden = $("#g-tour-row").hidden = !starter;
+  // the starter card asks "Not sure which exam?" itself; the picker under Your guides waits until that is pressed
+  var ch = $("#chooser"); ch.hidden = starter && !ch.classList.contains("open");
   paintResume();
   if (starter) {
     $("#g-cont-eyebrow").textContent = "Start here";
@@ -5233,16 +5336,28 @@ function startOffline(){
   navigator.serviceWorker.addEventListener("controllerchange", offlineCheck); // an updated worker has taken over
   if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) keepStorage();
 }
-/* a short notice when the connection drops or comes back; offline it stays until dismissed or back online */
-var netTimer = null;
-function netSay(text, stay){
-  var n = $("#net-note"); $("#net-text").textContent = text; n.hidden = false; n.classList.toggle("off", !!stay);
-  clearTimeout(netTimer); if (!stay) netTimer = setTimeout(function(){ n.hidden = true; }, 4000);
+/* a short notice when the connection drops or comes back. Offline, it shrinks after a few seconds to a
+   small "Offline" badge in the header (which shows the notice again); it also gets out of the way of
+   anything that takes keyboard focus beneath it */
+var netTimer = null, netOff = navigator.onLine === false, NET_OFF = "You're offline. Guides saved on this device still work.";
+function netSay(text){
+  var n = $("#net-note"); $("#net-text").textContent = text; n.hidden = false; $("#net-badge").hidden = true;
+  clearTimeout(netTimer); netTimer = setTimeout(netHide, netOff ? 6000 : 4000);
 }
-window.addEventListener("offline", function(){ netSay("You're offline. Guides saved on this device still work.", true); });
-window.addEventListener("online", function(){ netSay("Back online.", false); });
-$("#net-x").addEventListener("click", function(){ clearTimeout(netTimer); $("#net-note").hidden = true; });
-if (navigator.onLine === false) netSay("You're offline. Guides saved on this device still work.", true);
+function netHide(){ clearTimeout(netTimer); $("#net-note").hidden = true; $("#net-badge").hidden = !netOff; }
+window.addEventListener("offline", function(){ netOff = true; netSay(NET_OFF); });
+window.addEventListener("online", function(){ netOff = false; netSay("Back online."); });
+$("#net-x").addEventListener("click", netHide);
+$("#net-badge").addEventListener("click", function(){ netSay(NET_OFF); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !$("#net-note").hidden) netHide(); });
+function netCovers(el){
+  var n = $("#net-note"); if (n.hidden || n.contains(el) || !el.getBoundingClientRect) return false;
+  var a = n.getBoundingClientRect(), b = el.getBoundingClientRect();
+  return b.bottom > a.top && b.top < a.bottom && b.right > a.left && b.left < a.right;
+}
+// checked again after the browser has scrolled the focused control into view
+document.addEventListener("focusin", function(e){ var t = e.target; if (netCovers(t)) netHide(); else requestAnimationFrame(function(){ if (document.activeElement === t && netCovers(t)) netHide(); }); });
+if (netOff) netSay(NET_OFF);
 $("#off-retry").addEventListener("click", function(){ offlineSay("Saving the guides for offline use…", false); keepStorage(); offlineCheck(); });
 /* ================= study sessions: a running quiz, mock exam or flashcard round =================
    While a round runs, the back buttons, introduction and layout toggle give way to one slim bar

@@ -199,7 +199,7 @@ function atCards(body, list){
     if (items.length) groups.push([c[0], c[1], atColor(c[0]), items]);
   });
   // phones: each group folds to a heading with its count (Retiring soon starts open); larger screens show them all
-  var phone = atPhone.matches;
+  var phone = atPhone.matches, cols = 0;
   groups.forEach(function(gr){
     var key = gr[0], name = gr[1], items = gr[3], c = [key, name];
     var shown = !phone || (has(AT.unfold, key) ? AT.unfold[key] : key === "_retiring");
@@ -212,10 +212,14 @@ function atCards(body, list){
     }
     hl.appendChild(mk("i")); hl.appendChild(document.createTextNode(name)); hl.appendChild(mk("span", "at-n", String(items.length)));
     sec.appendChild(h);
-    if (!shown) { body.appendChild(sec); return; }
-    var FIRST = 6, g = mk("div", "at-grid"), open = !!AT.open[c[0]];
-    (open ? items : items.slice(0, FIRST)).forEach(function(v){ g.appendChild(atCard(v)); });
+    body.appendChild(sec);
+    if (!shown) return;
+    var g = mk("div", "at-grid"), open = !!AT.open[c[0]];
     sec.appendChild(g);
+    // two full rows at first (at least six cards); if the rest would fit in one more row, everything
+    cols = cols || atCols(g); var FIRST = Math.max(6, cols * 2); // every group is as wide as the first
+    if (items.length - FIRST <= cols) FIRST = items.length;
+    (open ? items : items.slice(0, FIRST)).forEach(function(v){ g.appendChild(atCard(v)); });
     if (items.length > FIRST) {
       var b = mk("button", "btn sm at-more", open ? "Show fewer" : "Show all " + items.length + " in " + c[1]); b.type = "button";
       b.setAttribute("aria-expanded", open ? "true" : "false"); b.setAttribute("data-cat-more", c[0]);
@@ -225,8 +229,12 @@ function atCards(body, list){
       });
       sec.appendChild(b);
     }
-    body.appendChild(sec);
   });
+}
+/* how many cards fit across a grid as it is laid out now (three if it isn't laid out yet) */
+function atCols(grid){
+  var t = getComputedStyle(grid).gridTemplateColumns, n = t && t !== "none" ? t.split(" ").filter(Boolean).length : 0;
+  return n || 3;
 }
 function atTimeline(body, list){
   var a = ATLAS, ev = [], now = new Date();

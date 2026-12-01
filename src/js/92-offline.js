@@ -44,14 +44,26 @@ function startOffline(){
   navigator.serviceWorker.addEventListener("controllerchange", offlineCheck); // an updated worker has taken over
   if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) keepStorage();
 }
-/* a short notice when the connection drops or comes back; offline it stays until dismissed or back online */
-var netTimer = null;
-function netSay(text, stay){
-  var n = $("#net-note"); $("#net-text").textContent = text; n.hidden = false; n.classList.toggle("off", !!stay);
-  clearTimeout(netTimer); if (!stay) netTimer = setTimeout(function(){ n.hidden = true; }, 4000);
+/* a short notice when the connection drops or comes back. Offline, it shrinks after a few seconds to a
+   small "Offline" badge in the header (which shows the notice again); it also gets out of the way of
+   anything that takes keyboard focus beneath it */
+var netTimer = null, netOff = navigator.onLine === false, NET_OFF = "You're offline. Guides saved on this device still work.";
+function netSay(text){
+  var n = $("#net-note"); $("#net-text").textContent = text; n.hidden = false; $("#net-badge").hidden = true;
+  clearTimeout(netTimer); netTimer = setTimeout(netHide, netOff ? 6000 : 4000);
 }
-window.addEventListener("offline", function(){ netSay("You're offline. Guides saved on this device still work.", true); });
-window.addEventListener("online", function(){ netSay("Back online.", false); });
-$("#net-x").addEventListener("click", function(){ clearTimeout(netTimer); $("#net-note").hidden = true; });
-if (navigator.onLine === false) netSay("You're offline. Guides saved on this device still work.", true);
+function netHide(){ clearTimeout(netTimer); $("#net-note").hidden = true; $("#net-badge").hidden = !netOff; }
+window.addEventListener("offline", function(){ netOff = true; netSay(NET_OFF); });
+window.addEventListener("online", function(){ netOff = false; netSay("Back online."); });
+$("#net-x").addEventListener("click", netHide);
+$("#net-badge").addEventListener("click", function(){ netSay(NET_OFF); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !$("#net-note").hidden) netHide(); });
+function netCovers(el){
+  var n = $("#net-note"); if (n.hidden || n.contains(el) || !el.getBoundingClientRect) return false;
+  var a = n.getBoundingClientRect(), b = el.getBoundingClientRect();
+  return b.bottom > a.top && b.top < a.bottom && b.right > a.left && b.left < a.right;
+}
+// checked again after the browser has scrolled the focused control into view
+document.addEventListener("focusin", function(e){ var t = e.target; if (netCovers(t)) netHide(); else requestAnimationFrame(function(){ if (document.activeElement === t && netCovers(t)) netHide(); }); });
+if (netOff) netSay(NET_OFF);
 $("#off-retry").addEventListener("click", function(){ offlineSay("Saving the guides for offline use…", false); keepStorage(); offlineCheck(); });

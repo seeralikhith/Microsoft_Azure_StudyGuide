@@ -108,7 +108,9 @@ function route(scrollTop){
   if (r.view === "home") paintHome();
   if (r.view === "flashcards") {
     if (pendingDue === G.slug) { pendingDue = null; fcSetDomain(-1); }
-    else if (pendingNew === G.slug) { pendingNew = null; FC.hide = true; $("#fc-hide").checked = true; fcSetDomain(0); } // "learn new flashcards": skip the known ones
+    else if (pendingNew && pendingNew.slug === G.slug) { // "learn N new flashcards": a round of those N, skipping known ones
+      FC.once = pendingNew.n || 0; pendingNew = null; FC.hide = true; $("#fc-hide").checked = true; fcSetDomain(0);
+    }
     else paintDueChip();
     fcShowChip(); // the row can only be measured once the view is shown
     paintSession();

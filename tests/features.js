@@ -14,6 +14,9 @@ async () => {
   try {
     // home: filters
     await go("guides", 600);
+    expect("topic, progress and level filters fold behind one button", !q("#gf-topics").offsetParent && !!q("#gf-more").offsetParent, true);
+    expect("the progress filter waits until a guide is started", q("#gf-prog").hidden, true);
+    expect("no count until something is filtered", q("#gf-count").textContent, "");
     qa("#gf-lvl button")[1].click();
     expect("fundamentals filter", shown(".gcard").length, 3);
     expect("filter button highlighted", qa("#gf-lvl button")[1].getAttribute("aria-pressed"), "true");
@@ -127,10 +130,20 @@ async () => {
     // flashcard schedule
     await go("pl-300-flashcards", 1500);
     expect("flashcards are a focused session with a way out", document.body.classList.contains("in-session") + " " + q("#fc-exit").getAttribute("href"), "true #pl-300");
+    expect("a round is 20 cards", q("#fc-count").textContent, "Card 1 of 20");
+    expect("which cards: shown until the first card is marked", q("#fc-pick").hidden + " " + q("#fc-deck").hidden, "false true");
     q('#fc-filter [data-fd="0"]').click(); q("#fc-show").click(); q("#fc-learn").click(); await wait(80);
+    expect("then they fold into one button in the slim bar", q("#fc-pick").hidden + " " + q("#fc-deck").hidden + " " + q("#fc-deck").textContent, "true false Change cards: All cards");
+    q("#fc-deck").click(); await wait(60);
+    expect("the button brings the choices back", q("#fc-pick").hidden + " " + q("#fc-deck").getAttribute("aria-expanded") + " " + document.activeElement.getAttribute("data-fd"), "false true 0");
+    q("#fc-deck").click(); await wait(60);
     expect("still-learning card is due", q('#fc-filter [data-fd="-1"]').textContent, "Due today (1)");
     q("#fc-show").click(); q("#fc-knew").click(); await wait(80);
     expect("known card is scheduled later", q('#fc-filter [data-fd="-1"]').textContent, "Due today (1)");
+    const size = q("#fc-size"); size.value = "0"; size.dispatchEvent(new Event("change", { bubbles: true })); await wait(60);
+    expect("a round can be the whole set", q("#fc-count").textContent + " " + localStorage.getItem("hub:fcsize"), "Card 1 of 97 0");
+    expect("the cards still being learned come first", q("#fc-term").textContent, (await (await fetch("guides/pl-300.json")).json()).cards[0].t);
+    size.value = "20"; size.dispatchEvent(new Event("change", { bubbles: true })); await wait(60);
     await go("guides", 600);
     expect("home shows due cards", q("#g-due-title").textContent, "1 flashcard due today");
     q("#g-due-list a").click(); await wait(600);
@@ -172,11 +185,13 @@ async () => {
     // weak areas, resume, reading size
     // record one wrong answer on purpose, then reopen the guide so it is read again
     await go("pl-300", 600);
+    expect("once some cards are known, rounds skip them", q("#fc-hide").checked, true);
     const bank = await (await fetch("guides/dp-900.json")).json();
     localStorage.setItem("dp900:qlast", JSON.stringify({ [bank.qs[0].q]: 0 }));
     await go("dp-900", 600);
     expect("weak areas shown inside their exam area", qa("#areas .area .area-focus").length > 0 && q("#weak").hidden, true);
     expect("the tick is in the objective's heading too", (await go("dp-900-notes", 700), qa(".ohead .otick input[data-obj]").length), 11);
+    expect("one name for the tick", q(".ohead .otick span").textContent + " | " + q(".gotit").textContent.trim(), "I can explain this | I can explain this");
     q('.ohead .otick input[data-obj="1.1"]').click(); await wait(60);
     expect("both ticks agree", q('.gotit input[data-obj="1.1"]').checked, true);
     q('.ohead .otick input[data-obj="1.1"]').click(); await wait(60);
@@ -239,8 +254,10 @@ async () => {
     expect("three home zones", qa(".zone-h").map((h) => h.textContent).join(), "Today,Your guides,Tools");
     expect("one starter card on a first visit", !q("#g-start").hidden && q("#g-study").hidden && q("#tour").hidden, true);
     expect("starter card is labelled for a first visit", q("#g-cont-eyebrow").textContent, "Start here");
+    expect("a first visit is asked to pick an exam", q("#hub-h1").textContent, "Pick your exam");
+    expect("one way to the exam picker on a first visit", q("#chooser").hidden, true);
     q("#g-pick").click(); await wait(60);
-    expect("not sure opens the exam picker", q("#pick-toggle").getAttribute("aria-expanded"), "true");
+    expect("not sure opens the exam picker", q("#pick-toggle").getAttribute("aria-expanded") + " " + q("#chooser").hidden, "true false");
     q("#tour-start").click();
     expect("tour opens from the starter card", !q("#tour").hidden, true);
     for (let i = 0; i < 3; i++) q("#tour-next").click();
@@ -256,8 +273,10 @@ async () => {
     expect("daily pace", /objective.* a day/.test(q("#ex-pace").textContent), true);
     const learn = qa("#next-steps a").find((a) => /^Learn \d+ new flashcards?$/.test(a.textContent));
     expect("plan paces new flashcards by the exam date", !!learn, true);
+    const fresh = learn ? learn.textContent.match(/\d+/)[0] : "?";
     if (learn) { learn.click(); await wait(800); }
     expect("new flashcards skip the known ones", location.hash + " " + q("#fc-hide").checked, "#dp-600-flashcards true");
+    expect("the round is the plan's number of new cards", q("#fc-count").textContent, "Card 1 of " + fresh);
     await go("dp-600-plan", 600);
     expect("plan days get dates", qa(".day .when").length > 5, true);
     await go("guides", 600);
@@ -333,6 +352,13 @@ async () => {
     expect("every guide card has a Details toggle for phones", qa(".gcard .gmore").length + " " + (q(".gcard .gmore").offsetParent === null), "9 true");
     await go("services", 1500);
     expect("retiring services come first", q("#atlas .at-sec").getAttribute("data-cat") + " " + q("#atlas .at-sec .at-sec-h").textContent.indexOf("Retiring soon"), "_retiring 0");
+    const rg = q('#atlas .at-sec[data-cat="_retiring"] .at-grid'), cols = getComputedStyle(rg).gridTemplateColumns.split(" ").length;
+    expect("a group shows full rows, or all of it", rg.children.length % cols === 0 || !q('#atlas .at-sec[data-cat="_retiring"] .at-more'), true);
+    window.scrollTo(0, 300); await wait(200);
+    expect("no jump button near the top", q("#totop").hidden, true);
+    window.scrollTo(0, innerHeight * 3); await wait(200);
+    expect("the jump button only goes back to the top", q("#totop").hidden + " " + q("#totop").textContent, "false ↑ Top");
+    window.scrollTo(0, 0);
 
     // flashcards: swipe the turned card; a finished round says when the cards come back
     await go("dp-750-flashcards", 1500);
@@ -342,9 +368,13 @@ async () => {
     ptr("pointerdown", x0); ptr("pointermove", x0 + 60); ptr("pointermove", x0 + 200); ptr("pointerup", x0 + 200); card.click(); await wait(80);
     expect("swiping right marks the card known, and isn't also a tap", q("#fc-k").textContent + " · " + q("#fc-count").textContent.split(" of ")[0], "1 knew · Card 2");
     await go("ai-901-flashcards", 1500);
+    const firstTerm = q("#fc-term").textContent;
     for (let n = 0; n < 200 && q("#fc-done").hidden; n++) { q("#fc-show").click(); q("#fc-knew").click(); }
     await wait(100);
     expect("a finished round says when the cards come back", /come back from \d+ \w{3}\./.test(q("#fc-done-text").textContent) + " " + q("#fc-shuffle").hidden, "true true");
+    expect("and offers the next cards", q("#fc-restart").hidden + " " + q("#fc-restart").textContent, "false Next 20 cards");
+    q("#fc-restart").click(); await wait(80);
+    expect("the next round goes on to cards not seen yet", q("#fc-count").textContent + " " + (q("#fc-term").textContent !== firstTerm), "Card 1 of 20 true");
 
     // Today: done for today, and days in a row; the connection notice
     localStorage.clear();
@@ -355,12 +385,18 @@ async () => {
     await go("guides", 1200);
     expect("done for today", q(".cont").classList.contains("done-today") + " " + q("#g-done").textContent.indexOf("Done for today: you ticked 1 objective"), "true 0");
     expect("days in a row", q("#g-streak").textContent, "Studied today · 3 days in a row");
+    expect("a returning visitor is welcomed back, with the exam picker after their guides", q("#hub-h1").textContent + " " + q(".zone-guides").lastElementChild.id + " " + q("#chooser").hidden, "Welcome back chooser false");
+    expect("the progress filter appears once a guide is started", q("#gf-prog").hidden, false);
     q("#g-more").click();
     expect("keep going shows the next steps", qa("#g-plan-steps a").filter((a) => a.offsetParent).length > 0, true);
     window.dispatchEvent(new Event("offline")); await wait(30);
     expect("offline is announced", !q("#net-note").hidden && /offline/.test(q("#net-text").textContent), true);
+    q("#net-x").click(); await wait(30);
+    expect("the notice shrinks to a badge in the header", q("#net-note").hidden + " " + q("#net-badge").hidden, "true false");
+    q("#net-badge").click(); await wait(30);
+    expect("the badge shows the notice again", !q("#net-note").hidden && /offline/.test(q("#net-text").textContent), true);
     window.dispatchEvent(new Event("online")); await wait(30);
-    expect("back online is announced", q("#net-text").textContent, "Back online.");
+    expect("back online is announced", q("#net-text").textContent + " " + q("#net-badge").hidden, "Back online. true");
     q("#net-x").click();
     localStorage.clear();
 

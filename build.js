@@ -3,6 +3,8 @@
 //   node build.js                      -> index.html + guides/<exam>.json
 //   node build.js --artifact <file>    -> also writes a body-only page fragment
 //                                         (for hosts that add their own <html>/<head>/<body>)
+//   node build.js --lengths            -> also lists the practice questions whose right answer is
+//                                         the longest option (the build warns when a guide has too many)
 //
 // Each guide lives in src/guides/<exam>/ as notes.html, sheet.html, plan.html and data.js
 // (module.exports = { cards: [...], qs: [...] }). The build validates every guide and
@@ -20,7 +22,7 @@ fs.mkdirSync(outDir, { recursive: true });
 // exam slug -> number of skill domains in the official outline
 const DOMAINS = { "az-900": 3, "dp-900": 4, "ai-901": 2, "pl-300": 4, "dp-600": 3, "dp-700": 3, "dp-750": 4, "dp-300": 5, "dp-800": 3 };
 
-const READY = [], COUNTS = {}, problems = [];
+const READY = [], COUNTS = {}, LENGTHS = {}, problems = [];
 for (const slug of Object.keys(DOMAINS)) {
   const dir = path.join(src, "guides", slug);
   if (!fs.existsSync(path.join(dir, "data.js"))) continue;
@@ -59,6 +61,14 @@ for (const slug of Object.keys(DOMAINS)) {
     if (!objSet.has(q.s)) p("question " + i + " -> unknown objective " + q.s);
     if (!(q.d >= 1 && q.d <= nd) || String(q.s).split(".")[0] !== String(q.d)) p("question " + i + " domain mismatch");
   });
+  // a warning, not an error: a right answer that is simply the longest option can be picked without knowing the topic
+  const textLen = (s) => String(s).replace(/<[^>]+>/g, "").trim().length;
+  const single = qs.filter((q) => Array.isArray(q.a) && q.a.length === 1 && Array.isArray(q.o) && q.o.length >= 3);
+  LENGTHS[slug] = {
+    n: single.length,
+    chance: single.reduce((a, q) => a + 1 / q.o.length, 0),
+    longest: single.filter((q) => { const l = q.o.map(textLen), r = l[q.a[0]]; return l.every((x, k) => k === q.a[0] || x < r); })
+  };
   (scen || []).forEach((c, i) => {
     if (!objSet.has(c.s)) p("scenario " + i + " -> unknown objective " + c.s);
     if (String(c.s).split(".")[0] !== String(c.d)) p("scenario " + i + " domain mismatch");
@@ -198,3 +208,18 @@ if (ai > 0 && process.argv[ai + 1]) {
 
 console.log("index.html " + page.length + " chars");
 for (const s of READY) console.log("guides/" + s + ".json  " + COUNTS[s].obj + " objectives, " + COUNTS[s].cards + " cards, " + COUNTS[s].qs + " questions");
+
+// Answers that give themselves away by length (aim: the right answer is the longest option in at most 35% of a guide's questions).
+// `node build.js --lengths` lists the questions to rewrite.
+const LIMIT = 0.35, pct = (a, b) => Math.round(100 * a / b) + "%";
+const rated = READY.filter((s) => LENGTHS[s] && LENGTHS[s].n), over = rated.filter((s) => LENGTHS[s].longest.length / LENGTHS[s].n > LIMIT);
+if (over.length) {
+  const all = rated.reduce((a, s) => a + LENGTHS[s].n, 0), hit = rated.reduce((a, s) => a + LENGTHS[s].longest.length, 0), chance = rated.reduce((a, s) => a + LENGTHS[s].chance, 0);
+  console.log("\nWarning: answers that can be guessed by length. In " + pct(hit, all) + " of single-answer questions the right answer is the longest option (by chance it would be about " + pct(chance, all) + "). " +
+    "Over " + pct(LIMIT, 1) + ": " + over.map((s) => s.toUpperCase() + " " + pct(LENGTHS[s].longest.length, LENGTHS[s].n)).join(", ") + ".");
+  if (process.argv.includes("--lengths")) over.forEach((s) => {
+    console.log("\n" + s.toUpperCase() + ", " + LENGTHS[s].longest.length + " questions whose right answer is the longest option:");
+    LENGTHS[s].longest.forEach((q) => { const t = q.q.replace(/<[^>]+>/g, "").trim(); console.log("  - " + (t.length > 100 ? t.slice(0, 99) + "…" : t)); });
+  });
+  else console.log("Run `node build.js --lengths` to list them.");
+}

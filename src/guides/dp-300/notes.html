@@ -56,7 +56,7 @@ az sql db create -g rg-data -s sql-contoso -n SalesDb \
   --min-capacity 0.5 --capacity 4 --auto-pause-delay 60 \
   --backup-storage-redundancy Zone</code></pre>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>SQL Agent, cross-database queries and Database Mail point to Managed Instance (or a VM), not SQL Database.</li><li>Elastic pools are a SQL Database feature; Managed Instance has instance pools instead.</li><li>Auto-pause applies to General Purpose serverless, not provisioned compute.</li><li>Needing the OS, SSRS or a specific SQL Server version means a VM.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-1-1" data-obj="1.1"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-1-1" data-obj="1.1"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-1-2" data-short="Scale and performance">
@@ -93,7 +93,7 @@ CREATE TABLE dbo.Sales (SaleDate date NOT NULL, Amount money)
 ALTER INDEX IX_Sales_Date ON dbo.Sales REBUILD WITH (DATA_COMPRESSION = PAGE);</code></pre>
     <div class="callout tip"><span class="lbl">Remember</span><p>Estimate compression savings first with <code>sp_estimate_data_compression_savings</code>. Compression trades a little CPU for less I/O.</p></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Read scale-out is not available in General Purpose.</li><li>Moving between Hyperscale and other tiers is limited; plan before choosing Hyperscale.</li><li>Read-only caching suits data disks; the log disk should use no caching.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-1-2" data-obj="1.2"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-1-2" data-obj="1.2"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-1-3" data-short="Migration strategy">
@@ -129,7 +129,7 @@ ALTER INDEX IX_Sales_Date ON dbo.Sales REBUILD WITH (DATA_COMPRESSION = PAGE);</
       <li>Older material mentions Data Migration Assistant; Azure Migrate is now the assessment starting point.</li>
     </ul>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>“Minimal downtime” means an online method: DMS online, Managed Instance link, LRS or replication.</li><li>A BACPAC isn't a backup; it's a logical export of schema and data.</li><li>SQL Database can't restore a native .bak file; Managed Instance and VMs can.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-1-3" data-obj="1.3"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-1-3" data-obj="1.3"> I can explain this</label>
   </div>
 </section>
 
@@ -173,7 +173,7 @@ ALTER ROLE OrderWriter ADD MEMBER [app-orders];</code></pre>
     </table></div>
     <div class="callout tip"><span class="lbl">Remember</span><p>Permissions resolve as: an explicit <strong>DENY</strong> wins over any GRANT. REVOKE just removes a GRANT or DENY.</p></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>A server admin can't be removed with T-SQL; change it on the server resource.</li><li>Contained users don't need a login in master.</li><li>Giving someone Azure Contributor on the server doesn't let them query data.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-2-1" data-obj="2.1"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-2-1" data-obj="2.1"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-2-2" data-short="Data at rest and in transit">
@@ -208,7 +208,7 @@ ALTER ROLE OrderWriter ADD MEMBER [app-orders];</code></pre>
       <li><strong>Private endpoints</strong> give the server a private IP in your virtual network; then set public network access to disabled.</li>
     </ul>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>DBAs must not see salary values: Always Encrypted, not TDE or masking.</li><li>A customer-managed TDE key in Key Vault needs soft delete and purge protection; losing it makes the database inaccessible.</li><li>Database-level firewall rules can't be created in the portal.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-2-2" data-obj="2.2"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-2-2" data-obj="2.2"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-2-3" data-short="Compliance controls">
@@ -250,7 +250,7 @@ CREATE SECURITY POLICY Security.RepFilter
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Masking isn't encryption: users with ad hoc query access can infer values, and admins see everything.</li><li>Server-level auditing covers all databases on the server, in addition to any database-level audit.</li><li>Append-only ledger tables block updates and deletes; updatable ledger tables keep a history.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-2-3" data-obj="2.3"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-2-3" data-obj="2.3"> I can explain this</label>
   </div>
 </section>
 
@@ -290,7 +290,7 @@ CREATE SECURITY POLICY Security.RepFilter
 FROM sys.dm_db_resource_stats
 ORDER BY end_time DESC;</code></pre>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>sys.dm_db_resource_stats covers about an hour; for two weeks of history use sys.resource_stats in master.</li><li>SQL Profiler isn't the answer in Azure SQL; use Extended Events.</li><li>Metrics are kept for 93 days; send logs to Log Analytics for longer analysis.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-3-1" data-obj="3.1"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-3-1" data-obj="3.1"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-3-2" data-short="Query performance">
@@ -329,7 +329,7 @@ EXEC sp_query_store_force_plan @query_id = 42, @plan_id = 7;</code></pre>
     </ul>
     <div class="callout tip"><span class="lbl">Remember</span><p><strong>Parameter sniffing</strong>: a plan compiled for one parameter value is reused for very different values. Fixes include Query Store hints, <code>OPTION (RECOMPILE)</code>, <code>OPTIMIZE FOR</code> and parameter-sensitive plan optimization at compatibility level 160.</p></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>A big gap between estimated and actual rows suggests stale statistics.</li><li>Deadlocks are captured automatically by the system_health session (in SQL Server) or Extended Events.</li><li>Query Store in READ_ONLY mode stops capturing new data, often because it's full.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-3-2" data-obj="3.2"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-3-2" data-obj="3.2"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-3-3" data-short="Optimal configuration">
@@ -366,7 +366,7 @@ ALTER DATABASE CURRENT SET AUTOMATIC_TUNING (FORCE_LAST_GOOD_PLAN = ON, CREATE_I
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Automatic index creation and dropping is SQL Database only, not Managed Instance.</li><li>Rebuilding an index also updates its statistics; reorganizing doesn't.</li><li>Accelerated database recovery is always on in Azure SQL Database and speeds up rollback and recovery.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-3-3" data-obj="3.3"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-3-3" data-obj="3.3"> I can explain this</label>
   </div>
 </section>
 
@@ -408,7 +408,7 @@ EXEC sp_update_job      @job_name = N'Nightly index maintenance',
     </table></div>
     <div class="callout tip"><span class="lbl">Remember</span><p>When a job fails, check <strong>job history</strong> (<code>msdb.dbo.sysjobhistory</code> or the Job Activity Monitor) and the step's output; most failures are permissions or a missing object.</p></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>“Schedule a T-SQL job against SQL Database” → elastic jobs, not SQL Agent.</li><li>Operators need Database Mail configured before email notifications work.</li><li>Managed Instance doesn't support CmdExec or PowerShell job steps.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-4-1" data-obj="4.1"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-4-1" data-obj="4.1"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-4-2" data-short="Automate deployment">
@@ -436,7 +436,7 @@ SqlPackage /Action:Publish /SourceFile:Sales.dacpac `
   /TargetConnectionString:"Server=sql-contoso.database.windows.net;Database=SalesDb;Authentication=Active Directory Default"</code></pre>
     <div class="callout tip"><span class="lbl">Remember</span><p>Use <code>-WhatIf</code> or <code>az deployment group what-if</code> to preview changes before deploying.</p></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>ARM templates and Bicep create Azure resources; a DACPAC deploys schema inside a database.</li><li>Don't hard-code passwords in templates; use Key Vault references or Entra authentication.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-4-2" data-obj="4.2"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-4-2" data-obj="4.2"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-4-3" data-short="Database tasks in Azure">
@@ -468,7 +468,7 @@ EXEC jobs.sp_update_job @job_name = N'UpdateStats', @enabled = 1,
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>A target group that names a server includes databases added later; it re-evaluates at run time.</li><li>Steps should be idempotent: elastic jobs retry on failure.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-4-3" data-obj="4.3"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-4-3" data-obj="4.3"> I can explain this</label>
   </div>
 </section>
 
@@ -504,7 +504,7 @@ EXEC jobs.sp_update_job @job_name = N'UpdateStats', @enabled = 1,
     </table></div>
     <div class="callout tip"><span class="lbl">Remember</span><p>Failover group listeners: <code>&lt;fog&gt;.database.windows.net</code> always points to the primary; <code>&lt;fog&gt;.secondary.database.windows.net</code> points to the readable secondary. Apps don't change connection strings after failover.</p></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Active geo-replication isn't available for Managed Instance; use a failover group.</li><li>“Several databases must fail over together with the same connection string” → failover group.</li><li>Zone redundancy protects against a zone outage, not a region outage.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-5-1" data-obj="5.1"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-5-1" data-obj="5.1"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-5-2" data-short="Backup and restore">
@@ -543,7 +543,7 @@ RESTORE LOG Sales FROM URL = '…/Sales_log.trn'
       <div class="box"><span class="k">Tail-log backup</span><p>Back up the remaining log before restoring a damaged database to avoid losing recent work.</p></div>
     </div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>You can't overwrite an existing Azure SQL database with a restore; restore to a new name and swap.</li><li>Basic tier keeps PITR backups for at most seven days.</li><li>Hyperscale uses storage snapshots, so restores are fast regardless of size.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-5-2" data-obj="5.2"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-5-2" data-obj="5.2"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-5-3" data-short="Configure HA/DR">
@@ -574,6 +574,6 @@ az sql failover-group set-primary -g rg-data -s sql-contoso-neu -n fog-sales</co
       <li>Monitor replication lag with <code>sys.dm_geo_replication_link_status</code> (SQL Database) or the availability group dashboard.</li>
     </ul>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>A cloud witness (a storage account) is the usual quorum witness in Azure.</li><li>Multi-subnet availability groups don't need a load balancer for the listener.</li><li>Forced failover is for when the primary is unavailable; expect possible data loss.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-5-3" data-obj="5.3"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-5-3" data-obj="5.3"> I can explain this</label>
   </div>
 </section>

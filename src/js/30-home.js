@@ -123,6 +123,9 @@ function gfReset(){ GF.q = ""; GF.topic = ""; GF.prog = ""; GF.lvl = ""; gfSave(
 function renderHub(){
   var fund = $("#g-fund"), assoc = $("#g-assoc"), flat = $("#g-flat");
   fund.innerHTML = ""; assoc.innerHTML = ""; flat.innerHTML = "";
+  // "In progress / Not started" means nothing until a guide is started
+  var started = GUIDES.some(function(g){ return hasProgress(rawProgress(g)); });
+  $("#gf-prog").hidden = !started; if (!started && GF.prog) GF.prog = "";
   var list = gfSorted(GUIDES.filter(gfMatch)), grouped = GF.sort === "path";
   list.forEach(function(g){ (grouped ? (g.level === "Fundamentals" ? fund : assoc) : flat).appendChild(guideCard(g)); });
   $("#g-fund-tier").hidden = !grouped || !fund.children.length;
@@ -131,7 +134,8 @@ function renderHub(){
   $("#tier-flat").textContent = gfActive() ? "Matching guides" : "All guides";
   $("#tier-flat-sub").textContent = "Sorted " + GF_SORT[GF.sort];
   $("#gf-empty").hidden = list.length > 0;
-  $("#gf-count").textContent = list.length === GUIDES.length ? "Showing all " + GUIDES.length + " guides" : "Showing " + list.length + " of " + GUIDES.length + " guides";
+  // said only once something is filtered: "Showing all 9 guides" on its own is noise
+  $("#gf-count").textContent = !gfActive() ? "" : list.length === GUIDES.length ? "Showing all " + GUIDES.length + " guides" : "Showing " + list.length + " of " + GUIDES.length + " guides";
   gfPaintControls();
   var picked = $("#pick .chip[aria-pressed='true']");
   if (picked) { var gc = document.getElementById("g-" + picked.getAttribute("data-pick")); if (gc) gc.classList.add("picked"); }
@@ -154,8 +158,14 @@ function paintGuides(){
   renderHub();
   paintDueHome();
   paintExamsHome();
-  // the introduction is for new visitors; someone with progress or a page to return to goes straight to Today
-  document.body.classList.toggle("returning", GUIDES.some(function(g){ return hasProgress(rawProgress(g)); }) || !!store.get("hub:resume", null));
+  // the introduction is for new visitors; someone with progress or a page to return to goes straight to Today,
+  // and the exam picker moves below their guides
+  var back = GUIDES.some(function(g){ return hasProgress(rawProgress(g)); }) || !!store.get("hub:resume", null);
+  document.body.classList.toggle("returning", back);
+  $("#hub-h1").textContent = back ? "Welcome back" : "Pick your exam";
+  var zone = $(".zone-guides"), ch = $("#chooser");
+  if (back) { if (zone.lastElementChild !== ch) zone.appendChild(ch); }
+  else if (ch.nextElementSibling !== $("#gfilter")) zone.insertBefore(ch, $("#gfilter"));
   paintToday();
 }
 $("#pick-toggle").addEventListener("click", function(){

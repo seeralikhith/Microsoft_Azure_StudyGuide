@@ -22,6 +22,7 @@
     </nav>
     <div class="more-menu" id="more-menu" hidden></div>
     <div class="tools">
+      <button class="net-badge" type="button" id="net-badge" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10.5a4 4 0 0 0 .9-7.9A6 6 0 0 0 7.2 8.6 4.8 4.8 0 0 0 7 18z"/><path d="M3 3l18 18"/></svg><span class="nb-t">Offline</span><span class="sr-only">: guides saved on this device still work</span></button>
       <div class="settings" id="settings">
         <button class="icon-btn" type="button" id="set-open" aria-expanded="false" aria-controls="set-pop" title="Theme"><span class="set-ic" id="set-ic" aria-hidden="true"></span><span class="sr-only">Theme</span></button>
         <div class="set-pop" id="set-pop" hidden>
@@ -44,7 +45,7 @@
 <section class="view wrap" data-view="guides" aria-label="All study guides">
   <div class="hub-hero">
     <p class="eyebrow">Unofficial study guides · Microsoft cloud, data and AI certifications</p>
-    <h1>Pick your exam</h1>
+    <h1 id="hub-h1">Pick your exam</h1>
     <p class="lead">Nine exams in one place, from cloud and AI fundamentals to data and database roles. Each guide follows Microsoft's current skills outline with plain-language notes, flashcards and practice questions, and saves your progress in this browser.</p>
     <p class="lead lead-short">Notes, flashcards and practice for nine Microsoft exams.</p>
   </div>
@@ -322,11 +323,16 @@
       <h2>Flashcards</h2>
       <p class="muted">Read the term and say the answer out loud before you look. Then be honest: cards you mark <strong>Still learning</strong> come back in your next round.</p>
     </div>
-    <div class="chips" id="fc-filter" role="group" aria-label="Which cards"></div>
-    <label class="check-inline"><input type="checkbox" id="fc-hide"> Skip cards I already know</label>
+    <div class="fc-pick" id="fc-pick">
+      <div class="chips" id="fc-filter" role="group" aria-label="Which cards"></div>
+      <div class="fc-opts">
+        <label class="check-inline"><input type="checkbox" id="fc-hide"> Skip known cards</label>
+        <label class="fc-size" for="fc-size">Cards per round <select id="fc-size"><option value="10">10</option><option value="20">20</option><option value="50">50</option><option value="0">All</option></select></label>
+      </div>
+    </div>
     <div class="fc-run" id="fc-run">
       <div class="fc-progress sbar">
-        <div class="fc-sub"><span class="fc-count" id="fc-count">Card 1</span><span class="fc-stats"><span class="k" id="fc-k">0 knew</span><span class="l" id="fc-l">0 still learning</span></span><a class="btn ghost sm sbar-exit" id="fc-exit" href="#guides">Exit</a></div>
+        <div class="fc-sub"><button class="fc-deck" type="button" id="fc-deck" aria-expanded="false" aria-controls="fc-pick" hidden><span class="sr-only">Change cards: </span><span class="fc-deck-n" id="fc-deck-n">All cards</span></button><span class="fc-count" id="fc-count">Card 1</span><span class="fc-stats"><span class="k" id="fc-k">0 knew</span><span class="l" id="fc-l">0 still learning</span></span><a class="btn ghost sm sbar-exit" id="fc-exit" href="#guides">Exit</a></div>
         <div class="qz-track"><div class="qz-fill" id="fc-fill"></div></div>
       </div>
       <div class="fc-wrap">
@@ -346,7 +352,7 @@
         </button>
       </div>
       <div class="fc-actions" id="fc-front-actions">
-        <button class="btn" type="button" id="fc-prev">← Previous</button>
+        <button class="btn fc-prev" type="button" id="fc-prev" aria-label="Previous card">← <span class="xs-hide">Previous</span></button>
         <button class="btn primary" type="button" id="fc-show">Show answer</button>
       </div>
       <div class="fc-actions" id="fc-back-actions" hidden>
@@ -364,7 +370,7 @@
       <p class="muted" id="fc-done-text"></p>
       <div class="row">
         <button class="btn primary" type="button" id="fc-again">Review the cards I'm still learning</button>
-        <button class="btn" type="button" id="fc-restart">Start a new round</button>
+        <button class="btn" type="button" id="fc-restart">Next 20 cards</button>
         <a class="btn ghost" id="fc-quiz" href="#guides" data-qmode="quick">Try practice questions</a>
       </div>
     </div>

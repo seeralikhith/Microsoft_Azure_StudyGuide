@@ -164,9 +164,11 @@ function buildNotes(){
     var b = mk("button", "ofold"); b.type = "button"; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-label", "Show or hide objective " + OBJ_IDS[i]);
     b.addEventListener("click", function(){ setFold(o, !o.classList.contains("folded")); saveOpen(); });
     // the tick that drives progress and the plan is in the heading too, not only at the end of a long objective
-    var tk = mk("label", "otick"), ti = mk("input"); ti.type = "checkbox"; ti.setAttribute("data-obj", OBJ_IDS[i]); ti.setAttribute("aria-label", "I can explain objective " + OBJ_IDS[i]);
-    tk.appendChild(ti); tk.appendChild(mk("span", null, "Explained")); tk.title = "Tick when you can explain this objective";
-    var head = o.querySelector(".ohead"); head.appendChild(tk); head.appendChild(b);
+    var head = o.querySelector(".ohead"), h3 = head.querySelector("h3");
+    var tk = mk("label", "otick"), ti = mk("input"); ti.type = "checkbox"; ti.setAttribute("data-obj", OBJ_IDS[i]);
+    ti.setAttribute("aria-label", "I can explain this: " + OBJ_IDS[i] + " " + (h3 ? h3.textContent : "")); // the same words as the label, plus which objective
+    tk.appendChild(ti); tk.appendChild(mk("span", null, "I can explain this"));
+    head.appendChild(tk); head.appendChild(b);
     head.addEventListener("click", function(e){ if (o.classList.contains("folded") && !e.target.closest("button, a, label, input")) { setFold(o, false); saveOpen(); } });
   });
   /* phones: every objective starts closed (except ones you opened before), so the page is short */

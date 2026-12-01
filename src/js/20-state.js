@@ -57,7 +57,8 @@ function activate(slug){
   $("#gsvc").removeAttribute("data-open"); paintGuideServices();
   if (typeof fitChrome === "function") queueFit();  // tab count may have changed (DP-900 has seven)
   buildChips();
-  FC.d = 0; FC.hide = false; $("#fc-hide").checked = false; fcChips(); fcNewRound();
+  // known cards come back through "Due today", so once there are any, rounds skip them unless you say otherwise
+  FC.d = 0; FC.hide = knownCount() > 0; $("#fc-hide").checked = FC.hide; fcChips(); fcNewRound();
   $("#full-text").textContent = "All " + QS.length + " questions, shuffled. About " + Math.max(10, Math.round(QS.length / 2)) + " minutes. Your best score is saved.";
   qzView("setup"); paintSetup();
   buildSearchIndex(); closeSearch();

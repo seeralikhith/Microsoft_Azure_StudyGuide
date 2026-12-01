@@ -42,6 +42,8 @@ body.in-session .fc-actions{position:sticky; bottom:0; z-index:6; padding:10px 0
 }
 @media (max-width:22.5em){.mk-nav .xs-hide{display:none}}
 body.in-session[data-page="flashcards"] .tool-head{margin-bottom:-12px}
+/* where the heading stays visible (tall enough screens), it keeps some space above the slim bar */
+@media (min-width:40.0625em) and (min-height:45.0625em){body.in-session[data-page="flashcards"] .tool-head{margin-bottom:-4px}}
 /* laptop-height windows: the flashcard and its buttons fit together */
 @media (max-height:45em) and (min-width:40.0625em){
   .face{min-height:200px}
@@ -62,12 +64,11 @@ body.in-session[data-page="flashcards"] .tool-head{margin-bottom:-12px}
   #fc-run .fc-actions{grid-area:act; grid-template-columns:minmax(0, 1fr); position:static; padding:0; background:none}
   #fc-run > .fc-sub{grid-area:sub}
   .face{min-height:140px}
-  /* the card filters and "skip known" share one row */
-  [data-view="flashcards"] .tool{display:grid; grid-template-columns:minmax(0, 1fr) auto; column-gap:16px; align-items:center}
-  [data-view="flashcards"] .tool > *{grid-column:1 / -1}
-  [data-view="flashcards"] #fc-filter{grid-column:1; flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; padding:3px 3px 5px}
+  /* the card choices and the round options share one row */
+  [data-view="flashcards"] .fc-pick:not([hidden]){display:grid; grid-template-columns:minmax(0, 1fr) auto; column-gap:16px; align-items:center}
+  [data-view="flashcards"] #fc-filter{flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; padding:3px 3px 5px}
   [data-view="flashcards"] #fc-filter .chip{flex:none}
-  [data-view="flashcards"] .check-inline{grid-column:2}
+  [data-view="flashcards"] .fc-opts{flex-wrap:nowrap; gap:12px}
   /* notes: the view options fold behind one button, as on phones */
   .view-opts{display:inline-flex; align-self:flex-start}
   .notes-head .notes-tools:not(.open){display:none}
@@ -115,8 +116,16 @@ body.in-session[data-page="flashcards"] .tool-head{margin-bottom:-12px}
 .otick input{accent-color:var(--good); width:16px; height:16px; margin:0}
 .otick:has(input:checked){border-color:var(--good); background:var(--good-soft); color:var(--good)}
 .otick + .ofold{margin-left:8px}
-@media (max-width:21em){.otick span{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}}
 #notes-article.paged .otick{display:inline-flex}
+/* phones: the tick gets its own line under the title, so the title keeps the width */
+@media (max-width:40em){
+  .ohead{display:grid; grid-template-columns:auto minmax(0, 1fr) auto; grid-template-areas:"num title fold" ". tick ."; column-gap:10px; row-gap:6px}
+  .ohead > .onum{grid-area:num}
+  .ohead > h3{grid-area:title; min-width:0}
+  .ohead > .ofold{grid-area:fold}
+  .ohead > .otick{grid-area:tick; justify-self:start; margin-left:0}
+  .otick + .ofold{margin-left:0}
+}
 /* overview: what to focus on sits inside its exam area */
 .area-focus{grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 12px; padding:8px 12px; border-left:3px solid var(--dc); border-radius:6px; background:var(--surface-2)}
 .area-focus .wk-t{display:flex; flex-direction:column; min-width:0}
@@ -191,6 +200,32 @@ body.in-session[data-page="flashcards"] .tool-head{margin-bottom:-12px}
 .fc{touch-action:pan-y; transition:transform .2s ease}
 .fc.swipe-k .face.back{box-shadow:0 0 0 3px var(--good)}
 .fc.swipe-l .face.back{box-shadow:0 0 0 3px var(--trap)}
+/* ---------- flashcards: which cards, how many per round, and the slim bar's button that brings the choice back ---------- */
+.fc-pick{display:flex; flex-direction:column; gap:12px; min-width:0}
+.fc-pick[hidden]{display:none}
+.fc-opts{display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px}
+.fc-size{display:inline-flex; align-items:center; gap:8px; font-size:.9rem; color:var(--ink-2)}
+.fc-size select{font:inherit; font-size:.9rem; font-weight:600; color:var(--ink); background-color:var(--surface); border:1px solid var(--line); border-radius:8px; padding:6px 30px 6px 10px; min-height:36px; cursor:pointer; appearance:none; -webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 8px center; background-size:14px}
+.fc-size select:focus-visible{outline:2px solid var(--accent); outline-offset:1px}
+@media (pointer:coarse){.fc-size select{min-height:40px}}
+.fc-deck{font:inherit; display:inline-flex; align-items:center; gap:4px; max-width:12em; min-height:32px; padding:3px 10px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink); font-size:.82rem; font-weight:600; cursor:pointer}
+.fc-deck[hidden]{display:none}
+.fc-deck::after{content:"▾"; flex:none; color:var(--ink-2)}
+.fc-deck[aria-expanded="true"]{border-color:var(--accent); color:var(--accent)}
+.fc-deck[aria-expanded="true"]::after{content:"▴"; color:inherit}
+.fc-deck:hover{border-color:var(--ink-2)}
+.fc-deck:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.fc-deck-n{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+@media (pointer:coarse){.fc-deck{min-height:36px}}
+/* phones: the slim bar keeps to one line (where you are, how far, the way out); the round's summary gives the counts */
+@media (max-width:30em){.fc-progress .fc-stats{display:none} .fc-progress .fc-sub{gap:6px 10px} .fc-deck{max-width:9em}}
+/* "Previous" is a small button beside "Show answer", which stays in the same place on every card */
+#fc-front-actions{grid-template-columns:auto minmax(0, 1fr)}
+#fc-front-actions .fc-prev{padding-inline:16px}
+@media (max-width:22.5em){.fc-actions .xs-hide{display:none}}
+/* the answer: a short one is centred, a longer one reads as a left-aligned paragraph */
+.face .def{width:fit-content; max-width:100%; margin:auto; text-align:left}
 
 /* ---------- Today: done for today, days in a row ---------- */
 .done-note{margin:0; font-weight:600; color:var(--good)}
@@ -202,6 +237,13 @@ body.in-session[data-page="flashcards"] .tool-head{margin-bottom:-12px}
 .net-note[hidden]{display:none}
 .net-x{font:inherit; font-size:1.15rem; line-height:1; width:32px; height:32px; flex:none; border:0; border-radius:50%; background:transparent; color:inherit; cursor:pointer}
 .net-x:focus-visible{outline:2px solid var(--bg); outline-offset:-3px}
+/* while offline, after the notice: a small badge in the header (it shows the notice again) */
+.net-badge{font:inherit; display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:4px 11px 4px 9px; border:1px solid var(--trap-line); border-radius:999px; background:var(--trap-soft); color:var(--trap); font-size:.8rem; font-weight:600; white-space:nowrap; cursor:pointer}
+.net-badge[hidden]{display:none}
+.net-badge svg{width:16px; height:16px; flex:none}
+.net-badge:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+@media (pointer:coarse){.net-badge{min-height:40px}}
+@media (max-width:24em){.net-badge{padding-inline:9px} .net-badge .nb-t{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}}
 
 /* the plan day you arrive at from Today */
 .day.day-target{outline:3px solid var(--accent); outline-offset:3px; border-radius:12px; transition:outline-color 2s}
@@ -304,6 +346,11 @@ body.in-session[data-page="flashcards"] .tool-head{margin-bottom:-12px}
 .zone-today .tour h3{font-size:var(--t-h3, 1.15rem)}
 body.returning .hub-hero .lead{display:none}
 body.returning .hub-hero{padding-bottom:16px}
+.chooser[hidden]{display:none}
+/* laptops and small desktops: Today is a column of readable width instead of stretching across the page */
+@media (min-width:64em) and (max-width:99.99em){.view[data-view="guides"] > .zone-today{max-width:46rem}}
+/* the guide filters: the count shows once something is filtered (it stays in place for screen readers) */
+.gfilter:not(.gf-open):has(.gf-count:empty) .gf-bottom{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
 /* wide screens: Today beside the guide list, so both are on the first screen */
 @media (min-width:100em){
   .view[data-view="guides"]:not([hidden]){display:grid; grid-template-columns:minmax(0, 26rem) minmax(0, 1fr); column-gap:40px; align-items:start}

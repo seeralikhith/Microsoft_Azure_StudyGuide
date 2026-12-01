@@ -21,24 +21,24 @@ Each guide follows that exam's official Microsoft skills outline (dates are show
 ## Features
 
 - **Landing page** with an exam picker ("Not sure which exam?") and your progress in every guide.
-- **Study notes** for every objective: key points, comparison tables, worked code (T-SQL, DAX, Power Query M, KQL, PySpark, Python, Bicep, Azure CLI), and exam traps. A *Quick review* switch shows only key points and traps.
-- **Flashcards** with an honest-recall flow: *Still learning* cards come back in the next round. On touch screens, swipe the turned card right if you knew it, left if not; a finished round says when its cards come back.
+- **Study notes** for every objective: key points, comparison tables, worked code (T-SQL, DAX, Power Query M, KQL, PySpark, Python, Bicep, Azure CLI), and exam traps. A *Quick review* switch shows only key points and traps. Each objective's heading has an *I can explain this* tick; on phones it sits under the title, so titles keep the width.
+- **Flashcards** with an honest-recall flow: *Still learning* cards come back in the next round. Rounds are 20 cards (or 10, 50 or the whole set): due cards first, then cards you haven't seen. Once some cards are known, rounds skip them, since they return on their review dates. When a round is under way, the card choices fold into one button in the slim bar. On touch screens, swipe the turned card right if you knew it, left if not; a finished round says when its cards come back and offers the next 20.
 - **Practice questions** in exam style, with answer order shuffled every time, explanations, links back to the notes, and modes for Quick 10, full practice, one exam area, or your past mistakes. Unfinished sets can be resumed.
-- **Azure services atlas** (`#services`): a short glossary of 200+ Azure services (current, preview, retiring and retired) with search, category and status filters, a lineage panel for each service, a timeline of renames and retirements, and family trees showing predecessors and successors. Data lives in `src/services.js`; the build validates ids, dates and successor links. Services due to retire come first, and on phones the categories fold and the timeline keeps its year headings in view.
+- **Azure services atlas** (`#services`): a short glossary of 200+ Azure services (current, preview, retiring and retired) with search, category and status filters, a lineage panel for each service, a timeline of renames and retirements, and family trees showing predecessors and successors. Data lives in `src/services.js`; the build validates ids, dates and successor links. Services due to retire come first, each group starts with two full rows of cards, and on phones the categories fold and the timeline keeps its year headings in view.
 - **Memory aids** (every guide): four pages with tap-to-reveal memory hooks, sorting games, a "pick the service" decision path and a scenario drill that highlights the giveaway keywords after each answer. They come from an optional `memory.html` and a `scen` list in `data.js`.
 - **Mock exam**: weighted by skill area, with flag-for-review and no marking until you submit. Standard time, extra time (+30 minutes, as with an exam accommodation) or untimed; on wide screens the question grid sits beside the question.
 - **Focused study sessions**: while a quiz, mock exam or flashcard round runs, one slim bar (progress and a way out) replaces the page's navigation, and the Check, Next and flashcard buttons stay pinned to the bottom of the screen, so they are always in reach on phones, short laptop windows and phones held sideways.
 - **One study plan**: the home page's Today card and each guide's overview show the same few steps (due cards, the objective missed most, the study plan's next day, new cards at the exam-date pace, then practice) with a time estimate and one "Start today's study" button. A plan day ticks itself once all its objectives are ticked in the notes, and Today always follows the day the plan marks "Up next", with the same date.
-- **Done for today**: once nothing is due, something is read and ten questions are answered, Today says so (with what you did), counts the days you studied in a row, and keeps the next steps behind "Keep going". A notice appears when the connection drops or returns.
+- **Done for today**: once nothing is due, something is read and ten questions are answered, Today says so (with what you did), counts the days you studied in a row, and keeps the next steps behind "Keep going". When the connection drops, a notice shows for a few seconds and then shrinks to an "Offline" badge in the header.
 - **Review schedule** for flashcards (1, 3, 7, 14 and 30 days) with a due-today list; the objectives to focus on are highlighted in each guide's progress-by-area table.
 - **Progress export and import**, "continue where you left off", text size and line width for notes, printing, and a "Report a mistake" link on questions.
 - **Offline and installable** (web hosting only): all nine guides and the atlas are saved on the first visit, missing files are fetched again, updates download only what changed, and Tools shows whether everything is saved, with an "Install app" button where the browser offers one (and the steps on iPhone and iPad).
-- **Home in three parts**: Today, Your guides and Tools. A first visit gets one starter card (with "Not sure which exam?" and an optional tour); on wide screens Today sits beside the guide list.
+- **Home in three parts**: Today, Your guides and Tools. A first visit gets one starter card (with "Not sure which exam?" and an optional tour); a returning visitor is welcomed back, with the exam picker after their guides. On laptops Today is a column of readable width, and on wide screens it sits beside the guide list.
 - **Phone navigation** at the bottom of the screen everywhere: five guide tabs (memory aids, cheat sheet and plan under More), and Home, Guides and Atlas on the home page and atlas.
 - **Exam date** per guide: countdown, daily pace and dates on the study plan.
 - **Mock exam history**: score chart and change by skill area.
 - **Scroll or Pages** for study notes, practice tests and memory aids; the choice is remembered.
-- **Navigation** with step-by-step back links on every page, sort and filter for the guide cards, and a reading-progress bar.
+- **Navigation** with step-by-step back links on every page, search and sort for the guide cards (topic, level and progress filters sit behind one Filters button; progress appears once a guide is started), a reading-progress bar, and a back-to-top button two screens down a long page.
 - **Cheat sheet** with a filterable "which feature fits?" table, plus a **day-by-day study plan** with official resources.
 - **Search** across terms and objectives (press `/`), **light / dark / auto** theme (one settings button; the browser toolbar follows it), and a layout tested from 280px folding phones to 8K and ultra-wide monitors, in portrait and landscape, at real browser-window heights, with browser text enlarged up to 200%.
 - **Accessibility**: keyboard focus never lands under the sticky header or bottom bar (WCAG 2.2), selected states stay visible in Windows high-contrast mode, answers are marked with ✓ and ✗ as well as colour, and instructions match the device (tap, or click and Space).
@@ -65,6 +65,8 @@ node build.js
 ```
 
 The build checks every guide: each card and question must point to a real objective in the notes, answer indexes must be valid, and the HTML tags in each part must balance. If anything is wrong it stops and lists the problems.
+
+It also warns, without stopping, when a guide's practice questions can be guessed by length: the right answer should be the longest option in at most 35% of a guide's single-answer questions. `node build.js --lengths` lists the questions to rewrite.
 
 ```
 src/

@@ -20,7 +20,7 @@ function tourClose(){ $("#tour").hidden = true; store.set("hub:tour", "done"); }
 function tourShow(){ tourOpen(); $("#tour").scrollIntoView({ behavior: smooth(), block: "nearest" }); $("#tour-next").focus({ preventScroll: true }); }
 $("#tour-start").addEventListener("click", tourShow);
 $("#g-pick").addEventListener("click", function(){
-  var c = $("#chooser"); c.classList.add("open"); $("#pick-toggle").setAttribute("aria-expanded", "true");
+  var c = $("#chooser"); c.hidden = false; c.classList.add("open"); $("#pick-toggle").setAttribute("aria-expanded", "true");
   c.scrollIntoView({ behavior: smooth(), block: "start" });
   var first = $("#pick .chip"); if (first) first.focus({ preventScroll: true });
 });

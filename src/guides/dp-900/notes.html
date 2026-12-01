@@ -29,7 +29,7 @@
   "loyaltyTier": "Gold" }</code></pre>
     <div class="callout tip"><span class="lbl">Remember</span><p>Ask where the schema lives. In the table definition: <strong>structured</strong>. Inside each record and free to vary: <strong>semi-structured</strong>. Nowhere: <strong>unstructured</strong>.</p></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>JSON and XML are <strong>semi-structured</strong>, not unstructured, even though they're text files.</li><li>A CSV file is <strong>structured</strong>. Being plain text doesn't make it unstructured.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-1-1" data-obj="1.1"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-1-1" data-obj="1.1"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-1-2" data-short="Options for data storage">
@@ -74,7 +74,7 @@
         <tr><td class="plain">High-volume telemetry and logs queried in real time</td><td>Fabric Eventhouse or Azure Data Explorer</td></tr>
       </tbody>
     </table></div>
-    <label class="gotit"><input type="checkbox" id="got-1-2" data-obj="1.2"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-1-2" data-obj="1.2"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-1-3" data-short="Common data workloads">
@@ -110,7 +110,7 @@
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><p>Judge the workload by what the question says the system <em>does</em>, not by where the data came from. Aggregating years of orders is analytical even though those orders started in an OLTP system.</p></div>
-    <label class="gotit"><input type="checkbox" id="got-1-3" data-obj="1.3"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-1-3" data-obj="1.3"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-1-4" data-short="Roles and responsibilities">
@@ -127,7 +127,7 @@
     </table></div>
     <div class="callout tip"><span class="lbl">Remember</span><p>DBA <strong>keeps it running</strong>. Data engineer <strong>moves and shapes it</strong>. Data analyst <strong>explains it</strong>.</p></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>“Grant a user read access” or “configure backups” is the DBA, not the data engineer.</li><li>“Build a Power BI report” is the analyst. Building the pipeline that feeds the report is the engineer.</li><li>Azure Data Studio was retired in early 2026. Older courseware still lists it as a DBA tool; if it appears, treat it as a SQL query and management tool.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-1-4" data-obj="1.4"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-1-4" data-obj="1.4"> I can explain this</label>
   </div>
 </section>
 
@@ -214,7 +214,7 @@ EXEC RenameProduct 201, 'Spanner';
 
 CREATE INDEX idx_ProductName ON Product(Name);</code></pre>
     <p class="small muted">A table can have one <strong>clustered</strong> index, which sets the physical order of rows, and many <strong>nonclustered</strong> indexes, which are separate structures pointing back to the rows.</p>
-    <label class="gotit"><input type="checkbox" id="got-2-1" data-obj="2.1"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-2-1" data-obj="2.1"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-2-2" data-short="Relational Azure services">
@@ -253,7 +253,7 @@ CREATE INDEX idx_ProductName ON Product(Name);</code></pre>
       <div class="box"><span class="k">Retired</span><h5>Azure Database for MariaDB</h5><p>Retired in September 2025; Microsoft points MariaDB workloads to Azure Database for MySQL. Older practice questions may still list it.</p></div>
     </div>
     <div class="callout trap"><span class="lbl">Exam trap</span><p>If an app already runs on PostgreSQL or MySQL and must keep its engine, the answer is Azure Database for PostgreSQL or MySQL. Azure SQL is SQL Server only.</p></div>
-    <label class="gotit"><input type="checkbox" id="got-2-2" data-obj="2.2"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-2-2" data-obj="2.2"> I can explain this</label>
   </div>
 </section>
 
@@ -312,7 +312,7 @@ CREATE INDEX idx_ProductName ON Product(Name);</code></pre>
     </table></div>
     <p>Partitions spread the table across storage nodes, and a lookup by both keys is very fast. Typical uses: user profiles, device registries, address books and app metadata.</p>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Table storage is <strong>not relational</strong>: no joins, no foreign keys, no stored procedures.</li><li>“Archive” is an access tier, not a blob type.</li><li>Archive-tier blobs can't be read until they're rehydrated.</li><li>“SMB share” always means Azure Files, never Blob storage.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-3-1" data-obj="3.1"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-3-1" data-obj="3.1"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-3-2" data-short="Azure Cosmos DB">
@@ -366,7 +366,7 @@ SELECT * FROM employees WHERE id = 2;
 g.V().hasLabel('employee').has('name','Sam').in('reportsTo').values('name')</code></pre>
     <p class="small muted">Microsoft now steers new distributed-PostgreSQL projects to Azure Database for PostgreSQL elastic clusters, but the PostgreSQL API still appears in the Cosmos DB API list you should know.</p>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Cosmos DB doesn't need a schema defined up front. Any answer saying it does is wrong.</li><li>RU/s is Cosmos DB. DTUs belong to Azure SQL Database.</li><li>“Existing Table storage app needs global distribution” means <strong>Cosmos DB for Table</strong>, not a bigger storage account.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-3-2" data-obj="3.2"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-3-2" data-obj="3.2"> I can explain this</label>
   </div>
 </section>
 
@@ -436,7 +436,7 @@ g.V().hasLabel('employee').has('name','Sam').in('reportsTo').values('name')</cod
 df.groupBy("Region").sum("Revenue").show()
 df.write.format("delta").mode("overwrite").saveAsTable("sales")   <span class="c"># a lakehouse table</span></code></pre>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>“SaaS”, “OneLake” or “single unified platform including Power BI” means <strong>Microsoft Fabric</strong>.</li><li>“Apache Spark platform from the creators of Delta Lake” or “Unity Catalog” means <strong>Azure Databricks</strong>.</li><li>Data lake = schema on <em>read</em>; data warehouse = schema on <em>write</em>.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-4-1" data-obj="4.1"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-4-1" data-obj="4.1"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-4-2" data-short="Real-time analytics">
@@ -490,7 +490,7 @@ GROUP BY DeviceId, TumblingWindow(minute, 5)</code></pre>
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Event Hubs <strong>ingests</strong>; Stream Analytics <strong>processes</strong>. Pick by the verb in the question.</li><li>Eventhouse and Azure Data Explorer are queried with <strong>KQL</strong>, not T-SQL.</li><li>“Alert when a value crosses a threshold” in Fabric is <strong>Activator</strong>.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-4-2" data-obj="4.2"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-4-2" data-obj="4.2"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-4-3" data-short="Power BI">
@@ -539,6 +539,6 @@ GROUP BY DeviceId, TumblingWindow(minute, 5)</code></pre>
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Dashboards are built in the <strong>service</strong>, not in Desktop.</li><li>Correlation between two numbers is a <strong>scatter</strong> chart, not a line chart.</li><li>A matrix is the answer whenever the question mentions pivoting or subtotals across rows <em>and</em> columns.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-4-3" data-obj="4.3"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-4-3" data-obj="4.3"> I can explain this</label>
   </div>
 </section>

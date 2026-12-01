@@ -31,7 +31,7 @@
       <div class="step"><b>Operate</b><span>Monitor, respond, update</span></div>
     </div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Fairness is about not discriminating between groups; inclusiveness is about designing for everyone's abilities.</li><li>Transparency is explaining the system; accountability is people owning its outcomes.</li><li>Content filters reduce harmful output; they don't make answers factually correct. Grounding helps with that.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-1-1" data-obj="1.1"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-1-1" data-obj="1.1"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-1-2" data-short="Models and configuration">
@@ -78,7 +78,7 @@
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Low temperature doesn't make a model accurate; it makes it consistent. Grounding improves accuracy.</li><li>Both prompt and completion tokens count toward cost and the context window.</li><li>An embedding model returns vectors, not text answers.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-1-2" data-obj="1.2"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-1-2" data-obj="1.2"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-1-3" data-short="AI workloads">
@@ -115,7 +115,7 @@
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Image classification labels the whole image; object detection also returns where each object is (bounding boxes).</li><li>OCR reads text from images; information extraction maps it into named fields.</li><li>An agent is more than a chat: it can take actions with tools.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-1-3" data-obj="1.3"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-1-3" data-obj="1.3"> I can explain this</label>
   </div>
 </section>
 
@@ -183,7 +183,7 @@ print(reply.choices[0].message.content)</code></pre>
     </table></div>
     <p>Build and test a single agent in the Foundry portal's agents playground, then write a lightweight client that sends the user's message to the agent and prints its reply. The client authenticates with Microsoft Entra ID (for example <code>DefaultAzureCredential</code>) and uses the project endpoint.</p>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>The model name in API calls is your <strong>deployment name</strong>, not necessarily the model's catalog name.</li><li>Grounding (context or knowledge tools) reduces hallucinations; a longer system prompt alone doesn't.</li><li>Agents need tools to act; without tools they're just chat.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-2-1" data-obj="2.1"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-2-1" data-obj="2.1"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-2-2" data-short="Text and speech">
@@ -225,7 +225,7 @@ speechsdk.SpeechSynthesizer(speech_config=config).speak_text_async("Your order h
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Speech recognition = speech to text; speech synthesis = text to speech.</li><li>Sentiment can be mixed when a text has both positive and negative opinions.</li><li>Keep keys out of code; prefer Microsoft Entra authentication or Key Vault.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-2-2" data-obj="2.2"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-2-2" data-obj="2.2"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-2-3" data-short="Vision and image generation">
@@ -264,7 +264,7 @@ print(result.caption.text)</code></pre>
       </tbody>
     </table></div>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Interpreting an image (vision input) and creating one (image generation) use different kinds of models.</li><li>Facial recognition (identifying who someone is) is a restricted capability; detection isn't the same as identification.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-2-3" data-obj="2.3"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-2-3" data-obj="2.3"> I can explain this</label>
   </div>
 
   <div class="obj" id="o-2-4" data-short="Information extraction">
@@ -300,6 +300,6 @@ while (result := requests.get(operation, headers={"Authorization": f"Bearer {tok
     time.sleep(2)
 print(result["result"]["contents"][0]["fields"])</code></pre>
     <div class="callout trap"><span class="lbl">Exam trap</span><ul class="list"><li>Clear field descriptions improve extraction; they act like instructions.</li><li>Analysis is asynchronous: you submit, then poll for the result.</li><li>Route low-confidence fields to a person for review rather than trusting them blindly.</li></ul></div>
-    <label class="gotit"><input type="checkbox" id="got-2-4" data-obj="2.4"> I can explain this objective</label>
+    <label class="gotit"><input type="checkbox" id="got-2-4" data-obj="2.4"> I can explain this</label>
   </div>
 </section>
