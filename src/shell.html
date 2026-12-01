@@ -40,17 +40,32 @@
     <p class="lead">Nine exams in one place, from cloud and AI fundamentals to data and database roles. Each guide follows Microsoft's current skills outline with plain-language notes, flashcards and practice questions, and saves your progress in this browser.</p>
     <p class="lead lead-short">Notes, flashcards and practice for nine Microsoft exams.</p>
   </div>
-  <div class="hub-top">
-    <div class="cont" aria-live="polite">
-      <span class="eyebrow next-eyebrow">Pick up where you left off</span>
-      <h2 id="g-cont-title">New here? Start with AZ-900</h2>
-      <p id="g-cont-text">It covers the cloud basics behind every Azure exam. Prefer data or AI? DP-900 and AI-901 are Fundamentals exams too.</p>
-      <div class="row"><a class="btn primary" id="g-cont-btn" href="#az-900">Start AZ-900</a></div>
+  <section class="tour" id="tour" aria-labelledby="tour-title" hidden>
+    <p class="eyebrow" id="tour-step"></p><h2 id="tour-title"></h2><p id="tour-text"></p>
+    <div class="row"><button class="btn sm primary" type="button" id="tour-next">Next</button><button class="btn sm" type="button" id="tour-back">Back</button><button class="linkish" type="button" id="tour-skip">Skip the tour</button></div>
+  </section>
+
+  <section class="zone" aria-labelledby="zone-continue">
+    <h2 class="zone-h" id="zone-continue">Continue</h2>
+    <div class="hub-top">
+      <div class="cont" aria-live="polite">
+        <span class="eyebrow next-eyebrow">Pick up where you left off</span>
+        <h3 id="g-cont-title">New here? Start with AZ-900</h3>
+        <p id="g-cont-text">It covers the cloud basics behind every Azure exam. Prefer data or AI? DP-900 and AI-901 are Fundamentals exams too.</p>
+        <div class="row"><a class="btn primary" id="g-cont-btn" href="#az-900">Start AZ-900</a></div>
+      </div>
+      <div class="today" id="today">
+        <div class="due" id="g-due" hidden><b id="g-due-title"></b><div class="chips" id="g-due-list"></div></div>
+        <div class="due exams" id="g-exams" hidden><b>Upcoming exams</b><div class="chips" id="g-exams-list"></div></div>
+      </div>
     </div>
+  </section>
+
+  <section class="zone" aria-labelledby="zone-guides">
+    <h2 class="zone-h" id="zone-guides">Your guides</h2>
     <div class="chooser" id="chooser">
       <button type="button" class="pick-toggle" id="pick-toggle" aria-expanded="false">Not sure which exam?</button>
-      <h2>Not sure which exam?</h2>
-      <p class="small muted">Choose what you want to do to see which guide fits.</p>
+            <p class="small muted">Choose what you want to do to see which guide fits.</p>
       <div class="chips" id="pick" role="group" aria-label="What do you want to do?">
         <button class="chip" type="button" data-pick="az-900" aria-pressed="false">I'm new to the cloud</button>
         <button class="chip" type="button" data-pick="dp-900" aria-pressed="false">I'm new to data</button>
@@ -64,16 +79,9 @@
       </div>
       <p class="pick-why" id="pick-why" aria-live="polite"></p>
     </div>
-  </div>
-  <div class="due" id="g-due" hidden><b id="g-due-title"></b><div class="chips" id="g-due-list"></div></div>
-  <a class="atlas-promo" href="#services">
-    <span class="ap-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-    <span class="ap-t"><span class="eyebrow">New · Azure services atlas</span><b>Every Azure service at a glance</b><span>A short glossary for <span id="g-svcn">200+</span> services: current, preview, retiring and retired, with lineage, renames and a retirement timeline.</span></span>
-    <span class="btn primary ap-go">Explore the atlas →</span>
-  </a>
   <div class="gfilter" id="gfilter" role="search" aria-label="Sort and filter guides">
     <div class="gf-top">
-      <label class="filter gf-q" for="gf-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gf-q" type="search" autocomplete="off" placeholder="Filter by exam code, role or topic"></label>
+      <label class="filter gf-q" for="gf-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gf-q" type="search" aria-label="Filter guides" autocomplete="off" placeholder="Filter by exam code, role or topic"></label>
       <label class="gf-sort" for="gf-sort"><span>Sort by</span><select id="gf-sort">
         <option value="path">Learning path</option>
         <option value="code">Exam code</option>
@@ -116,8 +124,21 @@
     <div class="tier-h"><h2 id="tier-2">Then specialise</h2><span>Associate · pick the role that fits you</span></div>
     <div class="gstack" id="g-assoc"></div>
   </section>
+  </section>
+
+  <section class="zone" aria-labelledby="zone-tools">
+    <h2 class="zone-h" id="zone-tools">Tools</h2>
+    <div class="tools-grid">
+      <a class="atlas-promo" href="#services">
+        <span class="ap-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="ap-t"><span class="eyebrow">Azure services atlas</span><b>Every Azure service at a glance</b><span>A short glossary for <span id="g-svcn">200+</span> services: current, preview, retiring and retired, with lineage, renames and a retirement timeline.</span></span>
+        <span class="btn primary ap-go">Explore the atlas →</span>
+      </a>
+      <div class="tool-tile"><b>Search everything</b><span class="small muted">Objectives and terms in every guide, and every Azure service.</span><button class="btn sm" type="button" id="search-tool">Search</button></div>
+      <div class="tool-tile"><b>New here?</b><span class="small muted">A four-step look at what the site can do.</span><button class="btn sm" type="button" id="tour-again">Take the tour</button></div>
+    </div>
   <section class="backup" id="backup" aria-labelledby="bk-h" hidden>
-    <div class="bk-head"><div><h2 id="bk-h">Your progress</h2><p class="small muted">Saved in this browser only. Export it to keep a copy or move it to another device.</p></div>
+    <div class="bk-head"><div><h3 id="bk-h">Your progress</h3><p class="small muted">Saved in this browser only. Export it to keep a copy or move it to another device.</p></div>
       <div class="row"><button class="btn sm" type="button" id="bk-export">Export progress</button><button class="btn sm" type="button" id="bk-import">Import progress</button></div></div>
     <div class="bk-panel" id="bk-panel" hidden>
       <p class="small" id="bk-msg" aria-live="polite"></p>
@@ -125,6 +146,7 @@
       <div class="row" id="bk-actions"></div>
       <input type="file" id="bk-file" accept="application/json,.json" hidden>
     </div>
+  </section>
   </section>
   <aside class="hub-note" aria-label="About these exams">
     <span class="hn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></span>
@@ -195,6 +217,10 @@
       <div class="row"><a class="btn primary" id="next-btn" href="#guides">Start reading</a><a class="btn ghost" id="next-alt" href="#guides">Or see what you already know</a></div>
     </div>
   </div>
+  <section class="exdate" aria-labelledby="ex-count">
+    <div class="exd-t"><h2 id="ex-count"></h2><p class="small muted" id="ex-pace" aria-live="polite"></p></div>
+    <div class="exd-c"><label class="small" for="ex-date">Exam date</label><input type="date" id="ex-date"><button class="linkish" type="button" id="ex-clear" hidden>Clear</button></div>
+  </section>
   <ol class="path" aria-label="How to study">
     <li class="pstep">
       <div class="ph"><span class="pnum">1</span><h3>Learn</h3></div>
@@ -356,6 +382,7 @@
       </div>
       <p class="small muted" id="qz-replace-note" hidden>Starting a new set replaces your unfinished one.</p>
       <p class="small muted" id="qz-best"></p>
+      <section class="mock-hist" id="mock-hist" aria-label="Mock exam history" hidden></section>
     </div>
     <div id="qz-run" hidden>
       <div class="qz-top"><span class="qz-count"><b id="qz-mode">Quick 10</b> · <span id="qz-count">Question 1</span></span><button class="btn ghost sm" type="button" id="qz-exit">Save and exit</button></div>

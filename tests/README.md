@@ -17,6 +17,7 @@ It has been run on Windows with Edge; other systems are untested.
 |---|---|
 | `run.js` | Starts the server and browsers, runs the tests and reports |
 | `features.js` | Navigation, memory pages, Scroll/Pages toggles, filters, practice and the atlas |
+| `a11y.js` | Text contrast (WCAG AA) and screen-reader basics: control names, references, unique ids, heading order. It does not replace testing with a real screen reader |
 | `layout-audit.js` | On each screen: sideways scrolling, off-screen or clipped text, tiny text, small tap targets, covered controls, deep links |
 | `screens.json` | Screen sizes, from 280px folding phones to 4K and wider, with touch, dark theme and enlarged text |
 

@@ -149,6 +149,8 @@ function renderHub(){
 function paintGuides(){
   renderHub();
   paintDueHome();
+  paintExamsHome();
+  maybeTour();
   var last = guideBySlug(store.get("hub:last", "")), cand = null;
   if (last && last.status === "ready" && hasProgress(rawProgress(last))) cand = last;
   GUIDES.forEach(function(g){ if (!cand && g.status === "ready" && hasProgress(rawProgress(g))) cand = g; });

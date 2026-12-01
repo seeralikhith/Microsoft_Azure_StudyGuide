@@ -80,11 +80,13 @@ function mockSubmit(){
   var keep = gget("attempt", null); // an unfinished practice set must survive the mock
   var pct = Math.round(results.filter(function(r){ return r.ok; }).length / results.length * 100), top = gget("mockbest", null);
   if (typeof top !== "number" || pct > top) gset("mockbest", pct);
+  mockRecord(results, pct);
   QZ = { mode: "mock", label: "Mock exam", order: set.order, results: results, pos: 0, checked: false, sel: [] };
   qzFinish();
   gset("attempt", keep);
 }
 function paintMockSetup(){
+  paintHistory();
   var m = mockLoad(), best = gget("mockbest", null);
   $("#mock-text").textContent = m && mockLeft(m) > 0
     ? "In progress: " + mockClock(mockLeft(m)) + " left. Select to carry on."

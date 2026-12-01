@@ -119,7 +119,7 @@ function atBuild(){
   var tools = mk("div", "at-tools");
   var lab = mk("label", "filter"); lab.setAttribute("for", "at-q");
   lab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
-  var inp = mk("input"); inp.id = "at-q"; inp.type = "search"; inp.autocomplete = "off"; inp.placeholder = "Search names, former names or descriptions"; inp.value = AT.q;
+  var inp = mk("input"); inp.id = "at-q"; inp.type = "search"; inp.autocomplete = "off"; inp.placeholder = "Search names, former names or descriptions"; inp.setAttribute("aria-label", "Search Azure services"); inp.value = AT.q;
   var tmr = null; inp.addEventListener("input", function(){ clearTimeout(tmr); tmr = setTimeout(function(){ AT.q = inp.value.trim(); atRender(); }, 90); });
   lab.appendChild(inp); tools.appendChild(lab);
   var seg = mk("div", "seg at-views"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "View");
@@ -154,7 +154,7 @@ function atBuild(){
   atlasEl.appendChild(wrap);
   var sw = mk("div", "at-sheet-wrap"); sw.hidden = true;
   var scrim = mk("div", "at-scrim"); scrim.addEventListener("click", atClose); sw.appendChild(scrim);
-  var sh = mk("div", "at-sheet"); sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-labelledby", "at-sh-title"); sh.tabIndex = -1;
+  var sh = mk("div", "at-sheet"); sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", "Service details"); sh.tabIndex = -1;
   sw.appendChild(sh); atlasEl.appendChild(sw);
   atlasBuilt = true;
 }
@@ -272,7 +272,7 @@ function atOpen(id){
   var top = mk("div", "sh-top"); top.appendChild(mk("span", "svc-cat", a.catName[v.c]));
   var x = mk("button", "sh-x"); x.type = "button"; x.setAttribute("aria-label", "Close"); x.textContent = "×"; x.addEventListener("click", function(){ atClose(); }); top.appendChild(x);
   sh.appendChild(top);
-  var tr = mk("div", "sh-title"), h = mk("h2", null, v.n); h.id = "at-sh-title"; tr.appendChild(atIcon(v, "lg")); tr.appendChild(h); sh.appendChild(tr);
+  var tr = mk("div", "sh-title"), h = mk("h2", null, v.n); h.id = "at-sh-title"; sh.removeAttribute("aria-label"); sh.setAttribute("aria-labelledby", "at-sh-title"); tr.appendChild(atIcon(v, "lg")); tr.appendChild(h); sh.appendChild(tr);
   var bd = mk("div", "sh-badges"); bd.appendChild(atBadge(v.es));
   if (v.r) bd.appendChild(mk("span", "sh-date", (v.es === "retired" ? "Retired " : "Retiring ") + atFmt(v.r)));
   v.ex.forEach(function(sl){ var g = guideBySlug(sl); if (!g) return; var ea = mk("a", "sh-exam", g.code); ea.href = "#" + sl; ea.title = "Open the " + g.code + " guide"; bd.appendChild(ea); });

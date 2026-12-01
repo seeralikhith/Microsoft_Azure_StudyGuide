@@ -131,7 +131,10 @@ async (opts) => {
     if (deep) {
       const rb = $('#reset-wrap button'); if (rb) { rb.click(); await wait(40); await check(g + ' reset confirm'); const c = $$('#reset-wrap button').pop(); if (c) c.click(); }
     }
-    await go(g + '-notes', 250); await check(g + '-notes');
+    await go(g + '-notes', 250);
+    // phones start with the notes closed: check that view, then open them so every line is still audited
+    { const fa = $('#notes-fold-all'); if (fa && fa.textContent === 'Expand all') { await check(g + '-notes closed'); fa.click(); await wait(80); } }
+    await check(g + '-notes');
     res.guideUsable = header(g + '-notes');
     if (deep) {
       const td = $('#toc-details'); td.open = !td.open; await wait(50); await check(g + '-notes contents ' + (td.open ? 'open' : 'closed')); td.open = !td.open;

@@ -184,6 +184,32 @@ async () => {
     expect("restored text size applies", q("#notes-article").style.zoom, "1.15");
     localStorage.clear();
 
+    // first-visit tour, home zones, exam date and mock history
+    await go("pl-300", 900); localStorage.clear(); await go("guides", 700);
+    expect("three home zones", qa(".zone-h").map((h) => h.textContent).join(), "Continue,Your guides,Tools");
+    expect("tour on a first visit", !q("#tour").hidden, true);
+    for (let i = 0; i < 3; i++) q("#tour-next").click();
+    expect("tour reaches the end", q("#tour-next").textContent, "Got it");
+    q("#tour-next").click();
+    await go("dp-600", 900); await go("guides", 600);
+    expect("tour stays dismissed", q("#tour").hidden, true);
+    q("#tour-again").click(); expect("tour can be replayed", !q("#tour").hidden, true); q("#tour-skip").click();
+    await go("dp-600", 700);
+    const soon = new Date(Date.now() + 20 * 86400000), iso = new Date(soon.getTime() - soon.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    q("#ex-date").value = iso; q("#ex-date").dispatchEvent(new Event("change")); await wait(60);
+    expect("countdown", q("#ex-count").textContent, "20 days to your exam");
+    expect("daily pace", /objective.* a day/.test(q("#ex-pace").textContent), true);
+    await go("dp-600-plan", 600);
+    expect("plan days get dates", qa(".day .when").length > 5, true);
+    await go("guides", 600);
+    expect("home lists the exam", q("#g-exams-list").textContent, "DP-600 · 20 days");
+    await go("dp-600-practice", 700);
+    for (let n = 0; n < 2; n++) { q("#mode-mock").click(); await wait(120); q("#mk-opts input").click(); q("#mk-submit").click(); q("#mk-yes").click(); await wait(150); q("#qz-choose").click(); await wait(100); }
+    expect("history bars", qa(".mh-col").length, 2);
+    expect("history by area", qa("#mock-hist .mh-table")[0].querySelectorAll("tr").length, 4);
+    q(".mh-col").click(); expect("attempt details", q(".mh-tip").textContent.indexOf("Attempt 1") === 0, true);
+    q("#ex-date") && localStorage.clear();
+
     // offline copy
     const reg = await Promise.race([navigator.serviceWorker.ready, wait(8000).then(() => null)]);
     expect("service worker ready", !!reg, true);

@@ -10,7 +10,7 @@ function resetAsk(){
 }
 function resetAll(){
   got = {}; known = {}; planDone = {}; qlast = {}; best = null; QZ = null;
-  ["got", "known", "plan", "qlast", "best", "attempt", "last", "scen", "scenmiss", "srs", "mock", "mockbest"].forEach(function(k){ gset(k, null); });
+  ["got", "known", "plan", "qlast", "best", "attempt", "last", "scen", "scenmiss", "srs", "mock", "mockbest", "mockhist", "examdate", "openobj"].forEach(function(k){ gset(k, null); });
   var res = store.get("hub:resume", null); if (res && parseHash(res.hash).slug === G.slug) store.set("hub:resume", null);
   MK = null; mockStop();
   resetMemory();
@@ -25,6 +25,7 @@ function paintPlan(){
   $$(".day .up", planBox).forEach(function(u){ u.parentNode.removeChild(u); });
   var first = inputs.filter(function(el){ return !el.checked; })[0];
   if (first) { var dn = first.parentNode.querySelector(".dn"); if (dn) dn.appendChild(mk("span", "up", "Up next")); }
+  paintPlanDates();
 }
 planBox.addEventListener("change", function(e){
   var el = e.target; if (!el.matches || !el.matches("[data-plan]")) return;

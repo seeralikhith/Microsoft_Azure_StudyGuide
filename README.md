@@ -30,6 +30,9 @@ Each guide follows that exam's official Microsoft skills outline (dates are show
 - **Review schedule** for flashcards (1, 3, 7, 14 and 30 days) with a due-today list, and a "Where to focus" list on each guide.
 - **Progress export and import**, "continue where you left off", text size and line width for notes, printing, and a "Report a mistake" link on questions.
 - **Offline and installable**: a service worker keeps a copy of every guide (web hosting only).
+- **Home in three parts**: Continue, Your guides and Tools, with a short first-visit tour.
+- **Exam date** per guide: countdown, daily pace and dates on the study plan.
+- **Mock exam history**: score chart and change by skill area.
 - **Scroll or Pages** for study notes, practice tests and memory aids; the choice is remembered.
 - **Navigation** with step-by-step back links on every page, sort and filter for the guide cards, and a reading-progress bar.
 - **Cheat sheet** with a filterable "which feature fits?" table, plus a **day-by-day study plan** with official resources.

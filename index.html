@@ -1133,28 +1133,16 @@ pre code .lang,main .dtag,main .gstatus,main .svc-st,main .lvl,main .day .up,mai
 .skip{position:fixed; top:8px; left:8px; z-index:60; transform:translateY(-250%); font:inherit; font-weight:600; font-size:.9rem; padding:10px 16px; min-height:40px; border-radius:10px; border:2px solid var(--accent); background:var(--surface); color:var(--ink); cursor:pointer}
 .skip:focus{transform:none}
 main [tabindex="-1"]:focus{outline:none}
-.lead-short,.pick-toggle{display:none}
+.lead-short{display:none}
 @media (max-width:40em){
 .view[data-view="guides"]{padding-top:18px}
 .hub-hero{gap:6px; padding-bottom:14px}
 .hub-hero .eyebrow,.hub-hero .lead{display:none}
 .hub-hero .lead.lead-short{display:block}
-.hub-top{gap:10px; margin-bottom:12px}
 .cont{padding:14px 16px; gap:8px}
 .cont .next-eyebrow{display:none}
 .cont h2{font-size:1.2rem}
 .cont p{font-size:var(--t-small)}
-.chooser{padding:6px 8px; gap:8px}
-.chooser > h2,.chooser:not(.open) > :not(.pick-toggle){display:none}
-.chooser.open{padding-bottom:14px}
-.pick-toggle{display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%; min-height:44px; padding:6px 8px; border:0; background:none; color:var(--ink); font:inherit; font-weight:600; text-align:left; cursor:pointer}
-.pick-toggle::after{content:"▾"; color:var(--ink-2)}
-.pick-toggle[aria-expanded="true"]::after{content:"▴"}
-.atlas-promo{grid-template-columns:minmax(0, 1fr) auto; gap:8px 12px; padding:12px 14px; margin-bottom:14px}
-.atlas-promo .ap-grid,.atlas-promo .eyebrow,.atlas-promo .ap-t > span:last-child{display:none}
-.atlas-promo .ap-t b{font-size:1rem}
-.atlas-promo .ap-go{grid-column:auto; justify-self:end}
-.gfilter{margin-bottom:16px}
 }
 .notes-jump{display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end; margin-bottom:14px}
 .notes-jump select{display:none; flex:1 1 12em; min-width:0; max-width:100%; min-height:40px; padding:8px 10px; font:inherit; font-size:.9rem; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:10px}
@@ -1236,6 +1224,73 @@ pre{white-space:pre-wrap}
 body.hub .brand .bt{display:none}
 body.hub .brand{min-width:34px; justify-content:center}
 }
+.zone{display:flex; flex-direction:column; gap:12px; margin-bottom:32px; min-width:0}
+.zone-h{font-family:var(--f-mono); font-weight:500; font-size:var(--t-label); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2); padding-bottom:8px; border-bottom:1px solid var(--line)}
+.zone .hub-top{display:flex; flex-wrap:wrap; gap:12px; margin:0; align-items:stretch}
+.zone .cont{flex:2 1 22em; min-width:0}
+.cont h3{font-size:1.45rem}
+.today{flex:1 1 18em; min-width:0; display:flex; flex-direction:column; gap:12px}
+.today:not(:has(> :not([hidden]))){display:none}
+.today .due{margin:0; flex-direction:column; align-items:flex-start}
+.today .exams{border-color:var(--line); background:var(--surface)}
+.chooser{padding:6px 12px; gap:8px}
+.chooser:not(.open) > :not(.pick-toggle){display:none}
+.chooser.open{padding-bottom:14px}
+.pick-toggle{display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%; min-height:44px; padding:6px 4px; border:0; background:none; color:var(--ink); font:inherit; font-weight:600; text-align:left; cursor:pointer}
+.pick-toggle::after{content:"▾"; color:var(--ink-2)}
+.pick-toggle[aria-expanded="true"]::after{content:"▴"}
+.zone .gfilter{margin-bottom:8px}
+.zone .tier:last-of-type{margin-bottom:0}
+.tools-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 17em), 1fr)); gap:12px}
+.tool-tile{display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:16px 18px; border:1px solid var(--line); border-radius:14px; background:var(--surface); min-width:0}
+.tool-tile .btn{margin-top:auto}
+.tools-grid .atlas-promo{display:flex; flex-direction:column; align-items:flex-start; gap:8px; margin:0; padding:16px 18px; border-radius:14px}
+.tools-grid .atlas-promo .ap-grid{display:none}
+.tools-grid .atlas-promo .ap-t b{font-size:1.1rem}
+.tools-grid .atlas-promo .ap-t > span:last-child{font-size:var(--t-small)}
+.tools-grid .atlas-promo .ap-go{margin-top:auto}
+.zone .backup{margin:0}
+.backup h3{font-size:var(--t-h3)}
+.tour{display:flex; flex-direction:column; gap:8px; padding:18px 20px; margin-bottom:24px; border:2px solid var(--accent); border-radius:14px; background:var(--surface)}
+.tour[hidden],.due[hidden],.mock-hist[hidden]{display:none}
+.tour h2{font-size:var(--t-h3)}
+.tour p{margin:0}
+.tour .btn:disabled{opacity:.45; cursor:default}
+@media (max-width:40em){
+.zone{margin-bottom:22px}
+.cont h3{font-size:1.2rem}
+.tour{padding:14px; margin-bottom:16px}
+}
+.exdate{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px 20px; padding:16px 18px; margin-bottom:28px; border:1px solid var(--line); border-radius:14px; background:var(--surface)}
+.exd-t{flex:1 1 18em; min-width:0}
+.exd-t h2{font-size:var(--t-h3); font-family:var(--f-body); font-stretch:100%; font-weight:600}
+.exd-t p{margin:4px 0 0}
+.exd-t p:empty{display:none}
+.exd-c{display:flex; flex-wrap:wrap; align-items:center; gap:8px; max-width:100%}
+.exd-c input{font:inherit; min-height:40px; max-width:100%; padding:6px 10px; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:10px; color-scheme:light dark}
+.day .when{margin-left:8px; font-weight:600; color:var(--accent); text-transform:none; white-space:nowrap}
+.mock-hist{display:flex; flex-direction:column; gap:10px; margin-top:20px; padding:18px; border:1px solid var(--line); border-radius:14px; background:var(--surface); min-width:0}
+.mock-hist p{margin:0}
+.mh-chart{position:relative; display:flex; align-items:stretch; gap:2px; margin-top:18px}
+.mh-col{flex:1 1 0; min-width:0; max-width:56px; display:flex; flex-direction:column; align-items:center; gap:4px; padding:0; border:0; background:none; font:inherit; color:var(--ink-2); cursor:pointer}
+.mh-plot{position:relative; display:flex; align-items:flex-end; justify-content:center; width:100%; height:120px; border-bottom:1px solid var(--line)}
+.mh-bar{display:block; width:min(24px, 80%); background:var(--accent); border-radius:4px 4px 0 0}
+.mh-plot b{position:absolute; left:50%; transform:translateX(-50%); margin-bottom:2px; font-size:var(--t-label); color:var(--ink); white-space:nowrap}
+.mh-col:hover .mh-bar,.mh-col:focus-visible .mh-bar{filter:brightness(1.15)}
+.mh-col:focus-visible{outline:2px solid var(--accent); outline-offset:1px}
+.mh-x{font-size:var(--t-label); font-variant-numeric:tabular-nums}
+.mh-target{position:absolute; left:0; right:0; top:24px; border-top:1px dashed var(--ink-2); pointer-events:none}
+.mh-target i{position:absolute; right:0; bottom:2px; font-style:normal; font-size:var(--t-label); color:var(--ink-2)}
+.mh-axis{text-align:center}
+.mh-tip{min-height:1.5em; color:var(--ink)}
+.mh-tables{display:flex; flex-direction:column; gap:10px; min-width:0}
+.mh-table{width:100%; border-collapse:collapse; font-size:var(--t-small)}
+.mh-table caption{text-align:left; font-weight:600; padding-bottom:4px}
+.mh-table th,.mh-table td{text-align:left; padding:6px 8px 6px 0; border-bottom:1px solid var(--line); overflow-wrap:anywhere}
+.mh-table td{font-variant-numeric:tabular-nums}
+.mock-hist summary{cursor:pointer; min-height:32px; padding-top:4px}
+#notes-article:not(.paged) .obj.folded .ohead{cursor:pointer}
+.svc-cat{color:color-mix(in srgb, var(--cc) 80%, var(--ink))}
 </style>
 </head>
 <body>
@@ -1286,17 +1341,32 @@ body.hub .brand{min-width:34px; justify-content:center}
     <p class="lead">Nine exams in one place, from cloud and AI fundamentals to data and database roles. Each guide follows Microsoft's current skills outline with plain-language notes, flashcards and practice questions, and saves your progress in this browser.</p>
     <p class="lead lead-short">Notes, flashcards and practice for nine Microsoft exams.</p>
   </div>
-  <div class="hub-top">
-    <div class="cont" aria-live="polite">
-      <span class="eyebrow next-eyebrow">Pick up where you left off</span>
-      <h2 id="g-cont-title">New here? Start with AZ-900</h2>
-      <p id="g-cont-text">It covers the cloud basics behind every Azure exam. Prefer data or AI? DP-900 and AI-901 are Fundamentals exams too.</p>
-      <div class="row"><a class="btn primary" id="g-cont-btn" href="#az-900">Start AZ-900</a></div>
+  <section class="tour" id="tour" aria-labelledby="tour-title" hidden>
+    <p class="eyebrow" id="tour-step"></p><h2 id="tour-title"></h2><p id="tour-text"></p>
+    <div class="row"><button class="btn sm primary" type="button" id="tour-next">Next</button><button class="btn sm" type="button" id="tour-back">Back</button><button class="linkish" type="button" id="tour-skip">Skip the tour</button></div>
+  </section>
+
+  <section class="zone" aria-labelledby="zone-continue">
+    <h2 class="zone-h" id="zone-continue">Continue</h2>
+    <div class="hub-top">
+      <div class="cont" aria-live="polite">
+        <span class="eyebrow next-eyebrow">Pick up where you left off</span>
+        <h3 id="g-cont-title">New here? Start with AZ-900</h3>
+        <p id="g-cont-text">It covers the cloud basics behind every Azure exam. Prefer data or AI? DP-900 and AI-901 are Fundamentals exams too.</p>
+        <div class="row"><a class="btn primary" id="g-cont-btn" href="#az-900">Start AZ-900</a></div>
+      </div>
+      <div class="today" id="today">
+        <div class="due" id="g-due" hidden><b id="g-due-title"></b><div class="chips" id="g-due-list"></div></div>
+        <div class="due exams" id="g-exams" hidden><b>Upcoming exams</b><div class="chips" id="g-exams-list"></div></div>
+      </div>
     </div>
+  </section>
+
+  <section class="zone" aria-labelledby="zone-guides">
+    <h2 class="zone-h" id="zone-guides">Your guides</h2>
     <div class="chooser" id="chooser">
       <button type="button" class="pick-toggle" id="pick-toggle" aria-expanded="false">Not sure which exam?</button>
-      <h2>Not sure which exam?</h2>
-      <p class="small muted">Choose what you want to do to see which guide fits.</p>
+            <p class="small muted">Choose what you want to do to see which guide fits.</p>
       <div class="chips" id="pick" role="group" aria-label="What do you want to do?">
         <button class="chip" type="button" data-pick="az-900" aria-pressed="false">I'm new to the cloud</button>
         <button class="chip" type="button" data-pick="dp-900" aria-pressed="false">I'm new to data</button>
@@ -1310,16 +1380,9 @@ body.hub .brand{min-width:34px; justify-content:center}
       </div>
       <p class="pick-why" id="pick-why" aria-live="polite"></p>
     </div>
-  </div>
-  <div class="due" id="g-due" hidden><b id="g-due-title"></b><div class="chips" id="g-due-list"></div></div>
-  <a class="atlas-promo" href="#services">
-    <span class="ap-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-    <span class="ap-t"><span class="eyebrow">New · Azure services atlas</span><b>Every Azure service at a glance</b><span>A short glossary for <span id="g-svcn">200+</span> services: current, preview, retiring and retired, with lineage, renames and a retirement timeline.</span></span>
-    <span class="btn primary ap-go">Explore the atlas →</span>
-  </a>
   <div class="gfilter" id="gfilter" role="search" aria-label="Sort and filter guides">
     <div class="gf-top">
-      <label class="filter gf-q" for="gf-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gf-q" type="search" autocomplete="off" placeholder="Filter by exam code, role or topic"></label>
+      <label class="filter gf-q" for="gf-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gf-q" type="search" aria-label="Filter guides" autocomplete="off" placeholder="Filter by exam code, role or topic"></label>
       <label class="gf-sort" for="gf-sort"><span>Sort by</span><select id="gf-sort">
         <option value="path">Learning path</option>
         <option value="code">Exam code</option>
@@ -1362,8 +1425,21 @@ body.hub .brand{min-width:34px; justify-content:center}
     <div class="tier-h"><h2 id="tier-2">Then specialise</h2><span>Associate · pick the role that fits you</span></div>
     <div class="gstack" id="g-assoc"></div>
   </section>
+  </section>
+
+  <section class="zone" aria-labelledby="zone-tools">
+    <h2 class="zone-h" id="zone-tools">Tools</h2>
+    <div class="tools-grid">
+      <a class="atlas-promo" href="#services">
+        <span class="ap-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="ap-t"><span class="eyebrow">Azure services atlas</span><b>Every Azure service at a glance</b><span>A short glossary for <span id="g-svcn">200+</span> services: current, preview, retiring and retired, with lineage, renames and a retirement timeline.</span></span>
+        <span class="btn primary ap-go">Explore the atlas →</span>
+      </a>
+      <div class="tool-tile"><b>Search everything</b><span class="small muted">Objectives and terms in every guide, and every Azure service.</span><button class="btn sm" type="button" id="search-tool">Search</button></div>
+      <div class="tool-tile"><b>New here?</b><span class="small muted">A four-step look at what the site can do.</span><button class="btn sm" type="button" id="tour-again">Take the tour</button></div>
+    </div>
   <section class="backup" id="backup" aria-labelledby="bk-h" hidden>
-    <div class="bk-head"><div><h2 id="bk-h">Your progress</h2><p class="small muted">Saved in this browser only. Export it to keep a copy or move it to another device.</p></div>
+    <div class="bk-head"><div><h3 id="bk-h">Your progress</h3><p class="small muted">Saved in this browser only. Export it to keep a copy or move it to another device.</p></div>
       <div class="row"><button class="btn sm" type="button" id="bk-export">Export progress</button><button class="btn sm" type="button" id="bk-import">Import progress</button></div></div>
     <div class="bk-panel" id="bk-panel" hidden>
       <p class="small" id="bk-msg" aria-live="polite"></p>
@@ -1371,6 +1447,7 @@ body.hub .brand{min-width:34px; justify-content:center}
       <div class="row" id="bk-actions"></div>
       <input type="file" id="bk-file" accept="application/json,.json" hidden>
     </div>
+  </section>
   </section>
   <aside class="hub-note" aria-label="About these exams">
     <span class="hn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></span>
@@ -1441,6 +1518,10 @@ body.hub .brand{min-width:34px; justify-content:center}
       <div class="row"><a class="btn primary" id="next-btn" href="#guides">Start reading</a><a class="btn ghost" id="next-alt" href="#guides">Or see what you already know</a></div>
     </div>
   </div>
+  <section class="exdate" aria-labelledby="ex-count">
+    <div class="exd-t"><h2 id="ex-count"></h2><p class="small muted" id="ex-pace" aria-live="polite"></p></div>
+    <div class="exd-c"><label class="small" for="ex-date">Exam date</label><input type="date" id="ex-date"><button class="linkish" type="button" id="ex-clear" hidden>Clear</button></div>
+  </section>
   <ol class="path" aria-label="How to study">
     <li class="pstep">
       <div class="ph"><span class="pnum">1</span><h3>Learn</h3></div>
@@ -1602,6 +1683,7 @@ body.hub .brand{min-width:34px; justify-content:center}
       </div>
       <p class="small muted" id="qz-replace-note" hidden>Starting a new set replaces your unfinished one.</p>
       <p class="small muted" id="qz-best"></p>
+      <section class="mock-hist" id="mock-hist" aria-label="Mock exam history" hidden></section>
     </div>
     <div id="qz-run" hidden>
       <div class="qz-top"><span class="qz-count"><b id="qz-mode">Quick 10</b> · <span id="qz-count">Question 1</span></span><button class="btn ghost sm" type="button" id="qz-exit">Save and exit</button></div>
@@ -1847,7 +1929,8 @@ function activate(slug){
   $("#h-notes").href = vHref("notes"); $("#h-fc").href = vHref("flashcards"); $("#h-pr").href = vHref("practice");
   $("#notes-eyebrow").textContent = "Step 1 · Learn · " + g.code;
   article.innerHTML = d.notes; buildNotes();
-  sheetBox.innerHTML = d.sheet; stackTables(sheetBox); planBox.innerHTML = d.plan; paintPlan();
+  sheetBox.innerHTML = d.sheet; stackTables(sheetBox);
+  var cs = $("#cs-filter", sheetBox); if (cs) cs.setAttribute("aria-label", "Filter the cheat sheet"); planBox.innerHTML = d.plan; paintPlan();
   $(".tab[data-view=\"memory\"]").hidden = !d.memory; document.body.classList.toggle("has-memory", !!d.memory); resetMemory();
   var hm = $("#h-mem"); hm.hidden = !d.memory; hm.href = vHref("memory");
   $("#gsvc").removeAttribute("data-open"); paintGuideServices();
@@ -2199,6 +2282,8 @@ function renderHub(){
 function paintGuides(){
   renderHub();
   paintDueHome();
+  paintExamsHome();
+  maybeTour();
   var last = guideBySlug(store.get("hub:last", "")), cand = null;
   if (last && last.status === "ready" && hasProgress(rawProgress(last))) cand = last;
   GUIDES.forEach(function(g){ if (!cand && g.status === "ready" && hasProgress(rawProgress(g))) cand = g; });
@@ -2331,6 +2416,7 @@ function paintHome(){
   $("#h-quiz-bar").style.width = (best != null ? best : (QS.length ? nAns / QS.length * 100 : 0)) + "%";
   paintAreas();
   paintWeak();
+  paintExamDate();
   var n = computeNext();
   $("#next-title").textContent = n.title; $("#next-text").textContent = n.text;
   setLink($("#next-btn"), n.btn, n.href, n.qmode);
@@ -2348,6 +2434,9 @@ $$(".seg button[data-mode]").forEach(function(b){ b.addEventListener("click", fu
 notesModeSet(store.get("hub:mode", "full") === "quick" ? "quick" : "full");
 var spy = null, noteAt = 0;
 function setFold(o, fold){ o.classList.toggle("folded", fold); var b = o.querySelector(".ofold"); if (b) b.setAttribute("aria-expanded", fold ? "false" : "true"); }
+function saveOpen(){
+  if (narrow.matches) gset("openobj", objs.map(function(o, i){ return o.classList.contains("folded") ? null : OBJ_IDS[i]; }).filter(Boolean));
+}
 function notesDomObjs(i){ var dom = objs[i].closest(".domain"); return $$(".obj", dom); }
 function notesPaint(){
   if (!objs || !objs.length) return;
@@ -2376,7 +2465,7 @@ function notesPaint(){
 function notesGoTarget(id){
   var el = document.getElementById(id); if (!el || !objs) return;
   var obj = el.classList.contains("obj") ? el : (el.closest(".domain") || el).querySelector(".obj");
-  var i = objs.indexOf(obj); if (i >= 0) { setFold(obj, false); noteAt = i; notesPaint(); }
+  var i = objs.indexOf(obj); if (i >= 0) { setFold(obj, false); saveOpen(); noteAt = i; notesPaint(); }
 }
 (function(){
   var head = $(".notes-head"), seg = $(".seg", head), box = mk("div", "notes-tools");
@@ -2429,14 +2518,21 @@ function buildNotes(){
   });
   all.addEventListener("click", function(){
     var fold = objs.some(function(o){ return !o.classList.contains("folded"); });
-    objs.forEach(function(o){ setFold(o, fold); }); all.textContent = fold ? "Expand all" : "Collapse all";
+    objs.forEach(function(o){ setFold(o, fold); }); all.textContent = fold ? "Expand all" : "Collapse all"; saveOpen();
   });
   jump.appendChild(sel); jump.appendChild(all); article.insertBefore(jump, article.firstChild);
   objs.forEach(function(o, i){
     var b = mk("button", "ofold"); b.type = "button"; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-label", "Show or hide objective " + OBJ_IDS[i]);
-    b.addEventListener("click", function(){ setFold(o, !o.classList.contains("folded")); });
-    o.querySelector(".ohead").appendChild(b);
+    b.addEventListener("click", function(){ setFold(o, !o.classList.contains("folded")); saveOpen(); });
+    var head = o.querySelector(".ohead"); head.appendChild(b);
+    head.addEventListener("click", function(e){ if (o.classList.contains("folded") && !e.target.closest("button, a")) { setFold(o, false); saveOpen(); } });
   });
+  /* phones: every objective starts closed (except ones you opened before), so the page is short */
+  if (narrow.matches) {
+    var was = toSet(gget("openobj", []));
+    objs.forEach(function(o, i){ setFold(o, !was[OBJ_IDS[i]]); });
+    if (objs.every(function(o){ return o.classList.contains("folded"); })) all.textContent = "Expand all";
+  }
   var td = $("#toc-details"); if (td) td.open = !narrow.matches;
   if (spy) spy.disconnect();
   if ("IntersectionObserver" in window) {
@@ -2811,7 +2907,7 @@ function resetAsk(){
 }
 function resetAll(){
   got = {}; known = {}; planDone = {}; qlast = {}; best = null; QZ = null;
-  ["got", "known", "plan", "qlast", "best", "attempt", "last", "scen", "scenmiss", "srs", "mock", "mockbest"].forEach(function(k){ gset(k, null); });
+  ["got", "known", "plan", "qlast", "best", "attempt", "last", "scen", "scenmiss", "srs", "mock", "mockbest", "mockhist", "examdate", "openobj"].forEach(function(k){ gset(k, null); });
   var res = store.get("hub:resume", null); if (res && parseHash(res.hash).slug === G.slug) store.set("hub:resume", null);
   MK = null; mockStop();
   resetMemory();
@@ -2826,6 +2922,7 @@ function paintPlan(){
   $$(".day .up", planBox).forEach(function(u){ u.parentNode.removeChild(u); });
   var first = inputs.filter(function(el){ return !el.checked; })[0];
   if (first) { var dn = first.parentNode.querySelector(".dn"); if (dn) dn.appendChild(mk("span", "up", "Up next")); }
+  paintPlanDates();
 }
 planBox.addEventListener("change", function(e){
   var el = e.target; if (!el.matches || !el.matches("[data-plan]")) return;
@@ -3579,11 +3676,13 @@ function mockSubmit(){
   var keep = gget("attempt", null); // an unfinished practice set must survive the mock
   var pct = Math.round(results.filter(function(r){ return r.ok; }).length / results.length * 100), top = gget("mockbest", null);
   if (typeof top !== "number" || pct > top) gset("mockbest", pct);
+  mockRecord(results, pct);
   QZ = { mode: "mock", label: "Mock exam", order: set.order, results: results, pos: 0, checked: false, sel: [] };
   qzFinish();
   gset("attempt", keep);
 }
 function paintMockSetup(){
+  paintHistory();
   var m = mockLoad(), best = gget("mockbest", null);
   $("#mock-text").textContent = m && mockLeft(m) > 0
     ? "In progress: " + mockClock(mockLeft(m)) + " left. Select to carry on."
@@ -3726,6 +3825,151 @@ function reportLink(kind, text, options){
   a.target = "_blank"; a.rel = "noopener noreferrer";
   return a;
 }
+/* ================= mock exam history =================
+   One series (score per attempt), so: one colour, no legend, a dashed 80% target line, labels on
+   the latest and best bars, details on hover or focus, and the same numbers in a table. */
+var HIST_MAX = 20, HIST_SHOWN = 10;
+function mockHistory(){
+  var h = gget("mockhist", []);
+  return (Array.isArray(h) ? h : []).filter(function(x){ return x && typeof x.pct === "number" && x.by && typeof x.d === "number"; });
+}
+function mockRecord(results, pct){
+  var by = {};
+  results.forEach(function(r){ var d = QS[r.i].d, e = by[d] || (by[d] = [0, 0]); e[1]++; if (r.ok) e[0]++; });
+  gset("mockhist", mockHistory().concat([{ d: Date.now(), pct: pct, by: by }]).slice(-HIST_MAX));
+}
+function histDate(ms){ var d = new Date(ms); return d.getDate() + " " + MONTHS[d.getMonth()]; }
+function areaPct(e){ return e && e[1] ? Math.round(e[0] / e[1] * 100) : null; }
+function paintHistory(){
+  var box = $("#mock-hist"), all = mockHistory();
+  box.hidden = !all.length; if (!all.length) return;
+  box.innerHTML = "";
+  var shown = all.slice(-HIST_SHOWN), last = all[all.length - 1], prev = all[all.length - 2];
+  var top = Math.max.apply(null, shown.map(function(x){ return x.pct; }));
+  box.appendChild(mk("h3", null, "Mock exam scores"));
+  var diff = prev ? last.pct - prev.pct : 0;
+  box.appendChild(mk("p", "small muted", "Latest " + last.pct + "%" + (prev ? (diff === 0 ? ", the same as last time" : ", " + (diff > 0 ? "up " : "down ") + Math.abs(diff) + " points") : "") + ". The dashed line marks 80%, a sensible target before booking."));
+
+  var chart = mk("div", "mh-chart"), tip = mk("p", "mh-tip small"); tip.setAttribute("aria-live", "polite");
+  var target = mk("span", "mh-target"); target.appendChild(mk("i", null, "80%")); chart.appendChild(target);
+  var bestShown = false;
+  shown.forEach(function(x, i){
+    var n = all.length - shown.length + i + 1, col = mk("button", "mh-col"); col.type = "button";
+    var text = "Attempt " + n + ", " + histDate(x.d) + ": " + x.pct + "%";
+    col.setAttribute("aria-label", text);
+    var plot = mk("span", "mh-plot"), bar = mk("span", "mh-bar"); bar.style.height = Math.max(x.pct, 1) + "%";
+    var isLast = i === shown.length - 1, isBest = !bestShown && x.pct === top;
+    if (isBest) bestShown = true;
+    plot.appendChild(bar);
+    if (isLast || isBest) { var val = mk("b", null, x.pct + "%"); val.style.bottom = Math.max(x.pct, 1) + "%"; plot.appendChild(val); } col.appendChild(plot); col.appendChild(mk("span", "mh-x", String(n)));
+    function show(){ tip.textContent = text; }
+    col.addEventListener("mouseenter", show); col.addEventListener("focus", show); col.addEventListener("click", show);
+    chart.appendChild(col);
+  });
+  box.appendChild(chart); box.appendChild(mk("p", "mh-axis small muted", "Attempt number, oldest to newest"));
+  box.appendChild(tip);
+
+  var wrap = mk("div", "mh-tables"), table = mk("table", "mh-table"), head = mk("tr");
+  table.appendChild(mk("caption", null, "By skill area, latest attempt"));
+  ["Area", "Score", "Change"].forEach(function(t){ var th = mk("th", null, t); th.scope = "col"; head.appendChild(th); });
+  table.appendChild(head);
+  G.domains.forEach(function(dm, i){
+    var now = areaPct(last.by[i + 1]); if (now == null) return;
+    var was = prev ? areaPct(prev.by[i + 1]) : null, tr = mk("tr");
+    var th = mk("th", null, dm.short); th.scope = "row"; tr.appendChild(th);
+    tr.appendChild(mk("td", null, now + "%"));
+    tr.appendChild(mk("td", null, was == null ? "–" : now === was ? "no change" : (now > was ? "▲ " : "▼ ") + Math.abs(now - was)));
+    table.appendChild(tr);
+  });
+  wrap.appendChild(table);
+  var more = mk("details"), list = mk("table", "mh-table"), h2 = mk("tr");
+  more.appendChild(mk("summary", null, "All " + all.length + (all.length === 1 ? " attempt" : " attempts") + " as a table"));
+  ["Attempt", "Date", "Score"].forEach(function(t){ var th = mk("th", null, t); th.scope = "col"; h2.appendChild(th); });
+  list.appendChild(h2);
+  all.forEach(function(x, i){ var tr = mk("tr"); [String(i + 1), histDate(x.d), x.pct + "%"].forEach(function(t){ tr.appendChild(mk("td", null, t)); }); list.appendChild(tr); });
+  more.appendChild(list); wrap.appendChild(more);
+  box.appendChild(wrap);
+}
+/* ================= exam date: countdown and pace ================= */
+function dayNumber(iso){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "")); if (!m) return null;
+  return Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000);
+}
+function daysToExam(key){ var n = dayNumber(store.get(key + ":examdate", null)); return n == null ? null : n - today(); }
+function dayLabel(offset){ var d = new Date(); d.setDate(d.getDate() + offset); return d.getDate() + " " + MONTHS[d.getMonth()]; }
+function plural(n, one){ return n + " " + one + (n === 1 ? "" : "s"); }
+/* what is left, shared out over the days before the last few, which are kept for mock exams */
+function paceText(days, objectives, cards){
+  if (days < 0) return "That date has passed. Pick a new one, or clear it.";
+  if (days === 0) return "Exam day. Skim the cheat sheet, then trust your preparation.";
+  var reserve = Math.min(3, Math.floor(days / 4)), study = Math.max(1, days - reserve), parts = [];
+  if (objectives) parts.push(plural(Math.ceil(objectives / study), "objective"));
+  if (cards) parts.push(plural(Math.ceil(cards / study), "new flashcard"));
+  var text = parts.length ? "To finish in time, cover " + parts.join(" and ") + " a day." : "Everything is ticked and known: practise with mock exams and review your misses.";
+  return reserve ? text + " The last " + plural(reserve, "day") + " are kept for mock exams and review." : text;
+}
+function paintExamDate(){
+  var input = $("#ex-date"), days = daysToExam(G.key), set = days != null;
+  input.value = set ? store.get(G.key + ":examdate", "") : "";
+  $("#ex-clear").hidden = !set;
+  $("#ex-count").textContent = !set ? "Add your exam date to get a countdown and a daily pace." : days < 0 ? "Exam date passed" : days === 0 ? "Your exam is today" : plural(days, "day") + " to your exam";
+  var left = OBJ_IDS.filter(function(id){ return !got[id]; }).length;
+  $("#ex-pace").textContent = set ? paceText(days, left, CARDS.length - knownCount()) : "";
+}
+/* dates for the plan days still to do, spread over the time left */
+function paintPlanDates(){
+  $$(".day .when", planBox).forEach(function(x){ x.parentNode.removeChild(x); });
+  var days = daysToExam(G.key); if (days == null || days <= 0) return;
+  var open = $$("[data-plan]", planBox).filter(function(el){ return !el.checked; });
+  open.forEach(function(el, k){
+    var dn = el.parentNode.querySelector(".dn"); if (!dn) return;
+    var by = Math.max(0, Math.floor((k + 1) * days / open.length) - 1); // the exam day itself is never a study day
+    dn.appendChild(mk("span", "when", "by " + dayLabel(by)));
+  });
+}
+function upcomingExams(){
+  return GUIDES.map(function(g){ return { g: g, days: daysToExam(g.key) }; }).filter(function(x){ return x.days != null && x.days >= 0; })
+    .sort(function(a, b){ return a.days - b.days; });
+}
+function paintExamsHome(){
+  var box = $("#g-exams"), list = upcomingExams(), row = $("#g-exams-list");
+  box.hidden = !list.length; row.innerHTML = "";
+  list.forEach(function(x){ var a = mk("a", "chip", x.g.code + " · " + (x.days ? plural(x.days, "day") : "today")); a.href = "#" + x.g.slug; row.appendChild(a); });
+}
+$("#ex-date").addEventListener("change", function(){
+  if (!G) return;
+  gset("examdate", dayNumber(this.value) == null ? null : this.value); paintExamDate(); paintPlanDates();
+});
+$("#ex-clear").addEventListener("click", function(){ gset("examdate", null); paintExamDate(); paintPlanDates(); $("#ex-date").focus(); });
+/* ================= first-visit tour =================
+   A card on the home page, not a pop-up: it never blocks anything and can be skipped. */
+var TOUR = [
+  ["Start where it suits you", "Pick a guide under Your guides, or open “Not sure which exam?” for a suggestion. Each guide has notes, flashcards, memory aids, practice, a cheat sheet and a plan."],
+  ["Practise like the exam", "Practice includes a timed mock exam. Your scores are kept, so you can see them improve by skill area."],
+  ["Come back to review", "Flashcards you know return after 1, 3, 7, 14 and 30 days. Add your exam date on a guide to get a countdown and a daily pace."],
+  ["Keep your progress safe", "Everything is saved in this browser only. Export it under Tools to keep a copy or move to another device."]
+];
+var tourAt = 0;
+function paintTour(){
+  var s = TOUR[tourAt];
+  $("#tour-step").textContent = "Quick tour · " + (tourAt + 1) + " of " + TOUR.length;
+  $("#tour-title").textContent = s[0]; $("#tour-text").textContent = s[1];
+  $("#tour-back").disabled = tourAt === 0;
+  $("#tour-next").textContent = tourAt === TOUR.length - 1 ? "Got it" : "Next";
+}
+function tourOpen(){ tourAt = 0; paintTour(); $("#tour").hidden = false; }
+function tourClose(){ $("#tour").hidden = true; store.set("hub:tour", "done"); }
+/* shown once, and only to someone with no saved progress */
+function maybeTour(){
+  if (store.get("hub:tour", null) || !$("#tour").hidden) return;
+  if (GUIDES.some(function(g){ return hasProgress(rawProgress(g)); })) return;
+  tourOpen();
+}
+$("#tour-next").addEventListener("click", function(){ if (tourAt === TOUR.length - 1) { tourClose(); return; } tourAt++; paintTour(); });
+$("#tour-back").addEventListener("click", function(){ if (tourAt > 0) { tourAt--; paintTour(); } });
+$("#tour-skip").addEventListener("click", tourClose);
+$("#tour-again").addEventListener("click", function(){ tourOpen(); $("#tour").scrollIntoView({ behavior: smooth(), block: "center" }); $("#tour-next").focus({ preventScroll: true }); });
+$("#search-tool").addEventListener("click", openSearch);
 /* ================= Azure services atlas (#services, #services-<id>) ================= */
 var SVC_N = 214;
 var ATLAS = null, atlasEl = $("#atlas"), atlasBuilt = false, atlasLastId = null;
@@ -3847,7 +4091,7 @@ function atBuild(){
   var tools = mk("div", "at-tools");
   var lab = mk("label", "filter"); lab.setAttribute("for", "at-q");
   lab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
-  var inp = mk("input"); inp.id = "at-q"; inp.type = "search"; inp.autocomplete = "off"; inp.placeholder = "Search names, former names or descriptions"; inp.value = AT.q;
+  var inp = mk("input"); inp.id = "at-q"; inp.type = "search"; inp.autocomplete = "off"; inp.placeholder = "Search names, former names or descriptions"; inp.setAttribute("aria-label", "Search Azure services"); inp.value = AT.q;
   var tmr = null; inp.addEventListener("input", function(){ clearTimeout(tmr); tmr = setTimeout(function(){ AT.q = inp.value.trim(); atRender(); }, 90); });
   lab.appendChild(inp); tools.appendChild(lab);
   var seg = mk("div", "seg at-views"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "View");
@@ -3882,7 +4126,7 @@ function atBuild(){
   atlasEl.appendChild(wrap);
   var sw = mk("div", "at-sheet-wrap"); sw.hidden = true;
   var scrim = mk("div", "at-scrim"); scrim.addEventListener("click", atClose); sw.appendChild(scrim);
-  var sh = mk("div", "at-sheet"); sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-labelledby", "at-sh-title"); sh.tabIndex = -1;
+  var sh = mk("div", "at-sheet"); sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", "Service details"); sh.tabIndex = -1;
   sw.appendChild(sh); atlasEl.appendChild(sw);
   atlasBuilt = true;
 }
@@ -4000,7 +4244,7 @@ function atOpen(id){
   var top = mk("div", "sh-top"); top.appendChild(mk("span", "svc-cat", a.catName[v.c]));
   var x = mk("button", "sh-x"); x.type = "button"; x.setAttribute("aria-label", "Close"); x.textContent = "×"; x.addEventListener("click", function(){ atClose(); }); top.appendChild(x);
   sh.appendChild(top);
-  var tr = mk("div", "sh-title"), h = mk("h2", null, v.n); h.id = "at-sh-title"; tr.appendChild(atIcon(v, "lg")); tr.appendChild(h); sh.appendChild(tr);
+  var tr = mk("div", "sh-title"), h = mk("h2", null, v.n); h.id = "at-sh-title"; sh.removeAttribute("aria-label"); sh.setAttribute("aria-labelledby", "at-sh-title"); tr.appendChild(atIcon(v, "lg")); tr.appendChild(h); sh.appendChild(tr);
   var bd = mk("div", "sh-badges"); bd.appendChild(atBadge(v.es));
   if (v.r) bd.appendChild(mk("span", "sh-date", (v.es === "retired" ? "Retired " : "Retiring ") + atFmt(v.r)));
   v.ex.forEach(function(sl){ var g = guideBySlug(sl); if (!g) return; var ea = mk("a", "sh-exam", g.code); ea.href = "#" + sl; ea.title = "Open the " + g.code + " guide"; bd.appendChild(ea); });

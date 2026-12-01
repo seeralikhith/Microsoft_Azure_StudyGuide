@@ -70,6 +70,7 @@ function paintHome(){
   $("#h-quiz-bar").style.width = (best != null ? best : (QS.length ? nAns / QS.length * 100 : 0)) + "%";
   paintAreas();
   paintWeak();
+  paintExamDate();
   var n = computeNext();
   $("#next-title").textContent = n.title; $("#next-text").textContent = n.text;
   setLink($("#next-btn"), n.btn, n.href, n.qmode);
@@ -87,6 +88,9 @@ $$(".seg button[data-mode]").forEach(function(b){ b.addEventListener("click", fu
 notesModeSet(store.get("hub:mode", "full") === "quick" ? "quick" : "full");
 var spy = null, noteAt = 0;
 function setFold(o, fold){ o.classList.toggle("folded", fold); var b = o.querySelector(".ofold"); if (b) b.setAttribute("aria-expanded", fold ? "false" : "true"); }
+function saveOpen(){
+  if (narrow.matches) gset("openobj", objs.map(function(o, i){ return o.classList.contains("folded") ? null : OBJ_IDS[i]; }).filter(Boolean));
+}
 function notesDomObjs(i){ var dom = objs[i].closest(".domain"); return $$(".obj", dom); }
 function notesPaint(){
   if (!objs || !objs.length) return;
@@ -115,7 +119,7 @@ function notesPaint(){
 function notesGoTarget(id){
   var el = document.getElementById(id); if (!el || !objs) return;
   var obj = el.classList.contains("obj") ? el : (el.closest(".domain") || el).querySelector(".obj");
-  var i = objs.indexOf(obj); if (i >= 0) { setFold(obj, false); noteAt = i; notesPaint(); }
+  var i = objs.indexOf(obj); if (i >= 0) { setFold(obj, false); saveOpen(); noteAt = i; notesPaint(); }
 }
 (function(){
   var head = $(".notes-head"), seg = $(".seg", head), box = mk("div", "notes-tools");
@@ -168,14 +172,21 @@ function buildNotes(){
   });
   all.addEventListener("click", function(){
     var fold = objs.some(function(o){ return !o.classList.contains("folded"); });
-    objs.forEach(function(o){ setFold(o, fold); }); all.textContent = fold ? "Expand all" : "Collapse all";
+    objs.forEach(function(o){ setFold(o, fold); }); all.textContent = fold ? "Expand all" : "Collapse all"; saveOpen();
   });
   jump.appendChild(sel); jump.appendChild(all); article.insertBefore(jump, article.firstChild);
   objs.forEach(function(o, i){
     var b = mk("button", "ofold"); b.type = "button"; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-label", "Show or hide objective " + OBJ_IDS[i]);
-    b.addEventListener("click", function(){ setFold(o, !o.classList.contains("folded")); });
-    o.querySelector(".ohead").appendChild(b);
+    b.addEventListener("click", function(){ setFold(o, !o.classList.contains("folded")); saveOpen(); });
+    var head = o.querySelector(".ohead"); head.appendChild(b);
+    head.addEventListener("click", function(e){ if (o.classList.contains("folded") && !e.target.closest("button, a")) { setFold(o, false); saveOpen(); } });
   });
+  /* phones: every objective starts closed (except ones you opened before), so the page is short */
+  if (narrow.matches) {
+    var was = toSet(gget("openobj", []));
+    objs.forEach(function(o, i){ setFold(o, !was[OBJ_IDS[i]]); });
+    if (objs.every(function(o){ return o.classList.contains("folded"); })) all.textContent = "Expand all";
+  }
   var td = $("#toc-details"); if (td) td.open = !narrow.matches;
   if (spy) spy.disconnect();
   if ("IntersectionObserver" in window) {

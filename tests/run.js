@@ -2,7 +2,7 @@
 //
 //   node tests/run.js             features + layout audit on every screen in screens.json (about 15 minutes)
 //   node tests/run.js --smoke     features + layout audit on four screens (about 3 minutes)
-//   node tests/run.js --features  features only
+//   node tests/run.js --features  features and accessibility only
 //   options: --workers N (default 4); --screens <file> to audit your own list; BROWSER=<path to Edge or Chrome>
 //
 // Run "node build.js" first: the tests load index.html and guides/ from the repository root.
@@ -20,7 +20,7 @@ const args = process.argv.slice(2), flag = (f) => args.includes(f);
 const workers = Math.max(1, (flag("--workers") && parseInt(args[args.indexOf("--workers") + 1], 10)) || 4);
 const ROOT = path.join(__dirname, ".."), OUT = path.join(__dirname, "results.jsonl");
 const script = (name) => fs.readFileSync(path.join(__dirname, name), "utf8").replace(/^(\s*\/\/.*\r?\n)+/, "").trim().replace(/;$/, "");
-const AUDIT = script("layout-audit.js"), FEATURES = script("features.js");
+const AUDIT = script("layout-audit.js"), FEATURES = script("features.js"), A11Y = script("a11y.js");
 const MOBILE_UA = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36 EdgA/130.0.0.0";
 const LIMIT = 240000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -139,6 +139,19 @@ async function features() {
   return problems.length;
 }
 
+// contrast and screen-reader basics, on a phone in light mode and a desktop in dark mode
+async function accessibility() {
+  let total = 0;
+  for (const run of [{ w: 390, h: 844, dsf: 2, mobile: true, scheme: "light" }, { w: 1280, h: 800, scheme: "dark" }]) {
+    const out = await withBrowser(0, (port, ua) => runOne(port, ua, run, A11Y));
+    const problems = out.failures.concat(out.jsErrors);
+    console.log("accessibility " + run.scheme + " " + run.w + "px: " + out.checks + " checks, " + problems.length + " failed");
+    problems.forEach((p) => console.log("  " + p));
+    total += problems.length;
+  }
+  return total;
+}
+
 function describe(run, out) {
   return (out.err || out.n || out.jsErrors.length ? "FAIL " : "ok   ") + (run.tag || "") + " " + run.w + "x" + run.h + "@" + (run.dsf || 1) +
     (run.mobile ? " touch" : "") + (run.deep ? " deep" : "") + (run.font ? " rootfont" + run.font : "") + (run.deffont ? " browserfont" + run.deffont : "") +
@@ -180,6 +193,7 @@ async function layout(screens) {
   if (!fs.existsSync(path.join(ROOT, "index.html"))) throw new Error('index.html is missing: run "node build.js" first');
   const server = await serve(); BASE = "http://127.0.0.1:" + server.address().port + "/";
   let failed = await features();
+  failed += await accessibility();
   if (!flag("--features")) {
     const list = flag("--screens") ? path.resolve(args[args.indexOf("--screens") + 1]) : path.join(__dirname, "screens.json");
     const all = JSON.parse(fs.readFileSync(list, "utf8"));
