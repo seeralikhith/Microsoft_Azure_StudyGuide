@@ -31,6 +31,7 @@ function loadGuide(slug){
 function activate(slug){
   var g = guideBySlug(slug), d = DATA[slug];
   G = g; CARDS = d.cards; QS = d.qs;
+  $$(".foldable").forEach(function(x){ x.classList.remove("open"); }); $$(".fold-t").forEach(function(x){ x.setAttribute("aria-expanded", "false"); });
   got = toSet(gget("got", [])); known = toSet(gget("known", [])); planDone = toSet(gget("plan", []));
   qlast = gget("qlast", {}); if (!qlast || typeof qlast !== "object" || Array.isArray(qlast)) qlast = {};
   best = gget("best", null); if (typeof best !== "number") best = null;

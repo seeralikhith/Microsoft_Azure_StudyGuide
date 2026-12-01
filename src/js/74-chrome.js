@@ -34,7 +34,9 @@ function paintTop(){
   sprogBar.style.transform = "scaleX(" + p.toFixed(4) + ")";
   $("#sprog").classList.toggle("on", max > 200);
   document.body.classList.toggle("scrolled", y > 4);
-  var show = max > 700 && y > 240;
+  // while answering or flipping cards the button would sit next to "Next", so it stays away
+  var busy = current === "flashcards" || (current === "practice" && (qzScreen === "run" || qzScreen === "mock"));
+  var show = !busy && max > 700 && y > 240;
   totop.hidden = !show;
   if (show) {
     var down = p < 0.5;

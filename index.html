@@ -1320,6 +1320,36 @@ body[data-page="flashcards"] .tool{gap:12px}
 .notes-head .notes-tools:not(.open){display:none}
 }
 #sheet-box tr.sep td{font-size:var(--t-label)} 
+.fb-links{display:block}
+.fb-links a{display:inline; padding:0; margin-right:14px; line-height:2}
+.miss-kind{margin-bottom:10px}
+.miss-groups{display:flex; flex-direction:column; gap:10px}
+.miss-group{border:1px solid var(--line); border-radius:12px; padding:0 12px; background:var(--surface); min-width:0}
+.miss-group[open]{padding-bottom:12px}
+.miss-group summary{display:flex; align-items:center; gap:10px; min-height:44px; cursor:pointer; font-weight:600}
+.miss-group summary i{flex:none; width:10px; height:10px; border-radius:3px; background:var(--dc)}
+.miss-group summary span{flex:1; min-width:0}
+.miss-group summary b{font-family:var(--f-mono); font-size:var(--t-small)}
+.miss-group .miss{margin-top:10px}
+.miss-more{margin-top:10px}
+.zone .hub-top .cont{flex:1 1 100%}
+.plan[hidden]{display:none}
+.plan ol{margin:6px 0 0; padding-left:1.3em}
+.plan li{margin:2px 0}
+.plan a{display:inline-block; padding-block:3px}
+.cont .due{margin:6px 0 0; padding:10px 0 0; flex-direction:row; flex-wrap:wrap; align-items:center; gap:8px 12px; border:0; border-top:1px solid var(--line); border-radius:0; background:none}
+.cont .due[hidden],.cont #g-study[hidden]{display:none}
+.at-filters{display:flex; flex-direction:column; gap:14px}
+.at-filters[hidden]{display:none}
+.at-filter-btn{flex:none}
+.fold-t{display:none}
+@media (max-width:40em){
+.fold-t{display:flex; justify-content:space-between; width:100%; margin-bottom:12px}
+.fold-t::after{content:"▾"}
+.fold-t[aria-expanded="true"]::after{content:"▴"}
+.fold-t:has(+ .foldable[hidden]){display:none}
+.foldable:not(.open){display:none}
+}
 </style>
 </head>
 <body>
@@ -1376,15 +1406,14 @@ body[data-page="flashcards"] .tool{gap:12px}
   </section>
 
   <section class="zone" aria-labelledby="zone-continue">
-    <h2 class="zone-h" id="zone-continue">Continue</h2>
+    <h2 class="zone-h" id="zone-continue">Today</h2>
     <div class="hub-top">
       <div class="cont" aria-live="polite">
         <span class="eyebrow next-eyebrow">Pick up where you left off</span>
         <h3 id="g-cont-title">New here? Start with AZ-900</h3>
         <p id="g-cont-text">It covers the cloud basics behind every Azure exam. Prefer data or AI? DP-900 and AI-901 are Fundamentals exams too.</p>
-        <div class="row"><a class="btn primary" id="g-cont-btn" href="#az-900">Start AZ-900</a></div>
-      </div>
-      <div class="today" id="today">
+        <div class="plan" id="g-plan" hidden><b id="g-plan-title"></b><ol id="g-plan-steps"></ol></div>
+        <div class="row"><button class="btn primary" type="button" id="g-study" hidden>Study today</button><a class="btn primary" id="g-cont-btn" href="#az-900">Start AZ-900</a></div>
         <div class="due" id="g-due" hidden><b id="g-due-title"></b><div class="chips" id="g-due-list"></div></div>
         <div class="due exams" id="g-exams" hidden><b>Upcoming exams</b><div class="chips" id="g-exams-list"></div></div>
       </div>
@@ -1583,11 +1612,14 @@ body[data-page="flashcards"] .tool{gap:12px}
     <h2 class="sect-h" id="weak-h">Where to focus</h2>
     <ul id="weak-list"></ul>
   </section>
-  <section class="gsvc" id="gsvc" hidden aria-labelledby="gsvc-h">
+  <button class="btn fold-t" type="button" aria-expanded="false" aria-controls="gsvc">Azure services in this exam</button>
+  <section class="gsvc foldable" id="gsvc" hidden aria-labelledby="gsvc-h">
     <div class="gsvc-head"><div><h2 class="sect-h" id="gsvc-h">Azure services in this exam</h2><p class="small muted" id="gsvc-sub"></p></div><a class="btn sm" id="gsvc-all" href="#services">Open in the atlas →</a></div>
     <div class="gsvc-grid" id="gsvc-grid"></div>
     <button class="btn" type="button" id="gsvc-more" hidden></button>
   </section>
+  <button class="btn fold-t" type="button" aria-expanded="false" aria-controls="about-sec">About the exam</button>
+  <section class="foldable" id="about-sec" aria-label="About the exam">
   <h2 class="sect-h">About the exam</h2>
   <div class="home-grid">
     <div class="panel weights">
@@ -1598,6 +1630,7 @@ body[data-page="flashcards"] .tool{gap:12px}
     </div>
     <div class="facts" id="ov-facts"></div>
   </div>
+  </section>
   <p class="reset-zone"><span>Progress is stored only in this browser.</span><span id="reset-wrap"></span></p>
 </section>
 
@@ -1952,6 +1985,7 @@ function loadGuide(slug){
 function activate(slug){
   var g = guideBySlug(slug), d = DATA[slug];
   G = g; CARDS = d.cards; QS = d.qs;
+  $$(".foldable").forEach(function(x){ x.classList.remove("open"); }); $$(".fold-t").forEach(function(x){ x.setAttribute("aria-expanded", "false"); });
   got = toSet(gget("got", [])); known = toSet(gget("known", [])); planDone = toSet(gget("plan", []));
   qlast = gget("qlast", {}); if (!qlast || typeof qlast !== "object" || Array.isArray(qlast)) qlast = {};
   best = gget("best", null); if (typeof best !== "number") best = null;
@@ -2342,6 +2376,7 @@ function paintGuides(){
     var b2 = $("#g-cont-btn"); b2.textContent = "Start AZ-900"; b2.href = "#az-900";
   }
   paintResume(); // an exact page to return to replaces the card above
+  paintToday();
 }
 $("#pick-toggle").addEventListener("click", function(){
   var open = $("#chooser").classList.toggle("open"); this.setAttribute("aria-expanded", open ? "true" : "false");
@@ -2630,6 +2665,14 @@ $("#toc-body").addEventListener("click", function(e){
   var td = $("#toc-details"); if (narrow.matches && td) td.open = false;
 });
 
+
+/* phones: the long sections at the end of a guide's overview open on request */
+$$(".fold-t").forEach(function(b){
+  b.addEventListener("click", function(){
+    var open = document.getElementById(b.getAttribute("aria-controls")).classList.toggle("open");
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+});
 /* ================= flashcards ================= */
 var FC = { d: 0, hide: false, deck: [], pos: 0, flipped: false, marks: {}, learning: [] };
 var fcCard = $("#fc-card");
@@ -2816,8 +2859,7 @@ function qzMark(box, q, sel){
 function qzExplain(fb, q, ok){
   fb.className = "feedback " + (ok ? "ok" : "no"); fb.innerHTML = "";
   fb.appendChild(mk("b", null, ok ? "Correct." : "Not quite.")); fb.appendChild(mk("span", null, q.x));
-  var rl = mk("a", "review-link", "Review " + objName(q.s) + " in the notes →"); rl.href = objHash(q.s); fb.appendChild(rl);
-  fb.appendChild(reportLink("Question", q.q, q.o));
+  fb.appendChild(fbLinks("Question", q.q, q.o, q.s));
   fb.hidden = false;
 }
 function qzRecord(idx, sel){
@@ -2902,6 +2944,50 @@ function revealFeedback(fb, btn){
   var d = Math.min(need, room);
   if (d > 0) window.scrollBy({ top: d, behavior: smooth() });
 }
+/* missed questions grouped by exam area, a few at a time; "wrong" and "not answered" can be separated */
+var MISS_FIRST = 5;
+function missedCard(r){
+  var q = QS[r.i], m = mk("div", "miss"); m.setAttribute("data-d", q.d);
+  m.appendChild(mk("p", "q", q.q));
+  m.appendChild(mk("p", "y", r.sel.length ? "You chose: " + r.sel.map(function(k){ return q.o[k]; }).join("; ") : "Not answered"));
+  m.appendChild(mk("p", "a", "Answer: " + q.a.map(function(k){ return q.o[k]; }).join("; ")));
+  m.appendChild(mk("p", "x", q.x));
+  m.appendChild(fbLinks("Question", q.q, q.o, q.s));
+  return m;
+}
+function paintMissed(missed){
+  var ml = $("#qz-missed"), kind = "";
+  var wrong = missed.filter(function(r){ return r.sel.length; }), skipped = missed.filter(function(r){ return !r.sel.length; });
+  function groups(){
+    var list = ml.querySelector(".miss-groups"); list.innerHTML = "";
+    var shown = kind === "wrong" ? wrong : kind === "skipped" ? skipped : missed, first = true;
+    G.domains.forEach(function(dm, i){
+      var items = shown.filter(function(r){ return QS[r.i].d === i + 1; }); if (!items.length) return;
+      var box = mk("details", "miss-group"); box.setAttribute("data-d", i + 1); box.open = first; first = false;
+      var head = mk("summary"); head.appendChild(mk("i")); head.appendChild(mk("span", null, dm.n)); head.appendChild(mk("b", null, String(items.length))); box.appendChild(head);
+      var cards = items.map(missedCard);
+      cards.forEach(function(c, k){ c.classList.toggle("pg-off", k >= MISS_FIRST); box.appendChild(c); });
+      if (cards.length > MISS_FIRST) {
+        var more = mk("button", "btn sm miss-more", "Show all " + cards.length); more.type = "button";
+        more.addEventListener("click", function(){ cards.forEach(function(c){ c.classList.remove("pg-off"); }); box.removeChild(more); });
+        box.appendChild(more);
+      }
+      list.appendChild(box);
+    });
+  }
+  ml.innerHTML = "";
+  if (wrong.length && skipped.length) {
+    var tabs = mk("div", "chips miss-kind"); tabs.setAttribute("role", "group"); tabs.setAttribute("aria-label", "Which questions");
+    [["", "All " + missed.length], ["wrong", "Wrong " + wrong.length], ["skipped", "Not answered " + skipped.length]].forEach(function(x){
+      var b = mk("button", "chip", x[1]); b.type = "button"; b.setAttribute("data-kind", x[0]); b.setAttribute("aria-pressed", x[0] === "" ? "true" : "false");
+      b.addEventListener("click", function(){ kind = x[0]; $$(".chip", tabs).forEach(function(c){ c.setAttribute("aria-pressed", c === b ? "true" : "false"); }); groups(); });
+      tabs.appendChild(b);
+    });
+    ml.appendChild(tabs);
+  }
+  ml.appendChild(mk("div", "miss-groups"));
+  groups();
+}
 function qzFinish(){
   var res = QZ.results, n = res.length, ok = res.filter(function(r){ return r.ok; }).length, pct = n ? Math.round(ok / n * 100) : 0;
   saveAttempt();
@@ -2924,18 +3010,7 @@ function qzFinish(){
   QZ.missed = missed.map(function(r){ return r.i; });
   $("#qz-missed-h").textContent = missed.length ? "Review what you missed (" + missed.length + ")" : "Nothing missed. Well done.";
   $("#qz-retry-missed").hidden = missed.length === 0;
-  var ml = $("#qz-missed"); ml.innerHTML = "";
-  missed.forEach(function(r){
-    var q = QS[r.i], m = mk("div", "miss"); m.setAttribute("data-d", q.d);
-    m.appendChild(mk("span", "dtag", dShort(q.d)));
-    m.appendChild(mk("p", "q", q.q));
-    m.appendChild(mk("p", "y", r.sel.length ? "You chose: " + r.sel.map(function(k){ return q.o[k]; }).join("; ") : "Not answered"));
-    m.appendChild(mk("p", "a", "Answer: " + q.a.map(function(k){ return q.o[k]; }).join("; ")));
-    m.appendChild(mk("p", "x", q.x));
-    var rl = mk("a", "review-link", "Review " + objName(q.s) + " in the notes →"); rl.href = objHash(q.s); m.appendChild(rl);
-    m.appendChild(reportLink("Question", q.q, q.o));
-    ml.appendChild(m);
-  });
+  paintMissed(missed);
   qzView("results"); toTop();
 }
 $("#qz-check").addEventListener("click", qzCheck);
@@ -3102,7 +3177,9 @@ function paintTop(){
   sprogBar.style.transform = "scaleX(" + p.toFixed(4) + ")";
   $("#sprog").classList.toggle("on", max > 200);
   document.body.classList.toggle("scrolled", y > 4);
-  var show = max > 700 && y > 240;
+  // while answering or flipping cards the button would sit next to "Next", so it stays away
+  var busy = current === "flashcards" || (current === "practice" && (qzScreen === "run" || qzScreen === "mock"));
+  var show = !busy && max > 700 && y > 240;
   totop.hidden = !show;
   if (show) {
     var down = p < 0.5;
@@ -3389,8 +3466,7 @@ function buildScen(d){
       fb.appendChild(mk("b", null, right ? "Correct." : "Not quite: " + sc.o[sc.a] + "."));
       var give = mk("span", "sc-give"); give.appendChild(mk("span", "sc-give-k", "Giveaway")); tells.forEach(function(t){ give.appendChild(mk("mark", "tell", t)); }); fb.appendChild(give);
       fb.appendChild(mk("span", null, sc.x));
-      var rv = mk("a", "review-link", "Review " + objName(sc.s) + " in the notes →"); rv.href = objHash(sc.s); fb.appendChild(rv);
-      fb.appendChild(reportLink("Scenario", sc.t.replace(/\[\[|\]\]/g, ""), sc.o));
+      fb.appendChild(fbLinks("Scenario", sc.t.replace(/\[\[|\]\]/g, ""), sc.o, sc.s));
       card.appendChild(fb);
       if (scroll) { if (S.done === n) holder.appendChild(summary()); return; }
       var nx = memBtn("btn primary srt-next", pos === n - 1 ? "See result" : "Next scenario →", function(){ S.pos++; render(); var f = holder.querySelector(".sc-o, .srt-end .btn"); if (f) f.focus({ preventScroll: true }); });
@@ -3882,6 +3958,12 @@ function addSheetPrint(){
 
 /* opens a pre-filled issue; nothing is sent unless the person submits it on GitHub */
 var REPO_ISSUES = "https://github.com/seeralikhith/Microsoft_Azure_StudyGuide/issues/new";
+/* "Review in the notes" and "Report a mistake" share one line */
+function fbLinks(kind, text, options, objective){
+  var row = mk("span", "fb-links"), read = mk("a", "review-link", "Review " + objName(objective) + " in the notes →"); read.href = objHash(objective);
+  row.appendChild(read); row.appendChild(reportLink(kind, text, options));
+  return row;
+}
 function reportLink(kind, text, options){
   var title = "[" + G.code + "] " + kind + ": " + text.slice(0, 70);
   var body = kind + " in " + G.code + ":\n\n" + text + "\n\n" + options.map(function(o){ return "- " + o; }).join("\n") + "\n\nWhat is wrong:\n";
@@ -4040,7 +4122,7 @@ $("#search-tool").addEventListener("click", openSearch);
 /* ================= Azure services atlas (#services, #services-<id>) ================= */
 var SVC_N = 214;
 var ATLAS = null, atlasEl = $("#atlas"), atlasBuilt = false, atlasLastId = null;
-var AT = { q: "", cat: "", st: "", ex: "", open: {}, view: store.get("atlas:view", "cards") };
+var AT = { q: "", cat: "", st: "", ex: "", show: false, open: {}, view: store.get("atlas:view", "cards") };
 if (["cards", "timeline", "lineage"].indexOf(AT.view) < 0) AT.view = "cards";
 var ST_LABEL = { ga: "Current", preview: "Preview", retiring: "Retiring", retired: "Retired" };
 var ST_HELP = { ga: "Generally available", preview: "In preview or newly announced", retiring: "Retirement announced", retired: "No longer available" };
@@ -4146,6 +4228,7 @@ function atBuild(){
   head.appendChild(mk("p", "lead", "A short glossary for each service with its status, renames and successors. Tap a service to see its lineage."));
   head.appendChild(mk("p", "small muted", "Statuses and dates reflect Microsoft announcements known as of " + a.asOf + "; a service marked retiring shows as retired once its date passes. Confirm current details on Azure Updates and Microsoft Learn."));
   wrap.appendChild(head);
+  var filters = mk("div", "at-filters"); filters.id = "at-filters";
   var stats = mk("div", "at-stats");
   ["ga", "preview", "retiring", "retired"].forEach(function(k){
     var n = a.services.filter(function(v){ return v.es === k; }).length;
@@ -4154,7 +4237,7 @@ function atBuild(){
     b.addEventListener("click", function(){ AT.st = AT.st === k ? "" : k; atRender(); });
     stats.appendChild(b);
   });
-  wrap.appendChild(stats);
+  filters.appendChild(stats);
   var tools = mk("div", "at-tools");
   var lab = mk("label", "filter"); lab.setAttribute("for", "at-q");
   lab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
@@ -4167,7 +4250,9 @@ function atBuild(){
     b.addEventListener("click", function(){ AT.view = vw[0]; store.set("atlas:view", vw[0]); atRender(); });
     seg.appendChild(b);
   });
-  tools.appendChild(seg); wrap.appendChild(tools);
+  var more = mk("button", "btn at-filter-btn", "Filters"); more.type = "button"; more.id = "at-filter-btn"; more.setAttribute("aria-controls", "at-filters");
+  more.addEventListener("click", function(){ AT.show = !AT.show; atRender(); });
+  tools.appendChild(more); tools.appendChild(seg); wrap.appendChild(tools); wrap.appendChild(filters);
   var cats = mk("div", "chips at-cats"); cats.setAttribute("role", "group"); cats.setAttribute("aria-label", "Category");
   [["", "All categories"]].concat(a.cats).forEach(function(c){
     var n = c[0] ? a.services.filter(function(v){ return v.c === c[0]; }).length : a.services.length;
@@ -4177,7 +4262,7 @@ function atBuild(){
     b.addEventListener("click", function(){ AT.cat = c[0]; atRender(); });
     cats.appendChild(b);
   });
-  wrap.appendChild(cats);
+  filters.appendChild(cats);
   var exr = mk("div", "chips at-exams"); exr.setAttribute("role", "group"); exr.setAttribute("aria-label", "Exam");
   exr.appendChild(mk("span", "at-exl", "Exam:"));
   [["", "All"]].concat(GUIDES.filter(function(g){ return (a.exams || {})[g.slug]; }).map(function(g){ return [g.slug, g.code]; })).forEach(function(e){
@@ -4186,7 +4271,7 @@ function atBuild(){
     b.addEventListener("click", function(){ AT.ex = e[0]; atRender(); });
     exr.appendChild(b);
   });
-  wrap.appendChild(exr);
+  filters.appendChild(exr);
   var count = mk("p", "at-count"); count.setAttribute("aria-live", "polite"); wrap.appendChild(count);
   wrap.appendChild(mk("div", "at-body"));
   wrap.addEventListener("click", function(e){ var n = e.target.closest && e.target.closest("[data-id]"); if (n && !n.closest(".at-sheet")) { atlasLastId = n.getAttribute("data-id"); location.hash = "services-" + atlasLastId; } });
@@ -4202,6 +4287,9 @@ function atRender(){
   $$(".at-stat", root).forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-st") === AT.st ? "true" : "false"); });
   $$(".at-cats .chip", root).forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-cat") === AT.cat ? "true" : "false"); });
   $$(".at-exams .chip", root).forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-ex") === AT.ex ? "true" : "false"); });
+  var used = (AT.st ? 1 : 0) + (AT.cat ? 1 : 0) + (AT.ex ? 1 : 0), toggle = $(".at-filter-btn", root);
+  $(".at-filters", root).hidden = !AT.show;
+  toggle.textContent = used ? "Filters · " + used : "Filters"; toggle.setAttribute("aria-expanded", AT.show ? "true" : "false");
   $$(".at-views button", root).forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-v") === AT.view ? "true" : "false"); });
   var list = a.services.filter(atMatch);
   var parts = []; if (AT.st) parts.push(ST_LABEL[AT.st].toLowerCase()); if (AT.cat) parts.push(a.catName[AT.cat]); if (AT.ex) parts.push(guideBySlug(AT.ex).code); if (AT.q) parts.push("“" + AT.q + "”");
@@ -4409,6 +4497,58 @@ function paintGuideServices(){
   })["catch"](function(){ sec.hidden = true; });
 }
 
+/* ================= "Study today" on the home page =================
+   One guide (the nearest exam, else the one with most cards due, else the last one studied) and up to
+   three short steps: due flashcards, the objective missed most, and ten questions. */
+var todayAsk = 0;
+function todayGuide(){
+  var exam = upcomingExams()[0]; if (exam) return exam.g;
+  var due = GUIDES.map(function(g){ return { g: g, n: srsDueCount(g) }; }).filter(function(x){ return x.n > 0; }).sort(function(a, b){ return b.n - a.n; })[0];
+  if (due) return due.g;
+  var last = guideBySlug(store.get("hub:last", ""));
+  return last && hasProgress(rawProgress(last)) ? last : null;
+}
+function weakestObjective(g, qs){
+  var ql = store.get(g.key + ":qlast", {}), by = {};
+  qs.forEach(function(q){
+    if (!ql || !has(ql, q.q)) return;
+    var e = by[q.s] || (by[q.s] = { s: q.s, n: 0, miss: 0 });
+    e.n++; if (ql[q.q] === 0) e.miss++;
+  });
+  return Object.keys(by).map(function(k){ return by[k]; }).filter(function(e){ return e.miss > 0; })
+    .sort(function(a, b){ return (b.miss / b.n - a.miss / a.n) || (b.miss - a.miss); })[0] || null;
+}
+function todaySteps(g, weak){
+  var steps = [], due = srsDueCount(g);
+  if (due) {
+    var cards = mk("a", null, "Review " + plural(due, "flashcard") + " due"); cards.href = "#" + g.slug + "-flashcards";
+    cards.addEventListener("click", function(){ pendingDue = g.slug; if (location.hash === cards.getAttribute("href")) route(true); });
+    steps.push(cards);
+  }
+  if (weak) { var read = mk("a", null, "Reread objective " + weak.s + ", missed " + weak.miss + " of " + weak.n); read.href = "#" + g.slug + "-o-" + String(weak.s).replace(".", "-"); steps.push(read); }
+  var quiz = mk("a", null, "Answer 10 questions"); quiz.href = "#" + g.slug + "-practice"; quiz.setAttribute("data-qmode", "quick"); quiz.setAttribute("data-qslug", g.slug);
+  steps.push(quiz);
+  return steps;
+}
+function paintToday(){
+  var box = $("#g-plan"), go = $("#g-study"), g = todayGuide(), ask = ++todayAsk;
+  box.hidden = go.hidden = !g;
+  $("#g-cont-btn").classList.toggle("primary", !g); // one primary button: "Study today" once there is something to study
+  if (!g) return;
+  function draw(weak){
+    var list = $("#g-plan-steps"); list.innerHTML = "";
+    todaySteps(g, weak).forEach(function(a){ var li = mk("li"); li.appendChild(a); list.appendChild(li); });
+  }
+  $("#g-plan-title").textContent = "Today in " + g.code;
+  // the plan already lists this guide's due cards; the separate row is for cards due elsewhere
+  if (!GUIDES.some(function(x){ return x !== g && srsDueCount(x) > 0; })) $("#g-due").hidden = true;
+  draw(null);
+  var ql = store.get(g.key + ":qlast", {});
+  if (ql && Object.keys(ql).some(function(k){ return ql[k] === 0; })) {
+    loadGuide(g.slug).then(function(d){ if (ask === todayAsk) draw(weakestObjective(g, d.qs)); })["catch"](function(){});
+  }
+}
+$("#g-study").addEventListener("click", function(){ var first = $("#g-plan-steps a"); if (first) first.click(); });
 /* ================= offline copy of every guide =================
    Only for the real website (not when shown inside another page). The service worker saves all the
    guides on the first visit; this shows whether it succeeded and lets you try again. */

@@ -198,8 +198,7 @@ function buildScen(d){
       fb.appendChild(mk("b", null, right ? "Correct." : "Not quite: " + sc.o[sc.a] + "."));
       var give = mk("span", "sc-give"); give.appendChild(mk("span", "sc-give-k", "Giveaway")); tells.forEach(function(t){ give.appendChild(mk("mark", "tell", t)); }); fb.appendChild(give);
       fb.appendChild(mk("span", null, sc.x));
-      var rv = mk("a", "review-link", "Review " + objName(sc.s) + " in the notes →"); rv.href = objHash(sc.s); fb.appendChild(rv);
-      fb.appendChild(reportLink("Scenario", sc.t.replace(/\[\[|\]\]/g, ""), sc.o));
+      fb.appendChild(fbLinks("Scenario", sc.t.replace(/\[\[|\]\]/g, ""), sc.o, sc.s));
       card.appendChild(fb);
       if (scroll) { if (S.done === n) holder.appendChild(summary()); return; }
       var nx = memBtn("btn primary srt-next", pos === n - 1 ? "See result" : "Next scenario →", function(){ S.pos++; render(); var f = holder.querySelector(".sc-o, .srt-end .btn"); if (f) f.focus({ preventScroll: true }); });

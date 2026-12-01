@@ -186,7 +186,7 @@ async () => {
 
     // first-visit tour, home zones, exam date and mock history
     await go("pl-300", 900); localStorage.clear(); await go("guides", 700);
-    expect("three home zones", qa(".zone-h").map((h) => h.textContent).join(), "Continue,Your guides,Tools");
+    expect("three home zones", qa(".zone-h").map((h) => h.textContent).join(), "Today,Your guides,Tools");
     expect("tour on a first visit", !q("#tour").hidden, true);
     for (let i = 0; i < 3; i++) q("#tour-next").click();
     expect("tour reaches the end", q("#tour-next").textContent, "Got it");
@@ -230,6 +230,24 @@ async () => {
     expect("one print button after changing guide", qa("#sheet-print").length, 1);
     await go("dp-900-notes", 600);
     expect("jump menu shows progress", /ticked/.test(q("#notes-jump-sel").options[0].text), true);
+
+    // grouped results, one Today card, folded atlas filters
+    await go("dp-300-practice", 1500);
+    q("#mode-mock").click(); await wait(150); q("#mk-opts input").click(); q("#mk-submit").click(); q("#mk-yes").click(); await wait(300);
+    expect("misses grouped by area", qa(".miss-group").length >= 3, true);
+    expect("wrong and unanswered can be separated", qa(".miss-kind .chip").length >= 2 || qa(".miss-kind").length === 0, true);
+    expect("a few at a time", shown(".miss-group[open] .miss").length <= 5, true);
+    q("#qz-choose").click(); await wait(80);
+    localStorage.setItem("dp300:srs", JSON.stringify({ [(await (await fetch("guides/dp-300.json")).json()).cards[0].t]: [1, 1] }));
+    await go("guides", 900);
+    expect("study today offered", !q("#g-study").hidden && qa("#g-plan-steps li").length >= 2, true);
+    expect("due cards come first", q("#g-plan-steps a").textContent, "Review 1 flashcard due");
+    q("#g-study").click(); await wait(800);
+    expect("study today starts the due round", location.hash + " " + q("#fc-count").textContent, "#dp-300-flashcards Card 1 of 1");
+    await go("services", 900);
+    expect("atlas filters folded", q("#at-filters").hidden, true);
+    q("#at-filter-btn").click(); await wait(80);
+    expect("atlas filters open", q("#at-filters").hidden, false);
 
     // offline copy
     const reg = await Promise.race([navigator.serviceWorker.ready, wait(8000).then(() => null)]);

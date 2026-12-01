@@ -164,6 +164,7 @@ function paintGuides(){
     var b2 = $("#g-cont-btn"); b2.textContent = "Start AZ-900"; b2.href = "#az-900";
   }
   paintResume(); // an exact page to return to replaces the card above
+  paintToday();
 }
 $("#pick-toggle").addEventListener("click", function(){
   var open = $("#chooser").classList.toggle("open"); this.setAttribute("aria-expanded", open ? "true" : "false");

@@ -32,6 +32,7 @@ async (opts) => {
     const scrolls = de.scrollHeight > H + 2;
     for (const el of $$(INTER)) {
       if (el.closest('[hidden]')) continue;
+      if (el.checkVisibility && !el.checkVisibility()) continue; // e.g. inside a closed section: it still reports a position
       const t = target(el); const r = shown(t); if (!r) continue;
       if (r.top < 0 || r.bottom > H || r.left < 0 || r.right > de.clientWidth) continue;
       if (scrolls && half === 'upper' && r.bottom > H / 2) continue;
@@ -126,6 +127,7 @@ async (opts) => {
   for (const g of GUIDES) {
     await go(g); await check(g);
     for (let i = 0; i < 40 && ($('#gsvc').hidden || !$('.gsv')); i++) await wait(100);
+    $$('.fold-t').filter(b => b.offsetParent && b.getAttribute('aria-expanded') === 'false').forEach(b => b.click()); await wait(60); // phones: open the folded sections
     if ($('#gsvc').hidden) add(g, 'state', 'Azure services section not shown');
     else { await check(g + ' services section'); if (deep && !$('#gsvc-more').hidden) { $('#gsvc-more').click(); await wait(60); await check(g + ' services section expanded'); $('#gsvc-more').click(); } }
     if (deep) {
@@ -226,6 +228,7 @@ async (opts) => {
   if (deep) { q.value = 'qqzzxx'; q.dispatchEvent(new Event('input')); await wait(100); await check('search no results', { noCover: true }); }
   document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
   location.hash = 'services'; for (let i = 0; i < 40 && !$('.svc'); i++) await wait(100);
+  { await check('atlas filters closed'); const fb = $('#at-filter-btn'); if (fb && fb.getAttribute('aria-expanded') === 'false') fb.click(); await wait(80); }
   if (!$('.svc')) add('atlas', 'state', 'atlas cards never rendered');
   await check('atlas cards'); header('atlas');
   const views = $$('.at-views button');

@@ -62,6 +62,12 @@ function addSheetPrint(){
 
 /* opens a pre-filled issue; nothing is sent unless the person submits it on GitHub */
 var REPO_ISSUES = "https://github.com/seeralikhith/Microsoft_Azure_StudyGuide/issues/new";
+/* "Review in the notes" and "Report a mistake" share one line */
+function fbLinks(kind, text, options, objective){
+  var row = mk("span", "fb-links"), read = mk("a", "review-link", "Review " + objName(objective) + " in the notes →"); read.href = objHash(objective);
+  row.appendChild(read); row.appendChild(reportLink(kind, text, options));
+  return row;
+}
 function reportLink(kind, text, options){
   var title = "[" + G.code + "] " + kind + ": " + text.slice(0, 70);
   var body = kind + " in " + G.code + ":\n\n" + text + "\n\n" + options.map(function(o){ return "- " + o; }).join("\n") + "\n\nWhat is wrong:\n";

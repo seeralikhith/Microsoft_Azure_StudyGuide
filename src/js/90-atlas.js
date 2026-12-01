@@ -1,7 +1,7 @@
 /* ================= Azure services atlas (#services, #services-<id>) ================= */
 var SVC_N = /*@SVCN@*/0;
 var ATLAS = null, atlasEl = $("#atlas"), atlasBuilt = false, atlasLastId = null;
-var AT = { q: "", cat: "", st: "", ex: "", open: {}, view: store.get("atlas:view", "cards") };
+var AT = { q: "", cat: "", st: "", ex: "", show: false, open: {}, view: store.get("atlas:view", "cards") };
 if (["cards", "timeline", "lineage"].indexOf(AT.view) < 0) AT.view = "cards";
 var ST_LABEL = { ga: "Current", preview: "Preview", retiring: "Retiring", retired: "Retired" };
 var ST_HELP = { ga: "Generally available", preview: "In preview or newly announced", retiring: "Retirement announced", retired: "No longer available" };
@@ -107,6 +107,7 @@ function atBuild(){
   head.appendChild(mk("p", "lead", "A short glossary for each service with its status, renames and successors. Tap a service to see its lineage."));
   head.appendChild(mk("p", "small muted", "Statuses and dates reflect Microsoft announcements known as of " + a.asOf + "; a service marked retiring shows as retired once its date passes. Confirm current details on Azure Updates and Microsoft Learn."));
   wrap.appendChild(head);
+  var filters = mk("div", "at-filters"); filters.id = "at-filters";
   var stats = mk("div", "at-stats");
   ["ga", "preview", "retiring", "retired"].forEach(function(k){
     var n = a.services.filter(function(v){ return v.es === k; }).length;
@@ -115,7 +116,7 @@ function atBuild(){
     b.addEventListener("click", function(){ AT.st = AT.st === k ? "" : k; atRender(); });
     stats.appendChild(b);
   });
-  wrap.appendChild(stats);
+  filters.appendChild(stats);
   var tools = mk("div", "at-tools");
   var lab = mk("label", "filter"); lab.setAttribute("for", "at-q");
   lab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
@@ -128,7 +129,9 @@ function atBuild(){
     b.addEventListener("click", function(){ AT.view = vw[0]; store.set("atlas:view", vw[0]); atRender(); });
     seg.appendChild(b);
   });
-  tools.appendChild(seg); wrap.appendChild(tools);
+  var more = mk("button", "btn at-filter-btn", "Filters"); more.type = "button"; more.id = "at-filter-btn"; more.setAttribute("aria-controls", "at-filters");
+  more.addEventListener("click", function(){ AT.show = !AT.show; atRender(); });
+  tools.appendChild(more); tools.appendChild(seg); wrap.appendChild(tools); wrap.appendChild(filters);
   var cats = mk("div", "chips at-cats"); cats.setAttribute("role", "group"); cats.setAttribute("aria-label", "Category");
   [["", "All categories"]].concat(a.cats).forEach(function(c){
     var n = c[0] ? a.services.filter(function(v){ return v.c === c[0]; }).length : a.services.length;
@@ -138,7 +141,7 @@ function atBuild(){
     b.addEventListener("click", function(){ AT.cat = c[0]; atRender(); });
     cats.appendChild(b);
   });
-  wrap.appendChild(cats);
+  filters.appendChild(cats);
   var exr = mk("div", "chips at-exams"); exr.setAttribute("role", "group"); exr.setAttribute("aria-label", "Exam");
   exr.appendChild(mk("span", "at-exl", "Exam:"));
   [["", "All"]].concat(GUIDES.filter(function(g){ return (a.exams || {})[g.slug]; }).map(function(g){ return [g.slug, g.code]; })).forEach(function(e){
@@ -147,7 +150,7 @@ function atBuild(){
     b.addEventListener("click", function(){ AT.ex = e[0]; atRender(); });
     exr.appendChild(b);
   });
-  wrap.appendChild(exr);
+  filters.appendChild(exr);
   var count = mk("p", "at-count"); count.setAttribute("aria-live", "polite"); wrap.appendChild(count);
   wrap.appendChild(mk("div", "at-body"));
   wrap.addEventListener("click", function(e){ var n = e.target.closest && e.target.closest("[data-id]"); if (n && !n.closest(".at-sheet")) { atlasLastId = n.getAttribute("data-id"); location.hash = "services-" + atlasLastId; } });
@@ -163,6 +166,9 @@ function atRender(){
   $$(".at-stat", root).forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-st") === AT.st ? "true" : "false"); });
   $$(".at-cats .chip", root).forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-cat") === AT.cat ? "true" : "false"); });
   $$(".at-exams .chip", root).forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-ex") === AT.ex ? "true" : "false"); });
+  var used = (AT.st ? 1 : 0) + (AT.cat ? 1 : 0) + (AT.ex ? 1 : 0), toggle = $(".at-filter-btn", root);
+  $(".at-filters", root).hidden = !AT.show;
+  toggle.textContent = used ? "Filters · " + used : "Filters"; toggle.setAttribute("aria-expanded", AT.show ? "true" : "false");
   $$(".at-views button", root).forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-v") === AT.view ? "true" : "false"); });
   var list = a.services.filter(atMatch);
   var parts = []; if (AT.st) parts.push(ST_LABEL[AT.st].toLowerCase()); if (AT.cat) parts.push(a.catName[AT.cat]); if (AT.ex) parts.push(guideBySlug(AT.ex).code); if (AT.q) parts.push("“" + AT.q + "”");

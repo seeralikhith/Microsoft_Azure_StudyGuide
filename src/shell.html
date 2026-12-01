@@ -46,15 +46,14 @@
   </section>
 
   <section class="zone" aria-labelledby="zone-continue">
-    <h2 class="zone-h" id="zone-continue">Continue</h2>
+    <h2 class="zone-h" id="zone-continue">Today</h2>
     <div class="hub-top">
       <div class="cont" aria-live="polite">
         <span class="eyebrow next-eyebrow">Pick up where you left off</span>
         <h3 id="g-cont-title">New here? Start with AZ-900</h3>
         <p id="g-cont-text">It covers the cloud basics behind every Azure exam. Prefer data or AI? DP-900 and AI-901 are Fundamentals exams too.</p>
-        <div class="row"><a class="btn primary" id="g-cont-btn" href="#az-900">Start AZ-900</a></div>
-      </div>
-      <div class="today" id="today">
+        <div class="plan" id="g-plan" hidden><b id="g-plan-title"></b><ol id="g-plan-steps"></ol></div>
+        <div class="row"><button class="btn primary" type="button" id="g-study" hidden>Study today</button><a class="btn primary" id="g-cont-btn" href="#az-900">Start AZ-900</a></div>
         <div class="due" id="g-due" hidden><b id="g-due-title"></b><div class="chips" id="g-due-list"></div></div>
         <div class="due exams" id="g-exams" hidden><b>Upcoming exams</b><div class="chips" id="g-exams-list"></div></div>
       </div>
@@ -253,11 +252,14 @@
     <h2 class="sect-h" id="weak-h">Where to focus</h2>
     <ul id="weak-list"></ul>
   </section>
-  <section class="gsvc" id="gsvc" hidden aria-labelledby="gsvc-h">
+  <button class="btn fold-t" type="button" aria-expanded="false" aria-controls="gsvc">Azure services in this exam</button>
+  <section class="gsvc foldable" id="gsvc" hidden aria-labelledby="gsvc-h">
     <div class="gsvc-head"><div><h2 class="sect-h" id="gsvc-h">Azure services in this exam</h2><p class="small muted" id="gsvc-sub"></p></div><a class="btn sm" id="gsvc-all" href="#services">Open in the atlas →</a></div>
     <div class="gsvc-grid" id="gsvc-grid"></div>
     <button class="btn" type="button" id="gsvc-more" hidden></button>
   </section>
+  <button class="btn fold-t" type="button" aria-expanded="false" aria-controls="about-sec">About the exam</button>
+  <section class="foldable" id="about-sec" aria-label="About the exam">
   <h2 class="sect-h">About the exam</h2>
   <div class="home-grid">
     <div class="panel weights">
@@ -268,6 +270,7 @@
     </div>
     <div class="facts" id="ov-facts"></div>
   </div>
+  </section>
   <p class="reset-zone"><span>Progress is stored only in this browser.</span><span id="reset-wrap"></span></p>
 </section>
 

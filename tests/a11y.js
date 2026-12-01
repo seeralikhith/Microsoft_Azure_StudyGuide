@@ -89,7 +89,7 @@ async () => {
     await go("dp-900-practice"); q('#qz-setup [data-qmode="quick"]').click(); await wait(100); q("#qz-opts input").click(); q("#qz-check").click(); await check("quiz feedback");
     q("#qz-exit").click(); q("#mode-mock").click(); await wait(100); await check("mock"); q("#mk-submit").click(); await check("mock confirm"); q("#mk-yes").click(); await wait(150); await check("mock results");
     q("#qz-choose").click(); await check("mock history");
-    await go("services", 1400); await check("atlas");
+    await go("services", 1400); await check("atlas"); q("#at-filter-btn").click(); await check("atlas filters");
     const svc = q("#atlas .svc"); if (svc) { svc.click(); await wait(300); await check("atlas panel"); }
   } catch (e) {
     add("run", "stopped", String(e.stack || e).slice(0, 300));

@@ -239,3 +239,11 @@ $("#toc-body").addEventListener("click", function(e){
   var td = $("#toc-details"); if (narrow.matches && td) td.open = false;
 });
 
+
+/* phones: the long sections at the end of a guide's overview open on request */
+$$(".fold-t").forEach(function(b){
+  b.addEventListener("click", function(){
+    var open = document.getElementById(b.getAttribute("aria-controls")).classList.toggle("open");
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+});

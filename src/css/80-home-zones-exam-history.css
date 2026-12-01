@@ -107,3 +107,40 @@ body[data-page="cheatsheet"] .backbar.wrap{max-width:932px}
   .notes-head .notes-tools:not(.open){display:none}
 }
 #sheet-box tr.sep td{font-size:var(--t-label)} /* section rows stay small labels */
+
+/* ---------- results: grouped misses; links on one line ---------- */
+/* the two links read as one line of text, so "Report a mistake" never takes a block of its own */
+.fb-links{display:block}
+.fb-links a{display:inline; padding:0; margin-right:14px; line-height:2}
+.miss-kind{margin-bottom:10px}
+.miss-groups{display:flex; flex-direction:column; gap:10px}
+.miss-group{border:1px solid var(--line); border-radius:12px; padding:0 12px; background:var(--surface); min-width:0}
+.miss-group[open]{padding-bottom:12px}
+.miss-group summary{display:flex; align-items:center; gap:10px; min-height:44px; cursor:pointer; font-weight:600}
+.miss-group summary i{flex:none; width:10px; height:10px; border-radius:3px; background:var(--dc)}
+.miss-group summary span{flex:1; min-width:0}
+.miss-group summary b{font-family:var(--f-mono); font-size:var(--t-small)}
+.miss-group .miss{margin-top:10px}
+.miss-more{margin-top:10px}
+
+/* ---------- home: one Today card ---------- */
+.zone .hub-top .cont{flex:1 1 100%}
+.plan[hidden]{display:none}
+.plan ol{margin:6px 0 0; padding-left:1.3em}
+.plan li{margin:2px 0}
+.plan a{display:inline-block; padding-block:3px}
+.cont .due{margin:6px 0 0; padding:10px 0 0; flex-direction:row; flex-wrap:wrap; align-items:center; gap:8px 12px; border:0; border-top:1px solid var(--line); border-radius:0; background:none}
+.cont .due[hidden],.cont #g-study[hidden]{display:none}
+
+/* ---------- atlas filters on request; folded overview sections on phones ---------- */
+.at-filters{display:flex; flex-direction:column; gap:14px}
+.at-filters[hidden]{display:none}
+.at-filter-btn{flex:none}
+.fold-t{display:none}
+@media (max-width:40em){
+  .fold-t{display:flex; justify-content:space-between; width:100%; margin-bottom:12px}
+  .fold-t::after{content:"▾"}
+  .fold-t[aria-expanded="true"]::after{content:"▴"}
+  .fold-t:has(+ .foldable[hidden]){display:none}
+  .foldable:not(.open){display:none}
+}

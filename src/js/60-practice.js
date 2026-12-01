@@ -87,8 +87,7 @@ function qzMark(box, q, sel){
 function qzExplain(fb, q, ok){
   fb.className = "feedback " + (ok ? "ok" : "no"); fb.innerHTML = "";
   fb.appendChild(mk("b", null, ok ? "Correct." : "Not quite.")); fb.appendChild(mk("span", null, q.x));
-  var rl = mk("a", "review-link", "Review " + objName(q.s) + " in the notes →"); rl.href = objHash(q.s); fb.appendChild(rl);
-  fb.appendChild(reportLink("Question", q.q, q.o));
+  fb.appendChild(fbLinks("Question", q.q, q.o, q.s));
   fb.hidden = false;
 }
 function qzRecord(idx, sel){
@@ -173,6 +172,50 @@ function revealFeedback(fb, btn){
   var d = Math.min(need, room);
   if (d > 0) window.scrollBy({ top: d, behavior: smooth() });
 }
+/* missed questions grouped by exam area, a few at a time; "wrong" and "not answered" can be separated */
+var MISS_FIRST = 5;
+function missedCard(r){
+  var q = QS[r.i], m = mk("div", "miss"); m.setAttribute("data-d", q.d);
+  m.appendChild(mk("p", "q", q.q));
+  m.appendChild(mk("p", "y", r.sel.length ? "You chose: " + r.sel.map(function(k){ return q.o[k]; }).join("; ") : "Not answered"));
+  m.appendChild(mk("p", "a", "Answer: " + q.a.map(function(k){ return q.o[k]; }).join("; ")));
+  m.appendChild(mk("p", "x", q.x));
+  m.appendChild(fbLinks("Question", q.q, q.o, q.s));
+  return m;
+}
+function paintMissed(missed){
+  var ml = $("#qz-missed"), kind = "";
+  var wrong = missed.filter(function(r){ return r.sel.length; }), skipped = missed.filter(function(r){ return !r.sel.length; });
+  function groups(){
+    var list = ml.querySelector(".miss-groups"); list.innerHTML = "";
+    var shown = kind === "wrong" ? wrong : kind === "skipped" ? skipped : missed, first = true;
+    G.domains.forEach(function(dm, i){
+      var items = shown.filter(function(r){ return QS[r.i].d === i + 1; }); if (!items.length) return;
+      var box = mk("details", "miss-group"); box.setAttribute("data-d", i + 1); box.open = first; first = false;
+      var head = mk("summary"); head.appendChild(mk("i")); head.appendChild(mk("span", null, dm.n)); head.appendChild(mk("b", null, String(items.length))); box.appendChild(head);
+      var cards = items.map(missedCard);
+      cards.forEach(function(c, k){ c.classList.toggle("pg-off", k >= MISS_FIRST); box.appendChild(c); });
+      if (cards.length > MISS_FIRST) {
+        var more = mk("button", "btn sm miss-more", "Show all " + cards.length); more.type = "button";
+        more.addEventListener("click", function(){ cards.forEach(function(c){ c.classList.remove("pg-off"); }); box.removeChild(more); });
+        box.appendChild(more);
+      }
+      list.appendChild(box);
+    });
+  }
+  ml.innerHTML = "";
+  if (wrong.length && skipped.length) {
+    var tabs = mk("div", "chips miss-kind"); tabs.setAttribute("role", "group"); tabs.setAttribute("aria-label", "Which questions");
+    [["", "All " + missed.length], ["wrong", "Wrong " + wrong.length], ["skipped", "Not answered " + skipped.length]].forEach(function(x){
+      var b = mk("button", "chip", x[1]); b.type = "button"; b.setAttribute("data-kind", x[0]); b.setAttribute("aria-pressed", x[0] === "" ? "true" : "false");
+      b.addEventListener("click", function(){ kind = x[0]; $$(".chip", tabs).forEach(function(c){ c.setAttribute("aria-pressed", c === b ? "true" : "false"); }); groups(); });
+      tabs.appendChild(b);
+    });
+    ml.appendChild(tabs);
+  }
+  ml.appendChild(mk("div", "miss-groups"));
+  groups();
+}
 function qzFinish(){
   var res = QZ.results, n = res.length, ok = res.filter(function(r){ return r.ok; }).length, pct = n ? Math.round(ok / n * 100) : 0;
   saveAttempt();
@@ -195,18 +238,7 @@ function qzFinish(){
   QZ.missed = missed.map(function(r){ return r.i; });
   $("#qz-missed-h").textContent = missed.length ? "Review what you missed (" + missed.length + ")" : "Nothing missed. Well done.";
   $("#qz-retry-missed").hidden = missed.length === 0;
-  var ml = $("#qz-missed"); ml.innerHTML = "";
-  missed.forEach(function(r){
-    var q = QS[r.i], m = mk("div", "miss"); m.setAttribute("data-d", q.d);
-    m.appendChild(mk("span", "dtag", dShort(q.d)));
-    m.appendChild(mk("p", "q", q.q));
-    m.appendChild(mk("p", "y", r.sel.length ? "You chose: " + r.sel.map(function(k){ return q.o[k]; }).join("; ") : "Not answered"));
-    m.appendChild(mk("p", "a", "Answer: " + q.a.map(function(k){ return q.o[k]; }).join("; ")));
-    m.appendChild(mk("p", "x", q.x));
-    var rl = mk("a", "review-link", "Review " + objName(q.s) + " in the notes →"); rl.href = objHash(q.s); m.appendChild(rl);
-    m.appendChild(reportLink("Question", q.q, q.o));
-    ml.appendChild(m);
-  });
+  paintMissed(missed);
   qzView("results"); toTop();
 }
 $("#qz-check").addEventListener("click", qzCheck);
