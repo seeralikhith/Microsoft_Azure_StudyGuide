@@ -321,3 +321,57 @@ body.sheet-open{overflow:hidden}
 .sh-h{font-size:1rem; margin:8px 0 0; text-transform:uppercase; letter-spacing:.06em; font-family:var(--f-mono); color:var(--ink-2)}
 .sh-none{margin:0}
 .sh-links{margin-top:6px}
+/* service icons (original set): tinted tile + monogram + category badge */
+.svc-ic{--sz:46px; position:relative; flex:none; width:var(--sz); height:var(--sz); border-radius:12px; display:grid; place-items:center; color:var(--cc); background:var(--surface-2); background:color-mix(in srgb, var(--cc) 15%, var(--surface)); border:1px solid var(--line); border-color:color-mix(in srgb, var(--cc) 45%, transparent)}
+.svc-ic b{font-family:var(--f-display); font-weight:800; font-size:1.05rem; line-height:1; letter-spacing:-.02em; white-space:nowrap}
+.svc-ic[data-len="3"] b{font-size:.9rem}
+.svc-ic[data-len="4"] b{font-size:.76rem}
+.svc-glyph{position:absolute; right:-6px; bottom:-6px; width:21px; height:21px; border-radius:50%; display:grid; place-items:center; background:var(--cc); color:var(--surface); box-shadow:0 0 0 2px var(--surface)}
+.svc-glyph svg{width:12px; height:12px}
+.svc-ic.lg{--sz:66px; border-radius:17px}
+.svc-ic.lg b{font-size:1.45rem}
+.svc-ic.lg[data-len="3"] b{font-size:1.2rem}
+.svc-ic.lg[data-len="4"] b{font-size:1rem}
+.svc-ic.lg .svc-glyph{width:28px; height:28px; right:-7px; bottom:-7px}
+.svc-ic.lg .svc-glyph svg{width:16px; height:16px}
+.svc-ic.sm{--sz:32px; border-radius:9px}
+.svc-ic.sm b,.svc-ic.sm[data-len] b{font-size:.72rem}
+.svc-ic.sm[data-len="4"]{width:auto; min-width:var(--sz); padding:0 5px}
+.svc-ic.sm .svc-glyph{display:none}
+.svc-ic.is-retired{filter:grayscale(.75); opacity:.8}
+.svc-head{display:flex; align-items:flex-start; gap:14px; min-width:0}
+.svc-hd{display:flex; flex-direction:column; gap:5px; min-width:0; flex:1}
+.svc-hd .svc-top{justify-content:flex-start; gap:6px 8px}
+.svc .svc-ic{margin:2px 4px 4px 0}
+.sh-title{display:flex; align-items:center; gap:16px; min-width:0}
+.sh-title h2{min-width:0; overflow-wrap:break-word}
+.lin-node{flex-direction:row; align-items:center; gap:10px}
+.lin-tx{display:flex; flex-direction:column; gap:2px; min-width:0}
+.tl-txt{display:flex; align-items:center; gap:10px}
+.tl-txt > span:last-child{min-width:0}
+.fam-h{flex-direction:row; align-items:center; gap:14px}
+.fam-ht{display:flex; flex-direction:column; gap:2px; min-width:0}
+/* atlas exam filter and use cases */
+.at-exams{gap:6px; align-items:center}
+.at-exl{font-family:var(--f-mono); font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); margin-right:2px}
+a.sh-exam{text-decoration:none}
+a.sh-exam:hover{text-decoration:underline}
+.sh-use,.gsv-u{margin:0; font-size:.92rem; line-height:1.5; padding:10px 12px; border-radius:10px; background:var(--accent-soft); color:var(--ink)}
+.sh-use b,.gsv-u b{color:var(--accent)}
+/* guide overview: Azure services for this exam */
+.gsvc{display:flex; flex-direction:column; gap:14px; margin:8px 0 40px}
+.gsvc-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:10px 16px}
+.gsvc-head > div{min-width:0; flex:1 1 18rem}
+.gsvc-head .sect-h{margin:0 0 4px}
+.gsvc-head p{margin:0}
+.gsvc-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap:12px}
+.gsv{display:flex; flex-direction:column; gap:10px; padding:16px; border-radius:14px; border:1px solid var(--line); border-top:4px solid var(--cc); background:var(--surface); color:var(--ink); text-decoration:none; min-width:0; transition:border-color .15s, transform .12s, box-shadow .15s}
+.gsv:hover{transform:translateY(-1px); box-shadow:var(--shadow); border-color:var(--cc)}
+.gsv:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.gsv-h{display:flex; align-items:flex-start; gap:14px; min-width:0}
+.gsv-t{display:flex; flex-direction:column; gap:5px; min-width:0}
+.gsv-t b{font-family:var(--f-display); font-size:1.08rem; line-height:1.25; overflow-wrap:break-word}
+.gsv-t .svc-top{justify-content:flex-start; gap:6px 8px}
+.gsv-d{font-size:.9rem; color:var(--ink-2); line-height:1.45}
+.gsv-u{margin-top:auto}
+#gsvc-more{align-self:flex-start}

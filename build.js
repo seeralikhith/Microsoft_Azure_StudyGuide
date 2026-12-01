@@ -102,6 +102,11 @@ if (fs.existsSync(path.join(src, "services.js"))) {
     if (v.to === v.id) sp(v.id + " is its own successor");
     (v.f || []).forEach((f) => { if (!Array.isArray(f) || !f[0] || !(f[1] > 1990)) sp(v.id + " bad former name entry"); });
   });
+  Object.keys(atlas.exams || {}).forEach((slug) => {
+    if (!DOMAINS[slug]) sp("exam list for unknown guide " + slug);
+    atlas.exams[slug].forEach((id) => { if (!ids.has(id)) sp(slug + " lists unknown service " + id); else if (!(atlas.uses || {})[id]) sp(slug + " service " + id + " has no use case"); });
+  });
+  Object.keys(atlas.uses || {}).forEach((id) => { if (!ids.has(id)) sp("use case for unknown service " + id); });
   fs.writeFileSync(path.join(outDir, "services.json"), JSON.stringify(atlas));
   SVC_COUNT = atlas.services.length;
 }

@@ -1006,6 +1006,60 @@ body.sheet-open{overflow:hidden}
 .sh-h{font-size:1rem; margin:8px 0 0; text-transform:uppercase; letter-spacing:.06em; font-family:var(--f-mono); color:var(--ink-2)}
 .sh-none{margin:0}
 .sh-links{margin-top:6px}
+/* service icons (original set): tinted tile + monogram + category badge */
+.svc-ic{--sz:46px; position:relative; flex:none; width:var(--sz); height:var(--sz); border-radius:12px; display:grid; place-items:center; color:var(--cc); background:var(--surface-2); background:color-mix(in srgb, var(--cc) 15%, var(--surface)); border:1px solid var(--line); border-color:color-mix(in srgb, var(--cc) 45%, transparent)}
+.svc-ic b{font-family:var(--f-display); font-weight:800; font-size:1.05rem; line-height:1; letter-spacing:-.02em; white-space:nowrap}
+.svc-ic[data-len="3"] b{font-size:.9rem}
+.svc-ic[data-len="4"] b{font-size:.76rem}
+.svc-glyph{position:absolute; right:-6px; bottom:-6px; width:21px; height:21px; border-radius:50%; display:grid; place-items:center; background:var(--cc); color:var(--surface); box-shadow:0 0 0 2px var(--surface)}
+.svc-glyph svg{width:12px; height:12px}
+.svc-ic.lg{--sz:66px; border-radius:17px}
+.svc-ic.lg b{font-size:1.45rem}
+.svc-ic.lg[data-len="3"] b{font-size:1.2rem}
+.svc-ic.lg[data-len="4"] b{font-size:1rem}
+.svc-ic.lg .svc-glyph{width:28px; height:28px; right:-7px; bottom:-7px}
+.svc-ic.lg .svc-glyph svg{width:16px; height:16px}
+.svc-ic.sm{--sz:32px; border-radius:9px}
+.svc-ic.sm b,.svc-ic.sm[data-len] b{font-size:.72rem}
+.svc-ic.sm[data-len="4"]{width:auto; min-width:var(--sz); padding:0 5px}
+.svc-ic.sm .svc-glyph{display:none}
+.svc-ic.is-retired{filter:grayscale(.75); opacity:.8}
+.svc-head{display:flex; align-items:flex-start; gap:14px; min-width:0}
+.svc-hd{display:flex; flex-direction:column; gap:5px; min-width:0; flex:1}
+.svc-hd .svc-top{justify-content:flex-start; gap:6px 8px}
+.svc .svc-ic{margin:2px 4px 4px 0}
+.sh-title{display:flex; align-items:center; gap:16px; min-width:0}
+.sh-title h2{min-width:0; overflow-wrap:break-word}
+.lin-node{flex-direction:row; align-items:center; gap:10px}
+.lin-tx{display:flex; flex-direction:column; gap:2px; min-width:0}
+.tl-txt{display:flex; align-items:center; gap:10px}
+.tl-txt > span:last-child{min-width:0}
+.fam-h{flex-direction:row; align-items:center; gap:14px}
+.fam-ht{display:flex; flex-direction:column; gap:2px; min-width:0}
+/* atlas exam filter and use cases */
+.at-exams{gap:6px; align-items:center}
+.at-exl{font-family:var(--f-mono); font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); margin-right:2px}
+a.sh-exam{text-decoration:none}
+a.sh-exam:hover{text-decoration:underline}
+.sh-use,.gsv-u{margin:0; font-size:.92rem; line-height:1.5; padding:10px 12px; border-radius:10px; background:var(--accent-soft); color:var(--ink)}
+.sh-use b,.gsv-u b{color:var(--accent)}
+/* guide overview: Azure services for this exam */
+.gsvc{display:flex; flex-direction:column; gap:14px; margin:8px 0 40px}
+.gsvc-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:10px 16px}
+.gsvc-head > div{min-width:0; flex:1 1 18rem}
+.gsvc-head .sect-h{margin:0 0 4px}
+.gsvc-head p{margin:0}
+.gsvc-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap:12px}
+.gsv{display:flex; flex-direction:column; gap:10px; padding:16px; border-radius:14px; border:1px solid var(--line); border-top:4px solid var(--cc); background:var(--surface); color:var(--ink); text-decoration:none; min-width:0; transition:border-color .15s, transform .12s, box-shadow .15s}
+.gsv:hover{transform:translateY(-1px); box-shadow:var(--shadow); border-color:var(--cc)}
+.gsv:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.gsv-h{display:flex; align-items:flex-start; gap:14px; min-width:0}
+.gsv-t{display:flex; flex-direction:column; gap:5px; min-width:0}
+.gsv-t b{font-family:var(--f-display); font-size:1.08rem; line-height:1.25; overflow-wrap:break-word}
+.gsv-t .svc-top{justify-content:flex-start; gap:6px 8px}
+.gsv-d{font-size:.9rem; color:var(--ink-2); line-height:1.45}
+.gsv-u{margin-top:auto}
+#gsvc-more{align-self:flex-start}
 </style>
 </head>
 <body>
@@ -1169,6 +1223,11 @@ body.sheet-open{overflow:hidden}
   </a>
   <h2 class="sect-h">Progress by exam area</h2>
   <div class="areas" id="areas"></div>
+  <section class="gsvc" id="gsvc" hidden aria-labelledby="gsvc-h">
+    <div class="gsvc-head"><div><h2 class="sect-h" id="gsvc-h">Azure services in this exam</h2><p class="small muted" id="gsvc-sub"></p></div><a class="btn sm" id="gsvc-all" href="#services">Open in the atlas →</a></div>
+    <div class="gsvc-grid" id="gsvc-grid"></div>
+    <button class="btn" type="button" id="gsvc-more" hidden></button>
+  </section>
   <h2 class="sect-h">About the exam</h2>
   <div class="home-grid">
     <div class="panel weights">
@@ -1499,6 +1558,7 @@ function activate(slug){
   sheetBox.innerHTML = d.sheet; stackTables(sheetBox); planBox.innerHTML = d.plan; paintPlan();
   $(".tab[data-view=\"memory\"]").hidden = !d.memory; document.body.classList.toggle("has-memory", !!d.memory); buildMemory(d);
   var hm = $("#h-mem"); hm.hidden = !d.memory; hm.href = vHref("memory");
+  $("#gsvc").removeAttribute("data-open"); paintGuideServices();
   if (typeof fitChrome === "function") queueFit();  // tab count may have changed (DP-900 has seven)
   buildChips();
   FC.d = 0; FC.hide = false; $("#fc-hide").checked = false; fcChips(); fcNewRound();
@@ -1517,6 +1577,7 @@ var TARGET_RE = /^(o-\d+-\d+|d\d+)$/;
 function parseHash(h){
   if (!h || h === "guides") return { view: "guides" };
   if (h === "services") return { view: "services" };
+  if (h.indexOf("services-exam-") === 0) return { view: "services", exam: h.slice(14) };
   if (h.indexOf("services-") === 0) return { view: "services", svc: h.slice(9) };
   if (has(LEGACY, h)) return { slug: "dp-900", view: LEGACY[h] };
   if (TARGET_RE.test(h)) return { slug: "dp-900", view: "notes", target: h };
@@ -1542,13 +1603,19 @@ function show(view, scrollTop, key){
   document.body.classList.toggle("hub", view === "guides" || view === "exam" || view === "loading" || view === "services");
   current = view; currentKey = key;
   if (view !== "services") document.body.classList.remove("sheet-open");
-  if (typeof queueFit === "function") queueFit();
+  if (chromeTop) fitChrome();  // the bottom bar may have just appeared: measure it now, not next frame
   if (scrollTop && changed) toTop();
 }
+var routeFrom = "", atlasReturn = null, atlasReturnY = 0, pendingY = null;
 function route(scrollTop){
+  var from = routeFrom; routeFrom = rawHash();
   var r = parseHash(rawHash());
   if (r.view === "guides") { closeSearch(); show("guides", scrollTop, "guides"); paintGuides(); return; }
-  if (r.view === "services") { closeSearch(); show("services", scrollTop, "services"); showAtlas(r.svc); return; }
+  if (r.view === "services") {
+    if (r.svc && current !== "services" && from && from.indexOf("services") !== 0) { atlasReturn = from; atlasReturnY = window.scrollY; }
+    else if (!r.svc) atlasReturn = null;
+    closeSearch(); show("services", scrollTop, "services"); showAtlas(r.svc, r.exam); return;
+  }
   if (r.view === "exam") { closeSearch(); renderExam(r.slug); show("exam", scrollTop, "exam:" + r.slug); return; }
   var g = guideBySlug(r.slug);
   if (!G || G.slug !== g.slug) {
@@ -1567,6 +1634,7 @@ function route(scrollTop){
     if (pending && pending.slug === G.slug) { var pm = pending.mode; pending = null; qzStartMode(pm); }
     else if (qzScreen === "setup") paintSetup();
   }
+  if (pendingY != null) { var py = pendingY; pendingY = null; instant(function(){ window.scrollTo(0, py); }); }
   if (r.target) { var el = document.getElementById(r.target); if (el) { fitChrome(); instant(function(){ el.scrollIntoView({ block: "start" }); }); } }
 }
 function go(name){ if (rawHash() === name) route(true); else location.hash = name; }
@@ -2471,7 +2539,7 @@ function buildMemory(d){
 /* ================= Azure services atlas (#services, #services-<id>) ================= */
 var SVC_N = 214;
 var ATLAS = null, atlasEl = $("#atlas"), atlasBuilt = false, atlasLastId = null;
-var AT = { q: "", cat: "", st: "", view: store.get("atlas:view", "cards") };
+var AT = { q: "", cat: "", st: "", ex: "", view: store.get("atlas:view", "cards") };
 if (["cards", "timeline", "lineage"].indexOf(AT.view) < 0) AT.view = "cards";
 var ST_LABEL = { ga: "Current", preview: "Preview", retiring: "Retiring", retired: "Retired" };
 var ST_HELP = { ga: "Generally available", preview: "In preview or newly announced", retiring: "Retirement announced", retired: "No longer available" };
@@ -2483,7 +2551,10 @@ function atPrep(a){
   var now = new Date(); a.byId = {}; a.catName = {};
   a.cats.forEach(function(c){ a.catName[c[0]] = c[1]; });
   a.services.forEach(function(v){ a.byId[v.id] = v; v.preds = []; v.es = v.s === "retiring" && v.r && atDate(v.r) < now ? "retired" : v.s; v.hay = (v.n + " " + v.d + " " + (v.f || []).map(function(f){ return f[0]; }).join(" ") + " " + v.id + " " + (v.note || "")).toLowerCase(); });
-  a.services.forEach(function(v){ if (v.to && a.byId[v.to]) a.byId[v.to].preds.push(v.id); });
+  a.services.forEach(function(v){ if (v.to && a.byId[v.to]) a.byId[v.to].preds.push(v.id); v.u = (a.uses || {})[v.id] || ""; v.ex = []; });
+  var order = GUIDES.map(function(g){ return g.slug; });
+  Object.keys(a.exams || {}).forEach(function(slug){ a.exams[slug].forEach(function(id){ if (a.byId[id]) a.byId[id].ex.push(slug); }); });
+  a.services.forEach(function(v){ (v.x || []).forEach(function(code){ var sl = code.toLowerCase(); if (v.ex.indexOf(sl) < 0) v.ex.push(sl); }); v.ex.sort(function(p, q){ return order.indexOf(p) - order.indexOf(q); }); });
   ATLAS = a; return a;
 }
 function loadAtlas(){
@@ -2491,10 +2562,61 @@ function loadAtlas(){
   return fetch("guides/services.json", { cache: "no-cache" }).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(atPrep);
 }
 function atColor(c){ return "var(" + (CAT_COLOR[c] || "--accent") + ")"; }
+/* original icon set: a category pictogram (24x24 stroke paths) plus a short monogram per service */
+var CAT_ICON = {
+  compute: '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+  containers: '<path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 21.5V12M20.5 7.3L12 12 3.5 7.3"/>',
+  storage: '<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/>',
+  databases: '<ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/>',
+  analytics: '<path d="M3 21h18M7 17v-5M12 17V6M17 17v-8"/>',
+  ai: '<path d="M11 3l1.8 4.9L17.7 9.7l-4.9 1.8L11 16.4l-1.8-4.9-4.9-1.8 4.9-1.8z"/><path d="M18.5 14.5l.8 2.1 2.2.9-2.2.8-.8 2.2-.9-2.2-2.1-.8 2.1-.9z"/>',
+  integration: '<path d="M4 8h13M14 4.5L17.5 8 14 11.5M20 16H7M10 12.5L6.5 16l3.5 3.5"/>',
+  networking: '<circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2V12M12 12l-5.4 5.4M12 12l5.4 5.4"/>',
+  security: '<path d="M12 3l7.5 3v5.8c0 4.6-3.2 7.9-7.5 9.2-4.3-1.3-7.5-4.6-7.5-9.2V6z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
+  management: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+  devops: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+  web: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01"/>',
+  iot: '<circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>',
+  hybrid: '<path d="M7 18.5a4 4 0 0 1-.6-8A6 6 0 0 1 17.8 9a4.5 4.5 0 0 1-.3 9.5z"/><path d="M12 13v8M9 21h6"/>',
+  migration: '<path d="M3 12h12M11 7.5L15.5 12 11 16.5M20 4v16"/>',
+  mr: '<path d="M2.5 9a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-4.5l-3-3-3 3H4.5a2 2 0 0 1-2-2z"/>'
+};
+var AB = { vm: "VM", vmss: "VMSS", spot: "Spot", dedicatedhost: "DH", functions: "Fn", appservice: "App", cloudclassic: "CS", cloudes: "CSe", classicvm: "VMc", quantum: "Q", avs: "AVS", avd: "AVD", labservices: "Lab", devtestlabs: "DTL", batch: "Bat", cyclecloud: "CC", springapps: "Spr", servicefabric: "SF",
+  aks: "AKS", acs: "ACS", aci: "ACI", acr: "ACR", containerapps: "CA", aro: "ARO", fleet: "Flt",
+  blob: "Blob", adls2: "DL2", adls1: "DL1", files: "File", filesync: "Sync", queue: "Qu", table: "Tbl", disks: "Disk", elasticsan: "SAN", netappfiles: "ANF", lustre: "Lus", hpccache: "HPC", avere: "Av", storsimple: "SS", databox: "Box", importexport: "I/E", containerstorage: "CSt",
+  sqldb: "SQL", sqlmi: "MI", sqlvm: "SQV", sqledge: "SQE", pg: "PG", pgsingle: "PG1", mysql: "My", mysqlsingle: "My1", mariadb: "Ma", cosmos: "Cos", documentdb: "Doc", cosmospg: "CPG", cassandrami: "Cas", redis: "Rd", managedredis: "MR", horizondb: "HDB",
+  fabric: "Fab", synapse: "Syn", pbi: "BI", pbiembedded: "BIe", pbiwc: "BIw", aas: "AAS", adf: "ADF", databricks: "Dbx", hdinsight: "HDI", hdiaks: "HDK", adla: "DLA", asa: "ASA", adx: "ADX", tsi: "TSI", datashare: "Shr", purview: "Pv", datacatalog: "Cat",
+  foundry: "F", aoai: "OAI", agentservice: "Ag", aisearch: "Srch", aml: "ML", mlclassic: "MLc", foundrytools: "FT", language: "Lng", speech: "Spk", vision: "Vis", translator: "Tr", docintel: "DI", contentunderstanding: "CU", contentsafety: "Saf", contentmoderator: "Mod", face: "Face", videoindexer: "VI", customvision: "CV", immersivereader: "IR", luis: "LUIS", qnamaker: "QnA", personalizer: "Pz", anomaly: "AD", metricsadvisor: "MA", botservice: "Bot", healthbot: "HB", bingsearch: "Bing", sreagent: "SRE", copilotazure: "Cop", discovery: "Dsc",
+  logicapps: "Lgc", biztalkservices: "BTS", servicebus: "SB", eventgrid: "EG", eventhubs: "EH", apim: "APIM", apicenter: "APIc", relay: "Rly",
+  vnet: "VN", lb: "LB", appgw: "AGW", frontdoor: "FD", fdclassic: "FDc", cdnedgio: "CDNe", cdnakamai: "CDNa", cdnclassic: "CDN", trafficmanager: "TM", vpngw: "VPN", expressroute: "ER", vwan: "WAN", firewall: "FW", firewallmanager: "FWM", waf: "WAF", ddos: "DDoS", privatelink: "PL", dns: "DNS", dnsresolver: "DNSr", natgw: "NAT", bastion: "Bas", networkwatcher: "NW", routeserver: "RS", avnm: "VNM",
+  entra: "ID", entraexternal: "ExID", b2c: "B2C", entrads: "DS", entrapm: "PM", keyvault: "KV", managedhsm: "HSM", paymenthsm: "PHSM", defender: "Def", sentinel: "Sen", aip: "AIP", attestation: "Att", confidentialledger: "CL", blockchain: "BC",
+  arm: "ARM", asm: "ASM", bicep: "Bi", policy: "Pol", blueprints: "BP", deploymentstacks: "Stk", mgmtgroups: "MG", lighthouse: "LH", costmgmt: "$", cloudyn: "Cy", advisor: "Adv", monitor: "Mon", appinsights: "AppI", loganalytics: "Log", ama: "AMA", mma: "MMA", grafana: "Gf", prometheus: "Prm", automation: "Aut", updatemgmt: "UM", updatemanager: "Upd", backup: "Bak", siterecovery: "ASR", servicehealth: "SH", chaosstudio: "Chs", resourcegraph: "RG", cloudshell: ">_",
+  devops: "DO", appcenter: "AC", loadtesting: "LT", deployenv: "ADE", devbox: "Dev", appconfig: "Cfg", notebooks: "Nb", mobileengagement: "ME",
+  staticwebapps: "SWA", signalr: "SR", webpubsub: "WPS", acscomm: "Com", notificationhubs: "NH", maps: "Map", bingmaps: "BMap", mediaservices: "AMS", videoanalyzer: "AVA",
+  iothub: "IoT", dps: "DPS", iotedge: "Edge", iotcentral: "IoTC", iotops: "IoTO", digitaltwins: "DT", sphere: "Sph", percept: "Pct", rtos: "RTOS", kinect: "Kin",
+  arc: "Arc", local: "Loc", stackhub: "Hub", stackedge: "SE", migrate: "Mig", dms: "DMS", spatialanchors: "SpA", objectanchors: "AOA", remoterendering: "ARR" };
+function atAbbr(v){
+  if (AB[v.id]) return AB[v.id];
+  var m = v.n.match(/\(([A-Z][A-Za-z0-9]{1,4})\)/); if (m) return m[1];
+  var stop = { Azure: 1, Microsoft: 1, for: 1, and: 1, the: 1, of: 1, "in": 1, on: 1, with: 1 };
+  var w = v.n.replace(/\(.*?\)|–.*$/g, "").split(/[\s\/-]+/).filter(function(x){ return x && !stop[x]; });
+  if (w.length === 1) return w[0].charAt(0).toUpperCase() + w[0].charAt(1);
+  return w.slice(0, 3).map(function(x){ return x.charAt(0).toUpperCase(); }).join("");
+}
+function atIcon(v, size){
+  var t = mk("span", "svc-ic" + (size ? " " + size : "") + (v.es === "retired" ? " is-retired" : ""));
+  t.style.setProperty("--cc", atColor(v.c)); t.setAttribute("aria-hidden", "true");
+  var ab = atAbbr(v); t.setAttribute("data-len", Math.min(ab.length, 4));
+  t.appendChild(mk("b", null, ab));
+  var g = mk("span", "svc-glyph"); g.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (CAT_ICON[v.c] || "") + "</svg>";
+  t.appendChild(g);
+  return t;
+}
 function atBadge(es){ return mk("span", "svc-st st-" + es, ST_LABEL[es]); }
 function atMatch(v){
   if (AT.cat && v.c !== AT.cat) return false;
   if (AT.st && v.es !== AT.st) return false;
+  if (AT.ex && v.ex.indexOf(AT.ex) < 0) return false;
   if (AT.q) { var words = AT.q.toLowerCase().split(/\s+/).filter(Boolean); for (var i = 0; i < words.length; i++) if (v.hay.indexOf(words[i]) < 0) return false; }
   return true;
 }
@@ -2508,8 +2630,10 @@ function atLineLine(v){
 function atCard(v){
   var b = mk("button", "svc"); b.type = "button"; b.setAttribute("data-id", v.id); b.style.setProperty("--cc", atColor(v.c));
   if (v.es === "retired") b.classList.add("is-retired");
-  var top = mk("span", "svc-top"); top.appendChild(atBadge(v.es)); top.appendChild(mk("span", "svc-cat", ATLAS.catName[v.c])); b.appendChild(top);
-  b.appendChild(mk("b", "svc-n", v.n)); b.appendChild(mk("span", "svc-d", v.d));
+  var head = mk("span", "svc-head"), hd = mk("span", "svc-hd"), meta = mk("span", "svc-top");
+  head.appendChild(atIcon(v)); hd.appendChild(mk("b", "svc-n", v.n));
+  meta.appendChild(atBadge(v.es)); meta.appendChild(mk("span", "svc-cat", ATLAS.catName[v.c])); hd.appendChild(meta);
+  head.appendChild(hd); b.appendChild(head); b.appendChild(mk("span", "svc-d", v.d));
   var ln = atLineLine(v); if (ln) b.appendChild(mk("span", "svc-lin", ln));
   return b;
 }
@@ -2553,6 +2677,15 @@ function atBuild(){
     cats.appendChild(b);
   });
   wrap.appendChild(cats);
+  var exr = mk("div", "chips at-exams"); exr.setAttribute("role", "group"); exr.setAttribute("aria-label", "Exam");
+  exr.appendChild(mk("span", "at-exl", "Exam:"));
+  [["", "All"]].concat(GUIDES.filter(function(g){ return (a.exams || {})[g.slug]; }).map(function(g){ return [g.slug, g.code]; })).forEach(function(e){
+    var b = mk("button", "chip", e[1]); b.type = "button"; b.setAttribute("data-ex", e[0]);
+    if (e[0]) b.appendChild(mk("span", "at-n", String(a.exams[e[0]].length)));
+    b.addEventListener("click", function(){ AT.ex = e[0]; atRender(); });
+    exr.appendChild(b);
+  });
+  wrap.appendChild(exr);
   var count = mk("p", "at-count"); count.setAttribute("aria-live", "polite"); wrap.appendChild(count);
   wrap.appendChild(mk("div", "at-body"));
   wrap.addEventListener("click", function(e){ var n = e.target.closest && e.target.closest("[data-id]"); if (n && !n.closest(".at-sheet")) { atlasLastId = n.getAttribute("data-id"); location.hash = "services-" + atlasLastId; } });
@@ -2567,14 +2700,15 @@ function atRender(){
   var a = ATLAS, root = $(".atlas", atlasEl), body = $(".at-body", root);
   $$(".at-stat", root).forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-st") === AT.st ? "true" : "false"); });
   $$(".at-cats .chip", root).forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-cat") === AT.cat ? "true" : "false"); });
+  $$(".at-exams .chip", root).forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-ex") === AT.ex ? "true" : "false"); });
   $$(".at-views button", root).forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-v") === AT.view ? "true" : "false"); });
   var list = a.services.filter(atMatch);
-  var parts = []; if (AT.st) parts.push(ST_LABEL[AT.st].toLowerCase()); if (AT.cat) parts.push(a.catName[AT.cat]); if (AT.q) parts.push("“" + AT.q + "”");
+  var parts = []; if (AT.st) parts.push(ST_LABEL[AT.st].toLowerCase()); if (AT.cat) parts.push(a.catName[AT.cat]); if (AT.ex) parts.push(guideBySlug(AT.ex).code); if (AT.q) parts.push("“" + AT.q + "”");
   $(".at-count", root).textContent = "Showing " + list.length + " of " + a.services.length + " services" + (parts.length ? " · " + parts.join(" · ") : "");
   body.innerHTML = "";
   if (!list.length) {
     var em = mk("div", "at-empty"); em.appendChild(mk("p", null, "No services match these filters."));
-    var cl = mk("button", "btn", "Clear filters"); cl.type = "button"; cl.addEventListener("click", function(){ AT.q = ""; AT.cat = ""; AT.st = ""; $("#at-q").value = ""; atRender(); });
+    var cl = mk("button", "btn", "Clear filters"); cl.type = "button"; cl.addEventListener("click", function(){ AT.q = ""; AT.cat = ""; AT.st = ""; AT.ex = ""; $("#at-q").value = ""; atRender(); });
     em.appendChild(cl); body.appendChild(em); return;
   }
   if (AT.view === "timeline") atTimeline(body, list);
@@ -2583,7 +2717,7 @@ function atRender(){
 }
 function atCards(body, list){
   var a = ATLAS;
-  if (AT.q || AT.cat) { var g = mk("div", "at-grid"); list.slice().sort(function(x, y){ return x.n.localeCompare(y.n); }).forEach(function(v){ g.appendChild(atCard(v)); }); body.appendChild(g); return; }
+  if (AT.q || AT.cat || AT.ex) { var g = mk("div", "at-grid"); list.slice().sort(function(x, y){ return x.n.localeCompare(y.n); }).forEach(function(v){ g.appendChild(atCard(v)); }); body.appendChild(g); return; }
   a.cats.forEach(function(c){
     var items = list.filter(function(v){ return v.c === c[0]; }); if (!items.length) return;
     var sec = mk("section", "at-sec"), h = mk("h2", "at-sec-h"); h.style.setProperty("--cc", atColor(c[0]));
@@ -2610,7 +2744,7 @@ function atTimeline(body, list){
     if (e.y !== year) { year = e.y; var yh = mk("div", "tl-year"); yh.appendChild(mk("h3", null, String(year))); ul = mk("ul", "tl-list"); yh.appendChild(ul); tl.appendChild(yh); }
     var li = mk("li", "tl-ev k-" + e.k), btn = mk("button", "tl-btn"); btn.type = "button"; btn.setAttribute("data-id", e.v.id);
     btn.appendChild(mk("span", "tl-when", e.when)); btn.appendChild(mk("span", "tl-kind", e.k === "renamed" ? "Renamed" : e.k === "retired" ? "Retired" : "Retiring"));
-    btn.appendChild(mk("span", "tl-txt", e.txt)); li.appendChild(btn); ul.appendChild(li);
+    var txw = mk("span", "tl-txt"); txw.appendChild(atIcon(e.v, "sm")); txw.appendChild(mk("span", null, e.txt)); btn.appendChild(txw); li.appendChild(btn); ul.appendChild(li);
   });
   if (!todayShown) { var td2 = mk("div", "tl-today"); td2.appendChild(mk("span", null, "Today · " + MONTHS[now.getMonth()] + " " + now.getFullYear())); tl.appendChild(td2); }
   body.appendChild(tl);
@@ -2630,11 +2764,12 @@ function atFamilies(){
   return fams;
 }
 function atNode(s, here){
-  var n = mk("button", "lin-node st-" + s.es + (here ? " here" : "")); n.type = "button"; n.setAttribute("data-id", s.id);
-  (s.f || []).forEach(function(f){ n.appendChild(mk("span", "lin-was", "was " + f[0] + " · until " + f[1])); });
-  n.appendChild(mk("b", null, s.n));
-  n.appendChild(mk("span", "lin-meta", ST_LABEL[s.es] + (s.r ? " · " + atFmt(s.r) : "")));
-  return n;
+  var n = mk("button", "lin-node st-" + s.es + (here ? " here" : "")), tx = mk("span", "lin-tx"); n.type = "button"; n.setAttribute("data-id", s.id);
+  n.appendChild(atIcon(s, "sm"));
+  (s.f || []).forEach(function(f){ tx.appendChild(mk("span", "lin-was", "was " + f[0] + " · until " + f[1])); });
+  tx.appendChild(mk("b", null, s.n));
+  tx.appendChild(mk("span", "lin-meta", ST_LABEL[s.es] + (s.r ? " · " + atFmt(s.r) : "")));
+  n.appendChild(tx); return n;
 }
 function atLineage(body, list){
   var ok = {}; list.forEach(function(v){ ok[v.id] = true; });
@@ -2644,7 +2779,7 @@ function atLineage(body, list){
   var grid = mk("div", "fam-list");
   fams.forEach(function(f){
     var card = mk("div", "fam"); card.style.setProperty("--cc", atColor(f.head.c));
-    var hd = mk("div", "fam-h"); hd.appendChild(mk("span", "svc-cat", ATLAS.catName[f.head.c])); hd.appendChild(mk("b", null, f.head.n)); card.appendChild(hd);
+    var hd = mk("div", "fam-h"), hdt = mk("span", "fam-ht"); hd.appendChild(atIcon(f.head)); hdt.appendChild(mk("span", "svc-cat", ATLAS.catName[f.head.c])); hdt.appendChild(mk("b", null, f.head.n)); hd.appendChild(hdt); card.appendChild(hd);
     var chain = mk("ol", "lin-chain"), max = 0;
     f.nodes.forEach(function(s){ max = Math.max(max, f.depth[s.id]); });
     for (var d = 0; d <= max; d++) {
@@ -2663,12 +2798,13 @@ function atOpen(id){
   var top = mk("div", "sh-top"); top.appendChild(mk("span", "svc-cat", a.catName[v.c]));
   var x = mk("button", "sh-x"); x.type = "button"; x.setAttribute("aria-label", "Close"); x.textContent = "×"; x.addEventListener("click", function(){ atClose(); }); top.appendChild(x);
   sh.appendChild(top);
-  var h = mk("h2", null, v.n); h.id = "at-sh-title"; sh.appendChild(h);
+  var tr = mk("div", "sh-title"), h = mk("h2", null, v.n); h.id = "at-sh-title"; tr.appendChild(atIcon(v, "lg")); tr.appendChild(h); sh.appendChild(tr);
   var bd = mk("div", "sh-badges"); bd.appendChild(atBadge(v.es));
   if (v.r) bd.appendChild(mk("span", "sh-date", (v.es === "retired" ? "Retired " : "Retiring ") + atFmt(v.r)));
-  (v.x || []).forEach(function(e){ bd.appendChild(mk("span", "sh-exam", e)); });
+  v.ex.forEach(function(sl){ var g = guideBySlug(sl); if (!g) return; var ea = mk("a", "sh-exam", g.code); ea.href = "#" + sl; ea.title = "Open the " + g.code + " guide"; bd.appendChild(ea); });
   sh.appendChild(bd);
   sh.appendChild(mk("p", "sh-d", v.d));
+  if (v.u) { var uc = mk("p", "sh-use"); uc.appendChild(mk("b", null, "Use it when ")); uc.appendChild(document.createTextNode(v.u)); sh.appendChild(uc); }
   if (v.note) sh.appendChild(mk("p", "sh-note", v.note));
   // lineage: predecessors (by level) -> this service (with former names) -> successors
   var levels = [], cur = v.preds.slice(), guard = 0;
@@ -2695,10 +2831,12 @@ function atOpen(id){
 function atClose(fromRoute){
   var sw = $(".at-sheet-wrap", atlasEl); if (!sw || sw.hidden) return;
   sw.hidden = true; document.body.classList.remove("sheet-open");
+  if (fromRoute !== true && atlasReturn) { var ret = atlasReturn; atlasReturn = null; pendingY = atlasReturnY; location.hash = ret; return; }
   if (fromRoute !== true && /^services-/.test(rawHash())) location.hash = "services";
   var back = atlasLastId && atlasEl.querySelector('.at-body [data-id="' + atlasLastId + '"]'); if (back) back.focus({ preventScroll: true });
 }
-function showAtlas(svc){
+function showAtlas(svc, exam){
+  if (exam != null) AT.ex = exam;
   if (!ATLAS) {
     atlasEl.innerHTML = ""; var box = mk("div", "loading-box"); box.appendChild(mk("p", "muted", "Loading the Azure services atlas…")); atlasEl.appendChild(box);
     loadAtlas().then(function(){ if (current === "services") { atBuild(); atRender(); if (svc) atOpen(svc); } })["catch"](function(){
@@ -2707,7 +2845,8 @@ function showAtlas(svc){
     });
     return;
   }
-  if (!atlasBuilt) { atBuild(); atRender(); }
+  if (!atlasBuilt) atBuild();
+  atRender();
   if (svc) atOpen(svc); else atClose(true);
 }
 document.addEventListener("keydown", function(e){
@@ -2715,6 +2854,32 @@ document.addEventListener("keydown", function(e){
   var sw = $(".at-sheet-wrap", atlasEl); if (sw && !sw.hidden) { e.preventDefault(); atClose(); }
 });
 if (SVC_N) { var gsn = $("#g-svcn"); if (gsn) gsn.textContent = SVC_N; }
+
+/* ================= guide overview: Azure services for this exam ================= */
+function paintGuideServices(){
+  var sec = $("#gsvc"); if (!sec || !G) return; var slug = G.slug, code = G.code;
+  loadAtlas().then(function(a){
+    if (!G || G.slug !== slug) return;
+    var ids = (a.exams || {})[slug] || []; sec.hidden = !ids.length; if (!ids.length) return;
+    var LIM = 6, open = sec.getAttribute("data-open") === slug;
+    $("#gsvc-h").textContent = "Azure services for " + code;
+    $("#gsvc-sub").textContent = ids.length + " services this exam expects you to recognize, most central first. Tap one for its lineage in the atlas.";
+    $("#gsvc-all").href = "#services-exam-" + slug;
+    var grid = $("#gsvc-grid"); grid.innerHTML = "";
+    ids.forEach(function(id, i){
+      var v = a.byId[id], c = mk("a", "gsv"); c.href = "#services-" + id; c.style.setProperty("--cc", atColor(v.c)); if (!open && i >= LIM) c.hidden = true;
+      var hd = mk("span", "gsv-h"), t = mk("span", "gsv-t"), meta = mk("span", "svc-top");
+      hd.appendChild(atIcon(v)); t.appendChild(mk("b", null, v.n));
+      meta.appendChild(atBadge(v.es)); meta.appendChild(mk("span", "svc-cat", a.catName[v.c])); t.appendChild(meta); hd.appendChild(t); c.appendChild(hd);
+      c.appendChild(mk("span", "gsv-d", v.d));
+      var u = mk("span", "gsv-u"); u.appendChild(mk("b", null, "Use it when ")); u.appendChild(document.createTextNode(v.u)); c.appendChild(u);
+      grid.appendChild(c);
+    });
+    var more = $("#gsvc-more"); more.hidden = ids.length <= LIM;
+    more.textContent = open ? "Show fewer" : "Show all " + ids.length + " services";
+    more.onclick = function(){ sec.setAttribute("data-open", open ? "" : slug); paintGuideServices(); if (open) sec.scrollIntoView({ block: "start" }); };
+  })["catch"](function(){ sec.hidden = true; });
+}
 
 /* ================= header and bottom bar follow the text size =================
    Measures the sticky header and the phone bottom bar into --hdr and --navh (used for
