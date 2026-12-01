@@ -49,14 +49,15 @@ function applyY(){
   var y = wantY; wantY = null; fitChrome(); instant(function(){ window.scrollTo(0, y); }); return true;
 }
 /* move keyboard and screen-reader focus to the new page's heading */
+function activeView(){ return $$(".view").filter(function(x){ return !x.hidden; })[0]; }
 function focusView(){
-  var v = $$(".view").filter(function(x){ return !x.hidden; })[0];
+  var v = activeView();
   if (!v || current === "loading") return;
   var h = $$("h1, .tool-head h2, .ms-head h2", v).filter(function(x){ return x.offsetParent !== null; })[0] || v;
   if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1");
   h.focus({ preventScroll: true });
 }
-$("#skip").addEventListener("click", function(){ focusView(); var v = $$(".view").filter(function(x){ return !x.hidden; })[0]; if (v) v.scrollIntoView({ block: "start" }); });
+$("#skip").addEventListener("click", function(){ focusView(); var v = activeView(); if (v) v.scrollIntoView({ block: "start" }); });
 function onNavigate(){
   var st = null; try { st = history.state; } catch (e) {}
   if (st && st.sid && sidY[st.sid] != null) { curSid = st.sid; wantY = sidY[curSid]; }

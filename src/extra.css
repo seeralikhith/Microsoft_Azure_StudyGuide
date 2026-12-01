@@ -7,7 +7,7 @@
 .gstack .gcard{max-width:none; padding:20px; gap:16px}
 .gcard .ginfo{flex:1; gap:10px}
 .gcard .gtop{justify-content:space-between}
-.gcard h3{font-size:1.12rem}
+
 .gcard .gside{gap:12px}
 .gcard .gstat{padding:9px 12px}
 .gcard .gstat b{font-size:1.25rem}
@@ -38,7 +38,7 @@
 /* very narrow phones (folded Galaxy Fold, 280–340px): give bottom-bar labels every pixel */
 @media (max-width:21.25em){
   .tabs{gap:0; padding-left:max(2px, env(safe-area-inset-left,0px)); padding-right:max(2px, env(safe-area-inset-right,0px))}
-  .tab{font-size:.6rem; padding-left:0; padding-right:0}
+  .tab{ padding-left:0; padding-right:0}
 }
 /* small phones held sideways: header scrolls away, bottom bar slims down */
 @media (max-width:40em) and (max-height:30em){
@@ -47,7 +47,7 @@
   .tab .ti{width:18px; height:18px}
   body{padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))}
   .totop{bottom:calc(62px + env(safe-area-inset-bottom,0px))}
-  .obj,.dhead{scroll-margin-top:12px}
+  
   .face{min-height:180px}
 }
 /* 4K and wider at 100% scaling */
@@ -114,24 +114,24 @@ body.hdr-stack .tabs{justify-self:stretch; margin-left:-8px; flex-wrap:wrap}
 .brand,.crumb{font-size:min(1.05rem, 5.6vw)}
 
 /* ---------- memory aids (DP-900): hooks, sorters, decision path, scenario drill ---------- */
-.tool.mem{max-width:960px}
+
 .mem-jump{display:flex; flex-wrap:wrap; gap:8px}
 .mj-n{display:inline-grid; place-items:center; width:1.45em; height:1.45em; border-radius:50%; background:var(--accent); color:var(--accent-ink); font-size:.75rem; font-weight:700}
-.mem-sec{display:flex; flex-direction:column; gap:16px; padding-top:28px; border-top:1px solid var(--line); scroll-margin-top:calc(var(--hdr, 58px) + 16px)}
-.ms-head{display:flex; align-items:flex-start; gap:14px; flex-wrap:wrap}
+.mem-sec{display:flex; flex-direction:column; gap:16px; scroll-margin-top:calc(var(--hdr, 58px) + 16px)}
+.ms-head{display:flex; gap:14px; flex-wrap:wrap}
 .ms-head > div{flex:1 1 15rem; min-width:0}
 .ms-head h2{margin:0}
 .ms-head p{margin:4px 0 0}
 .ms-n{flex:none; width:2.3rem; height:2.3rem; border-radius:10px; display:grid; place-items:center; background:var(--ink); color:var(--surface); font-family:var(--f-display); font-weight:800; font-size:1.15rem}
-.hooks{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap:14px; align-items:start}
+.hooks{display:grid; gap:14px;}
 .hook-card{background:var(--surface); border:1px solid var(--line); border-top:4px solid var(--dc); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:12px; min-width:0}
 .hook-card.wide{grid-column:1/-1}
-.hc-tag{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--dc)}
-.hc-head h3{font-size:1.15rem; margin:2px 0 0}
-.hc-line{font-size:.9rem; color:var(--ink-2); margin:3px 0 0}
-.flips{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap:8px; align-items:start}
+.hc-tag{font-family:var(--f-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--dc)}
+.hc-head h3{ margin:2px 0 0}
+.hc-line{ color:var(--ink-2); margin:3px 0 0}
+.flips{display:grid; gap:8px;}
 .flips.pipe{grid-template-columns:repeat(auto-fit, minmax(min(100%, 9rem), 1fr))}
-.flip{font:inherit; text-align:left; cursor:pointer; border:1px solid var(--line); background:var(--surface-2); color:var(--ink); border-radius:10px; padding:10px 12px; min-height:4.6rem; display:flex; flex-direction:column; justify-content:center; gap:5px; position:relative; transition:background .2s, border-color .2s, transform .12s; min-width:0; overflow-wrap:break-word}
+.flip{font:inherit; text-align:left; cursor:pointer; border:1px solid var(--line); background:var(--surface-2); color:var(--ink); border-radius:10px; padding:10px 12px; min-height:4.6rem; display:flex; flex-direction:column; justify-content:center; gap:5px; position:relative; transition:background .2s, border-color .2s, transform .12s; min-width:0;}
 .f-front{padding-right:14px}
 .flip:hover{border-color:var(--dc)}
 .flip:active{transform:scale(.98)}
@@ -140,7 +140,7 @@ body.hdr-stack .tabs{justify-self:stretch; margin-left:-8px; flex-wrap:wrap}
 .f-front b{display:block; font-family:var(--f-display); font-weight:800; font-size:1.05rem; line-height:1.2}
 .f-front b.big{font-size:2rem; line-height:1; color:var(--dc)}
 .f-front small{display:block; font-size:.8rem; color:var(--ink-2)}
-.f-back{display:none; font-size:.875rem; line-height:1.45}
+.f-back{display:none; line-height:1.45}
 .flip.on{background:var(--surface); border-color:var(--dc); box-shadow:inset 4px 0 0 var(--dc)}
 .flip.on .f-back{display:block; animation:memIn .25s ease}
 .flip.on .f-front b{font-size:.92rem; color:var(--dc)}
@@ -166,7 +166,7 @@ body.hdr-stack .tabs{justify-self:stretch; margin-left:-8px; flex-wrap:wrap}
 .sw-bar i.on{background:var(--dc)}
 @media (max-width:30em){.sw-stops{grid-template-columns:repeat(auto-fit, minmax(min(100%, 6rem), 1fr))} .sw-meter{grid-template-columns:minmax(0, 1fr); gap:4px}}
 /* sorter and scenario cards */
-.sorter{display:flex; flex-direction:column; gap:12px}
+.sorter{ flex-direction:column;}
 .srt-card,.sc-card{background:var(--surface); border:1px solid var(--line); border-top:4px solid var(--dc); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:14px; min-width:0}
 .srt-top{display:flex; justify-content:space-between; gap:6px 12px; flex-wrap:wrap; font-family:var(--f-mono); font-size:.78rem; color:var(--ink-2)}
 .srt-prog{height:6px; background:var(--surface-2); border-radius:99px; overflow:hidden}
@@ -208,12 +208,12 @@ body.hdr-stack .tabs{justify-self:stretch; margin-left:-8px; flex-wrap:wrap}
 /* scenario drill */
 #scen-app{display:flex; flex-direction:column; gap:12px}
 .sc-bar{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px}
-.sc-stat{font-family:var(--f-mono); font-size:.8rem; color:var(--ink-2)}
+.sc-stat{font-family:var(--f-mono); color:var(--ink-2)}
 .sc-tag{display:inline-flex; align-items:center; gap:6px; color:var(--dc); font-weight:600; min-width:0; overflow-wrap:anywhere}
 .sc-tag i{flex:none}
 .srt-top > *{min-width:0; overflow-wrap:anywhere}
 .sc-tag i{width:8px; height:8px; border-radius:2px; background:var(--dc)}
-.sc-text{margin:0; font-size:1.15rem; line-height:1.55}
+.sc-text{margin:0; line-height:1.55}
 .tell{background:transparent; color:inherit; border-radius:4px; padding:0 1px; transition:background .35s, box-shadow .35s}
 .sc-card.revealed .tell,.sc-give .tell{background:var(--trap-soft); box-shadow:0 0 0 2px var(--trap-line); color:var(--ink)}
 .sc-opts{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap:8px}
@@ -249,7 +249,7 @@ body.hdr-stack .tabs{justify-self:stretch; margin-left:-8px; flex-wrap:wrap}
 @media (max-width:47.5em){.atlas-promo{grid-template-columns:auto minmax(0, 1fr)} .ap-go{grid-column:1/-1; justify-self:start}}
 .atlas{display:flex; flex-direction:column; gap:18px}
 .at-head{display:flex; flex-direction:column; gap:10px; max-width:820px}
-.at-head h1{font-size:clamp(2rem, 5.4vw, 3.4rem)}
+
 .at-head p{margin:0}
 .at-stats{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px}
 @media (max-width:47.5em){.at-stats{grid-template-columns:repeat(2, minmax(0, 1fr))}}
@@ -268,10 +268,10 @@ body.hdr-stack .tabs{justify-self:stretch; margin-left:-8px; flex-wrap:wrap}
 @media (max-width:40em){.at-views{flex:1 1 100%}}
 .at-cats{gap:6px}
 .at-cats .chip i{width:8px; height:8px; border-radius:2px; flex:none}
-.at-n{font-family:var(--f-mono); font-size:.72rem; color:var(--ink-2); background:var(--surface-2); border-radius:99px; padding:1px 7px; margin-left:2px}
+.at-n{font-family:var(--f-mono); color:var(--ink-2); background:var(--surface-2); border-radius:99px; padding:1px 7px; margin-left:2px}
 .at-count{margin:0; font-size:.88rem; color:var(--ink-2)}
 .at-sec{display:flex; flex-direction:column; gap:10px; margin-top:6px}
-.at-sec-h{display:flex; align-items:center; gap:8px; font-size:1.2rem; margin:8px 0 0}
+.at-sec-h{display:flex; align-items:center; gap:8px; margin:8px 0 0}
 .at-sec-h i{width:12px; height:12px; border-radius:3px; background:var(--cc); flex:none}
 .at-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); gap:10px}
 .svc{font:inherit; text-align:left; cursor:pointer; display:flex; flex-direction:column; gap:6px; padding:14px 16px 14px 18px; border-radius:12px; border:1px solid var(--line); border-left:4px solid var(--cc); background:var(--surface); color:var(--ink); min-width:0; overflow-wrap:break-word; transition:border-color .15s, transform .12s, box-shadow .15s}
@@ -303,7 +303,7 @@ body.hdr-stack .tabs{justify-self:stretch; margin-left:-8px; flex-wrap:wrap}
 .tl-btn:hover{border-color:var(--kc)}
 .tl-btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 .tl-when{font-family:var(--f-mono); font-size:.8rem; color:var(--ink-2)}
-.tl-kind{font-size:.78rem; font-weight:600; color:var(--kc); text-transform:uppercase; letter-spacing:.04em}
+.tl-kind{ font-weight:600; color:var(--kc); text-transform:uppercase; letter-spacing:.04em}
 .tl-txt{font-weight:500; overflow-wrap:break-word; min-width:0}
 @media (max-width:40em){.tl-btn{grid-template-columns:minmax(0, auto) minmax(0, 1fr)} .tl-txt{grid-column:1/-1}}
 .tl-today{position:relative; border-top:2px dashed var(--accent); margin:6px 0 2px -22px; padding-left:22px}
@@ -311,18 +311,18 @@ body.hdr-stack .tabs{justify-self:stretch; margin-left:-8px; flex-wrap:wrap}
 /* family trees and lineage chains (vertical: older at the top) */
 .fam-list{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap:12px; align-items:start}
 .fam{background:var(--surface); border:1px solid var(--line); border-top:4px solid var(--cc); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:10px; min-width:0}
-.fam-h{display:flex; flex-direction:column; gap:2px}
-.fam-h b{font-family:var(--f-display); font-size:1.1rem}
+.fam-h{display:flex;}
+.fam-h b{font-family:var(--f-display);}
 .lin-chain{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0}
 .lin-step{display:flex; flex-direction:column; gap:6px; position:relative}
 .lin-step + .lin-step{padding-top:26px}
 .lin-step + .lin-step::before{content:"\2193"; position:absolute; top:3px; left:50%; transform:translateX(-50%); color:var(--ink-2); font-size:1rem; line-height:1}
-.lin-node{font:inherit; cursor:pointer; text-align:left; display:flex; flex-direction:column; gap:2px; width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); border-left:4px solid var(--sc); background:var(--surface-2); color:var(--ink); min-width:0; overflow-wrap:break-word}
+.lin-node{font:inherit; cursor:pointer; text-align:left; display:flex; width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); border-left:4px solid var(--sc); background:var(--surface-2); color:var(--ink); min-width:0; overflow-wrap:break-word}
 .lin-node:hover{border-color:var(--sc)}
 .lin-node:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 .lin-node b{font-weight:600; font-size:.95rem}
 .lin-node.here{background:var(--accent-soft); border-color:var(--accent); border-left-color:var(--sc)}
-.lin-meta{font-family:var(--f-mono); font-size:.72rem; color:var(--sc); text-transform:uppercase; letter-spacing:.04em}
+.lin-meta{font-family:var(--f-mono); color:var(--sc); text-transform:uppercase; letter-spacing:.04em}
 .lin-was{font-size:.78rem; color:var(--ink-2); text-decoration:line-through; text-decoration-color:var(--line)}
 /* detail panel: side drawer on wide screens, bottom sheet on phones */
 .at-sheet-wrap{position:fixed; inset:0; z-index:45; display:flex; justify-content:flex-end}
@@ -563,7 +563,7 @@ li + li:not(.crumb-here)::before{content:"\2039"; color:var(--ink-2); display:no
 
 /* ---------- memory aids: full page width, an index and one page per subsection ---------- */
 .tool.mem{max-width:none}
-.mem-index{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 22em), 1fr)); gap:14px}
+.mem-index{display:grid; gap:14px}
 .mem-index[hidden],nav.mem-jump[hidden],.mem-sec[hidden],.mem-end[hidden],.tool.mem .tool-head[hidden]{display:none}
 .mem-card{display:flex; gap:14px; align-items:flex-start; padding:18px; border:1px solid var(--line); border-radius:14px; background:var(--surface); color:var(--ink); text-decoration:none; min-width:0; transition:border-color .15s, box-shadow .15s}
 .mem-card:hover{border-color:var(--accent); box-shadow:var(--shadow)}

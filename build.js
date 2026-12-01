@@ -116,7 +116,8 @@ if (problems.length) {
 }
 
 const title = "Cloud, Data and AI Study Guides";
-const css = read(src, "base.css") + read(src, "extra.css");
+// comments and indentation stay in the source files but are left out of the published page
+const css = (read(src, "base.css") + read(src, "extra.css")).replace(/\/\*[\s\S]*?\*\//g, "").replace(/\r?\n\s*/g, "\n").replace(/\n{2,}/g, "\n");
 // the app script is one closure split into files by feature; they are joined in filename order
 const jsDir = path.join(src, "js");
 const engine = fs.readdirSync(jsDir).filter((f) => f.endsWith(".js")).sort().map((f) => read(jsDir, f)).join("")
