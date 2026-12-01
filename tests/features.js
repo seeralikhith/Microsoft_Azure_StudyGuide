@@ -33,9 +33,12 @@ async () => {
     expect("sorters scroll", shown(".srt-card").length > 1, true);
     await lay("mem", "pages"); expect("sorters pages", shown(".srt-card").length, 1); await lay("mem", "scroll");
     await go("dp-300-memory-path");
-    expect("path answer map", shown(".pmap-card").length > 1, true);
+    expect("no list of all the answers", qa(".pmap, .pmap-card").length, 0);
+    expect("picker asks a question", shown(".pw-o").length > 1, true);
     await go("dp-300-memory-scen");
-    expect("scenarios scroll", shown(".sc-card").length > 1, true);
+    expect("scenarios scroll in batches", shown(".sc-card").length, 8);
+    q(".sc-more").click(); await wait(80);
+    expect("more scenarios", shown(".sc-card").length, 16);
     shown(".sc-o")[0].click(); await wait(80);
     expect("scenario answered", shown(".sc-card.revealed").length, 1);
     q('.crumb-back[href="#dp-300-memory"]').click(); await wait(400);
@@ -67,9 +70,132 @@ async () => {
     q(".back-home").click(); await wait(500);
     expect("back to home", location.hash, "#guides");
 
+    // titles, labels, focus, and keeping your place
+    await go("dp-300-notes", 800);
+    expect("page title", document.title, "DP-300 · Study notes · Study Guides");
+    expect("focus on the new page", document.activeElement.textContent, "Study notes");
+    expect("phone tab label", q('.tab[data-view="home"] .ts').textContent, "Overview");
+    q("#notes-fold-all").click(); await wait(80);
+    expect("collapse all", shown(".obj .keys").length, 0);
+    await go("dp-300-o-2-1", 400);
+    expect("linked objective opens", shown(".obj .keys").length, 1);
+    q("#notes-fold-all").click(); await wait(80);
+    if (shown(".obj .keys").length < 2) { q("#notes-fold-all").click(); await wait(80); }
+    window.scrollTo(0, 3000); await wait(250);
+    const left = Math.round(scrollY);
+    await go("dp-300-flashcards", 500);
+    history.back(); await wait(900);
+    expect("Back keeps your place", Math.abs(Math.round(scrollY) - left) < 5, true);
+    await go("guides", 500);
+    expect("home title", document.title.indexOf("Study Guides") >= 0, true);
+
+    // progress backup: export, damage, restore
+    await go("guides", 600);
+    localStorage.setItem("dp300:got", JSON.stringify(["1.1"]));
+    q("#bk-export").click(); await wait(80);
+    const saved = q("#bk-text").value;
+    expect("export holds progress", JSON.parse(saved).data["dp300:got"], '["1.1"]');
+    localStorage.setItem("dp300:got", "[]");
+    q("#bk-import").click(); await wait(60);
+    const paste = (text) => { q("#bk-text").value = text; qa("#bk-actions button").find((b) => b.textContent === "Check pasted text").click(); };
+    paste("not a backup"); await wait(60);
+    expect("bad backup refused", localStorage.getItem("dp300:got"), "[]");
+    paste(saved); await wait(60);
+    qa("#bk-actions button")[0].click(); await wait(150);
+    expect("backup restored", localStorage.getItem("dp300:got"), '["1.1"]');
+    const foreign = JSON.stringify({ app: "study-guides", data: { "other-site": '"x"', "hub:mode": '"full"' } });
+    q("#bk-import").click(); await wait(60); paste(foreign); await wait(60); qa("#bk-actions button")[0].click(); await wait(150);
+    expect("unknown keys ignored", localStorage.getItem("other-site"), null);
+
+    // search from the home page, across guides and the atlas
+    q("#search-open").click(); await wait(100);
+    expect("search opens on home", !q("#search").hidden, true);
+    const find = async (text) => { q("#search-q").value = text; q("#search-q").dispatchEvent(new Event("input")); await wait(1500); return qa("#search-res .sr"); };
+    let hits = await find("partition");
+    expect("results from several guides", new Set(hits.map((a) => a.querySelector("em").textContent.split(" · ")[0])).size > 1, true);
+    hits = await find("Cosmos DB");
+    expect("atlas service found", hits.some((a) => a.getAttribute("href").indexOf("#services-") === 0), true);
+    q("#search-close").click();
+
+    // flashcard schedule
+    await go("pl-300-flashcards", 1500);
+    q('#fc-filter [data-fd="0"]').click(); q("#fc-show").click(); q("#fc-learn").click(); await wait(80);
+    expect("still-learning card is due", q('#fc-filter [data-fd="-1"]').textContent, "Due today (1)");
+    q("#fc-show").click(); q("#fc-knew").click(); await wait(80);
+    expect("known card is scheduled later", q('#fc-filter [data-fd="-1"]').textContent, "Due today (1)");
+    await go("guides", 600);
+    expect("home shows due cards", q("#g-due-title").textContent, "1 flashcard due today");
+    q("#g-due-list a").click(); await wait(600);
+    expect("due round opens", q("#fc-count").textContent, "Card 1 of 1");
+
+    // mock exam
+    await go("dp-900-practice", 1500);
+    q("#mode-mock").click(); await wait(250);
+    expect("mock size", qa(".mk-n").length, 50);
+    expect("mock clock", /^4[45]:\d\d$/.test(q("#mk-time").textContent), true);
+    q("#mk-opts input").click(); q("#mk-flag").click(); await wait(60);
+    expect("answered and flagged", qa(".mk-n.done.flag").length, 1);
+    expect("no marking before submit", qa("#mk-opts .is-correct").length, 0);
+    q("#mk-next").click(); q("#mk-leave").click(); await wait(150);
+    expect("mock can be resumed", q("#mock-text").textContent.indexOf("In progress") === 0, true);
+    q("#mode-mock").click(); await wait(200);
+    expect("resumes with answers", qa(".mk-n.done").length, 1);
+    q("#mk-submit").click(); await wait(60); q("#mk-yes").click(); await wait(250);
+    expect("mock result", q("#qz-raw").textContent.endsWith("of 50 correct"), true);
+    expect("unanswered listed", q("#qz-missed").textContent.indexOf("Not answered") >= 0, true);
+    const report = q("#qz-missed .report-link");
+    expect("report link", report.href.indexOf("https://github.com/") === 0 && report.target === "_blank", true);
+
+    // weak areas, resume, reading size
+    // record one wrong answer on purpose, then reopen the guide so it is read again
+    await go("pl-300", 600);
+    const bank = await (await fetch("guides/dp-900.json")).json();
+    localStorage.setItem("dp900:qlast", JSON.stringify({ [bank.qs[0].q]: 0 }));
+    await go("dp-900", 600);
+    expect("weak areas shown", !q("#weak").hidden && qa("#weak-list li").length > 0, true);
+    await go("dp-900-notes", 900);
+    q("#read-open").click(); q('#read-panel [data-rs="xl"]').click(); await wait(80);
+    expect("larger text", q("#notes-article").style.zoom, "1.3");
+    q('#read-panel [data-rs="m"]').click();
+    window.scrollTo(0, 2500); await wait(500);
+    const where = Math.round(scrollY);
+    await go("guides", 700);
+    expect("home offers resume", q("#g-cont-btn").textContent, "Continue where you left off");
+    q("#g-cont-btn").click(); await wait(900);
+    expect("resume returns to the spot", location.hash === "#dp-900-notes" && Math.abs(scrollY - where) < 5, true);
+
+    // regressions: mock exam keeps the unfinished set; slow search; restored settings
+    await go("ai-901-practice", 1500);
+    q('#qz-setup [data-qmode="quick"]').click(); await wait(120); q("#qz-opts input").click(); q("#qz-check").click(); q("#qz-exit").click(); await wait(80);
+    q("#mode-mock").click(); await wait(150); q("#mk-submit").click(); q("#mk-yes").click(); await wait(150); q("#qz-choose").click(); await wait(80);
+    expect("unfinished set offered after a mock", !q("#qz-resume").hidden, true);
+    q("#search-open").click(); await wait(60);
+    q("#search-q").value = "token"; q("#search-q").dispatchEvent(new Event("input"));
+    q('#search-scope [data-scope="all"]').click(); q('#search-scope [data-scope="guide"]').click(); await wait(1500);
+    expect("this-guide search stays this guide", /across all guides/.test(q("#search-res").textContent), false);
+    q("#search-close").click();
+    await go("guides", 600);
+    q("#bk-import").click();
+    q("#bk-text").value = JSON.stringify({ app: "study-guides", data: { "hub:filter": JSON.stringify({ sort: "code" }), "dp900:theme": '"dark"', "hub:read": '{"size":"l"}' } });
+    qa("#bk-actions button").find((b) => b.textContent === "Check pasted text").click(); await wait(60);
+    qa("#bk-actions button")[0].click(); await wait(200);
+    expect("restored sort applies", q("#gf-sort").value, "code");
+    expect("restored theme applies", document.documentElement.getAttribute("data-theme"), "dark");
+    expect("restored text size applies", q("#notes-article").style.zoom, "1.15");
+    localStorage.clear();
+
+    // offline copy
+    const reg = await Promise.race([navigator.serviceWorker.ready, wait(8000).then(() => null)]);
+    expect("service worker ready", !!reg, true);
+    const names = await caches.keys(), cache = names.length ? await caches.open(names[0]) : null;
+    expect("guides stored for offline", cache ? (await cache.keys()).filter((r) => r.url.indexOf("/guides/") > 0).length >= 10 : false, true);
+
     // atlas
     await go("services", 1500);
-    expect("atlas services listed", qa("#atlas .svc").length > 200, true);
+    const some = qa("#atlas .svc").length;
+    expect("atlas shows a first batch", some > 40 && some < 130, true);
+    q("#atlas .at-more").click(); await wait(200);
+    expect("atlas show all in a category", qa("#atlas .svc").length > some, true);
     expect("atlas crumbs", crumbs(), "Back to home < Azure atlas");
   } catch (e) {
     failures.push("stopped: " + (e.stack || e).toString().slice(0, 300));

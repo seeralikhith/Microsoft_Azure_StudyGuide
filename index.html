@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cloud, Data and AI Study Guides</title>
 <meta name="description" content="Unofficial interactive study guides for Microsoft exams AZ-900, DP-900, AI-901, PL-300, DP-600, DP-700, DP-750, DP-300 and DP-800.">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b58c4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
@@ -586,7 +590,7 @@ body{font-size:1rem; overflow-wrap:break-word}
 .brand:hover,.crumb:hover{color:var(--accent)}
 .crumb-sep{color:var(--ink-2)}
 .crumb{font-family:var(--f-display); font-stretch:87.5%; font-weight:800; font-size:1.05rem; color:var(--ink); text-decoration:none; white-space:nowrap}
-body.hub .crumb, body.hub .crumb-sep, body.hub .tabs, body.hub .search-btn{display:none!important}
+body.hub .crumb, body.hub .crumb-sep, body.hub .tabs{display:none!important}
 @media (max-width:40em){body.hub{padding-bottom:0}}
 @media (max-width:25em){body:not(.hub) .brand .bt{display:none}}
 @media (max-width:22.5em){
@@ -1263,16 +1267,6 @@ nav.mem-jump a[aria-current="page"]{border-color:var(--accent); background:var(-
 .sorter .srt-card{scroll-margin-top:calc(var(--hdr, 58px) + 12px)}
 .sc-list{display:grid; grid-template-columns:minmax(0, 1fr); gap:14px; max-width:60em}
 .path-w{max-width:60em}
-.pmap{display:flex; flex-direction:column; gap:12px; margin-top:8px; scroll-margin-top:calc(var(--hdr, 58px) + 12px)}
-.pmap h3{margin:0}
-.pmap-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 20em), 1fr)); gap:12px}
-.pmap-card{display:flex; flex-direction:column; gap:8px; padding:16px; border:1px solid var(--line); border-top:4px solid var(--dc); border-radius:14px; background:var(--surface); min-width:0; overflow-wrap:break-word}
-.pmap-card p{margin:0; font-size:var(--t-small)}
-.pmap-card ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; font-size:var(--t-small)}
-.pmap-card li{display:flex; flex-direction:column; padding-left:10px; border-left:2px solid var(--line)}
-.pmap-card li span{color:var(--ink-2)}
-.pmap-t{font-family:var(--f-display); font-size:var(--t-h3); line-height:1.25}
-.pmap-card .review-link{margin-top:auto}
 
 /* ---------- one type scale for every page: grows smoothly from phones to large screens ---------- */
 :root{
@@ -1305,13 +1299,139 @@ pre code .lang,main .dtag,main .gstatus,main .svc-st,main .lvl,main .day .up,mai
 /* long giveaway phrases wrap inside the card, even on the narrowest screens at large text */
 .sc-give .tell,.sc-text .tell{min-width:0; max-width:100%; overflow-wrap:anywhere}
 .sc-list > *,.sc-card > *,.feedback > *{min-width:0; max-width:100%}
+
+/* ---------- skip link and focus after navigation ---------- */
+.skip{position:fixed; top:8px; left:8px; z-index:60; transform:translateY(-250%); font:inherit; font-weight:600; font-size:.9rem; padding:10px 16px; min-height:40px; border-radius:10px; border:2px solid var(--accent); background:var(--surface); color:var(--ink); cursor:pointer}
+.skip:focus{transform:none}
+main [tabindex="-1"]:focus{outline:none}
+
+/* ---------- phones: guide cards come sooner ---------- */
+.lead-short,.pick-toggle{display:none}
+@media (max-width:40em){
+  .view[data-view="guides"]{padding-top:18px}
+  .hub-hero{gap:6px; padding-bottom:14px}
+  .hub-hero .eyebrow,.hub-hero .lead{display:none}
+  .hub-hero .lead.lead-short{display:block}
+  .hub-top{gap:10px; margin-bottom:12px}
+  .cont{padding:14px 16px; gap:8px}
+  .cont .next-eyebrow{display:none}
+  .cont h2{font-size:1.2rem}
+  .cont p{font-size:var(--t-small)}
+  .chooser{padding:6px 8px; gap:8px}
+  .chooser > h2,.chooser:not(.open) > :not(.pick-toggle){display:none}
+  .chooser.open{padding-bottom:14px}
+  .pick-toggle{display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%; min-height:44px; padding:6px 8px; border:0; background:none; color:var(--ink); font:inherit; font-weight:600; text-align:left; cursor:pointer}
+  .pick-toggle::after{content:"▾"; color:var(--ink-2)}
+  .pick-toggle[aria-expanded="true"]::after{content:"▴"}
+  .atlas-promo{grid-template-columns:minmax(0, 1fr) auto; gap:8px 12px; padding:12px 14px; margin-bottom:14px}
+  .atlas-promo .ap-grid,.atlas-promo .eyebrow,.atlas-promo .ap-t > span:last-child{display:none}
+  .atlas-promo .ap-t b{font-size:1rem}
+  .atlas-promo .ap-go{grid-column:auto; justify-self:end}
+  .gfilter{margin-bottom:16px}
+}
+
+/* ---------- long pages: jump menu, collapsible objectives, show-more buttons ---------- */
+.notes-jump{display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end; margin-bottom:14px}
+.notes-jump select{display:none; flex:1 1 12em; min-width:0; max-width:100%; min-height:40px; padding:8px 10px; font:inherit; font-size:.9rem; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:10px}
+#notes-article.paged .notes-jump button,#notes-article.paged .ofold{display:none}
+.ohead{align-items:center}
+.ofold{flex:none; margin-left:auto; width:36px; height:36px; border-radius:9px; border:1px solid var(--line); background:var(--surface); color:var(--ink-2); font:inherit; cursor:pointer}
+.ofold::after{content:"▴"}
+.obj.folded .ofold::after{content:"▾"}
+.ofold:hover{border-color:var(--ink-2); color:var(--ink)}
+#notes-article:not(.paged) .obj.folded > :not(.ohead){display:none}
+@media (max-width:56.25em){
+  .notes-jump{position:sticky; top:var(--hdr, 58px); z-index:6; padding:8px 0; background:var(--bg); flex-wrap:nowrap}
+  .notes-jump select{display:block}
+  .notes-jump button{flex:none}
+  #notes-article .obj{scroll-margin-top:calc(var(--hdr, 58px) + 70px)}
+  #notes-article .dhead{scroll-margin-top:calc(var(--hdr, 58px) + 74px)}
+}
+/* short screens and very narrow ones: the jump menu scrolls with the page */
+@media (max-height:30em),(max-width:17em){.notes-jump{position:static; flex-wrap:wrap}}
+.sc-more,.at-more{align-self:flex-start; max-width:100%; white-space:normal}
+/* narrow phones: bottom-bar columns size to their labels, so "Overview" is never cut off */
+@media (max-width:25em){.tabs{grid-auto-columns:minmax(min-content, 1fr)} .tab .ts{overflow:visible}}
+
+/* ---------- search scope, due cards, backup, weak areas ---------- */
+.search-scope{padding:8px 14px 0}
+.search-scope:empty{display:none}
+.due{display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; padding:14px 18px; margin-bottom:16px; border:1px solid var(--accent); border-radius:14px; background:var(--accent-soft)}
+.due[hidden],.backup[hidden],.bk-panel[hidden],.weak[hidden],.read-panel[hidden],.mk-confirm[hidden],#qz-mock[hidden]{display:none}
+.due a.chip{text-decoration:none; min-height:32px; box-sizing:border-box}
+.backup{display:flex; flex-direction:column; gap:12px; padding:18px 20px; margin-bottom:16px; border:1px solid var(--line); border-radius:14px; background:var(--surface)}
+.bk-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px}
+.bk-head > div:first-child{flex:1 1 16em; min-width:0}
+.bk-head h2{font-size:var(--t-h3)}
+.bk-panel{display:flex; flex-direction:column; gap:10px; min-width:0}
+.bk-panel p{margin:0}
+.bk-panel textarea{width:100%; box-sizing:border-box; resize:vertical; padding:10px; font-family:var(--f-mono); font-size:.8rem; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:10px}
+.weak ul{list-style:none; margin:0 0 40px; padding:0; display:flex; flex-direction:column; gap:10px}
+.weak li{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding:12px 16px; border:1px solid var(--line); border-left:4px solid var(--dc); border-radius:12px; background:var(--surface)}
+.wk-t{display:flex; flex-direction:column; flex:1 1 14em; min-width:0}
+.wk-t span{font-size:var(--t-small); color:var(--ink-2)}
+.wk-a{display:flex; flex-wrap:wrap; gap:8px}
+
+/* ---------- mock exam ---------- */
+.mk-top{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px}
+.mk-clock{display:flex; align-items:baseline; gap:8px}
+.mk-clock b{font-family:var(--f-mono); font-size:1.4rem; font-variant-numeric:tabular-nums}
+.mk-clock b.low{color:var(--bad)}
+.mk-nav{display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px}
+.mk-nav .btn[aria-pressed="true"]{border-color:var(--trap); color:var(--trap)}
+.mk-nav .btn:disabled{opacity:.45; cursor:default}
+.mk-palette{display:grid; grid-template-columns:repeat(auto-fill, minmax(2.6em, 1fr)); gap:6px; margin-top:14px}
+.mk-n{position:relative; min-height:36px; font:inherit; font-size:.85rem; font-weight:600; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink-2); cursor:pointer}
+.mk-n.done{background:var(--accent-soft); border-color:var(--accent); color:var(--ink)}
+.mk-n.flag::after{content:""; position:absolute; top:3px; right:3px; width:8px; height:8px; border-radius:50%; background:var(--trap)}
+.mk-n[aria-current="true"]{outline:2px solid var(--ink); outline-offset:1px}
+.mk-end{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-top:14px}
+.mk-confirm{margin-top:12px; padding:14px 16px; border:2px solid var(--accent); border-radius:12px; background:var(--accent-soft)}
+.mk-confirm p{margin:0 0 10px}
+.report-link{font-size:var(--t-small); color:var(--ink-2)}
+
+/* ---------- reading settings ---------- */
+.read-panel{flex:1 1 100%; display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:10px 18px}
+.read-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+.seg.read{flex-wrap:wrap; width:auto}
+.seg.read button{padding:7px 11px; font-size:.85rem; white-space:nowrap; overflow-wrap:normal}
+#notes-article[data-width="narrow"]{max-width:620px}
+#notes-article[data-width="wide"]{max-width:none}
+@media (max-width:56.25em){#read-panel .read-row:nth-child(2){display:none}}
+@media (max-width:40em){.read-panel{justify-content:flex-start}}
+.print-row{display:flex; justify-content:flex-end; margin-bottom:10px}
+
+/* ---------- printing ---------- */
+@media print{
+  .topbar,.tabs,footer,.backbar,.totop,.sprog,.skip,.toc,.notes-head .seg,.notes-tools,.notes-jump,.ofold,.ofoot,.dcta,.pager,.print-row,#cs-filter,.filter,.search{display:none !important}
+  body{padding:0 !important; background:#fff !important; color:#000 !important}
+  .view{padding:0 !important}
+  .notes-grid{display:block !important}
+  #notes-article{zoom:1 !important; max-width:none !important}
+  #notes-article .obj.folded > *{display:revert !important}
+  .tw{overflow:visible !important}
+  .callout,.keys,table,pre,figure{break-inside:avoid}
+  pre{white-space:pre-wrap}
+}
+/* the search box never grows past the screen: its results take whatever height is left */
+.search-box{display:flex; flex-direction:column; max-height:100%; min-height:0}
+.search-in,.search-scope{flex:none}
+.search-res{flex:1 1 auto; min-height:0; max-height:none}
+@media (max-height:30em){.search{padding-top:8px; padding-bottom:8px} .search-in input{padding:6px 0} .search-scope{padding-top:4px} .search-scope .chip{padding-block:4px}}
+/* narrow phones: the home header keeps room for the theme and search buttons */
+@media (max-width:22.5em){
+  body.hub .brand .bt{display:none}
+  body.hub .brand{min-width:34px; justify-content:center}
+}
 </style>
 </head>
 <body>
+<noscript><p style="padding:16px;font:16px/1.5 system-ui">These study guides need JavaScript. Turn it on and reload the page.</p></noscript>
 <script>
 (function(){ try { var r = document.documentElement; window.__dp900HostTheme = r.getAttribute("data-theme"); var t = JSON.parse(localStorage.getItem("dp900:theme") || "null"); if (t === "light" || t === "dark") r.setAttribute("data-theme", t); } catch (e) {} try { var h = location.hash.slice(1); if (!h || h === "guides" || h.indexOf("services") === 0) document.body.classList.add("hub"); } catch (e) {} })();
 </script>
 
+<button type="button" class="skip" id="skip">Skip to content</button>
 <header class="topbar">
   <div class="wrap">
     <div class="brandwrap"><a class="brand" href="#guides" aria-label="Study Guides home"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg></span><span class="bt">Study Guides</span></a><span class="crumb-sep" aria-hidden="true">/</span><a class="crumb" href="#dp-900">DP-900</a></div>
@@ -1324,7 +1444,7 @@ pre code .lang,main .dtag,main .gstatus,main .svc-st,main .lvl,main .day .up,mai
       <a class="sn" href="#services" data-nav="services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>Azure atlas</span></a>
     </nav>
     <nav class="tabs" aria-label="Sections">
-      <a class="tab" href="#dp-900" data-view="home"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="tl">Overview</span><span class="ts">Home</span></a>
+      <a class="tab" href="#dp-900" data-view="home"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span class="tl">Overview</span><span class="ts">Overview</span></a>
       <a class="tab" href="#dp-900-notes" data-view="notes"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span class="tl">Notes</span><span class="ts">Notes</span></a>
       <a class="tab" href="#dp-900-flashcards" data-view="flashcards"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg><span class="tl">Flashcards</span><span class="ts">Cards</span></a>
       <a class="tab" href="#dp-900-memory" data-view="memory" hidden><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl">Memory aids</span><span class="ts">Memory</span></a>
@@ -1351,6 +1471,7 @@ pre code .lang,main .dtag,main .gstatus,main .svc-st,main .lvl,main .day .up,mai
     <p class="eyebrow">Unofficial study guides · Microsoft cloud, data and AI certifications</p>
     <h1>Pick your exam</h1>
     <p class="lead">Nine exams in one place, from cloud and AI fundamentals to data and database roles. Each guide follows Microsoft's current skills outline with plain-language notes, flashcards and practice questions, and saves your progress in this browser.</p>
+    <p class="lead lead-short">Notes, flashcards and practice for nine Microsoft exams.</p>
   </div>
   <div class="hub-top">
     <div class="cont" aria-live="polite">
@@ -1359,7 +1480,8 @@ pre code .lang,main .dtag,main .gstatus,main .svc-st,main .lvl,main .day .up,mai
       <p id="g-cont-text">It covers the cloud basics behind every Azure exam. Prefer data or AI? DP-900 and AI-901 are Fundamentals exams too.</p>
       <div class="row"><a class="btn primary" id="g-cont-btn" href="#az-900">Start AZ-900</a></div>
     </div>
-    <div class="chooser">
+    <div class="chooser" id="chooser">
+      <button type="button" class="pick-toggle" id="pick-toggle" aria-expanded="false">Not sure which exam?</button>
       <h2>Not sure which exam?</h2>
       <p class="small muted">Choose what you want to do to see which guide fits.</p>
       <div class="chips" id="pick" role="group" aria-label="What do you want to do?">
@@ -1376,6 +1498,7 @@ pre code .lang,main .dtag,main .gstatus,main .svc-st,main .lvl,main .day .up,mai
       <p class="pick-why" id="pick-why" aria-live="polite"></p>
     </div>
   </div>
+  <div class="due" id="g-due" hidden><b id="g-due-title"></b><div class="chips" id="g-due-list"></div></div>
   <a class="atlas-promo" href="#services">
     <span class="ap-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
     <span class="ap-t"><span class="eyebrow">New · Azure services atlas</span><b>Every Azure service at a glance</b><span>A short glossary for <span id="g-svcn">200+</span> services: current, preview, retiring and retired, with lineage, renames and a retirement timeline.</span></span>
@@ -1425,6 +1548,16 @@ pre code .lang,main .dtag,main .gstatus,main .svc-st,main .lvl,main .day .up,mai
   <section class="tier" id="g-assoc-tier" aria-labelledby="tier-2">
     <div class="tier-h"><h2 id="tier-2">Then specialise</h2><span>Associate · pick the role that fits you</span></div>
     <div class="gstack" id="g-assoc"></div>
+  </section>
+  <section class="backup" id="backup" aria-labelledby="bk-h" hidden>
+    <div class="bk-head"><div><h2 id="bk-h">Your progress</h2><p class="small muted">Saved in this browser only. Export it to keep a copy or move it to another device.</p></div>
+      <div class="row"><button class="btn sm" type="button" id="bk-export">Export progress</button><button class="btn sm" type="button" id="bk-import">Import progress</button></div></div>
+    <div class="bk-panel" id="bk-panel" hidden>
+      <p class="small" id="bk-msg" aria-live="polite"></p>
+      <textarea id="bk-text" rows="4" aria-label="Backup text" spellcheck="false"></textarea>
+      <div class="row" id="bk-actions"></div>
+      <input type="file" id="bk-file" accept="application/json,.json" hidden>
+    </div>
   </section>
   <aside class="hub-note" aria-label="About these exams">
     <span class="hn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></span>
@@ -1522,6 +1655,10 @@ pre code .lang,main .dtag,main .gstatus,main .svc-st,main .lvl,main .day .up,mai
   </a>
   <h2 class="sect-h">Progress by exam area</h2>
   <div class="areas" id="areas"></div>
+  <section class="weak" id="weak" hidden aria-labelledby="weak-h">
+    <h2 class="sect-h" id="weak-h">Where to focus</h2>
+    <ul id="weak-list"></ul>
+  </section>
   <section class="gsvc" id="gsvc" hidden aria-labelledby="gsvc-h">
     <div class="gsvc-head"><div><h2 class="sect-h" id="gsvc-h">Azure services in this exam</h2><p class="small muted" id="gsvc-sub"></p></div><a class="btn sm" id="gsvc-all" href="#services">Open in the atlas →</a></div>
     <div class="gsvc-grid" id="gsvc-grid"></div>
@@ -1619,8 +1756,8 @@ pre code .lang,main .dtag,main .gstatus,main .svc-st,main .lvl,main .day .up,mai
       </div>
     </div>
     <div class="empty" id="fc-empty" hidden>
-      <p><strong>You know every card in this set.</strong></p>
-      <p>Include known cards to review them again, or pick another area.</p>
+      <p><strong id="fc-empty-t">You know every card in this set.</strong></p>
+      <p id="fc-empty-s">Include known cards to review them again, or pick another area.</p>
       <button class="btn" type="button" id="fc-show-all">Include known cards</button>
     </div>
     <div class="fc-sub"><span class="small muted" id="fc-known-n">0 cards known overall.</span><button class="btn ghost sm" type="button" id="fc-shuffle">Shuffle this round</button></div>
@@ -1642,6 +1779,7 @@ pre code .lang,main .dtag,main .gstatus,main .svc-st,main .lvl,main .day .up,mai
         <button class="btn primary" type="button" data-qmode="resume">Resume</button>
       </div>
       <div class="modes">
+        <button class="mode" type="button" id="mode-mock"><b>Mock exam</b><span id="mock-text">Timed, with questions weighted like the exam.</span></button>
         <button class="mode primary" type="button" data-qmode="quick"><b>Quick 10</b><span>Ten random questions from every area. About 5 minutes.</span></button>
         <button class="mode" type="button" data-qmode="full"><b>Full practice</b><span id="full-text">All questions, shuffled. Your best score is saved.</span></button>
         <div class="mode group" role="group" aria-labelledby="mode-area-t"><b id="mode-area-t">One exam area</b><span>Focus on a single domain.</span>
@@ -1670,6 +1808,19 @@ pre code .lang,main .dtag,main .gstatus,main .svc-st,main .lvl,main .day .up,mai
       </div>
       <p class="small muted" id="qz-running">Score so far: 0 / 0</p>
     </div>
+    <div id="qz-mock" hidden>
+      <div class="mk-top"><span class="mk-clock"><span class="small muted">Time left</span><b id="mk-time" role="timer">00:00</b></span><span class="qz-count" id="mk-count">Question 1</span><button class="btn ghost sm" type="button" id="mk-leave">Leave (clock keeps running)</button></div>
+      <div class="qz-card">
+        <span class="dtag" id="mk-dtag" data-d="1">Area</span>
+        <p class="qz-q" id="mk-q"></p>
+        <p class="qz-hint" id="mk-hint"></p>
+        <div class="opts" id="mk-opts" role="group" aria-labelledby="mk-q"></div>
+        <div class="mk-nav"><button class="btn" type="button" id="mk-prev">← Previous</button><button class="btn" type="button" id="mk-flag" aria-pressed="false">Flag for review</button><button class="btn primary" type="button" id="mk-next">Next →</button></div>
+      </div>
+      <div class="mk-palette" id="mk-palette" role="group" aria-label="All questions"></div>
+      <div class="mk-end"><span class="small muted" id="mk-summary"></span><button class="btn primary" type="button" id="mk-submit">Submit exam</button></div>
+      <div class="mk-confirm" id="mk-confirm" hidden><p id="mk-confirm-text"></p><div class="row"><button class="btn primary" type="button" id="mk-yes">Yes, submit</button><button class="btn" type="button" id="mk-no">Keep going</button></div></div>
+    </div>
     <div id="qz-results" hidden>
       <div class="qz-card">
         <p class="eyebrow" id="qz-res-label">Your result</p>
@@ -1692,7 +1843,7 @@ pre code .lang,main .dtag,main .gstatus,main .svc-st,main .lvl,main .day .up,mai
 <section class="view wrap" data-view="memory" aria-label="Memory aids" hidden><div id="memory-box"></div></section>
 
 <!-- ============ CHEAT SHEET ============ -->
-<section class="view wrap" data-view="cheatsheet" aria-label="Cheat sheet" hidden><div id="sheet-box"></div></section>
+<section class="view wrap" data-view="cheatsheet" aria-label="Cheat sheet" hidden><div class="print-row"><button class="btn sm" type="button" id="sheet-print">Print cheat sheet</button></div><div id="sheet-box"></div></section>
 
 <!-- ============ PLAN ============ -->
 <section class="view wrap" data-view="plan" aria-label="Study plan" hidden><div id="plan-box"></div></section>
@@ -1728,6 +1879,7 @@ pre code .lang,main .dtag,main .gstatus,main .svc-st,main .lvl,main .day .up,mai
       <input id="search-q" type="search" placeholder="Search terms, services and topics" autocomplete="off" spellcheck="false" aria-label="Search terms, services and topics">
       <button class="btn ghost sm" type="button" id="search-close">Close</button>
     </div>
+    <div class="chips search-scope" id="search-scope" role="group" aria-label="Where to search"></div>
     <div class="search-res" id="search-res" aria-live="polite"></div>
   </div>
 </div>
@@ -1874,7 +2026,7 @@ function activate(slug){
   got = toSet(gget("got", [])); known = toSet(gget("known", [])); planDone = toSet(gget("plan", []));
   qlast = gget("qlast", {}); if (!qlast || typeof qlast !== "object" || Array.isArray(qlast)) qlast = {};
   best = gget("best", null); if (typeof best !== "number") best = null;
-  QZ = loadAttempt(); qzScreen = "setup";
+  QZ = loadAttempt(); MK = null; mockStop(); qzView("setup");
   store.set("hub:last", slug);
   var seen = store.get("hub:seen", {}); if (!seen || typeof seen !== "object" || Array.isArray(seen)) seen = {}; seen[slug] = Date.now(); store.set("hub:seen", seen);
   var crumb = $(".crumb"); crumb.textContent = g.code; crumb.setAttribute("href", vHref("home"));
@@ -1934,6 +2086,7 @@ var memSub = "", memNames = {};
 function paintCrumbs(){
   var bar = $("#backbar"), view = current;
   bar.hidden = !view || view === "guides" || view === "loading";
+  if (view === "guides") document.title = SITE_TITLE;
   if (bar.hidden) return;
   var trail = [{ t: "Back to home", h: "#guides" }], here = "";
   if (view === "services") here = "Azure atlas";
@@ -1944,14 +2097,17 @@ function paintCrumbs(){
       trail.push({ t: "Back to " + G.code, h: vHref("home") });
       here = VIEW_NAME[view] || view;
       if (view === "memory" && memSub) { trail.push({ t: "Back to memory aids", h: vHref("memory") }); here = memNames[memSub] || here; }
-      if (view === "practice" && qzScreen !== "setup") { trail.push({ t: "Back to practice", h: vHref("practice"), qz: true }); here = qzScreen === "results" ? "Results" : (QZ ? QZ.label : "Questions"); }
+      if (view === "practice" && qzScreen !== "setup") { trail.push({ t: "Back to practice", h: vHref("practice"), qz: true }); here = qzScreen === "results" ? "Results" : qzScreen === "mock" ? "Mock exam" : (QZ ? QZ.label : "Questions"); }
     }
   }
+  var named = view === "services" || view === "exam" || view === "home" || !G ? here : G.code + " · " + here;
+  document.title = named + " · Study Guides";
   var ol = mk("ol");
   trail.forEach(function(c, i){
     var li = mk("li"), a = mk("a", i ? "crumb-back" : "crumb-back back-home"); a.href = c.h;
     a.appendChild(mk("span", "crumb-ar", "←")); a.firstChild.setAttribute("aria-hidden", "true"); a.appendChild(document.createTextNode(c.t));
-    if (c.qz) a.addEventListener("click", function(){ saveAttempt(); qzView("setup"); paintSetup(); toTop(); });
+    a.addEventListener("click", function(){ crumbBack = true; });
+    if (c.qz) a.addEventListener("click", function(){ if (qzScreen === "mock") { mockSave(); mockStop(); } else saveAttempt(); qzView("setup"); paintSetup(); toTop(); });
     li.appendChild(a); ol.appendChild(li);
   });
   var cur = mk("li", "crumb-here"), s = mk("span", null, here); s.setAttribute("aria-current", "page");
@@ -2000,21 +2156,49 @@ function show(view, scrollTop, key){
   if (scrollTop && changed) toTop();
 }
 var routeFrom = "", atlasReturn = null, atlasReturnY = 0, pendingY = null;
+/* where you were on each page: Back, Forward and the "Back to …" links return you there */
+var SITE_TITLE = document.title, curSid = 0, curHash = rawHash(), sidY = {}, hashY = {}, wantY = null, crumbBack = false, sidNext = Date.now();
+try { history.scrollRestoration = "manual"; } catch (e) {}
+function newEntry(){ curSid = ++sidNext; try { history.replaceState({ sid: curSid }, ""); } catch (e) {} }
+window.addEventListener("scroll", function(){ sidY[curSid] = window.scrollY; hashY[curHash] = window.scrollY; }, { passive: true });
+function applyY(){
+  if (wantY == null) return false;
+  var y = wantY; wantY = null; fitChrome(); instant(function(){ window.scrollTo(0, y); }); return true;
+}
+/* move keyboard and screen-reader focus to the new page's heading */
+function focusView(){
+  var v = $$(".view").filter(function(x){ return !x.hidden; })[0];
+  if (!v || current === "loading") return;
+  var h = $$("h1, .tool-head h2, .ms-head h2", v).filter(function(x){ return x.offsetParent !== null; })[0] || v;
+  if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1");
+  h.focus({ preventScroll: true });
+}
+$("#skip").addEventListener("click", function(){ focusView(); var v = $$(".view").filter(function(x){ return !x.hidden; })[0]; if (v) v.scrollIntoView({ block: "start" }); });
+function onNavigate(){
+  var st = null; try { st = history.state; } catch (e) {}
+  if (st && st.sid && sidY[st.sid] != null) { curSid = st.sid; wantY = sidY[curSid]; }
+  else { wantY = crumbBack && hashY[rawHash()] != null ? hashY[rawHash()] : null; newEntry(); }
+  if (jumpY != null) { wantY = jumpY; jumpY = null; }
+  crumbBack = false; curHash = rawHash();
+  route(true);
+  if (!parseHash(rawHash()).svc) focusView();
+}
+
 function route(scrollTop){
   var from = routeFrom; routeFrom = rawHash();
   var r = parseHash(rawHash());
-  if (r.view === "guides") { closeSearch(); show("guides", scrollTop, "guides"); paintGuides(); return; }
+  if (r.view === "guides") { closeSearch(); show("guides", scrollTop, "guides"); paintGuides(); applyY(); return; }
   if (r.view === "services") {
     if (r.svc && current !== "services" && from && from.indexOf("services") !== 0) { atlasReturn = from; atlasReturnY = window.scrollY; }
     else if (!r.svc) atlasReturn = null;
-    closeSearch(); show("services", scrollTop, "services"); showAtlas(r.svc, r.exam); return;
+    closeSearch(); show("services", scrollTop, "services"); showAtlas(r.svc, r.exam); if (!r.svc) applyY(); return;
   }
   if (r.view === "exam") { closeSearch(); renderExam(r.slug); show("exam", scrollTop, "exam:" + r.slug); return; }
   var g = guideBySlug(r.slug);
   if (!G || G.slug !== g.slug) {
     if (!DATA[g.slug]) {
       showLoading(g, null); show("loading", true, "loading:" + g.slug);
-      loadGuide(g.slug).then(function(){ var now = parseHash(rawHash()); if (now.slug === g.slug && now.view !== "exam") { activate(g.slug); route(true); } })
+      loadGuide(g.slug).then(function(){ var now = parseHash(rawHash()); if (now.slug === g.slug && now.view !== "exam") { activate(g.slug); route(true); focusView(); } })
         ["catch"](function(err){ if (parseHash(rawHash()).slug === g.slug) showLoading(g, err); });
       return;
     }
@@ -2026,15 +2210,20 @@ function route(scrollTop){
   if (r.target && r.view === "notes") notesGoTarget(r.target);
   show(r.view, scrollTop, G.slug + ":" + r.view + (memSub ? ":" + memSub : ""));
   if (r.view === "home") paintHome();
+  if (r.view === "flashcards") {
+    if (pendingDue === G.slug) { pendingDue = null; fcSetDomain(-1); } else paintDueChip();
+  }
+  saveResume();
   if (r.view === "practice") {
     if (pending && pending.slug === G.slug) { var pm = pending.mode; pending = null; qzStartMode(pm); }
     else if (qzScreen === "setup") paintSetup();
   }
   if (pendingY != null) { var py = pendingY; pendingY = null; instant(function(){ window.scrollTo(0, py); }); }
+  if (applyY()) return;
   if (r.target) { var el = document.getElementById(r.target); if (el) { fitChrome(); instant(function(){ el.scrollIntoView({ block: "start" }); }); } }
 }
 function go(name){ if (rawHash() === name) route(true); else location.hash = name; }
-window.addEventListener("hashchange", function(){ route(true); });
+window.addEventListener("hashchange", onNavigate);
 function showLoading(g, err){
   $("#ld-code").textContent = g.code + " study guide";
   $("#ld-title").textContent = err ? "This guide didn't load" : "Loading the " + g.code + " guide…";
@@ -2109,10 +2298,11 @@ function guideCard(g){
 var GF_TOPICS = [["cloud", "Cloud"], ["ai", "AI"], ["analytics", "Analytics and BI"], ["eng", "Data engineering"], ["db", "Databases"], ["fabric", "Microsoft Fabric"]];
 var GF_OF = { "az-900": ["cloud"], "dp-900": ["analytics", "db"], "ai-901": ["ai"], "pl-300": ["analytics", "fabric"], "dp-600": ["analytics", "eng", "fabric"], "dp-700": ["eng", "fabric"], "dp-750": ["eng"], "dp-300": ["db"], "dp-800": ["db", "ai"] };
 var GF_SORT = { path: "in learning-path order", code: "by exam code", progress: "most progress first", recent: "most recently studied first", size: "shortest guide first" };
-var GF = (function(){
+function gfLoad(){
   var s = store.get("hub:filter", {}); if (!s || typeof s !== "object") s = {};
   return { q: "", sort: GF_SORT[s.sort] ? s.sort : "path", topic: typeof s.topic === "string" ? s.topic : "", prog: s.prog === "started" || s.prog === "new" ? s.prog : "", lvl: s.lvl === "Fundamentals" || s.lvl === "Associate" ? s.lvl : "" };
-})();
+}
+var GF = gfLoad();
 function gfSave(){ store.set("hub:filter", { sort: GF.sort, topic: GF.topic, prog: GF.prog, lvl: GF.lvl }); }
 function gfActive(){ return !!(GF.q || GF.topic || GF.prog || GF.lvl); }
 function gfTopicNames(g){ return (GF_OF[g.slug] || []).map(function(k){ for (var i = 0; i < GF_TOPICS.length; i++) if (GF_TOPICS[i][0] === k) return GF_TOPICS[i][1]; return k; }); }
@@ -2194,6 +2384,7 @@ function renderHub(){
 })();
 function paintGuides(){
   renderHub();
+  paintDueHome();
   var last = guideBySlug(store.get("hub:last", "")), cand = null;
   if (last && last.status === "ready" && hasProgress(rawProgress(last))) cand = last;
   GUIDES.forEach(function(g){ if (!cand && g.status === "ready" && hasProgress(rawProgress(g))) cand = g; });
@@ -2206,7 +2397,11 @@ function paintGuides(){
     $("#g-cont-text").textContent = "It covers the cloud basics behind every Azure exam. Prefer data or AI? DP-900 and AI-901 are Fundamentals exams too.";
     var b2 = $("#g-cont-btn"); b2.textContent = "Start AZ-900"; b2.href = "#az-900";
   }
+  paintResume(); // an exact page to return to replaces the card above
 }
+$("#pick-toggle").addEventListener("click", function(){
+  var open = $("#chooser").classList.toggle("open"); this.setAttribute("aria-expanded", open ? "true" : "false");
+});
 $$("#pick .chip").forEach(function(ch){
   ch.addEventListener("click", function(){
     var slug = ch.getAttribute("data-pick"), g = guideBySlug(slug);
@@ -2321,6 +2516,7 @@ function paintHome(){
   $("#h-quiz").textContent = best != null ? "Best full practice score: " + best + "%" : (nAns ? nAns + " of " + QS.length + " questions tried" : "No questions answered yet");
   $("#h-quiz-bar").style.width = (best != null ? best : (QS.length ? nAns / QS.length * 100 : 0)) + "%";
   paintAreas();
+  paintWeak();
   var n = computeNext();
   $("#next-title").textContent = n.title; $("#next-text").textContent = n.text;
   setLink($("#next-btn"), n.btn, n.href, n.qmode);
@@ -2337,6 +2533,7 @@ var notesModeSet = function(m){
 $$(".seg button[data-mode]").forEach(function(b){ b.addEventListener("click", function(){ notesModeSet(b.getAttribute("data-mode")); }); });
 notesModeSet(store.get("hub:mode", "full") === "quick" ? "quick" : "full");
 var spy = null, noteAt = 0;
+function setFold(o, fold){ o.classList.toggle("folded", fold); var b = o.querySelector(".ofold"); if (b) b.setAttribute("aria-expanded", fold ? "false" : "true"); }
 function notesDomObjs(i){ var dom = objs[i].closest(".domain"); return $$(".obj", dom); }
 function notesPaint(){
   if (!objs || !objs.length) return;
@@ -2346,7 +2543,7 @@ function notesPaint(){
   article.classList.toggle("paged", paged);
   var off = function(el, hide){ el.classList.toggle("pg-off", paged && hide); };
   Array.prototype.slice.call(article.children).forEach(function(el){
-    if (el.classList.contains("pager")) return;
+    if (el.classList.contains("pager") || el.classList.contains("notes-jump")) return;
     if (el.classList.contains("domain")) off(el, el !== dom); else off(el, noteAt > 0);
   });
   objs.forEach(function(o){ off(o, o !== cur); });
@@ -2365,7 +2562,7 @@ function notesPaint(){
 function notesGoTarget(id){
   var el = document.getElementById(id); if (!el || !objs) return;
   var obj = el.classList.contains("obj") ? el : (el.closest(".domain") || el).querySelector(".obj");
-  var i = objs.indexOf(obj); if (i >= 0) { noteAt = i; notesPaint(); }
+  var i = objs.indexOf(obj); if (i >= 0) { setFold(obj, false); noteAt = i; notesPaint(); }
 }
 (function(){
   var head = $(".notes-head"), seg = $(".seg", head), box = mk("div", "notes-tools");
@@ -2407,6 +2604,24 @@ function buildNotes(){
       c = mk("a", "btn sm", "Flashcards for this area"); c.href = vHref("flashcards"); c.setAttribute("data-cards", d);
       row.appendChild(q); row.appendChild(c); cta.appendChild(row); dom.appendChild(cta);
     }
+  });
+  var jump = mk("div", "notes-jump"), sel = mk("select"), all = mk("button", "btn sm", "Collapse all"); all.type = "button"; all.id = "notes-fold-all";
+  sel.setAttribute("aria-label", "Jump to an objective");
+  sel.appendChild(new Option("Jump to an objective…", ""));
+  objs.forEach(function(o, i){ sel.appendChild(new Option(objName(OBJ_IDS[i]), o.id)); });
+  sel.addEventListener("change", function(){
+    var el = sel.value && document.getElementById(sel.value); sel.value = ""; if (!el) return;
+    notesGoTarget(el.id); fitChrome(); el.scrollIntoView({ block: "start" });
+  });
+  all.addEventListener("click", function(){
+    var fold = objs.some(function(o){ return !o.classList.contains("folded"); });
+    objs.forEach(function(o){ setFold(o, fold); }); all.textContent = fold ? "Expand all" : "Collapse all";
+  });
+  jump.appendChild(sel); jump.appendChild(all); article.insertBefore(jump, article.firstChild);
+  objs.forEach(function(o, i){
+    var b = mk("button", "ofold"); b.type = "button"; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-label", "Show or hide objective " + OBJ_IDS[i]);
+    b.addEventListener("click", function(){ setFold(o, !o.classList.contains("folded")); });
+    o.querySelector(".ohead").appendChild(b);
   });
   var td = $("#toc-details"); if (td) td.open = !narrow.matches;
   if (spy) spy.disconnect();
@@ -2456,6 +2671,7 @@ var fcCard = $("#fc-card");
 function buildChips(){
   var f = $("#fc-filter"); f.innerHTML = "";
   var all = mk("button", "chip", "All cards"); all.type = "button"; all.setAttribute("data-fd", "0"); f.appendChild(all);
+  var due = mk("button", "chip", "Due today"); due.type = "button"; due.setAttribute("data-fd", "-1"); f.appendChild(due);
   G.domains.forEach(function(dm, i){
     var b = mk("button", "chip"); b.type = "button"; b.setAttribute("data-fd", i + 1); b.setAttribute("data-d", i + 1);
     b.appendChild(mk("i")); b.appendChild(document.createTextNode(dm.short)); f.appendChild(b);
@@ -2470,7 +2686,7 @@ $("#fc-filter").addEventListener("click", function(e){ var ch = e.target.closest
 function fcChips(){ $$("#fc-filter .chip").forEach(function(o){ o.setAttribute("aria-pressed", parseInt(o.getAttribute("data-fd"), 10) === FC.d ? "true" : "false"); }); }
 function fcSetDomain(d){ FC.d = d; fcChips(); fcNewRound(); }
 function fcNewRound(list){
-  FC.deck = list || CARDS.map(function(c, i){ return i; }).filter(function(i){ return (FC.d === 0 || CARDS[i].d === FC.d) && (!FC.hide || !known[CARDS[i].t]); });
+  FC.deck = list || (FC.d === -1 ? shuffle(srsDue()) : CARDS.map(function(c, i){ return i; }).filter(function(i){ return (FC.d === 0 || CARDS[i].d === FC.d) && (!FC.hide || !known[CARDS[i].t]); }));
   FC.pos = 0; FC.marks = {}; FC.flipped = false;
   fcRender(true);
 }
@@ -2479,6 +2695,10 @@ function fcRender(instantFlip){
   $("#fc-empty").hidden = !empty; $("#fc-run").hidden = empty || done; $("#fc-done").hidden = !done;
   $("#fc-shuffle").disabled = empty || done;
   $("#fc-known-n").textContent = knownCount() + " of " + CARDS.length + " cards known overall.";
+  paintDueChip();
+  $("#fc-empty-t").textContent = FC.d === -1 ? "Nothing is due today." : "You know every card in this set.";
+  $("#fc-empty-s").textContent = FC.d === -1 ? "Cards you mark come back after 1, 3, 7, 14 and 30 days." : "Include known cards to review them again, or pick another area.";
+  $("#fc-show-all").hidden = FC.d === -1;
   if (done) { fcSummary(); return; }
   if (empty) return;
   var c = CARDS[FC.deck[FC.pos]];
@@ -2504,7 +2724,7 @@ function fcMark(kind){
   if (!FC.flipped || FC.pos >= FC.deck.length) return;
   var c = CARDS[FC.deck[FC.pos]]; FC.marks[FC.pos] = kind;
   if (kind === "k") known[c.t] = true; else delete known[c.t];
-  gset("known", Object.keys(known)); fcGo(FC.pos + 1);
+  gset("known", Object.keys(known)); srsMark(c.t, kind === "k"); fcGo(FC.pos + 1);
 }
 function fcSummary(){
   var k = 0, l = 0; FC.learning = [];
@@ -2512,7 +2732,7 @@ function fcSummary(){
   $("#fc-done-title").textContent = l === 0 ? "You knew all " + k + " cards in this round." : "Round complete.";
   $("#fc-done-text").textContent = l === 0 ? "Try another area, or check yourself with practice questions." : "You knew " + k + " and are still learning " + l + ". Go through those " + l + " again while they're fresh.";
   var again = $("#fc-again"); again.hidden = l === 0; again.textContent = "Review the " + l + " I'm still learning";
-  var qz = $("#fc-quiz"); qz.setAttribute("data-qmode", FC.d ? "d" + FC.d : "quick"); qz.href = vHref("practice");
+  var qz = $("#fc-quiz"); qz.setAttribute("data-qmode", FC.d > 0 ? "d" + FC.d : "quick"); qz.href = vHref("practice");
   var a = document.activeElement; if (!a || a === document.body || a.offsetParent === null) (l ? again : $("#fc-restart")).focus({ preventScroll: true });
 }
 fcCard.addEventListener("click", fcFlip);
@@ -2557,7 +2777,7 @@ function modeList(mode){
   if (/^d\d$/.test(mode)) { var d = parseInt(mode.charAt(1), 10); return shuffle(all.filter(function(i){ return QS[i].d === d; })); }
   return shuffle(all);
 }
-function qzView(s){ qzScreen = s; $("#qz-setup").hidden = s !== "setup"; $("#qz-run").hidden = s !== "run"; $("#qz-results").hidden = s !== "results"; if (current === "practice") paintCrumbs(); }
+function qzView(s){ qzScreen = s; $("#qz-setup").hidden = s !== "setup"; $("#qz-run").hidden = s !== "run"; $("#qz-results").hidden = s !== "results"; $("#qz-mock").hidden = s !== "mock"; if (current === "practice") paintCrumbs(); }
 function qzAnswered(set){ var m = {}; set.results.forEach(function(r){ m[r.i] = r; }); return m; }
 /* first unanswered position at or after "from", wrapping round; -1 when every question is answered */
 function qzOpen(set, from){
@@ -2579,12 +2799,15 @@ function qzStartMode(mode, list){
 }
 function qzResume(){ if (!inProgress()) { qzView("setup"); paintSetup(); return; } QZ.pos = Math.max(0, qzOpen(QZ, 0)); qzView("run"); qzShow(); }
 function paintSetup(){
+  // a mock exam (or any finished set) leaves QZ complete; the stored unfinished set may still be there
+  if (!inProgress()) { var saved = loadAttempt(); if (saved) QZ = saved; }
   var ip = inProgress();
   $("#qz-resume").hidden = !ip; $("#qz-replace-note").hidden = !ip;
   if (ip) $("#qz-resume-text").textContent = QZ.label + " · question " + (QZ.results.length + 1) + " of " + QZ.order.length;
   var wrong = QS.filter(function(q){ return qlast[q.q] === 0; }).length;
   $("#mode-mistakes").setAttribute("aria-disabled", wrong ? "false" : "true");
   $("#mistakes-text").textContent = wrong ? wrong + (wrong === 1 ? " question" : " questions") + " you got wrong the last time you saw them." : "None yet. Questions you miss collect here so you can retry them.";
+  paintMockSetup();
   $("#qz-best").textContent = best != null ? "Your best full practice score: " + best + "%." : "Tip: take the full practice once you've read the notes. Your best score is saved.";
 }
 function paintSeg(){
@@ -2622,6 +2845,7 @@ function qzExplain(fb, q, ok){
   fb.className = "feedback " + (ok ? "ok" : "no"); fb.innerHTML = "";
   fb.appendChild(mk("b", null, ok ? "Correct." : "Not quite.")); fb.appendChild(mk("span", null, q.x));
   var rl = mk("a", "review-link", "Review " + objName(q.s) + " in the notes →"); rl.href = objHash(q.s); fb.appendChild(rl);
+  fb.appendChild(reportLink("Question", q.q, q.o));
   fb.hidden = false;
 }
 function qzRecord(idx, sel){
@@ -2733,10 +2957,11 @@ function qzFinish(){
     var q = QS[r.i], m = mk("div", "miss"); m.setAttribute("data-d", q.d);
     m.appendChild(mk("span", "dtag", dShort(q.d)));
     m.appendChild(mk("p", "q", q.q));
-    m.appendChild(mk("p", "y", "You chose: " + r.sel.map(function(k){ return q.o[k]; }).join("; ")));
+    m.appendChild(mk("p", "y", r.sel.length ? "You chose: " + r.sel.map(function(k){ return q.o[k]; }).join("; ") : "Not answered"));
     m.appendChild(mk("p", "a", "Answer: " + q.a.map(function(k){ return q.o[k]; }).join("; ")));
     m.appendChild(mk("p", "x", q.x));
     var rl = mk("a", "review-link", "Review " + objName(q.s) + " in the notes →"); rl.href = objHash(q.s); m.appendChild(rl);
+    m.appendChild(reportLink("Question", q.q, q.o));
     ml.appendChild(m);
   });
   qzView("results"); toTop();
@@ -2772,7 +2997,9 @@ function resetAsk(){
 }
 function resetAll(){
   got = {}; known = {}; planDone = {}; qlast = {}; best = null; QZ = null;
-  ["got", "known", "plan", "qlast", "best", "attempt", "last", "scen", "scenmiss"].forEach(function(k){ gset(k, null); });
+  ["got", "known", "plan", "qlast", "best", "attempt", "last", "scen", "scenmiss", "srs", "mock", "mockbest"].forEach(function(k){ gset(k, null); });
+  var res = store.get("hub:resume", null); if (res && parseHash(res.hash).slug === G.slug) store.set("hub:resume", null);
+  MK = null; mockStop();
   resetMemory();
   paintObjectives(); paintPlan(); fcNewRound(); qzView("setup"); paintSetup(); paintHome(); resetIdle();
 }
@@ -2830,6 +3057,7 @@ function hl(parent, text, q){
 }
 function renderSearch(){
   var raw = $("#search-q").value, q = raw.trim().toLowerCase(), box = $("#search-res"); box.innerHTML = "";
+  if (!inGuideNow() || searchScope === "all") { renderAllSearch(box, raw); return; }
   if (!q) {
     box.appendChild(mk("p", "sr-h", "Try one of these in " + G.code));
     var sg = mk("div", "sugg");
@@ -2849,7 +3077,8 @@ function renderSearch(){
 }
 var lastFocus = null;
 function openSearch(){
-  var s = $("#search"); if (!s.hidden || !G || document.body.classList.contains("hub")) return;
+  var s = $("#search"); if (!s.hidden || current === "loading") return;
+  searchScope = inGuideNow() ? "guide" : "all"; paintScope();
   lastFocus = document.activeElement; s.hidden = false; document.body.style.overflow = "hidden";
   var i = $("#search-q"); i.focus(); i.select(); renderSearch();
 }
@@ -2887,7 +3116,7 @@ document.addEventListener("keydown", function(e){
   var tag = (e.target && e.target.tagName) || "";
   var typing = tag === "TEXTAREA" || tag === "SELECT" || (tag === "INPUT" && e.target.type !== "radio" && e.target.type !== "checkbox") || (e.target && e.target.isContentEditable);
   if (!$("#search").hidden) { if (e.key === "Escape") { closeSearch(); e.preventDefault(); } return; }
-  if ((e.key === "/" && !typing) || ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K"))) { if (G && !document.body.classList.contains("hub")) { openSearch(); e.preventDefault(); } return; }
+  if ((e.key === "/" && !typing) || ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K"))) { openSearch(); e.preventDefault(); return; }
   if (typing || e.altKey || e.ctrlKey || e.metaKey) return;
   if (current === "flashcards") fcKey(e, tag);
   else if (current === "practice" && qzScreen === "run") qzKey(e, tag);
@@ -2969,8 +3198,9 @@ function stackTables(root){
 
 /* ================= theme ================= */
 var rootEl = document.documentElement;
-var themePref = store.get("dp900:theme", "auto"); if (themePref !== "light" && themePref !== "dark") themePref = "auto";
+var themePref = savedTheme();
 var hostTheme = themePref === "auto" ? rootEl.getAttribute("data-theme") : (window.__dp900HostTheme || null);
+function savedTheme(){ var t = store.get("dp900:theme", "auto"); return t === "light" || t === "dark" ? t : "auto"; }
 function applyTheme(){
   var want = themePref === "auto" ? hostTheme : themePref;
   if (want === "light" || want === "dark") { if (rootEl.getAttribute("data-theme") !== want) rootEl.setAttribute("data-theme", want); }
@@ -3115,31 +3345,6 @@ function buildPath(){
     box.appendChild(opts);
   }
   w.el.parentNode.insertBefore(box, w.el); render(v.start);
-
-  /* every route through the questions, as a map you can scroll or page through */
-  var routes = [];
-  (function walk(node, steps){
-    if (node.indexOf("r:") === 0) { routes.push({ r: v.results[node.slice(2)], steps: steps }); return; }
-    var nd = v.nodes[node]; nd.o.forEach(function(opt){ walk(opt[1], steps.concat([[nd.q, opt[0]]])); });
-  })(v.start, []);
-  function routeCard(x){
-    var c = mk("div", "pmap-card"), ol = mk("ol");
-    c.setAttribute("data-d", String(x.r.s).split(".")[0]);
-    c.appendChild(mk("b", "pmap-t", x.r.t));
-    x.steps.forEach(function(s){ var li = mk("li"); li.appendChild(mk("span", null, s[0])); li.appendChild(mk("strong", null, s[1])); ol.appendChild(li); });
-    c.appendChild(ol); c.appendChild(mk("p", null, x.r.x));
-    var rv = mk("a", "review-link", "Review " + objName(x.r.s) + " →"); rv.href = objHash(x.r.s); c.appendChild(rv);
-    return c;
-  }
-  var map = mk("div", "pmap"); map.appendChild(mk("h3", null, "All the answers and how to reach them"));
-  if (layoutOf("mem") === "scroll") {
-    var grid = mk("div", "pmap-grid"); routes.forEach(function(x){ grid.appendChild(routeCard(x)); }); map.appendChild(grid);
-  } else {
-    var holder = mk("div");
-    (function open(i){ holder.innerHTML = ""; holder.appendChild(routeCard(routes[i])); holder.appendChild(pager(routes.length, i, "Answer", function(n){ open(n); keepInView(map); })); })(0);
-    map.appendChild(holder);
-  }
-  w.el.parentNode.insertBefore(map, w.el);
 }
 function buildScen(d){
   var app = $("#scen-app", memBox); if (!app || !d.scen || !d.scen.length) return;
@@ -3177,8 +3382,19 @@ function buildScen(d){
   function render(){
     holder.innerHTML = ""; var n = S.order.length;
     if (!n) { var empty = mk("div", "sc-card"); empty.appendChild(mk("p", "muted sc-empty", S.missedOnly ? "No misses saved. Scenarios you get wrong collect here." : "No scenarios in this area.")); holder.appendChild(empty); return; }
-    if (scroll) { S.order.forEach(function(i, pos){ holder.appendChild(scCard(i, pos)); }); return; }
+    if (scroll) { more(0); return; }
     holder.appendChild(S.pos >= n ? summary() : scCard(S.order[S.pos], S.pos));
+  }
+  function more(from){
+    var BATCH = 8, to = Math.min(S.order.length, from + BATCH), n = S.order.length;
+    for (var p = from; p < to; p++) holder.appendChild(scCard(S.order[p], p));
+    if (to < n) {
+      var b = memBtn("btn sc-more", "Show " + Math.min(BATCH, n - to) + " more (" + (n - to) + " left)", function(){
+        holder.removeChild(b); var at = holder.children.length; more(to);
+        var f = holder.children[at] && holder.children[at].querySelector(".sc-o"); if (f) f.focus({ preventScroll: true });
+      });
+      holder.appendChild(b);
+    }
   }
   function scCard(i, pos){
     var sc = list[i], card = mk("div", "sc-card"), top = mk("div", "srt-top"), n = S.order.length, answered = false;
@@ -3201,6 +3417,7 @@ function buildScen(d){
       var give = mk("span", "sc-give"); give.appendChild(mk("span", "sc-give-k", "Giveaway")); tells.forEach(function(t){ give.appendChild(mk("mark", "tell", t)); }); fb.appendChild(give);
       fb.appendChild(mk("span", null, sc.x));
       var rv = mk("a", "review-link", "Review " + objName(sc.s) + " in the notes →"); rv.href = objHash(sc.s); fb.appendChild(rv);
+      fb.appendChild(reportLink("Scenario", sc.t.replace(/\[\[|\]\]/g, ""), sc.o));
       card.appendChild(fb);
       if (scroll) { if (S.done === n) holder.appendChild(summary()); return; }
       var nx = memBtn("btn primary srt-next", pos === n - 1 ? "See result" : "Next scenario →", function(){ S.pos++; render(); var f = holder.querySelector(".sc-o, .srt-end .btn"); if (f) f.focus({ preventScroll: true }); });
@@ -3234,7 +3451,7 @@ function buildMemPages(d){
     var tx = mk("span", "mc-t"); tx.appendChild(mk("b", null, name)); tx.appendChild(mk("span", null, desc)); tx.appendChild(mk("em", null, counts[m[0]])); card.appendChild(tx);
     index.appendChild(card);
     var tab = mk("a", "chip", null); tab.href = card.href; tab.setAttribute("data-sub", m[0]); tab.appendChild(mk("span", "mj-n", String(i + 1))); tab.appendChild(document.createTextNode(name)); tabs.appendChild(tab);
-    $(".ms-head", sec).appendChild(layToggle("mem", function(){ buildMemory(d); showMem(); }));
+    if (m[0] !== "path") $(".ms-head", sec).appendChild(layToggle("mem", function(){ buildMemory(d); showMem(); }));
     var end = mk("nav", "mem-end"); end.setAttribute("data-sub", m[0]); end.setAttribute("aria-label", "Next memory aid");
     var prev = subs[i - 1], next = subs[i + 1];
     var a = mk("a", "btn", prev ? "← " + "Previous section" : "← All memory aids"); a.href = vHref("memory") + (prev ? "-" + prev[0] : ""); end.appendChild(a);
@@ -3263,10 +3480,442 @@ function buildMemory(d){
   buildSteps(); buildMemPages(d); buildSorts(); buildPath(); buildScen(d); buildHooks();
 }
 
+/* ================= progress export and import =================
+   Everything is kept in localStorage, so a backup is just the app's own keys as JSON. */
+function backupKey(k){
+  if (k === "dp900:theme") return true;
+  var head = k.split(":")[0];
+  return k.indexOf(":") > 0 && (head === "hub" || head === "atlas" || GUIDES.some(function(g){ return g.key === head; }));
+}
+function backupKeys(){
+  var out = [];
+  try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (backupKey(k)) out.push(k); } } catch (e) {}
+  return out.sort();
+}
+function backupText(){
+  var data = {};
+  backupKeys().forEach(function(k){ data[k] = localStorage.getItem(k); });
+  return JSON.stringify({ app: "study-guides", version: 1, exported: new Date().toISOString(), data: data });
+}
+/* accepts only this app's file, and only its own keys holding valid JSON */
+function backupParse(text){
+  var o; try { o = JSON.parse(text); } catch (e) { return null; }
+  if (!o || o.app !== "study-guides" || !o.data || typeof o.data !== "object") return null;
+  var data = {}, n = 0;
+  Object.keys(o.data).forEach(function(k){
+    var v = o.data[k];
+    if (!backupKey(k) || typeof v !== "string") return;
+    try { JSON.parse(v); } catch (e) { return; }
+    data[k] = v; n++;
+  });
+  return n ? { data: data, count: n, when: typeof o.exported === "string" ? o.exported.slice(0, 10) : "an unknown date" } : null;
+}
+function backupWrite(data){
+  backupKeys().forEach(function(k){ localStorage.removeItem(k); });
+  Object.keys(data).forEach(function(k){ localStorage.setItem(k, data[k]); });
+}
+/* settings that are read once at start-up are read again, so a restore shows without reloading */
+function applyStoredSettings(){
+  G = null; // the next visit to a guide reads its progress again
+  GF = gfLoad();
+  themePref = savedTheme(); applyTheme();
+  notesModeSet(store.get("hub:mode", "full") === "quick" ? "quick" : "full");
+  applyReading();
+  AT.view = store.get("atlas:view", "cards"); if (["cards", "timeline", "lineage"].indexOf(AT.view) < 0) AT.view = "cards";
+}
+function backupRestore(b){
+  var before = {};
+  try {
+    backupKeys().forEach(function(k){ before[k] = localStorage.getItem(k); });
+    backupWrite(b.data);
+  } catch (e) {
+    try { backupWrite(before); } catch (e2) {}
+    return false;
+  }
+  applyStoredSettings();
+  return true;
+}
+(function(){
+  var box = $("#backup"), panel = $("#bk-panel"), area = $("#bk-text"), msg = $("#bk-msg"), actions = $("#bk-actions");
+  function say(t){ msg.textContent = t; }
+  function buttons(list){
+    actions.innerHTML = "";
+    list.forEach(function(x){ var b = mk("button", x[2] || "btn sm", x[0]); b.type = "button"; b.addEventListener("click", x[1]); actions.appendChild(b); });
+  }
+  function close(){ panel.hidden = true; area.value = ""; }
+  /* inside a viewer that provides saving (a published artifact), ask it; on the plain site use a
+     download link; inside any other frame neither works, so only "Copy text" is offered */
+  var viewerSave = null, framed = window.top !== window;
+  if (window.claude && window.claude.use) window.claude.use("downloads").then(function(d){ viewerSave = d; }, function(){});
+  function canDownload(){ return !!viewerSave || !framed; }
+  function download(text){
+    var name = "study-progress-" + new Date().toISOString().slice(0, 10) + ".json";
+    if (viewerSave) {
+      viewerSave.save({ filename: name, data: text }).then(function(){ say("Saved " + name + "."); }, function(e){
+        say(e && e.code === "declined" ? "Not saved. You can try again or use Copy text." : "The file couldn't be saved here: use Copy text instead.");
+      });
+      return;
+    }
+    var a = mk("a"); a.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  }
+  $("#bk-export").addEventListener("click", function(){
+    var text = backupText(), n = backupKeys().length;
+    panel.hidden = false; area.value = text; area.readOnly = true;
+    say(n ? "Your backup holds " + n + " saved items. " + (canDownload() ? "Download it, or copy the text" : "Copy the text") + " and keep it somewhere safe." : "There is no progress to back up yet.");
+    buttons((canDownload() ? [["Download file", function(){ download(text); }, "btn sm primary"]] : []).concat([
+      ["Copy text", function(){
+        area.focus(); area.select();
+        var done = function(){ say("Copied."); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function(){ say("Press Ctrl+C to copy the selected text."); });
+        else say("Press Ctrl+C to copy the selected text.");
+      }],
+      ["Close", close]
+    ]));
+  });
+  $("#bk-import").addEventListener("click", function(){
+    panel.hidden = false; area.value = ""; area.readOnly = false;
+    say("Choose your backup file, or paste its text below.");
+    buttons([["Choose file", function(){ $("#bk-file").click(); }, "btn sm primary"], ["Check pasted text", function(){ review(area.value); }], ["Close", close]]);
+    area.focus();
+  });
+  $("#bk-file").addEventListener("change", function(){
+    var f = this.files && this.files[0]; this.value = "";
+    if (!f) return;
+    var r = new FileReader(); r.onload = function(){ area.value = String(r.result); review(area.value); }; r.readAsText(f);
+  });
+  function review(text){
+    var b = backupParse(text);
+    if (!b) { say("That isn't a backup from this site. Nothing was changed."); return; }
+    say("Backup from " + b.when + " with " + b.count + " saved items. Replacing removes the progress saved here now.");
+    buttons([
+      ["Replace my progress", function(){
+        var ok = backupRestore(b);
+        paintGuides(); close(); panel.hidden = false; area.hidden = true;
+        say(ok ? "Progress restored." : "This browser wouldn't save the data.");
+        buttons([["Close", function(){ area.hidden = false; close(); }]]);
+      }, "btn sm primary"],
+      ["Cancel", close]
+    ]);
+  }
+  box.hidden = false;
+})();
+/* ================= search across every guide and the atlas ================= */
+var ALL_IDX = null, allLoading = null, searchScope = "guide", searchAsk = 0;
+function inGuideNow(){ return !!G && !document.body.classList.contains("hub"); }
+function guideEntries(g, d){
+  var doc = new DOMParser().parseFromString(d.notes, "text/html"), out = [];
+  Array.prototype.forEach.call(doc.querySelectorAll(".obj"), function(o){
+    var num = o.querySelector(".onum").textContent.trim(), keys = o.querySelector(".keys");
+    out.push({ kind: "obj", g: g, t: num + " " + o.querySelector("h3").textContent, a: keys ? keys.textContent.replace(/^\s*Key points/, "").replace(/\s+/g, " ").trim() : "", s: num, d: parseInt(num, 10) });
+  });
+  d.cards.forEach(function(c){ out.push({ kind: "card", g: g, t: c.t, a: c.a, s: c.s, d: c.d }); });
+  return out;
+}
+/* guides that fail to load are skipped, so search still works with what arrived */
+function loadAllIndex(){
+  if (ALL_IDX) return Promise.resolve(ALL_IDX);
+  if (!allLoading) {
+    var missed = 0;
+    var jobs = GUIDES.filter(function(g){ return g.status === "ready"; }).map(function(g){
+      return loadGuide(g.slug).then(function(d){ return guideEntries(g, d); })["catch"](function(){ missed++; return []; });
+    });
+    jobs.push(loadAtlas().then(function(a){
+      return a.services.map(function(v){ return { kind: "svc", t: v.n, a: v.d, id: v.id, former: (v.f || []).map(function(f){ return f[0]; }).join(" ") }; });
+    })["catch"](function(){ missed++; return []; }));
+    allLoading = Promise.all(jobs).then(function(parts){
+      var all = [].concat.apply([], parts);
+      allLoading = null;
+      if (!missed) ALL_IDX = all;
+      return all;
+    });
+  }
+  return allLoading;
+}
+function matchIndex(index, raw, limit){
+  var q = raw.trim().toLowerCase(); if (!q) return [];
+  var words = q.split(/\s+/), out = [];
+  index.forEach(function(it){
+    var t = it.t.toLowerCase(), a = (it.a + " " + (it.former || "")).toLowerCase(), sc = 0;
+    if (t === q) sc = 10; else if (t.indexOf(q) === 0) sc = 6; else if (t.indexOf(q) >= 0) sc = 4; else if (a.indexOf(q) >= 0) sc = 2;
+    else if (words.every(function(w){ return t.indexOf(w) >= 0 || a.indexOf(w) >= 0; })) sc = 1;
+    if (sc) out.push({ it: it, sc: sc - (it.kind === "card" ? 0.5 : 0) });
+  });
+  out.sort(function(x, y){ return y.sc - x.sc; });
+  return out.slice(0, limit).map(function(o){ return o.it; });
+}
+function paintScope(){
+  var row = $("#search-scope"), inG = inGuideNow();
+  row.innerHTML = "";
+  if (!inG) return;
+  [["guide", "This guide (" + G.code + ")"], ["all", "All guides and atlas"]].forEach(function(x){
+    var b = mk("button", "chip", x[1]); b.type = "button"; b.setAttribute("data-scope", x[0]);
+    b.setAttribute("aria-pressed", searchScope === x[0] ? "true" : "false");
+    b.addEventListener("click", function(){ searchScope = x[0]; paintScope(); renderSearch(); $("#search-q").focus(); });
+    row.appendChild(b);
+  });
+}
+function renderAllSearch(box, raw){
+  var q = raw.trim().toLowerCase();
+  if (!q) { box.appendChild(mk("p", "sr-h", "Search objectives and terms in every guide, and every Azure service.")); return; }
+  if (ALL_IDX) { paintAllResults(box, ALL_IDX, raw); return; }
+  box.appendChild(mk("p", "sr-h", "Loading all guides…"));
+  var asked = ++searchAsk;
+  loadAllIndex().then(function(all){
+    // only the latest request may paint, and only while "all guides" is still what is shown
+    if (asked !== searchAsk || $("#search").hidden || (inGuideNow() && searchScope !== "all")) return;
+    box.innerHTML = ""; paintAllResults(box, all, $("#search-q").value);
+  });
+}
+function paintAllResults(box, index, raw){
+  var q = raw.trim().toLowerCase(), res = matchIndex(index, raw, 20);
+  if (!q) return;
+  if (!res.length) { box.appendChild(mk("p", "sr-none", "No matches for “" + raw.trim() + "”. Try a shorter word.")); return; }
+  box.appendChild(mk("p", "sr-h", res.length + (res.length === 1 ? " match" : " matches") + " across all guides · Enter opens the first"));
+  res.forEach(function(it){
+    var svc = it.kind === "svc", a = mk("a", "sr");
+    a.href = svc ? "#services-" + it.id : "#" + it.g.slug + "-o-" + String(it.s).replace(".", "-");
+    if (!svc) a.setAttribute("data-d", it.d);
+    a.appendChild(mk("em", null, svc ? "Azure service" : it.g.code + " · " + (it.kind === "obj" ? "Objective" : "Term")));
+    var b = mk("b"); hl(b, it.t, q); a.appendChild(b);
+    var sp = mk("span"); hl(sp, it.kind === "obj" ? "Open this objective in the notes" : it.a, q); a.appendChild(sp);
+    box.appendChild(a);
+  });
+}
+/* ================= timed mock exam =================
+   Questions are drawn in proportion to the exam's skill-area weights. Nothing is marked until you
+   submit. The end time is stored, so the clock keeps running if you leave the page. */
+var MOCK_MAX = 50, MK = null, mockTimer = null, mockAsking = false;
+function mockSize(){ return Math.min(MOCK_MAX, QS.length); }
+function mockMinutes(){ return Math.max(5, Math.round((G.level === "Fundamentals" ? 45 : 100) * mockSize() / MOCK_MAX)); }
+function mockDraw(){
+  var n = mockSize(), weights = G.domains.map(function(d){ return midW(d.w); }), total = weights.reduce(function(a, b){ return a + b; }, 0);
+  var pools = G.domains.map(function(_, i){ return shuffle(QS.map(function(q, k){ return k; }).filter(function(k){ return QS[k].d === i + 1; })); });
+  var picked = [];
+  pools.forEach(function(pool, i){ picked = picked.concat(pool.splice(0, Math.floor(n * weights[i] / total))); });
+  var rest = shuffle([].concat.apply([], pools));
+  return shuffle(picked.concat(rest.slice(0, n - picked.length)));
+}
+function mockLoad(){
+  var m = gget("mock", null);
+  if (!m || !Array.isArray(m.order) || !m.order.length || !m.ans || !m.flags || typeof m.ends !== "number") return null;
+  if (m.order.some(function(i){ return typeof i !== "number" || i < 0 || i >= QS.length; })) return null;
+  m.pos = Math.max(0, Math.min(m.order.length - 1, m.pos | 0));
+  return m;
+}
+function mockSave(){ gset("mock", MK); }
+function mockLeft(m){ return Math.max(0, Math.round((m.ends - Date.now()) / 1000)); }
+function mockClock(sec){ var m = Math.floor(sec / 60), s = sec % 60; return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s; }
+function mockStart(){
+  MK = { order: mockDraw(), ans: {}, flags: {}, pos: 0, ends: Date.now() + mockMinutes() * 60000 };
+  mockSave(); mockOpen();
+}
+function mockOpen(){
+  MK = MK || mockLoad(); if (!MK) return;
+  if (mockLeft(MK) <= 0) { mockSubmit(); return; }
+  mockAsking = false; qzView("mock"); mockRender(); mockTick();
+  if (!mockTimer) mockTimer = setInterval(mockTick, 1000);
+  toTop();
+}
+function mockStop(){ if (mockTimer) { clearInterval(mockTimer); mockTimer = null; } }
+function mockTick(){
+  if (!MK || qzScreen !== "mock") { mockStop(); return; }
+  var left = mockLeft(MK), el = $("#mk-time");
+  el.textContent = mockClock(left); el.classList.toggle("low", left <= 300);
+  if (left <= 0 && current === "practice") mockSubmit();
+}
+function mockRender(){
+  var q = QS[MK.order[MK.pos]], n = MK.order.length;
+  $("#mk-count").textContent = "Question " + (MK.pos + 1) + " of " + n;
+  var tag = $("#mk-dtag"); tag.textContent = dShort(q.d); tag.setAttribute("data-d", q.d);
+  $("#mk-q").textContent = q.q;
+  $("#mk-hint").textContent = qzHint(q);
+  var pos = MK.pos;
+  qzOptions($("#mk-opts"), q, "mk-o", function(sel){ if (sel.length) MK.ans[pos] = sel; else delete MK.ans[pos]; mockSave(); mockPalette(); });
+  $$("#mk-opts input").forEach(function(el){ el.checked = (MK.ans[pos] || []).indexOf(parseInt(el.value, 10)) >= 0; });
+  var f = $("#mk-flag"); f.setAttribute("aria-pressed", MK.flags[pos] ? "true" : "false"); f.textContent = MK.flags[pos] ? "⚑ Flagged for review" : "⚐ Flag for review";
+  $("#mk-prev").disabled = pos === 0; $("#mk-next").disabled = pos === n - 1;
+  mockPalette();
+}
+function mockPalette(){
+  var box = $("#mk-palette"); box.innerHTML = "";
+  MK.order.forEach(function(_, k){
+    var done = !!MK.ans[k], flagged = !!MK.flags[k];
+    var b = mk("button", "mk-n" + (done ? " done" : "") + (flagged ? " flag" : ""), String(k + 1)); b.type = "button";
+    b.setAttribute("aria-label", "Question " + (k + 1) + (done ? ", answered" : ", not answered") + (flagged ? ", flagged" : ""));
+    if (k === MK.pos) b.setAttribute("aria-current", "true");
+    b.addEventListener("click", function(){ mockGo(k); });
+    box.appendChild(b);
+  });
+  var open = MK.order.length - Object.keys(MK.ans).length, fl = Object.keys(MK.flags).length;
+  $("#mk-summary").textContent = open + " unanswered · " + fl + " flagged";
+  $("#mk-confirm").hidden = !mockAsking;
+  if (mockAsking) $("#mk-confirm-text").textContent = open || fl ? "You have " + open + " unanswered and " + fl + " flagged. Submit anyway?" : "Every question is answered. Submit now?";
+}
+function mockGo(k){ MK.pos = Math.max(0, Math.min(MK.order.length - 1, k)); mockSave(); mockRender(); keepInView($("#qz-mock")); }
+function mockSubmit(){
+  if (!MK) return;
+  var set = MK, results = set.order.map(function(idx, k){
+    var sel = set.ans[k] || [], ok = sel.length > 0 && sameSet(sel, QS[idx].a);
+    if (sel.length) qlast[QS[idx].q] = ok ? 1 : 0;
+    return { i: idx, ok: ok, sel: sel };
+  });
+  mockStop(); MK = null; gset("mock", null); gset("qlast", qlast);
+  var keep = gget("attempt", null); // an unfinished practice set must survive the mock
+  var pct = Math.round(results.filter(function(r){ return r.ok; }).length / results.length * 100), top = gget("mockbest", null);
+  if (typeof top !== "number" || pct > top) gset("mockbest", pct);
+  QZ = { mode: "mock", label: "Mock exam", order: set.order, results: results, pos: 0, checked: false, sel: [] };
+  qzFinish();
+  gset("attempt", keep);
+}
+function paintMockSetup(){
+  var m = mockLoad(), best = gget("mockbest", null);
+  $("#mock-text").textContent = m && mockLeft(m) > 0
+    ? "In progress: " + mockClock(mockLeft(m)) + " left. Select to carry on."
+    : (m ? "Time ran out. Select to see your result." : mockSize() + " questions weighted like the exam, " + mockMinutes() + " minutes, no answers until you submit." + (typeof best === "number" ? " Best: " + best + "%." : ""));
+}
+$("#mode-mock").addEventListener("click", function(){ MK = mockLoad(); if (MK) mockOpen(); else mockStart(); });
+$("#mk-prev").addEventListener("click", function(){ mockGo(MK.pos - 1); });
+$("#mk-next").addEventListener("click", function(){ mockGo(MK.pos + 1); });
+$("#mk-flag").addEventListener("click", function(){ if (MK.flags[MK.pos]) delete MK.flags[MK.pos]; else MK.flags[MK.pos] = true; mockSave(); mockRender(); });
+$("#mk-submit").addEventListener("click", function(){ mockAsking = true; mockPalette(); $("#mk-yes").focus(); });
+$("#mk-yes").addEventListener("click", mockSubmit);
+$("#mk-no").addEventListener("click", function(){ mockAsking = false; mockPalette(); });
+$("#mk-leave").addEventListener("click", function(){ mockSave(); mockStop(); qzView("setup"); paintSetup(); toTop(); });
+/* ================= flashcard review schedule and weak areas =================
+   A card you know comes back after 1, 3, 7, 14 then 30 days. A card you are still learning is due
+   again the same day. */
+var SRS_DAYS = [1, 3, 7, 14, 30], pendingDue = null;
+function today(){ var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); }
+function srsAll(key){ var s = store.get(key + ":srs", {}); return s && typeof s === "object" && !Array.isArray(s) ? s : {}; }
+function srsMark(term, knew){
+  var all = srsAll(G.key), e = all[term], now = today();
+  if (!knew) all[term] = [0, now];
+  else if (!e || e[1] <= now) { var box = Math.min((e ? e[0] : 0) + 1, SRS_DAYS.length); all[term] = [box, now + SRS_DAYS[box - 1]]; }
+  gset("srs", all);
+}
+function srsDue(){
+  var all = srsAll(G.key), now = today();
+  return CARDS.map(function(c, i){ return i; }).filter(function(i){ var e = all[CARDS[i].t]; return e && e[1] <= now; });
+}
+function srsDueCount(g){
+  var all = srsAll(g.key), now = today();
+  return Object.keys(all).filter(function(t){ return all[t] && all[t][1] <= now; }).length;
+}
+function paintDueChip(){
+  var chip = $('#fc-filter [data-fd="-1"]'); if (!chip) return;
+  chip.textContent = "Due today (" + srsDue().length + ")";
+}
+function paintDueHome(){
+  var box = $("#g-due"), list = GUIDES.map(function(g){ return { g: g, n: srsDueCount(g) }; }).filter(function(x){ return x.n > 0; });
+  box.hidden = !list.length; if (!list.length) return;
+  var total = list.reduce(function(a, x){ return a + x.n; }, 0);
+  $("#g-due-title").textContent = total + (total === 1 ? " flashcard due today" : " flashcards due today");
+  var row = $("#g-due-list"); row.innerHTML = "";
+  list.forEach(function(x){
+    var a = mk("a", "chip", x.g.code + " · " + x.n); a.href = "#" + x.g.slug + "-flashcards";
+    a.addEventListener("click", function(){
+      pendingDue = x.g.slug;
+      if (location.hash === a.getAttribute("href")) route(true);
+    });
+    row.appendChild(a);
+  });
+}
+/* weak areas on the guide overview, from the last answer to each question */
+function paintWeak(){
+  var box = $("#weak"), by = {};
+  QS.forEach(function(q){
+    if (!has(qlast, q.q)) return;
+    var e = by[q.s] || (by[q.s] = { s: q.s, d: q.d, n: 0, miss: 0 });
+    e.n++; if (qlast[q.q] === 0) e.miss++;
+  });
+  var weak = Object.keys(by).map(function(k){ return by[k]; }).filter(function(e){ return e.miss > 0; })
+    .sort(function(a, b){ return (b.miss / b.n - a.miss / a.n) || (b.miss - a.miss); }).slice(0, 5);
+  box.hidden = !weak.length; if (!weak.length) return;
+  var list = $("#weak-list"); list.innerHTML = "";
+  weak.forEach(function(e){
+    var li = mk("li"); li.setAttribute("data-d", e.d);
+    var tx = mk("span", "wk-t"); tx.appendChild(mk("b", null, objName(e.s)));
+    tx.appendChild(mk("span", null, e.miss + " of " + e.n + " answered wrongly last time")); li.appendChild(tx);
+    var row = mk("span", "wk-a"), read = mk("a", "btn sm", "Reread"); read.href = objHash(e.s);
+    var quiz = mk("a", "btn sm", "Practice area"); quiz.href = vHref("practice"); quiz.setAttribute("data-qmode", "d" + e.d);
+    row.appendChild(read); row.appendChild(quiz); li.appendChild(row); list.appendChild(li);
+  });
+}
+/* ================= resume, reading settings, printing, reporting a mistake ================= */
+
+/* the exact page you were on, offered on the home screen */
+var jumpY = null, resumeTimer = null;
+function saveResume(){
+  var r = parseHash(rawHash());
+  if (!r.slug || r.view === "home" || r.view === "exam" || current === "loading" || !G || G.slug !== r.slug) return;
+  store.set("hub:resume", { hash: rawHash(), y: Math.round(window.scrollY), title: document.title.replace(" · Study Guides", "") });
+}
+window.addEventListener("scroll", function(){ clearTimeout(resumeTimer); resumeTimer = setTimeout(saveResume, 250); }, { passive: true });
+function paintResume(){
+  var r = store.get("hub:resume", null);
+  if (!r || typeof r.hash !== "string" || typeof r.title !== "string" || !parseHash(r.hash).slug) return;
+  $("#g-cont-title").textContent = "Continue " + r.title;
+  var btn = $("#g-cont-btn"); btn.textContent = "Continue where you left off"; btn.href = "#" + r.hash;
+}
+$("#g-cont-btn").addEventListener("click", function(){
+  var r = store.get("hub:resume", null);
+  if (r && this.getAttribute("href") === "#" + r.hash) jumpY = r.y || 0;
+});
+
+/* text size and line width for the study notes */
+var READ_SIZES = { s: 0.9, m: 1, l: 1.15, xl: 1.3 };
+function readPrefs(){
+  var p = store.get("hub:read", {}); if (!p || typeof p !== "object") p = {};
+  return { size: has(READ_SIZES, p.size) ? p.size : "m", width: p.width === "narrow" || p.width === "wide" ? p.width : "standard" };
+}
+function applyReading(){
+  var p = readPrefs();
+  article.style.zoom = p.size === "m" ? "" : String(READ_SIZES[p.size]);
+  article.setAttribute("data-width", p.width);
+  $$("#read-panel [data-rs]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-rs") === p.size ? "true" : "false"); });
+  $$("#read-panel [data-rw]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-rw") === p.width ? "true" : "false"); });
+}
+(function(){
+  var tools = $(".notes-tools"), open = mk("button", "btn sm", "Aa Text"); open.type = "button"; open.id = "read-open";
+  open.setAttribute("aria-expanded", "false"); open.setAttribute("aria-controls", "read-panel");
+  var panel = mk("div", "read-panel"); panel.id = "read-panel"; panel.hidden = true;
+  function group(label, attr, key, options){
+    var row = mk("div", "read-row"), seg = mk("div", "seg read"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", label);
+    row.appendChild(mk("span", "small muted", label));
+    options.forEach(function(o){
+      var b = mk("button", null, o[1]); b.type = "button"; b.setAttribute(attr, o[0]);
+      b.addEventListener("click", function(){ var p = readPrefs(); p[key] = o[0]; store.set("hub:read", p); applyReading(); });
+      seg.appendChild(b);
+    });
+    row.appendChild(seg); panel.appendChild(row);
+  }
+  group("Text size", "data-rs", "size", [["s", "Small"], ["m", "Normal"], ["l", "Large"], ["xl", "Larger"]]);
+  group("Line width", "data-rw", "width", [["narrow", "Narrow"], ["standard", "Standard"], ["wide", "Wide"]]);
+  var print = mk("button", "btn sm", "Print notes"); print.type = "button"; print.addEventListener("click", printPage); panel.appendChild(print);
+  open.addEventListener("click", function(){ panel.hidden = !panel.hidden; open.setAttribute("aria-expanded", panel.hidden ? "false" : "true"); });
+  tools.appendChild(open); tools.appendChild(panel);
+  applyReading();
+})();
+
+function printPage(){ window.print(); }
+$("#sheet-print").addEventListener("click", printPage);
+
+/* opens a pre-filled issue; nothing is sent unless the person submits it on GitHub */
+var REPO_ISSUES = "https://github.com/seeralikhith/Microsoft_Azure_StudyGuide/issues/new";
+function reportLink(kind, text, options){
+  var title = "[" + G.code + "] " + kind + ": " + text.slice(0, 70);
+  var body = kind + " in " + G.code + ":\n\n" + text + "\n\n" + options.map(function(o){ return "- " + o; }).join("\n") + "\n\nWhat is wrong:\n";
+  var a = mk("a", "review-link report-link", "Report a mistake");
+  a.href = REPO_ISSUES + "?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
+  a.target = "_blank"; a.rel = "noopener noreferrer";
+  return a;
+}
 /* ================= Azure services atlas (#services, #services-<id>) ================= */
 var SVC_N = 214;
 var ATLAS = null, atlasEl = $("#atlas"), atlasBuilt = false, atlasLastId = null;
-var AT = { q: "", cat: "", st: "", ex: "", view: store.get("atlas:view", "cards") };
+var AT = { q: "", cat: "", st: "", ex: "", open: {}, view: store.get("atlas:view", "cards") };
 if (["cards", "timeline", "lineage"].indexOf(AT.view) < 0) AT.view = "cards";
 var ST_LABEL = { ga: "Current", preview: "Preview", retiring: "Retiring", retired: "Retired" };
 var ST_HELP = { ga: "Generally available", preview: "In preview or newly announced", retiring: "Retirement announced", retired: "No longer available" };
@@ -3450,8 +4099,20 @@ function atCards(body, list){
     var sec = mk("section", "at-sec"), h = mk("h2", "at-sec-h"); h.style.setProperty("--cc", atColor(c[0]));
     h.appendChild(mk("i")); h.appendChild(document.createTextNode(c[1])); h.appendChild(mk("span", "at-n", String(items.length)));
     sec.appendChild(h);
-    var g = mk("div", "at-grid"); items.sort(function(x, y){ return x.n.localeCompare(y.n); }).forEach(function(v){ g.appendChild(atCard(v)); });
-    sec.appendChild(g); body.appendChild(sec);
+    var FIRST = 6, g = mk("div", "at-grid"), open = !!AT.open[c[0]];
+    items.sort(function(x, y){ return x.n.localeCompare(y.n); });
+    (open ? items : items.slice(0, FIRST)).forEach(function(v){ g.appendChild(atCard(v)); });
+    sec.appendChild(g);
+    if (items.length > FIRST) {
+      var b = mk("button", "btn sm at-more", open ? "Show fewer" : "Show all " + items.length + " in " + c[1]); b.type = "button";
+      b.setAttribute("aria-expanded", open ? "true" : "false"); b.setAttribute("data-cat-more", c[0]);
+      b.addEventListener("click", function(){
+        AT.open[c[0]] = !open; atRender();
+        var nb = $('[data-cat-more="' + c[0] + '"]', atlasEl); if (nb) { nb.focus({ preventScroll: true }); if (open) nb.scrollIntoView({ block: "center" }); }
+      });
+      sec.appendChild(b);
+    }
+    body.appendChild(sec);
   });
 }
 function atTimeline(body, list){
@@ -3642,7 +4303,13 @@ if (window.ResizeObserver) { var chromeRO = new ResizeObserver(queueFit); chrome
 window.addEventListener("resize", queueFit);
 
 /* ================= start ================= */
+/* offline copy, only for the real site (not when shown inside another page) */
+if ("serviceWorker" in navigator && window.top === window && (location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js")["catch"](function(){}); });
+}
+
 paintTop();
+newEntry();
 route(false);
 fitChrome();
 })();

@@ -1,7 +1,7 @@
 /* ================= Azure services atlas (#services, #services-<id>) ================= */
 var SVC_N = /*@SVCN@*/0;
 var ATLAS = null, atlasEl = $("#atlas"), atlasBuilt = false, atlasLastId = null;
-var AT = { q: "", cat: "", st: "", ex: "", view: store.get("atlas:view", "cards") };
+var AT = { q: "", cat: "", st: "", ex: "", open: {}, view: store.get("atlas:view", "cards") };
 if (["cards", "timeline", "lineage"].indexOf(AT.view) < 0) AT.view = "cards";
 var ST_LABEL = { ga: "Current", preview: "Preview", retiring: "Retiring", retired: "Retired" };
 var ST_HELP = { ga: "Generally available", preview: "In preview or newly announced", retiring: "Retirement announced", retired: "No longer available" };
@@ -185,8 +185,20 @@ function atCards(body, list){
     var sec = mk("section", "at-sec"), h = mk("h2", "at-sec-h"); h.style.setProperty("--cc", atColor(c[0]));
     h.appendChild(mk("i")); h.appendChild(document.createTextNode(c[1])); h.appendChild(mk("span", "at-n", String(items.length)));
     sec.appendChild(h);
-    var g = mk("div", "at-grid"); items.sort(function(x, y){ return x.n.localeCompare(y.n); }).forEach(function(v){ g.appendChild(atCard(v)); });
-    sec.appendChild(g); body.appendChild(sec);
+    var FIRST = 6, g = mk("div", "at-grid"), open = !!AT.open[c[0]];
+    items.sort(function(x, y){ return x.n.localeCompare(y.n); });
+    (open ? items : items.slice(0, FIRST)).forEach(function(v){ g.appendChild(atCard(v)); });
+    sec.appendChild(g);
+    if (items.length > FIRST) {
+      var b = mk("button", "btn sm at-more", open ? "Show fewer" : "Show all " + items.length + " in " + c[1]); b.type = "button";
+      b.setAttribute("aria-expanded", open ? "true" : "false"); b.setAttribute("data-cat-more", c[0]);
+      b.addEventListener("click", function(){
+        AT.open[c[0]] = !open; atRender();
+        var nb = $('[data-cat-more="' + c[0] + '"]', atlasEl); if (nb) { nb.focus({ preventScroll: true }); if (open) nb.scrollIntoView({ block: "center" }); }
+      });
+      sec.appendChild(b);
+    }
+    body.appendChild(sec);
   });
 }
 function atTimeline(body, list){

@@ -62,10 +62,11 @@ function guideCard(g){
 var GF_TOPICS = [["cloud", "Cloud"], ["ai", "AI"], ["analytics", "Analytics and BI"], ["eng", "Data engineering"], ["db", "Databases"], ["fabric", "Microsoft Fabric"]];
 var GF_OF = { "az-900": ["cloud"], "dp-900": ["analytics", "db"], "ai-901": ["ai"], "pl-300": ["analytics", "fabric"], "dp-600": ["analytics", "eng", "fabric"], "dp-700": ["eng", "fabric"], "dp-750": ["eng"], "dp-300": ["db"], "dp-800": ["db", "ai"] };
 var GF_SORT = { path: "in learning-path order", code: "by exam code", progress: "most progress first", recent: "most recently studied first", size: "shortest guide first" };
-var GF = (function(){
+function gfLoad(){
   var s = store.get("hub:filter", {}); if (!s || typeof s !== "object") s = {};
   return { q: "", sort: GF_SORT[s.sort] ? s.sort : "path", topic: typeof s.topic === "string" ? s.topic : "", prog: s.prog === "started" || s.prog === "new" ? s.prog : "", lvl: s.lvl === "Fundamentals" || s.lvl === "Associate" ? s.lvl : "" };
-})();
+}
+var GF = gfLoad();
 function gfSave(){ store.set("hub:filter", { sort: GF.sort, topic: GF.topic, prog: GF.prog, lvl: GF.lvl }); }
 function gfActive(){ return !!(GF.q || GF.topic || GF.prog || GF.lvl); }
 function gfTopicNames(g){ return (GF_OF[g.slug] || []).map(function(k){ for (var i = 0; i < GF_TOPICS.length; i++) if (GF_TOPICS[i][0] === k) return GF_TOPICS[i][1]; return k; }); }
@@ -147,6 +148,7 @@ function renderHub(){
 })();
 function paintGuides(){
   renderHub();
+  paintDueHome();
   var last = guideBySlug(store.get("hub:last", "")), cand = null;
   if (last && last.status === "ready" && hasProgress(rawProgress(last))) cand = last;
   GUIDES.forEach(function(g){ if (!cand && g.status === "ready" && hasProgress(rawProgress(g))) cand = g; });
@@ -159,7 +161,11 @@ function paintGuides(){
     $("#g-cont-text").textContent = "It covers the cloud basics behind every Azure exam. Prefer data or AI? DP-900 and AI-901 are Fundamentals exams too.";
     var b2 = $("#g-cont-btn"); b2.textContent = "Start AZ-900"; b2.href = "#az-900";
   }
+  paintResume(); // an exact page to return to replaces the card above
 }
+$("#pick-toggle").addEventListener("click", function(){
+  var open = $("#chooser").classList.toggle("open"); this.setAttribute("aria-expanded", open ? "true" : "false");
+});
 $$("#pick .chip").forEach(function(ch){
   ch.addEventListener("click", function(){
     var slug = ch.getAttribute("data-pick"), g = guideBySlug(slug);

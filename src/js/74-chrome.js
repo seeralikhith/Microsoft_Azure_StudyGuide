@@ -1,107 +1,3 @@
-/* ================= reset (current guide) ================= */
-var resetWrap = $("#reset-wrap");
-function resetIdle(){ resetWrap.innerHTML = ""; var b = mk("button", "linkish", "Reset progress for " + (G ? G.code : "this guide")); b.type = "button"; b.addEventListener("click", resetAsk); resetWrap.appendChild(b); }
-function resetAsk(){
-  resetWrap.innerHTML = "";
-  var box = mk("span", "confirm"); box.appendChild(mk("span", null, "Erase " + G.code + " ticks, known cards, scores and plan progress?"));
-  var yes = mk("button", "btn sm", "Erase " + G.code + " progress"); yes.type = "button"; yes.addEventListener("click", resetAll);
-  var no = mk("button", "btn ghost sm", "Cancel"); no.type = "button"; no.addEventListener("click", resetIdle);
-  box.appendChild(yes); box.appendChild(no); resetWrap.appendChild(box); no.focus();
-}
-function resetAll(){
-  got = {}; known = {}; planDone = {}; qlast = {}; best = null; QZ = null;
-  ["got", "known", "plan", "qlast", "best", "attempt", "last", "scen", "scenmiss"].forEach(function(k){ gset(k, null); });
-  resetMemory();
-  paintObjectives(); paintPlan(); fcNewRound(); qzView("setup"); paintSetup(); paintHome(); resetIdle();
-}
-
-/* ================= plan + cheat sheet ================= */
-function paintPlan(){
-  var inputs = $$("[data-plan]", planBox);
-  inputs.forEach(function(el){ el.checked = !!planDone[el.getAttribute("data-plan")]; });
-  var n = $("#plan-n", planBox); if (n) n.textContent = inputs.filter(function(el){ return el.checked; }).length;
-  $$(".day .up", planBox).forEach(function(u){ u.parentNode.removeChild(u); });
-  var first = inputs.filter(function(el){ return !el.checked; })[0];
-  if (first) { var dn = first.parentNode.querySelector(".dn"); if (dn) dn.appendChild(mk("span", "up", "Up next")); }
-}
-planBox.addEventListener("change", function(e){
-  var el = e.target; if (!el.matches || !el.matches("[data-plan]")) return;
-  var id = el.getAttribute("data-plan"); if (el.checked) planDone[id] = true; else delete planDone[id];
-  gset("plan", Object.keys(planDone)); paintPlan();
-});
-sheetBox.addEventListener("input", function(e){
-  var csIn = e.target; if (!csIn || csIn.id !== "cs-filter") return;
-  var q = csIn.value.trim().toLowerCase(), sep = null, shown = 0, total = 0;
-  function close(){ if (sep) sep.hidden = shown === 0; }
-  $$("#cs-table tbody tr", sheetBox).forEach(function(r){
-    if (r.classList.contains("sep")) { close(); sep = r; shown = 0; return; }
-    var ok = !q || r.textContent.toLowerCase().indexOf(q) >= 0; r.hidden = !ok; if (ok) { shown++; total++; }
-  });
-  close(); var none = $("#cs-none", sheetBox); if (none) none.hidden = total > 0;
-});
-
-/* ================= search ================= */
-var IDX = [];
-function buildSearchIndex(){
-  IDX = CARDS.map(function(c){ return { kind: "card", t: c.t, a: c.a, s: c.s, d: c.d }; });
-  objs.forEach(function(o, i){
-    var keys = o.querySelector(".keys");
-    IDX.push({ kind: "obj", t: OBJ_IDS[i] + " " + o.querySelector("h3").textContent, a: keys ? keys.textContent.replace(/^\s*Key points/, "").replace(/\s+/g, " ").trim() : "", s: OBJ_IDS[i], d: parseInt(o.closest(".domain").getAttribute("data-d"), 10) });
-  });
-}
-function runSearch(raw){
-  var q = raw.trim().toLowerCase(); if (!q) return [];
-  var words = q.split(/\s+/), out = [];
-  IDX.forEach(function(it){
-    var t = it.t.toLowerCase(), a = it.a.toLowerCase(), sc = 0;
-    if (t === q) sc = 10; else if (t.indexOf(q) === 0) sc = 6; else if (t.indexOf(q) >= 0) sc = 4; else if (a.indexOf(q) >= 0) sc = 2;
-    else if (words.every(function(w){ return t.indexOf(w) >= 0 || a.indexOf(w) >= 0; })) sc = 1;
-    if (sc) out.push({ it: it, sc: sc - (it.kind === "obj" ? 0.5 : 0) });
-  });
-  out.sort(function(x, y){ return y.sc - x.sc; });
-  return out.slice(0, 14).map(function(o){ return o.it; });
-}
-function hl(parent, text, q){
-  var lower = text.toLowerCase(), i = 0;
-  if (q) { for (;;) { var j = lower.indexOf(q, i); if (j < 0) break; if (j > i) parent.appendChild(document.createTextNode(text.slice(i, j))); parent.appendChild(mk("mark", null, text.slice(j, j + q.length))); i = j + q.length; } }
-  if (i < text.length) parent.appendChild(document.createTextNode(text.slice(i)));
-}
-function renderSearch(){
-  var raw = $("#search-q").value, q = raw.trim().toLowerCase(), box = $("#search-res"); box.innerHTML = "";
-  if (!q) {
-    box.appendChild(mk("p", "sr-h", "Try one of these in " + G.code));
-    var sg = mk("div", "sugg");
-    (G.sugg || []).forEach(function(w){ var b = mk("button", "chip", w); b.type = "button"; b.addEventListener("click", function(){ $("#search-q").value = w; renderSearch(); $("#search-q").focus(); }); sg.appendChild(b); });
-    box.appendChild(sg); return;
-  }
-  var res = runSearch(raw);
-  if (!res.length) { box.appendChild(mk("p", "sr-none", "No matches for “" + raw.trim() + "” in " + G.code + ". Try a shorter word.")); return; }
-  box.appendChild(mk("p", "sr-h", res.length + (res.length === 1 ? " match" : " matches") + " in " + G.code + " · Enter opens the first"));
-  res.forEach(function(it){
-    var a = mk("a", "sr"); a.href = objHash(it.s); a.setAttribute("data-d", it.d);
-    a.appendChild(mk("em", null, it.kind === "obj" ? "Objective · " + dShort(it.d) : "Term · " + it.s + " " + dShort(it.d)));
-    var b = mk("b"); hl(b, it.t, q); a.appendChild(b);
-    var sp = mk("span"); hl(sp, it.kind === "obj" ? "Open this objective in the notes" : it.a, q); a.appendChild(sp);
-    box.appendChild(a);
-  });
-}
-var lastFocus = null;
-function openSearch(){
-  var s = $("#search"); if (!s.hidden || !G || document.body.classList.contains("hub")) return;
-  lastFocus = document.activeElement; s.hidden = false; document.body.style.overflow = "hidden";
-  var i = $("#search-q"); i.focus(); i.select(); renderSearch();
-}
-function closeSearch(){
-  var s = $("#search"); if (s.hidden) return;
-  s.hidden = true; document.body.style.overflow = "";
-  if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
-}
-$("#search-open").addEventListener("click", openSearch);
-$("#search-close").addEventListener("click", closeSearch);
-$("#search").addEventListener("click", function(e){ if (e.target === e.currentTarget) closeSearch(); });
-$("#search-q").addEventListener("input", renderSearch);
-$("#search-q").addEventListener("keydown", function(e){ if (e.key === "Enter") { var f = $("#search-res .sr"); if (f) { e.preventDefault(); f.click(); } } });
-
 /* ================= global clicks and keys ================= */
 document.addEventListener("click", function(e){
   var t = e.target; if (!t || !t.closest) return;
@@ -125,7 +21,7 @@ document.addEventListener("keydown", function(e){
   var tag = (e.target && e.target.tagName) || "";
   var typing = tag === "TEXTAREA" || tag === "SELECT" || (tag === "INPUT" && e.target.type !== "radio" && e.target.type !== "checkbox") || (e.target && e.target.isContentEditable);
   if (!$("#search").hidden) { if (e.key === "Escape") { closeSearch(); e.preventDefault(); } return; }
-  if ((e.key === "/" && !typing) || ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K"))) { if (G && !document.body.classList.contains("hub")) { openSearch(); e.preventDefault(); } return; }
+  if ((e.key === "/" && !typing) || ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K"))) { openSearch(); e.preventDefault(); return; }
   if (typing || e.altKey || e.ctrlKey || e.metaKey) return;
   if (current === "flashcards") fcKey(e, tag);
   else if (current === "practice" && qzScreen === "run") qzKey(e, tag);
@@ -207,8 +103,9 @@ function stackTables(root){
 
 /* ================= theme ================= */
 var rootEl = document.documentElement;
-var themePref = store.get("dp900:theme", "auto"); if (themePref !== "light" && themePref !== "dark") themePref = "auto";
+var themePref = savedTheme();
 var hostTheme = themePref === "auto" ? rootEl.getAttribute("data-theme") : (window.__dp900HostTheme || null);
+function savedTheme(){ var t = store.get("dp900:theme", "auto"); return t === "light" || t === "dark" ? t : "auto"; }
 function applyTheme(){
   var want = themePref === "auto" ? hostTheme : themePref;
   if (want === "light" || want === "dark") { if (rootEl.getAttribute("data-theme") !== want) rootEl.setAttribute("data-theme", want); }

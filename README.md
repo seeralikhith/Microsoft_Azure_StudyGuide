@@ -26,6 +26,10 @@ Each guide follows that exam's official Microsoft skills outline (dates are show
 - **Practice questions** in exam style, with answer order shuffled every time, explanations, links back to the notes, and modes for Quick 10, full practice, one exam area, or your past mistakes. Unfinished sets can be resumed.
 - **Azure services atlas** (`#services`): a short glossary of 200+ Azure services (current, preview, retiring and retired) with search, category and status filters, a lineage panel for each service, a timeline of renames and retirements, and family trees showing predecessors and successors. Data lives in `src/services.js`; the build validates ids, dates and successor links.
 - **Memory aids** (every guide): four pages with tap-to-reveal memory hooks, sorting games, a "pick the service" decision path and a scenario drill that highlights the giveaway keywords after each answer. They come from an optional `memory.html` and a `scen` list in `data.js`.
+- **Mock exam**: timed, weighted by skill area, with flag-for-review and no marking until you submit.
+- **Review schedule** for flashcards (1, 3, 7, 14 and 30 days) with a due-today list, and a "Where to focus" list on each guide.
+- **Progress export and import**, "continue where you left off", text size and line width for notes, printing, and a "Report a mistake" link on questions.
+- **Offline and installable**: a service worker keeps a copy of every guide (web hosting only).
 - **Scroll or Pages** for study notes, practice tests and memory aids; the choice is remembered.
 - **Navigation** with step-by-step back links on every page, sort and filter for the guide cards, and a reading-progress bar.
 - **Cheat sheet** with a filterable "which feature fits?" table, plus a **day-by-day study plan** with official resources.
@@ -46,7 +50,7 @@ npx serve -l 8000
 
 ## Edit and rebuild
 
-`index.html` and `guides/*.json` are generated. Edit the files in `src/`, then rebuild (Node.js 18 or later, no dependencies):
+`index.html`, `guides/*.json`, `sw.js`, `manifest.webmanifest` and `icons/` are generated. Edit the files in `src/`, then rebuild (Node.js 18 or later, no dependencies):
 
 ```
 node build.js
@@ -58,11 +62,13 @@ The build checks every guide: each card and question must point to a real object
 src/
   shell.html        page markup: header, landing page, and the guide views
   js/               page logic, one file per feature, joined in filename order into one script
-                    (helpers, catalogue, routing, home, notes, flashcards, practice,
-                    chrome, memory, atlas, start)
+                    (helpers, catalogue, state, layout, breadcrumbs, routing, home, notes,
+                    flashcards, practice, search, chrome, memory, backup, mock exam,
+                    review schedule, extras, atlas, start)
   base.css          styles
   extra.css         additional styles (loading state, landing cards, edge-case screens)
   head-links.html   font links
+  sw.js             offline service worker (the build fills in the file list)
   services.js       Azure services atlas data (built into guides/services.json)
   guides/<exam>/
     notes.html      study notes, one .obj block per objective

@@ -175,7 +175,12 @@ async (opts) => {
         await press('pages'); await check(g + '-memory sorters paged');
         const chips = $$('.srt-pick .chip'); if (chips.length) { chips[chips.length - 1].click(); await wait(40); for (let i = 0; i < 12 && $('.srt-b'); i++) { $$('.srt-b')[0].click(); $('.srt-next').click(); await wait(10); } await check(g + '-memory sorter result'); }
         await press('scroll');
-        await go(g + '-memory-path', 150); await check(g + '-memory path map');
+        await go(g + '-memory-path', 150); await check(g + '-memory path'); if (g === 'dp-900') {
+          await go(g + '-practice', 150); const mm = $('#mode-mock'); if (mm) { mm.click(); await wait(150); await check(g + '-mock exam'); $('#mk-submit').click(); await wait(60); await check(g + '-mock confirm'); $('#mk-no').click(); $('#mk-leave').click(); await wait(80); await check(g + '-mock resume offered'); }
+          await go(g + '-notes', 150); const ro = $('#read-open'); if (ro) { ro.click(); await wait(60); await check(g + '-reading settings'); ro.click(); }
+          await go('guides', 200); const ex = $('#bk-export'); if (ex) { ex.click(); await wait(60); await check('hub backup panel'); }
+          const so = $('#search-open'); if (so && so.offsetParent) { so.click(); await wait(80); $('#search-q').value = 'storage'; $('#search-q').dispatchEvent(new Event('input')); await wait(1500); await check('hub search results', { noCover: true }); $('#search-close').click(); await wait(40); }
+        }
         for (let i = 0; i < 6 && $('.pw-o'); i++) { $$('.pw-o')[$$('.pw-o').length - 1].click(); await wait(20); } await check(g + '-memory path result');
         await press('pages'); await check(g + '-memory path paged'); await press('scroll');
         await go(g + '-memory-scen', 150); await check(g + '-memory scenarios');

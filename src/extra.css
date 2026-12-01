@@ -589,16 +589,6 @@ nav.mem-jump a[aria-current="page"]{border-color:var(--accent); background:var(-
 .sorter .srt-card{scroll-margin-top:calc(var(--hdr, 58px) + 12px)}
 .sc-list{display:grid; grid-template-columns:minmax(0, 1fr); gap:14px; max-width:60em}
 .path-w{max-width:60em}
-.pmap{display:flex; flex-direction:column; gap:12px; margin-top:8px; scroll-margin-top:calc(var(--hdr, 58px) + 12px)}
-.pmap h3{margin:0}
-.pmap-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 20em), 1fr)); gap:12px}
-.pmap-card{display:flex; flex-direction:column; gap:8px; padding:16px; border:1px solid var(--line); border-top:4px solid var(--dc); border-radius:14px; background:var(--surface); min-width:0; overflow-wrap:break-word}
-.pmap-card p{margin:0; font-size:var(--t-small)}
-.pmap-card ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; font-size:var(--t-small)}
-.pmap-card li{display:flex; flex-direction:column; padding-left:10px; border-left:2px solid var(--line)}
-.pmap-card li span{color:var(--ink-2)}
-.pmap-t{font-family:var(--f-display); font-size:var(--t-h3); line-height:1.25}
-.pmap-card .review-link{margin-top:auto}
 
 /* ---------- one type scale for every page: grows smoothly from phones to large screens ---------- */
 :root{
@@ -631,3 +621,127 @@ pre code .lang,main .dtag,main .gstatus,main .svc-st,main .lvl,main .day .up,mai
 /* long giveaway phrases wrap inside the card, even on the narrowest screens at large text */
 .sc-give .tell,.sc-text .tell{min-width:0; max-width:100%; overflow-wrap:anywhere}
 .sc-list > *,.sc-card > *,.feedback > *{min-width:0; max-width:100%}
+
+/* ---------- skip link and focus after navigation ---------- */
+.skip{position:fixed; top:8px; left:8px; z-index:60; transform:translateY(-250%); font:inherit; font-weight:600; font-size:.9rem; padding:10px 16px; min-height:40px; border-radius:10px; border:2px solid var(--accent); background:var(--surface); color:var(--ink); cursor:pointer}
+.skip:focus{transform:none}
+main [tabindex="-1"]:focus{outline:none}
+
+/* ---------- phones: guide cards come sooner ---------- */
+.lead-short,.pick-toggle{display:none}
+@media (max-width:40em){
+  .view[data-view="guides"]{padding-top:18px}
+  .hub-hero{gap:6px; padding-bottom:14px}
+  .hub-hero .eyebrow,.hub-hero .lead{display:none}
+  .hub-hero .lead.lead-short{display:block}
+  .hub-top{gap:10px; margin-bottom:12px}
+  .cont{padding:14px 16px; gap:8px}
+  .cont .next-eyebrow{display:none}
+  .cont h2{font-size:1.2rem}
+  .cont p{font-size:var(--t-small)}
+  .chooser{padding:6px 8px; gap:8px}
+  .chooser > h2,.chooser:not(.open) > :not(.pick-toggle){display:none}
+  .chooser.open{padding-bottom:14px}
+  .pick-toggle{display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%; min-height:44px; padding:6px 8px; border:0; background:none; color:var(--ink); font:inherit; font-weight:600; text-align:left; cursor:pointer}
+  .pick-toggle::after{content:"▾"; color:var(--ink-2)}
+  .pick-toggle[aria-expanded="true"]::after{content:"▴"}
+  .atlas-promo{grid-template-columns:minmax(0, 1fr) auto; gap:8px 12px; padding:12px 14px; margin-bottom:14px}
+  .atlas-promo .ap-grid,.atlas-promo .eyebrow,.atlas-promo .ap-t > span:last-child{display:none}
+  .atlas-promo .ap-t b{font-size:1rem}
+  .atlas-promo .ap-go{grid-column:auto; justify-self:end}
+  .gfilter{margin-bottom:16px}
+}
+
+/* ---------- long pages: jump menu, collapsible objectives, show-more buttons ---------- */
+.notes-jump{display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end; margin-bottom:14px}
+.notes-jump select{display:none; flex:1 1 12em; min-width:0; max-width:100%; min-height:40px; padding:8px 10px; font:inherit; font-size:.9rem; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:10px}
+#notes-article.paged .notes-jump button,#notes-article.paged .ofold{display:none}
+.ohead{align-items:center}
+.ofold{flex:none; margin-left:auto; width:36px; height:36px; border-radius:9px; border:1px solid var(--line); background:var(--surface); color:var(--ink-2); font:inherit; cursor:pointer}
+.ofold::after{content:"▴"}
+.obj.folded .ofold::after{content:"▾"}
+.ofold:hover{border-color:var(--ink-2); color:var(--ink)}
+#notes-article:not(.paged) .obj.folded > :not(.ohead){display:none}
+@media (max-width:56.25em){
+  .notes-jump{position:sticky; top:var(--hdr, 58px); z-index:6; padding:8px 0; background:var(--bg); flex-wrap:nowrap}
+  .notes-jump select{display:block}
+  .notes-jump button{flex:none}
+  #notes-article .obj{scroll-margin-top:calc(var(--hdr, 58px) + 70px)}
+  #notes-article .dhead{scroll-margin-top:calc(var(--hdr, 58px) + 74px)}
+}
+/* short screens and very narrow ones: the jump menu scrolls with the page */
+@media (max-height:30em),(max-width:17em){.notes-jump{position:static; flex-wrap:wrap}}
+.sc-more,.at-more{align-self:flex-start; max-width:100%; white-space:normal}
+/* narrow phones: bottom-bar columns size to their labels, so "Overview" is never cut off */
+@media (max-width:25em){.tabs{grid-auto-columns:minmax(min-content, 1fr)} .tab .ts{overflow:visible}}
+
+/* ---------- search scope, due cards, backup, weak areas ---------- */
+.search-scope{padding:8px 14px 0}
+.search-scope:empty{display:none}
+.due{display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; padding:14px 18px; margin-bottom:16px; border:1px solid var(--accent); border-radius:14px; background:var(--accent-soft)}
+.due[hidden],.backup[hidden],.bk-panel[hidden],.weak[hidden],.read-panel[hidden],.mk-confirm[hidden],#qz-mock[hidden]{display:none}
+.due a.chip{text-decoration:none; min-height:32px; box-sizing:border-box}
+.backup{display:flex; flex-direction:column; gap:12px; padding:18px 20px; margin-bottom:16px; border:1px solid var(--line); border-radius:14px; background:var(--surface)}
+.bk-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px}
+.bk-head > div:first-child{flex:1 1 16em; min-width:0}
+.bk-head h2{font-size:var(--t-h3)}
+.bk-panel{display:flex; flex-direction:column; gap:10px; min-width:0}
+.bk-panel p{margin:0}
+.bk-panel textarea{width:100%; box-sizing:border-box; resize:vertical; padding:10px; font-family:var(--f-mono); font-size:.8rem; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:10px}
+.weak ul{list-style:none; margin:0 0 40px; padding:0; display:flex; flex-direction:column; gap:10px}
+.weak li{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding:12px 16px; border:1px solid var(--line); border-left:4px solid var(--dc); border-radius:12px; background:var(--surface)}
+.wk-t{display:flex; flex-direction:column; flex:1 1 14em; min-width:0}
+.wk-t span{font-size:var(--t-small); color:var(--ink-2)}
+.wk-a{display:flex; flex-wrap:wrap; gap:8px}
+
+/* ---------- mock exam ---------- */
+.mk-top{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px}
+.mk-clock{display:flex; align-items:baseline; gap:8px}
+.mk-clock b{font-family:var(--f-mono); font-size:1.4rem; font-variant-numeric:tabular-nums}
+.mk-clock b.low{color:var(--bad)}
+.mk-nav{display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px}
+.mk-nav .btn[aria-pressed="true"]{border-color:var(--trap); color:var(--trap)}
+.mk-nav .btn:disabled{opacity:.45; cursor:default}
+.mk-palette{display:grid; grid-template-columns:repeat(auto-fill, minmax(2.6em, 1fr)); gap:6px; margin-top:14px}
+.mk-n{position:relative; min-height:36px; font:inherit; font-size:.85rem; font-weight:600; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink-2); cursor:pointer}
+.mk-n.done{background:var(--accent-soft); border-color:var(--accent); color:var(--ink)}
+.mk-n.flag::after{content:""; position:absolute; top:3px; right:3px; width:8px; height:8px; border-radius:50%; background:var(--trap)}
+.mk-n[aria-current="true"]{outline:2px solid var(--ink); outline-offset:1px}
+.mk-end{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-top:14px}
+.mk-confirm{margin-top:12px; padding:14px 16px; border:2px solid var(--accent); border-radius:12px; background:var(--accent-soft)}
+.mk-confirm p{margin:0 0 10px}
+.report-link{font-size:var(--t-small); color:var(--ink-2)}
+
+/* ---------- reading settings ---------- */
+.read-panel{flex:1 1 100%; display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:10px 18px}
+.read-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+.seg.read{flex-wrap:wrap; width:auto}
+.seg.read button{padding:7px 11px; font-size:.85rem; white-space:nowrap; overflow-wrap:normal}
+#notes-article[data-width="narrow"]{max-width:620px}
+#notes-article[data-width="wide"]{max-width:none}
+@media (max-width:56.25em){#read-panel .read-row:nth-child(2){display:none}}
+@media (max-width:40em){.read-panel{justify-content:flex-start}}
+.print-row{display:flex; justify-content:flex-end; margin-bottom:10px}
+
+/* ---------- printing ---------- */
+@media print{
+  .topbar,.tabs,footer,.backbar,.totop,.sprog,.skip,.toc,.notes-head .seg,.notes-tools,.notes-jump,.ofold,.ofoot,.dcta,.pager,.print-row,#cs-filter,.filter,.search{display:none !important}
+  body{padding:0 !important; background:#fff !important; color:#000 !important}
+  .view{padding:0 !important}
+  .notes-grid{display:block !important}
+  #notes-article{zoom:1 !important; max-width:none !important}
+  #notes-article .obj.folded > *{display:revert !important}
+  .tw{overflow:visible !important}
+  .callout,.keys,table,pre,figure{break-inside:avoid}
+  pre{white-space:pre-wrap}
+}
+/* the search box never grows past the screen: its results take whatever height is left */
+.search-box{display:flex; flex-direction:column; max-height:100%; min-height:0}
+.search-in,.search-scope{flex:none}
+.search-res{flex:1 1 auto; min-height:0; max-height:none}
+@media (max-height:30em){.search{padding-top:8px; padding-bottom:8px} .search-in input{padding:6px 0} .search-scope{padding-top:4px} .search-scope .chip{padding-block:4px}}
+/* narrow phones: the home header keeps room for the theme and search buttons */
+@media (max-width:22.5em){
+  body.hub .brand .bt{display:none}
+  body.hub .brand{min-width:34px; justify-content:center}
+}

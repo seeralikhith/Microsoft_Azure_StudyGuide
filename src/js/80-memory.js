@@ -127,31 +127,6 @@ function buildPath(){
     box.appendChild(opts);
   }
   w.el.parentNode.insertBefore(box, w.el); render(v.start);
-
-  /* every route through the questions, as a map you can scroll or page through */
-  var routes = [];
-  (function walk(node, steps){
-    if (node.indexOf("r:") === 0) { routes.push({ r: v.results[node.slice(2)], steps: steps }); return; }
-    var nd = v.nodes[node]; nd.o.forEach(function(opt){ walk(opt[1], steps.concat([[nd.q, opt[0]]])); });
-  })(v.start, []);
-  function routeCard(x){
-    var c = mk("div", "pmap-card"), ol = mk("ol");
-    c.setAttribute("data-d", String(x.r.s).split(".")[0]);
-    c.appendChild(mk("b", "pmap-t", x.r.t));
-    x.steps.forEach(function(s){ var li = mk("li"); li.appendChild(mk("span", null, s[0])); li.appendChild(mk("strong", null, s[1])); ol.appendChild(li); });
-    c.appendChild(ol); c.appendChild(mk("p", null, x.r.x));
-    var rv = mk("a", "review-link", "Review " + objName(x.r.s) + " →"); rv.href = objHash(x.r.s); c.appendChild(rv);
-    return c;
-  }
-  var map = mk("div", "pmap"); map.appendChild(mk("h3", null, "All the answers and how to reach them"));
-  if (layoutOf("mem") === "scroll") {
-    var grid = mk("div", "pmap-grid"); routes.forEach(function(x){ grid.appendChild(routeCard(x)); }); map.appendChild(grid);
-  } else {
-    var holder = mk("div");
-    (function open(i){ holder.innerHTML = ""; holder.appendChild(routeCard(routes[i])); holder.appendChild(pager(routes.length, i, "Answer", function(n){ open(n); keepInView(map); })); })(0);
-    map.appendChild(holder);
-  }
-  w.el.parentNode.insertBefore(map, w.el);
 }
 function buildScen(d){
   var app = $("#scen-app", memBox); if (!app || !d.scen || !d.scen.length) return;
@@ -189,8 +164,19 @@ function buildScen(d){
   function render(){
     holder.innerHTML = ""; var n = S.order.length;
     if (!n) { var empty = mk("div", "sc-card"); empty.appendChild(mk("p", "muted sc-empty", S.missedOnly ? "No misses saved. Scenarios you get wrong collect here." : "No scenarios in this area.")); holder.appendChild(empty); return; }
-    if (scroll) { S.order.forEach(function(i, pos){ holder.appendChild(scCard(i, pos)); }); return; }
+    if (scroll) { more(0); return; }
     holder.appendChild(S.pos >= n ? summary() : scCard(S.order[S.pos], S.pos));
+  }
+  function more(from){
+    var BATCH = 8, to = Math.min(S.order.length, from + BATCH), n = S.order.length;
+    for (var p = from; p < to; p++) holder.appendChild(scCard(S.order[p], p));
+    if (to < n) {
+      var b = memBtn("btn sc-more", "Show " + Math.min(BATCH, n - to) + " more (" + (n - to) + " left)", function(){
+        holder.removeChild(b); var at = holder.children.length; more(to);
+        var f = holder.children[at] && holder.children[at].querySelector(".sc-o"); if (f) f.focus({ preventScroll: true });
+      });
+      holder.appendChild(b);
+    }
   }
   function scCard(i, pos){
     var sc = list[i], card = mk("div", "sc-card"), top = mk("div", "srt-top"), n = S.order.length, answered = false;
@@ -213,6 +199,7 @@ function buildScen(d){
       var give = mk("span", "sc-give"); give.appendChild(mk("span", "sc-give-k", "Giveaway")); tells.forEach(function(t){ give.appendChild(mk("mark", "tell", t)); }); fb.appendChild(give);
       fb.appendChild(mk("span", null, sc.x));
       var rv = mk("a", "review-link", "Review " + objName(sc.s) + " in the notes →"); rv.href = objHash(sc.s); fb.appendChild(rv);
+      fb.appendChild(reportLink("Scenario", sc.t.replace(/\[\[|\]\]/g, ""), sc.o));
       card.appendChild(fb);
       if (scroll) { if (S.done === n) holder.appendChild(summary()); return; }
       var nx = memBtn("btn primary srt-next", pos === n - 1 ? "See result" : "Next scenario →", function(){ S.pos++; render(); var f = holder.querySelector(".sc-o, .srt-end .btn"); if (f) f.focus({ preventScroll: true }); });
@@ -246,7 +233,7 @@ function buildMemPages(d){
     var tx = mk("span", "mc-t"); tx.appendChild(mk("b", null, name)); tx.appendChild(mk("span", null, desc)); tx.appendChild(mk("em", null, counts[m[0]])); card.appendChild(tx);
     index.appendChild(card);
     var tab = mk("a", "chip", null); tab.href = card.href; tab.setAttribute("data-sub", m[0]); tab.appendChild(mk("span", "mj-n", String(i + 1))); tab.appendChild(document.createTextNode(name)); tabs.appendChild(tab);
-    $(".ms-head", sec).appendChild(layToggle("mem", function(){ buildMemory(d); showMem(); }));
+    if (m[0] !== "path") $(".ms-head", sec).appendChild(layToggle("mem", function(){ buildMemory(d); showMem(); }));
     var end = mk("nav", "mem-end"); end.setAttribute("data-sub", m[0]); end.setAttribute("aria-label", "Next memory aid");
     var prev = subs[i - 1], next = subs[i + 1];
     var a = mk("a", "btn", prev ? "← " + "Previous section" : "← All memory aids"); a.href = vHref("memory") + (prev ? "-" + prev[0] : ""); end.appendChild(a);

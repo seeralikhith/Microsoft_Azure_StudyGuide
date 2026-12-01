@@ -5,6 +5,7 @@ node build.js
 node tests/run.js --smoke      # features + four screens, about 3 minutes
 node tests/run.js              # features + every screen in screens.json, about 15 minutes
 node tests/run.js --features   # features only
+node tests/run.js --screens f  # audit the screens listed in file f instead
 ```
 
 Needs Node.js 20 or later and Microsoft Edge or Google Chrome. There are no packages to install.

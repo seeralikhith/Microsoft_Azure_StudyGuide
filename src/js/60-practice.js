@@ -20,7 +20,7 @@ function modeList(mode){
   if (/^d\d$/.test(mode)) { var d = parseInt(mode.charAt(1), 10); return shuffle(all.filter(function(i){ return QS[i].d === d; })); }
   return shuffle(all);
 }
-function qzView(s){ qzScreen = s; $("#qz-setup").hidden = s !== "setup"; $("#qz-run").hidden = s !== "run"; $("#qz-results").hidden = s !== "results"; if (current === "practice") paintCrumbs(); }
+function qzView(s){ qzScreen = s; $("#qz-setup").hidden = s !== "setup"; $("#qz-run").hidden = s !== "run"; $("#qz-results").hidden = s !== "results"; $("#qz-mock").hidden = s !== "mock"; if (current === "practice") paintCrumbs(); }
 function qzAnswered(set){ var m = {}; set.results.forEach(function(r){ m[r.i] = r; }); return m; }
 /* first unanswered position at or after "from", wrapping round; -1 when every question is answered */
 function qzOpen(set, from){
@@ -42,12 +42,15 @@ function qzStartMode(mode, list){
 }
 function qzResume(){ if (!inProgress()) { qzView("setup"); paintSetup(); return; } QZ.pos = Math.max(0, qzOpen(QZ, 0)); qzView("run"); qzShow(); }
 function paintSetup(){
+  // a mock exam (or any finished set) leaves QZ complete; the stored unfinished set may still be there
+  if (!inProgress()) { var saved = loadAttempt(); if (saved) QZ = saved; }
   var ip = inProgress();
   $("#qz-resume").hidden = !ip; $("#qz-replace-note").hidden = !ip;
   if (ip) $("#qz-resume-text").textContent = QZ.label + " · question " + (QZ.results.length + 1) + " of " + QZ.order.length;
   var wrong = QS.filter(function(q){ return qlast[q.q] === 0; }).length;
   $("#mode-mistakes").setAttribute("aria-disabled", wrong ? "false" : "true");
   $("#mistakes-text").textContent = wrong ? wrong + (wrong === 1 ? " question" : " questions") + " you got wrong the last time you saw them." : "None yet. Questions you miss collect here so you can retry them.";
+  paintMockSetup();
   $("#qz-best").textContent = best != null ? "Your best full practice score: " + best + "%." : "Tip: take the full practice once you've read the notes. Your best score is saved.";
 }
 function paintSeg(){
@@ -85,6 +88,7 @@ function qzExplain(fb, q, ok){
   fb.className = "feedback " + (ok ? "ok" : "no"); fb.innerHTML = "";
   fb.appendChild(mk("b", null, ok ? "Correct." : "Not quite.")); fb.appendChild(mk("span", null, q.x));
   var rl = mk("a", "review-link", "Review " + objName(q.s) + " in the notes →"); rl.href = objHash(q.s); fb.appendChild(rl);
+  fb.appendChild(reportLink("Question", q.q, q.o));
   fb.hidden = false;
 }
 function qzRecord(idx, sel){
@@ -196,10 +200,11 @@ function qzFinish(){
     var q = QS[r.i], m = mk("div", "miss"); m.setAttribute("data-d", q.d);
     m.appendChild(mk("span", "dtag", dShort(q.d)));
     m.appendChild(mk("p", "q", q.q));
-    m.appendChild(mk("p", "y", "You chose: " + r.sel.map(function(k){ return q.o[k]; }).join("; ")));
+    m.appendChild(mk("p", "y", r.sel.length ? "You chose: " + r.sel.map(function(k){ return q.o[k]; }).join("; ") : "Not answered"));
     m.appendChild(mk("p", "a", "Answer: " + q.a.map(function(k){ return q.o[k]; }).join("; ")));
     m.appendChild(mk("p", "x", q.x));
     var rl = mk("a", "review-link", "Review " + objName(q.s) + " in the notes →"); rl.href = objHash(q.s); m.appendChild(rl);
+    m.appendChild(reportLink("Question", q.q, q.o));
     ml.appendChild(m);
   });
   qzView("results"); toTop();

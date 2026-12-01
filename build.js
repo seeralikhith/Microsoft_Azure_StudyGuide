@@ -128,16 +128,46 @@ catch (e) { console.error("Build stopped. The app script has a syntax error: " +
 const early = '<script>\n(function(){ try { var r = document.documentElement; window.__dp900HostTheme = r.getAttribute("data-theme"); var t = JSON.parse(localStorage.getItem("dp900:theme") || "null"); if (t === "light" || t === "dark") r.setAttribute("data-theme", t); } catch (e) {} try { var h = location.hash.slice(1); if (!h || h === "guides" || h.indexOf("services") === 0) document.body.classList.add("hub"); } catch (e) {} })();\n</script>\n';
 const body = early + "\n" + read(src, "shell.html") + "\n<script>\n" + engine + "</script>\n";
 
+// Icons for the browser tab and for "add to home screen", drawn here so no image files are edited by hand
+function icon(size) {
+  const zlib = require("zlib"), px = Buffer.alloc((size * 4 + 1) * size);
+  const tiles = [[0.2, 0.2], [0.55, 0.2], [0.2, 0.55], [0.55, 0.55]];
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const u = x / size, v = y / size, t = (u + v) / 2, at = y * (size * 4 + 1) + 1 + x * 4;
+    const white = tiles.some(([a, b]) => u >= a && u < a + 0.25 && v >= b && v < b + 0.25);
+    const rgb = white ? [255, 255, 255] : [Math.round(27 + t * 83), Math.round(88 - t * 20), Math.round(196 - t * 4)];
+    px.set([rgb[0], rgb[1], rgb[2], 255], at);
+  }
+  const table = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+  const crc = (b) => { let c = 0xffffffff; for (const v of b) c = table[(c ^ v) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+  const chunk = (type, data) => { const body = Buffer.concat([Buffer.from(type), data]), out = Buffer.alloc(body.length + 8); out.writeUInt32BE(data.length, 0); body.copy(out, 4); out.writeUInt32BE(crc(body), body.length + 4); return out; };
+  const head = Buffer.alloc(13); head.writeUInt32BE(size, 0); head.writeUInt32BE(size, 4); head.set([8, 6, 0, 0, 0], 8);
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk("IHDR", head), chunk("IDAT", zlib.deflateSync(px)), chunk("IEND", Buffer.alloc(0))]);
+}
+fs.mkdirSync(path.join(root, "icons"), { recursive: true });
+for (const size of [180, 192, 512]) fs.writeFileSync(path.join(root, "icons", "icon-" + size + ".png"), icon(size));
+fs.writeFileSync(path.join(root, "manifest.webmanifest"), JSON.stringify({
+  name: title, short_name: "Study Guides", start_url: "./", scope: "./", display: "standalone", background_color: "#f1f4f6", theme_color: "#1b58c4",
+  icons: [192, 512].map((s) => ({ src: "icons/icon-" + s + ".png", sizes: s + "x" + s, type: "image/png", purpose: "any maskable" }))
+}, null, 1));
+const pageHead = '<link rel="icon" type="image/png" href="icons/icon-192.png">\n<link rel="apple-touch-icon" href="icons/icon-180.png">\n<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#1b58c4">\n';
+const noScript = '<noscript><p style="padding:16px;font:16px/1.5 system-ui">These study guides need JavaScript. Turn it on and reload the page.</p></noscript>\n';
+
 // Full standalone page (open via any static web server, or GitHub Pages)
 const page =
   '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n' +
   '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
   "<title>" + title + "</title>\n" +
   '<meta name="description" content="Unofficial interactive study guides for Microsoft exams AZ-900, DP-900, AI-901, PL-300, DP-600, DP-700, DP-750, DP-300 and DP-800.">\n' +
-  read(src, "head-links.html").trim() + "\n" +
+  pageHead + read(src, "head-links.html").trim() + "\n" +
   "<style>\n:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}\nbody{margin:0}\nimg{max-width:100%}\n[hidden]{display:none!important}\n" +
-  css + "</style>\n</head>\n<body>\n" + body + "</body>\n</html>\n";
+  css + "</style>\n</head>\n<body>\n" + noScript + body + "</body>\n</html>\n";
 fs.writeFileSync(path.join(root, "index.html"), page);
+
+// Offline support: a service worker whose cache name changes whenever the content does
+const offline = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png"].concat(READY.map((s) => "guides/" + s + ".json"), ["guides/services.json"]);
+const version = require("crypto").createHash("sha1").update(page + offline.slice(4).map((f) => read(root, f)).join("")).digest("hex").slice(0, 10);
+fs.writeFileSync(path.join(root, "sw.js"), read(src, "sw.js").replace('"__VERSION__"', JSON.stringify("study-" + version)).replace('["__FILES__"]', JSON.stringify(offline)));
 
 // Optional body-only fragment for hosts that wrap pages in their own document
 const ai = process.argv.indexOf("--artifact");

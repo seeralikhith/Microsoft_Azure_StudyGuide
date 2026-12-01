@@ -3,7 +3,7 @@
 //   node tests/run.js             features + layout audit on every screen in screens.json (about 15 minutes)
 //   node tests/run.js --smoke     features + layout audit on four screens (about 3 minutes)
 //   node tests/run.js --features  features only
-//   options: --workers N (default 4); BROWSER=<path to Edge or Chrome>
+//   options: --workers N (default 4); --screens <file> to audit your own list; BROWSER=<path to Edge or Chrome>
 //
 // Run "node build.js" first: the tests load index.html and guides/ from the repository root.
 const { spawn, spawnSync } = require("child_process");
@@ -40,7 +40,7 @@ function findBrowser() {
 const BROWSER = findBrowser();
 
 function serve() {
-  const types = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".js": "text/javascript", ".css": "text/css" };
+  const types = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".webmanifest": "application/manifest+json" };
   const server = http.createServer((req, res) => {
     let p = decodeURIComponent(req.url.split("?")[0]); if (p.endsWith("/")) p += "index.html";
     const file = path.join(ROOT, p);
@@ -181,7 +181,8 @@ async function layout(screens) {
   const server = await serve(); BASE = "http://127.0.0.1:" + server.address().port + "/";
   let failed = await features();
   if (!flag("--features")) {
-    const all = JSON.parse(fs.readFileSync(path.join(__dirname, "screens.json"), "utf8"));
+    const list = flag("--screens") ? path.resolve(args[args.indexOf("--screens") + 1]) : path.join(__dirname, "screens.json");
+    const all = JSON.parse(fs.readFileSync(list, "utf8"));
     const smoke = [all[1], all.find((r) => r.tag === "sweep-desktop"), all.find((r) => r.tag === "sweep-touch"), all.find((r) => r.deffont === 200)];
     failed += await layout(flag("--smoke") ? smoke : all);
   }

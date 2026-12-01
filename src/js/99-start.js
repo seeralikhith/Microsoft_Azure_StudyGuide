@@ -17,7 +17,13 @@ if (window.ResizeObserver) { var chromeRO = new ResizeObserver(queueFit); chrome
 window.addEventListener("resize", queueFit);
 
 /* ================= start ================= */
+/* offline copy, only for the real site (not when shown inside another page) */
+if ("serviceWorker" in navigator && window.top === window && (location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js")["catch"](function(){}); });
+}
+
 paintTop();
+newEntry();
 route(false);
 fitChrome();
 })();

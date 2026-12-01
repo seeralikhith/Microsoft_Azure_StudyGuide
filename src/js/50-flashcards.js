@@ -4,6 +4,7 @@ var fcCard = $("#fc-card");
 function buildChips(){
   var f = $("#fc-filter"); f.innerHTML = "";
   var all = mk("button", "chip", "All cards"); all.type = "button"; all.setAttribute("data-fd", "0"); f.appendChild(all);
+  var due = mk("button", "chip", "Due today"); due.type = "button"; due.setAttribute("data-fd", "-1"); f.appendChild(due);
   G.domains.forEach(function(dm, i){
     var b = mk("button", "chip"); b.type = "button"; b.setAttribute("data-fd", i + 1); b.setAttribute("data-d", i + 1);
     b.appendChild(mk("i")); b.appendChild(document.createTextNode(dm.short)); f.appendChild(b);
@@ -18,7 +19,7 @@ $("#fc-filter").addEventListener("click", function(e){ var ch = e.target.closest
 function fcChips(){ $$("#fc-filter .chip").forEach(function(o){ o.setAttribute("aria-pressed", parseInt(o.getAttribute("data-fd"), 10) === FC.d ? "true" : "false"); }); }
 function fcSetDomain(d){ FC.d = d; fcChips(); fcNewRound(); }
 function fcNewRound(list){
-  FC.deck = list || CARDS.map(function(c, i){ return i; }).filter(function(i){ return (FC.d === 0 || CARDS[i].d === FC.d) && (!FC.hide || !known[CARDS[i].t]); });
+  FC.deck = list || (FC.d === -1 ? shuffle(srsDue()) : CARDS.map(function(c, i){ return i; }).filter(function(i){ return (FC.d === 0 || CARDS[i].d === FC.d) && (!FC.hide || !known[CARDS[i].t]); }));
   FC.pos = 0; FC.marks = {}; FC.flipped = false;
   fcRender(true);
 }
@@ -27,6 +28,10 @@ function fcRender(instantFlip){
   $("#fc-empty").hidden = !empty; $("#fc-run").hidden = empty || done; $("#fc-done").hidden = !done;
   $("#fc-shuffle").disabled = empty || done;
   $("#fc-known-n").textContent = knownCount() + " of " + CARDS.length + " cards known overall.";
+  paintDueChip();
+  $("#fc-empty-t").textContent = FC.d === -1 ? "Nothing is due today." : "You know every card in this set.";
+  $("#fc-empty-s").textContent = FC.d === -1 ? "Cards you mark come back after 1, 3, 7, 14 and 30 days." : "Include known cards to review them again, or pick another area.";
+  $("#fc-show-all").hidden = FC.d === -1;
   if (done) { fcSummary(); return; }
   if (empty) return;
   var c = CARDS[FC.deck[FC.pos]];
@@ -52,7 +57,7 @@ function fcMark(kind){
   if (!FC.flipped || FC.pos >= FC.deck.length) return;
   var c = CARDS[FC.deck[FC.pos]]; FC.marks[FC.pos] = kind;
   if (kind === "k") known[c.t] = true; else delete known[c.t];
-  gset("known", Object.keys(known)); fcGo(FC.pos + 1);
+  gset("known", Object.keys(known)); srsMark(c.t, kind === "k"); fcGo(FC.pos + 1);
 }
 function fcSummary(){
   var k = 0, l = 0; FC.learning = [];
@@ -60,7 +65,7 @@ function fcSummary(){
   $("#fc-done-title").textContent = l === 0 ? "You knew all " + k + " cards in this round." : "Round complete.";
   $("#fc-done-text").textContent = l === 0 ? "Try another area, or check yourself with practice questions." : "You knew " + k + " and are still learning " + l + ". Go through those " + l + " again while they're fresh.";
   var again = $("#fc-again"); again.hidden = l === 0; again.textContent = "Review the " + l + " I'm still learning";
-  var qz = $("#fc-quiz"); qz.setAttribute("data-qmode", FC.d ? "d" + FC.d : "quick"); qz.href = vHref("practice");
+  var qz = $("#fc-quiz"); qz.setAttribute("data-qmode", FC.d > 0 ? "d" + FC.d : "quick"); qz.href = vHref("practice");
   var a = document.activeElement; if (!a || a === document.body || a.offsetParent === null) (l ? again : $("#fc-restart")).focus({ preventScroll: true });
 }
 fcCard.addEventListener("click", fcFlip);
