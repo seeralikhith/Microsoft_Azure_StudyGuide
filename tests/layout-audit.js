@@ -53,7 +53,7 @@ async (opts) => {
       const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
       const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none') continue;
       if ((r.right > de.clientWidth + 1 || r.left < -1) && cs.position !== 'fixed' && !inScroller(el)) add(view, 'off-screen', desc(el) + ' ' + Math.round(r.left) + '..' + Math.round(r.right));
-      if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && el.scrollWidth > el.clientWidth + 1 && el.tagName !== 'PRE' && !el.classList.contains('tw') && !el.classList.contains('tabs')) add(view, 'scrolls sideways inside', desc(el) + ' ' + el.scrollWidth + '/' + el.clientWidth);
+      if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && el.scrollWidth > el.clientWidth + 1 && el.tagName !== 'PRE' && !el.classList.contains('tw') && !el.classList.contains('tabs') && el.id !== 'fc-filter' /* phones: one row of filters, swiped */) add(view, 'scrolls sideways inside', desc(el) + ' ' + el.scrollWidth + '/' + el.clientWidth);
       if (hasText(el)) {
         if ((cs.overflowX === 'hidden' || cs.overflowX === 'clip' || cs.textOverflow === 'ellipsis') && el.scrollWidth > el.clientWidth + 2) add(view, 'text cut off sideways', desc(el) + ' "' + el.textContent.trim().slice(0, 30) + '"');
         if ((cs.overflowY === 'hidden' || cs.overflowY === 'clip') && el.clientHeight > 0 && el.scrollHeight > el.clientHeight + 3) add(view, 'text cut off vertically', desc(el) + ' "' + el.textContent.trim().slice(0, 30) + '"');
@@ -147,7 +147,8 @@ async (opts) => {
     if (deep || g === 'pl-300') {
       await go(g + '-flashcards'); await check(g + '-flashcards');
       $('#fc-show').click(); await wait(450); await check(g + '-flashcard back'); $('#fc-learn').click(); await wait(40);
-      if (deep) { const ch = $$('#fc-filter .chip'); ch[ch.length - 1].click(); await wait(80); await check(g + '-flashcards last area'); ch[0].click(); await wait(40); }
+      if (deep) { const ch = $$('#fc-filter .chip'); ch[ch.length - 1].click(); await wait(80); await check(g + '-flashcards last area');
+        { const row = $('#fc-filter').getBoundingClientRect(), on = ch[ch.length - 1].getBoundingClientRect(); if (on.right > row.right + 1 || on.left < row.left - 1) add(g + '-flashcards', 'selected filter out of sight', Math.round(on.left) + '..' + Math.round(on.right)); } ch[0].click(); await wait(40); }
       await go(g + '-practice'); await check(g + '-practice setup');
       $('#qz-setup [data-qmode=quick]').click(); await wait(120); await check(g + '-practice question');
       for (let n = 0; n < 10; n++) {

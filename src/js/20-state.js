@@ -43,6 +43,7 @@ function activate(slug){
   $("#notes-eyebrow").textContent = "Step 1 · Learn · " + g.code;
   article.innerHTML = d.notes; buildNotes();
   sheetBox.innerHTML = d.sheet; stackTables(sheetBox);
+  addSheetPrint();
   var cs = $("#cs-filter", sheetBox); if (cs) cs.setAttribute("aria-label", "Filter the cheat sheet"); planBox.innerHTML = d.plan; paintPlan();
   $(".tab[data-view=\"memory\"]").hidden = !d.memory; document.body.classList.toggle("has-memory", !!d.memory); resetMemory();
   var hm = $("#h-mem"); hm.hidden = !d.memory; hm.href = vHref("memory");

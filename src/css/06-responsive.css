@@ -44,7 +44,7 @@ body{font-size:1rem; overflow-wrap:break-word}
   .view{padding-block:22px 40px}
   pre{font-size:.78rem; padding:12px 13px}
   .qz-card{padding:18px 16px}
-  .face{padding:18px; min-height:240px}
+  .face{padding:18px;}
   .next{padding:18px}
   .seg{width:100%}
   .seg button{flex:1; text-align:center}

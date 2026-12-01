@@ -18,7 +18,7 @@ body.is-loading .backbar{display:none}
 .crumb-back:hover{border-color:var(--accent); color:var(--accent)}
 .crumb-back:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 .crumb-here{font-size:.875rem; color:var(--ink-2); font-weight:600}
-.crumb-here .crumb-ar{color:var(--line)}
+
 .crumb-here [aria-current]{overflow-wrap:anywhere}
 li + li:not(.crumb-here)::before{content:"\2039"; color:var(--ink-2); display:none}
 @media (pointer:coarse){.crumb-back{min-height:44px}}

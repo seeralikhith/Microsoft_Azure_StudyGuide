@@ -137,7 +137,6 @@ strong{font-weight:600}
 .toc li.done button{color:var(--good)}
 .toc li.done button::after{content:"✓"; margin-left:auto; padding-left:6px}
 @media (max-width:56.25em){
-.notes-grid{ gap:24px}
 .toc{position:static; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 16px}
 }
 article{min-width:0; max-width:780px}
@@ -458,7 +457,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 .view{padding-block:22px 40px}
 pre{font-size:.78rem; padding:12px 13px}
 .qz-card{padding:18px 16px}
-.face{padding:18px; min-height:240px}
+.face{padding:18px;}
 .next{padding:18px}
 .seg{width:100%}
 .seg button{flex:1; text-align:center}
@@ -1058,7 +1057,6 @@ body.is-loading .backbar{display:none}
 .crumb-back:hover{border-color:var(--accent); color:var(--accent)}
 .crumb-back:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 .crumb-here{font-size:.875rem; color:var(--ink-2); font-weight:600}
-.crumb-here .crumb-ar{color:var(--line)}
 .crumb-here [aria-current]{overflow-wrap:anywhere}
 li + li:not(.crumb-here)::before{content:"\2039"; color:var(--ink-2); display:none}
 @media (pointer:coarse){.crumb-back{min-height:44px}}
@@ -1204,7 +1202,7 @@ main [tabindex="-1"]:focus{outline:none}
 #notes-article[data-width="wide"]{max-width:none}
 @media (max-width:56.25em){#read-panel .read-row:nth-child(2){display:none}}
 @media (max-width:40em){.read-panel{justify-content:flex-start}}
-.print-row{display:flex; justify-content:flex-end; margin-bottom:10px}
+.print-row{display:flex; margin:4px 0 0}
 @media print{
 .topbar,.tabs,footer,.backbar,.totop,.sprog,.skip,.toc,.notes-head .seg,.notes-tools,.notes-jump,.ofold,.ofoot,.dcta,.pager,.print-row,#cs-filter,.filter,.search{display:none !important}
 body{padding:0 !important; background:#fff !important; color:#000 !important}
@@ -1294,6 +1292,34 @@ body.hub .brand{min-width:34px; justify-content:center}
 .mock-hist{container-type:inline-size}
 @container (max-width:20em){.mh-col:nth-last-child(n+7){display:none}}
 @container (max-width:12em){.mh-col:nth-last-child(n+5){display:none} .mh-plot b{font-size:min(var(--t-label), 8cqw)}}
+body[data-page="flashcards"] .backbar.wrap,body[data-page="practice"] .backbar.wrap{max-width:792px}
+body[data-page="plan"] .backbar.wrap{max-width:852px}
+body[data-page="cheatsheet"] .backbar.wrap{max-width:932px}
+@media (min-width:100em){body[data-page="flashcards"] .backbar.wrap,body[data-page="practice"] .backbar.wrap{max-width:852px}}
+#sheet-box td{font-size:.95rem}
+.mode-h{font-family:var(--f-mono); font-weight:500; font-size:var(--t-label); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2); margin:6px 0 -10px}
+.modes.one{grid-template-columns:minmax(0, 1fr)}
+.crumb-here .crumb-ar::before{content:"/"}
+.crumb-here .crumb-ar{color:var(--ink-2)}
+.view-opts{display:none}
+@media (max-width:56.25em){
+.toc{display:none} 
+.notes-grid{gap:0}
+}
+@media (max-width:40em){
+.backbar{padding-top:10px}
+.backbar li:not(.crumb-parent):not(.crumb-here){display:none}
+body[data-page="flashcards"] .view,body[data-page="notes"] .view{padding-top:12px}
+body.intro-seen[data-page="flashcards"] .tool-head > :not(h2),body.intro-seen[data-page="notes"] .notes-head .txt > p{display:none}
+body[data-page="flashcards"] .tool{gap:12px}
+#fc-filter{flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; padding:3px 3px 5px; scrollbar-width:thin}
+#fc-filter .chip{flex:none; max-width:100%; box-sizing:border-box; text-align:left; overflow-wrap:anywhere} 
+.face{min-height:200px}
+.notes-head{gap:8px; padding-bottom:10px; margin-bottom:10px}
+.view-opts{display:inline-flex; align-self:flex-start}
+.notes-head .notes-tools:not(.open){display:none}
+}
+#sheet-box tr.sep td{font-size:var(--t-label)} 
 </style>
 </head>
 <body>
@@ -1676,14 +1702,18 @@ body.hub .brand{min-width:34px; justify-content:center}
         <div><b>You have an unfinished set.</b><p class="small muted" id="qz-resume-text"></p></div>
         <button class="btn primary" type="button" data-qmode="resume">Resume</button>
       </div>
+      <h3 class="mode-h" id="mode-h-practise">Practise</h3>
       <div class="modes">
-        <button class="mode" type="button" id="mode-mock"><b>Mock exam</b><span id="mock-text">Timed, with questions weighted like the exam.</span></button>
         <button class="mode primary" type="button" data-qmode="quick"><b>Quick 10</b><span>Ten random questions from every area. About 5 minutes.</span></button>
         <button class="mode" type="button" data-qmode="full"><b>Full practice</b><span id="full-text">All questions, shuffled. Your best score is saved.</span></button>
         <div class="mode group" role="group" aria-labelledby="mode-area-t"><b id="mode-area-t">One exam area</b><span>Focus on a single domain.</span>
           <div class="area-btns" id="area-btns"></div>
         </div>
         <button class="mode" type="button" data-qmode="mistakes" id="mode-mistakes"><b>My mistakes</b><span id="mistakes-text">None yet. Questions you miss collect here so you can retry them.</span></button>
+      </div>
+      <h3 class="mode-h" id="mode-h-exam">Exam simulation</h3>
+      <div class="modes one">
+        <button class="mode" type="button" id="mode-mock"><b>Mock exam</b><span id="mock-text">Timed, with questions weighted like the exam.</span></button>
       </div>
       <p class="small muted" id="qz-replace-note" hidden>Starting a new set replaces your unfinished one.</p>
       <p class="small muted" id="qz-best"></p>
@@ -1742,7 +1772,7 @@ body.hub .brand{min-width:34px; justify-content:center}
 <section class="view wrap" data-view="memory" aria-label="Memory aids" hidden><div id="memory-box"></div></section>
 
 <!-- ============ CHEAT SHEET ============ -->
-<section class="view wrap" data-view="cheatsheet" aria-label="Cheat sheet" hidden><div class="print-row"><button class="btn sm" type="button" id="sheet-print">Print cheat sheet</button></div><div id="sheet-box"></div></section>
+<section class="view wrap" data-view="cheatsheet" aria-label="Cheat sheet" hidden><div id="sheet-box"></div></section>
 
 <!-- ============ PLAN ============ -->
 <section class="view wrap" data-view="plan" aria-label="Study plan" hidden><div id="plan-box"></div></section>
@@ -1934,6 +1964,7 @@ function activate(slug){
   $("#notes-eyebrow").textContent = "Step 1 · Learn · " + g.code;
   article.innerHTML = d.notes; buildNotes();
   sheetBox.innerHTML = d.sheet; stackTables(sheetBox);
+  addSheetPrint();
   var cs = $("#cs-filter", sheetBox); if (cs) cs.setAttribute("aria-label", "Filter the cheat sheet"); planBox.innerHTML = d.plan; paintPlan();
   $(".tab[data-view=\"memory\"]").hidden = !d.memory; document.body.classList.toggle("has-memory", !!d.memory); resetMemory();
   var hm = $("#h-mem"); hm.hidden = !d.memory; hm.href = vHref("memory");
@@ -2004,14 +2035,14 @@ function paintCrumbs(){
   document.title = named + " · Study Guides";
   var ol = mk("ol");
   trail.forEach(function(c, i){
-    var li = mk("li"), a = mk("a", i ? "crumb-back" : "crumb-back back-home"); a.href = c.h;
+    var li = mk("li", i === trail.length - 1 ? "crumb-parent" : null), a = mk("a", i ? "crumb-back" : "crumb-back back-home"); a.href = c.h;
     a.appendChild(mk("span", "crumb-ar", "←")); a.firstChild.setAttribute("aria-hidden", "true"); a.appendChild(document.createTextNode(c.t));
     a.addEventListener("click", function(){ crumbBack = true; });
     if (c.qz) a.addEventListener("click", function(){ if (qzScreen === "mock") { mockSave(); mockStop(); } else saveAttempt(); qzView("setup"); paintSetup(); toTop(); });
     li.appendChild(a); ol.appendChild(li);
   });
   var cur = mk("li", "crumb-here"), s = mk("span", null, here); s.setAttribute("aria-current", "page");
-  var ar = mk("span", "crumb-ar", "←"); ar.setAttribute("aria-hidden", "true"); cur.appendChild(ar); cur.appendChild(s); ol.appendChild(cur);
+  var ar = mk("span", "crumb-ar"); ar.setAttribute("aria-hidden", "true"); cur.appendChild(ar); cur.appendChild(s); ol.appendChild(cur); // the slash is drawn by the style sheet
   bar.innerHTML = ""; bar.appendChild(ol);
 }
 
@@ -2048,12 +2079,21 @@ function show(view, scrollTop, key){
   $$(".tab").forEach(function(t){ if (t.getAttribute("data-view") === view) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current"); });
   document.body.classList.toggle("hub", view === "guides" || view === "exam" || view === "loading" || view === "services");
   current = view; currentKey = key;
+  document.body.setAttribute("data-page", view);
+  if (changed) introSeen(view);
   document.body.classList.toggle("is-loading", view === "loading" && $("#ld-actions").hidden);
   paintSiteNav(view);
   paintCrumbs();
   if (view !== "services") document.body.classList.remove("sheet-open");
   if (chromeTop) fitChrome();  // the bottom bar may have just appeared: measure it now, not next frame
   if (scrollTop && changed) toTop();
+}
+/* the long introduction on a study page is shown on the first visit only (phones) */
+function introSeen(view){
+  var on = view === "flashcards" || view === "notes", seen = store.get("hub:intro", {});
+  if (!seen || typeof seen !== "object") seen = {};
+  document.body.classList.toggle("intro-seen", on && !!seen[view]);
+  if (on && !seen[view]) { seen[view] = 1; store.set("hub:intro", seen); }
 }
 var routeFrom = "", atlasReturn = null, atlasReturnY = 0, pendingY = null;
 /* where you were on each page: Back, Forward and the "Back to …" links return you there */
@@ -2113,6 +2153,7 @@ function route(scrollTop){
   if (r.view === "home") paintHome();
   if (r.view === "flashcards") {
     if (pendingDue === G.slug) { pendingDue = null; fcSetDomain(-1); } else paintDueChip();
+    fcShowChip(); // the row can only be measured once the view is shown
   }
   saveResume();
   if (r.view === "practice") {
@@ -2475,8 +2516,10 @@ function notesGoTarget(id){
   var i = objs.indexOf(obj); if (i >= 0) { setFold(obj, false); saveOpen(); noteAt = i; notesPaint(); }
 }
 (function(){
-  var head = $(".notes-head"), seg = $(".seg", head), box = mk("div", "notes-tools");
-  head.appendChild(box); box.appendChild(seg);
+  var head = $(".notes-head"), seg = $(".seg", head), box = mk("div", "notes-tools"), opts = mk("button", "btn sm view-opts", "View options");
+  opts.type = "button"; opts.setAttribute("aria-expanded", "false"); box.id = "notes-tools"; opts.setAttribute("aria-controls", box.id);
+  opts.addEventListener("click", function(){ opts.setAttribute("aria-expanded", box.classList.toggle("open") ? "true" : "false"); });
+  head.appendChild(opts); head.appendChild(box); box.appendChild(seg);
   box.appendChild(layToggle("notes", function(){ notesPaint(); }));
 })();
 function buildNotes(){
@@ -2517,6 +2560,7 @@ function buildNotes(){
   });
   var jump = mk("div", "notes-jump"), sel = mk("select"), all = mk("button", "btn sm", "Collapse all"); all.type = "button"; all.id = "notes-fold-all";
   sel.setAttribute("aria-label", "Jump to an objective");
+  sel.id = "notes-jump-sel";
   sel.appendChild(new Option("Jump to an objective…", ""));
   objs.forEach(function(o, i){ sel.appendChild(new Option(objName(OBJ_IDS[i]), o.id)); });
   sel.addEventListener("change", function(){
@@ -2559,6 +2603,11 @@ function buildNotes(){
 }
 function paintObjectives(){
   var n = OBJ_IDS.filter(function(id){ return got[id]; }).length;
+  var jumpSel = $("#notes-jump-sel");
+  if (jumpSel) {
+    jumpSel.options[0].text = "Jump to… (" + n + "/" + OBJ_IDS.length + " ticked)";
+    OBJ_IDS.forEach(function(id, i){ if (jumpSel.options[i + 1]) jumpSel.options[i + 1].text = (got[id] ? "✓ " : "") + objName(id); });
+  }
   $("#toc-total").textContent = n + "/" + OBJ_IDS.length + " ticked";
   G.domains.forEach(function(dm, i){
     var d = i + 1, ids = OBJ_IDS.filter(function(id){ return id.split(".")[0] === String(d); });
@@ -2599,7 +2648,14 @@ function buildChips(){
   });
 }
 $("#fc-filter").addEventListener("click", function(e){ var ch = e.target.closest && e.target.closest(".chip"); if (ch) fcSetDomain(parseInt(ch.getAttribute("data-fd"), 10)); });
-function fcChips(){ $$("#fc-filter .chip").forEach(function(o){ o.setAttribute("aria-pressed", parseInt(o.getAttribute("data-fd"), 10) === FC.d ? "true" : "false"); }); }
+function fcChips(){ $$("#fc-filter .chip").forEach(function(o){ o.setAttribute("aria-pressed", parseInt(o.getAttribute("data-fd"), 10) === FC.d ? "true" : "false"); }); fcShowChip(); }
+/* on phones the filters are one scrolling row: keep the selected one in sight */
+function fcShowChip(){
+  var row = $("#fc-filter"), on = $('#fc-filter .chip[aria-pressed="true"]');
+  if (!on || row.scrollWidth <= row.clientWidth) return;
+  var left = on.getBoundingClientRect().left - row.getBoundingClientRect().left, over = left + on.offsetWidth - row.clientWidth;
+  if (left < 0) row.scrollLeft += left - 8; else if (over > 0) row.scrollLeft += over + 8;
+}
 function fcSetDomain(d){ FC.d = d; fcChips(); fcNewRound(); }
 function fcNewRound(list){
   FC.deck = list || (FC.d === -1 ? shuffle(srsDue()) : CARDS.map(function(c, i){ return i; }).filter(function(i){ return (FC.d === 0 || CARDS[i].d === FC.d) && (!FC.hide || !known[CARDS[i].t]); }));
@@ -3819,7 +3875,10 @@ function applyReading(){
 })();
 
 function printPage(){ window.print(); }
-$("#sheet-print").addEventListener("click", printPage);
+function addSheetPrint(){
+  var head = $(".tool-head", sheetBox) || sheetBox, row = mk("div", "print-row"), b = mk("button", "btn sm", "Print cheat sheet");
+  b.type = "button"; b.id = "sheet-print"; b.addEventListener("click", printPage); row.appendChild(b); head.appendChild(row);
+}
 
 /* opens a pre-filled issue; nothing is sent unless the person submits it on GitHub */
 var REPO_ISSUES = "https://github.com/seeralikhith/Microsoft_Azure_StudyGuide/issues/new";

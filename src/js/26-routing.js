@@ -31,12 +31,21 @@ function show(view, scrollTop, key){
   $$(".tab").forEach(function(t){ if (t.getAttribute("data-view") === view) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current"); });
   document.body.classList.toggle("hub", view === "guides" || view === "exam" || view === "loading" || view === "services");
   current = view; currentKey = key;
+  document.body.setAttribute("data-page", view);
+  if (changed) introSeen(view);
   document.body.classList.toggle("is-loading", view === "loading" && $("#ld-actions").hidden);
   paintSiteNav(view);
   paintCrumbs();
   if (view !== "services") document.body.classList.remove("sheet-open");
   if (chromeTop) fitChrome();  // the bottom bar may have just appeared: measure it now, not next frame
   if (scrollTop && changed) toTop();
+}
+/* the long introduction on a study page is shown on the first visit only (phones) */
+function introSeen(view){
+  var on = view === "flashcards" || view === "notes", seen = store.get("hub:intro", {});
+  if (!seen || typeof seen !== "object") seen = {};
+  document.body.classList.toggle("intro-seen", on && !!seen[view]);
+  if (on && !seen[view]) { seen[view] = 1; store.set("hub:intro", seen); }
 }
 var routeFrom = "", atlasReturn = null, atlasReturnY = 0, pendingY = null;
 /* where you were on each page: Back, Forward and the "Back to …" links return you there */
@@ -96,6 +105,7 @@ function route(scrollTop){
   if (r.view === "home") paintHome();
   if (r.view === "flashcards") {
     if (pendingDue === G.slug) { pendingDue = null; fcSetDomain(-1); } else paintDueChip();
+    fcShowChip(); // the row can only be measured once the view is shown
   }
   saveResume();
   if (r.view === "practice") {

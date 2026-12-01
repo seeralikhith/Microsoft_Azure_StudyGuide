@@ -75,3 +75,35 @@
 .mock-hist{container-type:inline-size}
 @container (max-width:20em){.mh-col:nth-last-child(n+7){display:none}}
 @container (max-width:12em){.mh-col:nth-last-child(n+5){display:none} .mh-plot b{font-size:min(var(--t-label), 8cqw)}}
+
+/* ---------- study pages: one left edge, grouped practice choices ---------- */
+body[data-page="flashcards"] .backbar.wrap,body[data-page="practice"] .backbar.wrap{max-width:792px}
+body[data-page="plan"] .backbar.wrap{max-width:852px}
+body[data-page="cheatsheet"] .backbar.wrap{max-width:932px}
+@media (min-width:100em){body[data-page="flashcards"] .backbar.wrap,body[data-page="practice"] .backbar.wrap{max-width:852px}}
+#sheet-box td{font-size:.95rem}
+.mode-h{font-family:var(--f-mono); font-weight:500; font-size:var(--t-label); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2); margin:6px 0 -10px}
+.modes.one{grid-template-columns:minmax(0, 1fr)}
+.crumb-here .crumb-ar::before{content:"/"}
+.crumb-here .crumb-ar{color:var(--ink-2)}
+.view-opts{display:none}
+
+/* ---------- phones: content starts higher ---------- */
+@media (max-width:56.25em){
+  .toc{display:none} /* the jump menu above the notes does its job */
+  .notes-grid{gap:0}
+}
+@media (max-width:40em){
+  .backbar{padding-top:10px}
+  .backbar li:not(.crumb-parent):not(.crumb-here){display:none}
+  body[data-page="flashcards"] .view,body[data-page="notes"] .view{padding-top:12px}
+  body.intro-seen[data-page="flashcards"] .tool-head > :not(h2),body.intro-seen[data-page="notes"] .notes-head .txt > p{display:none}
+  body[data-page="flashcards"] .tool{gap:12px}
+  #fc-filter{flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; padding:3px 3px 5px; scrollbar-width:thin}
+  #fc-filter .chip{flex:none; max-width:100%; box-sizing:border-box; text-align:left; overflow-wrap:anywhere} /* a name wider than the screen wraps */
+  .face{min-height:200px}
+  .notes-head{gap:8px; padding-bottom:10px; margin-bottom:10px}
+  .view-opts{display:inline-flex; align-self:flex-start}
+  .notes-head .notes-tools:not(.open){display:none}
+}
+#sheet-box tr.sep td{font-size:var(--t-label)} /* section rows stay small labels */

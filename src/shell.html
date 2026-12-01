@@ -372,14 +372,18 @@
         <div><b>You have an unfinished set.</b><p class="small muted" id="qz-resume-text"></p></div>
         <button class="btn primary" type="button" data-qmode="resume">Resume</button>
       </div>
+      <h3 class="mode-h" id="mode-h-practise">Practise</h3>
       <div class="modes">
-        <button class="mode" type="button" id="mode-mock"><b>Mock exam</b><span id="mock-text">Timed, with questions weighted like the exam.</span></button>
         <button class="mode primary" type="button" data-qmode="quick"><b>Quick 10</b><span>Ten random questions from every area. About 5 minutes.</span></button>
         <button class="mode" type="button" data-qmode="full"><b>Full practice</b><span id="full-text">All questions, shuffled. Your best score is saved.</span></button>
         <div class="mode group" role="group" aria-labelledby="mode-area-t"><b id="mode-area-t">One exam area</b><span>Focus on a single domain.</span>
           <div class="area-btns" id="area-btns"></div>
         </div>
         <button class="mode" type="button" data-qmode="mistakes" id="mode-mistakes"><b>My mistakes</b><span id="mistakes-text">None yet. Questions you miss collect here so you can retry them.</span></button>
+      </div>
+      <h3 class="mode-h" id="mode-h-exam">Exam simulation</h3>
+      <div class="modes one">
+        <button class="mode" type="button" id="mode-mock"><b>Mock exam</b><span id="mock-text">Timed, with questions weighted like the exam.</span></button>
       </div>
       <p class="small muted" id="qz-replace-note" hidden>Starting a new set replaces your unfinished one.</p>
       <p class="small muted" id="qz-best"></p>
@@ -438,7 +442,7 @@
 <section class="view wrap" data-view="memory" aria-label="Memory aids" hidden><div id="memory-box"></div></section>
 
 <!-- ============ CHEAT SHEET ============ -->
-<section class="view wrap" data-view="cheatsheet" aria-label="Cheat sheet" hidden><div class="print-row"><button class="btn sm" type="button" id="sheet-print">Print cheat sheet</button></div><div id="sheet-box"></div></section>
+<section class="view wrap" data-view="cheatsheet" aria-label="Cheat sheet" hidden><div id="sheet-box"></div></section>
 
 <!-- ============ PLAN ============ -->
 <section class="view wrap" data-view="plan" aria-label="Study plan" hidden><div id="plan-box"></div></section>

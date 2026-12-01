@@ -221,6 +221,16 @@ async () => {
     q("#ex-date").value = "0002-03-04"; q("#ex-date").dispatchEvent(new Event("change"));
     expect("half-typed year is not saved", localStorage.getItem("dp900:examdate"), null);
 
+    // study page layout
+    await go("dp-300-practice", 1200);
+    expect("practice groups", qa(".mode-h").map((h) => h.textContent).join(), "Practise,Exam simulation");
+    await go("dp-300-cheatsheet", 500);
+    expect("print sits in the heading", !!q("#sheet-box .tool-head #sheet-print"), true);
+    await go("dp-900-cheatsheet", 1200);
+    expect("one print button after changing guide", qa("#sheet-print").length, 1);
+    await go("dp-900-notes", 600);
+    expect("jump menu shows progress", /ticked/.test(q("#notes-jump-sel").options[0].text), true);
+
     // offline copy
     const reg = await Promise.race([navigator.serviceWorker.ready, wait(8000).then(() => null)]);
     expect("service worker ready", !!reg, true);

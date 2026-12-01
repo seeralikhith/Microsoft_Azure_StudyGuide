@@ -18,7 +18,7 @@
 .toc li.done button{color:var(--good)}
 .toc li.done button::after{content:"✓"; margin-left:auto; padding-left:6px}
 @media (max-width:56.25em){
-  .notes-grid{ gap:24px}
+  
   .toc{position:static; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 16px}
 }
 article{min-width:0; max-width:780px}

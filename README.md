@@ -66,8 +66,8 @@ src/
   shell.html        page markup: header, landing page, and the guide views
   js/               page logic, one file per feature, joined in filename order into one script
                     (helpers, catalogue, state, layout, breadcrumbs, routing, home, notes,
-                    flashcards, practice, search, chrome, memory, backup, mock exam,
-                    review schedule, extras, atlas, start)
+                    flashcards, practice, search, chrome, memory, backup, mock exam and its
+                    history, review schedule, exam date, tour, extras, atlas, offline, start)
   css/              styles, one file per area, joined in filename order (later files override)
   head-links.html   font links
   sw.js             offline service worker (the build fills in the file list)
@@ -76,8 +76,10 @@ src/
     notes.html      study notes, one .obj block per objective
     sheet.html      cheat sheet
     plan.html       study plan
-    data.js         module.exports = { cards: [...], qs: [...] }
-build.js            builds index.html and guides/<exam>.json from src/
+    memory.html     memory aids (optional)
+    data.js         module.exports = { cards: [...], qs: [...], scen: [...] }
+build.js            builds index.html, guides/, sw.js, manifest.webmanifest and icons/ from src/
+tests/              feature, accessibility, offline and layout tests (see tests/README.md)
 ```
 
 Card format: `{ d: <domain>, s: "<objective>", t: "<term>", a: "<answer>" }`.

@@ -55,7 +55,10 @@ function applyReading(){
 })();
 
 function printPage(){ window.print(); }
-$("#sheet-print").addEventListener("click", printPage);
+function addSheetPrint(){
+  var head = $(".tool-head", sheetBox) || sheetBox, row = mk("div", "print-row"), b = mk("button", "btn sm", "Print cheat sheet");
+  b.type = "button"; b.id = "sheet-print"; b.addEventListener("click", printPage); row.appendChild(b); head.appendChild(row);
+}
 
 /* opens a pre-filled issue; nothing is sent unless the person submits it on GitHub */
 var REPO_ISSUES = "https://github.com/seeralikhith/Microsoft_Azure_StudyGuide/issues/new";

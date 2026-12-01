@@ -125,8 +125,10 @@ function notesGoTarget(id){
   var i = objs.indexOf(obj); if (i >= 0) { setFold(obj, false); saveOpen(); noteAt = i; notesPaint(); }
 }
 (function(){
-  var head = $(".notes-head"), seg = $(".seg", head), box = mk("div", "notes-tools");
-  head.appendChild(box); box.appendChild(seg);
+  var head = $(".notes-head"), seg = $(".seg", head), box = mk("div", "notes-tools"), opts = mk("button", "btn sm view-opts", "View options");
+  opts.type = "button"; opts.setAttribute("aria-expanded", "false"); box.id = "notes-tools"; opts.setAttribute("aria-controls", box.id);
+  opts.addEventListener("click", function(){ opts.setAttribute("aria-expanded", box.classList.toggle("open") ? "true" : "false"); });
+  head.appendChild(opts); head.appendChild(box); box.appendChild(seg);
   box.appendChild(layToggle("notes", function(){ notesPaint(); }));
 })();
 function buildNotes(){
@@ -167,6 +169,7 @@ function buildNotes(){
   });
   var jump = mk("div", "notes-jump"), sel = mk("select"), all = mk("button", "btn sm", "Collapse all"); all.type = "button"; all.id = "notes-fold-all";
   sel.setAttribute("aria-label", "Jump to an objective");
+  sel.id = "notes-jump-sel";
   sel.appendChild(new Option("Jump to an objective…", ""));
   objs.forEach(function(o, i){ sel.appendChild(new Option(objName(OBJ_IDS[i]), o.id)); });
   sel.addEventListener("change", function(){
@@ -209,6 +212,11 @@ function buildNotes(){
 }
 function paintObjectives(){
   var n = OBJ_IDS.filter(function(id){ return got[id]; }).length;
+  var jumpSel = $("#notes-jump-sel");
+  if (jumpSel) {
+    jumpSel.options[0].text = "Jump to… (" + n + "/" + OBJ_IDS.length + " ticked)";
+    OBJ_IDS.forEach(function(id, i){ if (jumpSel.options[i + 1]) jumpSel.options[i + 1].text = (got[id] ? "✓ " : "") + objName(id); });
+  }
   $("#toc-total").textContent = n + "/" + OBJ_IDS.length + " ticked";
   G.domains.forEach(function(dm, i){
     var d = i + 1, ids = OBJ_IDS.filter(function(id){ return id.split(".")[0] === String(d); });

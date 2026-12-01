@@ -23,14 +23,14 @@ function paintCrumbs(){
   document.title = named + " · Study Guides";
   var ol = mk("ol");
   trail.forEach(function(c, i){
-    var li = mk("li"), a = mk("a", i ? "crumb-back" : "crumb-back back-home"); a.href = c.h;
+    var li = mk("li", i === trail.length - 1 ? "crumb-parent" : null), a = mk("a", i ? "crumb-back" : "crumb-back back-home"); a.href = c.h;
     a.appendChild(mk("span", "crumb-ar", "←")); a.firstChild.setAttribute("aria-hidden", "true"); a.appendChild(document.createTextNode(c.t));
     a.addEventListener("click", function(){ crumbBack = true; });
     if (c.qz) a.addEventListener("click", function(){ if (qzScreen === "mock") { mockSave(); mockStop(); } else saveAttempt(); qzView("setup"); paintSetup(); toTop(); });
     li.appendChild(a); ol.appendChild(li);
   });
   var cur = mk("li", "crumb-here"), s = mk("span", null, here); s.setAttribute("aria-current", "page");
-  var ar = mk("span", "crumb-ar", "←"); ar.setAttribute("aria-hidden", "true"); cur.appendChild(ar); cur.appendChild(s); ol.appendChild(cur);
+  var ar = mk("span", "crumb-ar"); ar.setAttribute("aria-hidden", "true"); cur.appendChild(ar); cur.appendChild(s); ol.appendChild(cur); // the slash is drawn by the style sheet
   bar.innerHTML = ""; bar.appendChild(ol);
 }
 

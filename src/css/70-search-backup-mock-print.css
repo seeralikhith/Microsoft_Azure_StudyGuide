@@ -44,7 +44,7 @@
 #notes-article[data-width="wide"]{max-width:none}
 @media (max-width:56.25em){#read-panel .read-row:nth-child(2){display:none}}
 @media (max-width:40em){.read-panel{justify-content:flex-start}}
-.print-row{display:flex; justify-content:flex-end; margin-bottom:10px}
+.print-row{display:flex; margin:4px 0 0}
 
 /* ---------- printing ---------- */
 @media print{

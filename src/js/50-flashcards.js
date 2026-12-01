@@ -16,7 +16,14 @@ function buildChips(){
   });
 }
 $("#fc-filter").addEventListener("click", function(e){ var ch = e.target.closest && e.target.closest(".chip"); if (ch) fcSetDomain(parseInt(ch.getAttribute("data-fd"), 10)); });
-function fcChips(){ $$("#fc-filter .chip").forEach(function(o){ o.setAttribute("aria-pressed", parseInt(o.getAttribute("data-fd"), 10) === FC.d ? "true" : "false"); }); }
+function fcChips(){ $$("#fc-filter .chip").forEach(function(o){ o.setAttribute("aria-pressed", parseInt(o.getAttribute("data-fd"), 10) === FC.d ? "true" : "false"); }); fcShowChip(); }
+/* on phones the filters are one scrolling row: keep the selected one in sight */
+function fcShowChip(){
+  var row = $("#fc-filter"), on = $('#fc-filter .chip[aria-pressed="true"]');
+  if (!on || row.scrollWidth <= row.clientWidth) return;
+  var left = on.getBoundingClientRect().left - row.getBoundingClientRect().left, over = left + on.offsetWidth - row.clientWidth;
+  if (left < 0) row.scrollLeft += left - 8; else if (over > 0) row.scrollLeft += over + 8;
+}
 function fcSetDomain(d){ FC.d = d; fcChips(); fcNewRound(); }
 function fcNewRound(list){
   FC.deck = list || (FC.d === -1 ? shuffle(srsDue()) : CARDS.map(function(c, i){ return i; }).filter(function(i){ return (FC.d === 0 || CARDS[i].d === FC.d) && (!FC.hide || !known[CARDS[i].t]); }));
