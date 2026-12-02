@@ -4,9 +4,25 @@
    one button in the slim bar, so the round has the screen. */
 var FC_SIZES = [10, 20, 50, 0];
 function fcSizeSaved(){ var n = store.get("hub:fcsize", 20); return FC_SIZES.indexOf(n) >= 0 ? n : 20; }
-var FC = { d: 0, hide: false, deck: [], pos: 0, flipped: false, marks: {}, learning: [], size: fcSizeSaved(), once: 0, pick: false };
+/* which side shows first: the term, its description (as exam questions put it: a case, then "which service?"), or a mix */
+var FC_DIRS = ["t", "d", "m"];
+function fcDirSaved(){ var d = store.get("hub:fcdir", "t"); return FC_DIRS.indexOf(d) >= 0 ? d : "t"; }
+var FC = { d: 0, hide: false, deck: [], pos: 0, flipped: false, marks: {}, learning: [], size: fcSizeSaved(), once: 0, pick: false, dir: fcDirSaved(), rev: {} };
 var fcCard = $("#fc-card");
-$("#fc-size").value = String(FC.size);
+$("#fc-size").value = String(FC.size); $("#fc-dir").value = FC.dir;
+// a mixed round picks a side for each card once, so going back shows the same side
+function fcRev(ci){ if (FC.dir === "t") return false; if (FC.dir === "d") return true; if (!has(FC.rev, ci)) FC.rev[ci] = Math.random() < 0.5; return FC.rev[ci]; }
+// the description with the term blanked out wherever it appears (also without its brackets or "Azure", and
+// its acronym when the brackets hold one, as in "Data Definition Language (DDL)" but not "Azure Migrate (SQL)")
+function fcMask(c){
+  var t = c.t, a = c.a, bare = t.replace(/\s*\([^)]*\)/g, ""), alts = [t, bare, t.replace(/^(Azure|Microsoft)\s+/i, "")], m = /\(([A-Z][A-Za-z0-9]{1,7})\)/.exec(t);
+  var initials = bare.split(/[\s-]+/).filter(Boolean).map(function(w){ return w.charAt(0); }).join("").toUpperCase();
+  if (m && (initials === m[1].toUpperCase() || initials.slice(1) === m[1].toUpperCase())) alts.push(m[1]);
+  alts.filter(function(x, i, all){ return x.length >= 2 && all.indexOf(x) === i; }).sort(function(x, y){ return y.length - x.length; }).forEach(function(x){
+    a = a.replace(new RegExp("(^|[^A-Za-z0-9])" + x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![A-Za-z0-9])", "gi"), "$1…");
+  });
+  return a;
+}
 function buildChips(){
   var f = $("#fc-filter"); f.innerHTML = "";
   var all = mk("button", "chip", "All cards"); all.type = "button"; all.setAttribute("data-fd", "0"); f.appendChild(all);
@@ -45,7 +61,7 @@ function fcPool(){
     .map(function(x){ return x[2]; });
 }
 function fcNewRound(list){
-  var pool = list || fcPool(), size = FC.once || FC.size;
+  var pool = list || fcPool(), size = FC.once || FC.size; FC.rev = {};
   FC.once = 0;
   FC.deck = size && pool.length > size ? pool.slice(0, size) : pool;
   FC.pos = 0; FC.marks = {}; FC.flipped = false; FC.pick = false;
@@ -74,6 +90,9 @@ function fcRender(instantFlip){
   if (instantFlip) fcCard.classList.add("instant");
   fcCard.classList.toggle("flipped", FC.flipped);
   $("#fc-term").textContent = c.t; $("#fc-term2").textContent = c.t; $("#fc-def").textContent = c.a;
+  var rev = fcRev(FC.deck[FC.pos]), qd = $("#fc-qdef");
+  $("#fc-term").hidden = rev; $("#fc-ask").hidden = !rev; qd.hidden = !rev; qd.textContent = rev ? fcMask(c) : "";
+  $("#fc-aterm").hidden = !rev; $("#fc-aterm").textContent = c.t; $("#fc-term2").hidden = rev; $("#fc-def").classList.toggle("sub", rev);
   if (instantFlip) { void fcCard.offsetWidth; fcCard.classList.remove("instant"); }
   var tag = $("#fc-dtag"); tag.textContent = dShort(c.d); tag.setAttribute("data-d", c.d);
   $("#fc-ktag").hidden = !known[c.t];
@@ -84,10 +103,16 @@ function fcRender(instantFlip){
   $("#fc-front-actions").hidden = FC.flipped; $("#fc-back-actions").hidden = !FC.flipped;
   $("#fc-prev").disabled = FC.pos === 0;
   var nl = $("#fc-notes"); nl.href = objHash(c.s); nl.textContent = "Read " + c.s + " in the notes →";
-  fcCard.setAttribute("aria-label", FC.flipped ? c.t + ": " + c.a + " Press to flip back." : c.t + ". Press to show the answer.");
+  fcCard.setAttribute("aria-label", FC.flipped ? c.t + ": " + c.a + " Press to flip back." : rev ? "Which term is this? " + fcMask(c) + " Press to show the answer." : c.t + ". Press to show the answer.");
 }
 function keepFocus(){ var a = document.activeElement; if (a && a !== document.body && a.offsetParent === null && fcCard.offsetParent !== null) fcCard.focus({ preventScroll: true }); }
-function fcFlip(){ if (!FC.deck.length || FC.pos >= FC.deck.length) return; FC.flipped = !FC.flipped; fcRender(false); keepFocus(); }
+function fcFlip(){
+  if (!FC.deck.length || FC.pos >= FC.deck.length) return;
+  var onCard = document.activeElement === fcCard; FC.flipped = !FC.flipped; fcRender(false); keepFocus();
+  // turned from the card itself, focus stays put and only its label changes: read the other side
+  // (from "Show answer", focus moves to the card, which reads its new label)
+  if (onCard) say("fc-say", fcCard.getAttribute("aria-label")); else say("fc-say", "");
+}
 function fcGo(p){ FC.pos = Math.max(0, p); FC.flipped = false; fcRender(true); keepFocus(); }
 function fcMark(kind){
   if (!FC.flipped || FC.pos >= FC.deck.length) return;
@@ -150,6 +175,10 @@ $("#fc-again").addEventListener("click", function(){ fcNewRound(FC.learning.slic
 $("#fc-restart").addEventListener("click", function(){ fcNewRound(); });
 $("#fc-shuffle").addEventListener("click", function(){ FC.deck = shuffle(FC.deck); FC.pos = 0; FC.marks = {}; FC.flipped = false; fcRender(true); });
 $("#fc-hide").addEventListener("change", function(e){ FC.hide = e.target.checked; fcNewRound(); });
+$("#fc-dir").addEventListener("change", function(e){
+  FC.dir = FC_DIRS.indexOf(e.target.value) >= 0 ? e.target.value : "t"; store.set("hub:fcdir", FC.dir);
+  FC.rev = {}; FC.flipped = false; fcRender(true); // the same round, shown the other way
+});
 $("#fc-size").addEventListener("change", function(e){ var n = parseInt(e.target.value, 10); FC.size = FC_SIZES.indexOf(n) >= 0 ? n : 20; store.set("hub:fcsize", FC.size); fcNewRound(); });
 /* the slim bar's card button: the card choices come back (to change set, which starts a new round) */
 $("#fc-deck").addEventListener("click", function(){

@@ -42,7 +42,7 @@ article{min-width:0; max-width:780px}
 
 /* callouts */
 .callout{border-radius:10px; padding:12px 16px; font-size:.9375rem; border:1px solid; display:flex; flex-direction:column; gap:6px}
-.callout .lbl{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; font-weight:500}
+.callout .lbl{font-family:var(--f-mono); font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; font-weight:500}
 .trap{background:var(--trap-soft); border-color:var(--trap-line)} .trap .lbl{color:var(--trap)}
 .tip{background:var(--tip-soft); border-color:var(--tip-line)} .tip .lbl{color:var(--tip)}
 
@@ -60,13 +60,13 @@ article{min-width:0; max-width:780px}
 .box{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; display:flex; flex-direction:column; gap:6px; min-width:0}
 .box h5{font-size:1.05rem; font-weight:700}
 .box p,.box li{font-size:.9rem; color:var(--ink-2)}
-.box .k{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2)}
+.box .k{font-family:var(--f-mono); font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2)}
 .box ul{margin:0; padding-left:1.1rem; display:flex; flex-direction:column; gap:3px}
 
 /* flow */
 .flow{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr)); gap:8px; counter-reset:step}
 .step{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:.875rem; display:flex; flex-direction:column; gap:2px; counter-increment:step; position:relative}
-.step::before{content:counter(step); font-family:var(--f-mono); font-size:.72rem; color:var(--ink-2)}
+.step::before{content:counter(step); font-family:var(--f-mono); font-size:.75rem; color:var(--ink-2)}
 .step b{font-weight:600; font-size:.92rem}
 .step span{color:var(--ink-2); font-size:.8125rem; line-height:1.4}
 
@@ -78,7 +78,7 @@ article{min-width:0; max-width:780px}
 .tb span:last-child{padding-bottom:8px}
 .tb.fact{border-color:var(--d4); border-width:2px}
 .tb.fact b{background:var(--d4); color:var(--bg)}
-.tb em{font-style:normal; color:var(--ink-2); font-size:.7rem; margin-left:4px}
+.tb em{font-style:normal; color:var(--ink-2); font-size:.75rem; margin-left:4px}
 
 /* spectrum */
 .spectrum{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px}
@@ -124,7 +124,7 @@ article{min-width:0; max-width:780px}
 .opt:hover{border-color:var(--ink-2)}
 .opt input{ accent-color:var(--accent)}
 .opt:has(input:checked){border-color:var(--accent); background:var(--accent-soft)}
-.opt .mark{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; padding-top:3px}
+.opt .mark{font-family:var(--f-mono); font-size:.8125rem; letter-spacing:.06em; text-transform:uppercase; padding-top:3px}
 .opt.is-correct{border-color:var(--good); background:var(--good-soft)}
 .opt.is-correct .mark{color:var(--good)}
 .opt.is-wrong{border-color:var(--bad); background:var(--bad-soft)}
@@ -157,7 +157,7 @@ article{min-width:0; max-width:780px}
 .grp td:first-child{font-weight:400}
 .grp td:last-child{font-weight:600; white-space:nowrap}
 @media (max-width:35em){.grp td:last-child{white-space:normal}}
-.grp tr.sep td{background:var(--surface-2); font-family:var(--f-mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); font-weight:500; padding-block:6px}
+.grp tr.sep td{background:var(--surface-2); font-family:var(--f-mono); font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); font-weight:500; padding-block:6px}
 .gloss{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:0 24px; margin:0}
 .gloss div{display:grid; grid-template-columns:72px minmax(0,1fr); gap:10px; padding:7px 0; border-bottom:1px solid var(--line); font-size:.9rem}
 .gloss dt{font-family:var(--f-mono); font-weight:500; font-size:.82rem; padding-top:1px}

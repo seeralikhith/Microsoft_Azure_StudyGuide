@@ -48,7 +48,7 @@ summary.sn::marker{content:""}
 .sn-pop{position:fixed; left:50%; top:calc(var(--hdr, 58px) + 6px); transform:translateX(-50%); width:min(36rem, calc(100vw - 32px)); max-height:calc(100vh - var(--hdr, 58px) - 24px); overflow:auto; overscroll-behavior:contain; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px 14px; padding:14px; background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); z-index:30; animation:popIn .16s ease}
 @keyframes popIn{from{opacity:0; margin-top:-4px}}
 .sn-grp{display:flex; flex-direction:column; gap:2px; min-width:0}
-.sn-gh{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); margin:0 0 4px; padding:0 10px}
+.sn-gh{font-family:var(--f-mono); font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); margin:0 0 4px; padding:0 10px}
 .sn-item{display:flex; flex-direction:column; gap:1px; padding:8px 10px; border-radius:10px; text-decoration:none; color:var(--ink); min-width:0}
 .sn-item b{font-family:var(--f-display); font-stretch:87.5%; font-weight:800; font-size:1rem}
 .sn-item span{font-size:.8rem; color:var(--ink-2); line-height:1.3}

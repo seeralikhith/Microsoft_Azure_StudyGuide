@@ -6,11 +6,13 @@ name: Tests
 #      as an annotation, without failing it;
 #   2. quick tests, on Linux with Chrome and on Windows with Edge: the feature tests (navigation, study
 #      sessions and where keyboard focus goes in them, the quick check at the end of each objective,
-#      today's plan, mock exam time, flashcard rounds and swipe, search and its arrow keys, the cheat
-#      sheet's sections and groups, the keyboard shortcuts list, the backup reminder, the atlas),
-#      accessibility (contrast and names on a phone and on a dark desktop, keyboard focus never under the
-#      pinned bars, Windows high contrast), the offline copy, and the layout audit on five screens, one
-#      of them a real phone window height. Afterwards, no test browser may be left running.
+#      guesses and every answer afterwards, what screen readers hear, cards shown description first,
+#      one text size, calendar files (read without being saved), today's plan, mock exam time,
+#      flashcard rounds and swipe, search and its arrow keys, the cheat sheet's sections and groups,
+#      the keyboard shortcuts list, the backup reminder, the atlas), accessibility (contrast and names
+#      on a phone and on a dark desktop, keyboard focus never under the pinned bars, Windows high
+#      contrast), the offline copy, and the layout audit on five screens, one of them a real phone
+#      window height. Afterwards, no test browser may be left running.
 # Every Monday, and on demand: the full layout audit on all 138 screens.
 # Each run writes its totals and any problems to the run's summary page.
 on:

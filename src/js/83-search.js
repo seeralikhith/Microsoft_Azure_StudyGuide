@@ -68,7 +68,7 @@ function renderAllSearch(box, raw){
 function paintAllResults(box, index, raw){
   var q = raw.trim().toLowerCase(), res = matchIndex(index, raw, 20);
   if (!q) return;
-  if (!res.length) { box.appendChild(mk("p", "sr-none", "No matches for “" + raw.trim() + "”. Try a shorter word.")); return; }
+  if (!res.length) { var none = "No matches for “" + raw.trim() + "”. Try a shorter word."; box.appendChild(mk("p", "sr-none", none)); say("search-say", none, 450); return; }
   var shown = searchKindFilter(box, res, function(){ box.innerHTML = ""; paintAllResults(box, index, $("#search-q").value); });
   box.appendChild(srHead(shown.length + (shown.length === 1 ? " match" : " matches") + " across all guides"));
   // grouped by guide (Azure services last), in the order the best match of each group came

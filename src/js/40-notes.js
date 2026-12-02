@@ -36,7 +36,7 @@ function paintAreas(){
     var acts = mk("div", "acts");
     var a1 = mk("a", "btn sm", "Read"); a1.href = domHash(d);
     var a2 = mk("a", "btn sm", "Cards"); a2.href = vHref("flashcards"); a2.setAttribute("data-cards", d);
-    var a3 = mk("a", "btn sm", "Quiz"); a3.href = vHref("practice"); a3.setAttribute("data-qmode", "d" + d);
+    var a3 = mk("a", "btn sm", "Practise"); a3.href = vHref("practice"); a3.setAttribute("data-qmode", "d" + d);
     acts.appendChild(a1); acts.appendChild(a2); acts.appendChild(a3); row.appendChild(acts);
     box.appendChild(row);
   });
@@ -148,7 +148,7 @@ function buildNotes(){
     if (!next || next.closest(".domain") !== dom) {
       var cta = mk("div", "dcta"), row = mk("div", "row"), q, c; cta.setAttribute("data-d", d);
       if (!next) { cta.appendChild(mk("p", null, "That's the whole outline. Ready for a full practice run?")); q = mk("a", "btn primary sm", "Start full practice"); q.href = vHref("practice"); q.setAttribute("data-qmode", "full"); }
-      else { cta.appendChild(mk("p", null, "Finished domain " + d + "? Check what stuck before moving on.")); q = mk("a", "btn primary sm", "Quiz me on this area"); q.href = vHref("practice"); q.setAttribute("data-qmode", "d" + d); }
+      else { cta.appendChild(mk("p", null, "Finished domain " + d + "? Check what stuck before moving on.")); q = mk("a", "btn primary sm", "Practise this area"); q.href = vHref("practice"); q.setAttribute("data-qmode", "d" + d); }
       c = mk("a", "btn sm", "Flashcards for this area"); c.href = vHref("flashcards"); c.setAttribute("data-cards", d);
       row.appendChild(q); row.appendChild(c); cta.appendChild(row); dom.appendChild(cta);
     }

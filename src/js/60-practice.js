@@ -99,24 +99,28 @@ function qzMark(box, q, sel){
     else if (picked) { lab.classList.add("is-wrong"); mark.textContent = "✗ Your answer"; }
   });
 }
-function qzExplain(fb, q, ok, box){
+function qzExplain(fb, q, ok, box, guessed){
   fb.className = "feedback " + (ok ? "ok" : "no"); fb.innerHTML = "";
   // a wrong answer also names the right option's letter: on a short screen the explanation can sit over the options
   var right = box ? $$(".opt.is-correct .letter", box).map(function(l){ return l.textContent; }) : [];
-  fb.appendChild(mk("b", null, ok ? "Correct." : right.length ? "Not quite: the answer" + (right.length > 1 ? "s are " + right.slice(0, -1).join(", ") + " and " + right[right.length - 1] : " is " + right[0]) + "." : "Not quite."));
+  var verdict = ok ? (guessed ? "Correct, but you guessed: it comes back in My mistakes." : "Correct.") : right.length ? "Not quite: the answer" + (right.length > 1 ? "s are " + right.slice(0, -1).join(", ") + " and " + right[right.length - 1] : " is " + right[0]) + "." : "Not quite.";
+  fb.appendChild(mk("b", null, verdict));
   fb.appendChild(mk("span", null, q.x));
   fb.appendChild(fbLinks("Question", q.q, q.o, q.s));
   fb.hidden = false;
+  return verdict;
 }
-function qzRecord(idx, sel){
-  var q = QS[idx], ok = sameSet(sel, q.a);
-  QZ.results.push({ i: idx, ok: ok, sel: sel.slice() });
-  qlast[q.q] = ok ? 1 : 0; gset("qlast", qlast); saveAttempt(); actAdd("qs");
+function qzRecord(idx, sel, guessed){
+  var q = QS[idx], ok = sameSet(sel, q.a), r = { i: idx, ok: ok, sel: sel.slice() };
+  if (guessed) r.g = 1;
+  QZ.results.push(r);
+  qlast[q.q] = ok && !guessed ? 1 : 0; gset("qlast", qlast); saveAttempt(); actAdd("qs");
   return ok;
 }
 function qzRenderQ(){
   var q = QS[QZ.order[QZ.pos]];
-  QZ.sel = []; QZ.checked = false;
+  QZ.sel = []; QZ.checked = false; say("qz-say", "");
+  $("#qz-guess").checked = false; $("#qz-guess-l").classList.remove("used");
   $("#qz-mode").textContent = QZ.label;
   $("#qz-count").textContent = "Question " + (QZ.pos + 1) + " of " + QZ.order.length;
   paintSeg();
@@ -149,12 +153,13 @@ function qzRenderList(){
     qzOptions(opts, q, "qzs" + k + "-", function(s){ sel = s; check.disabled = !s.length; });
     check.addEventListener("click", function(){
       if (!sel.length) return;
-      var ok = qzRecord(idx, sel); qzMark(opts, q, sel); qzExplain(fb, q, ok, opts); row.hidden = true; card.classList.add("done"); paintLeft();
+      var ok = qzRecord(idx, sel, gi.checked); qzMark(opts, q, sel); qzExplain(fb, q, ok, opts, gi.checked); row.hidden = true; card.classList.add("done"); paintLeft();
       focusQuiet(fb); // the Check button goes; the explanation takes focus (and is read out)
     });
-    row.appendChild(check);
+    var gl = mk("label", "guess"), gi = mk("input"); gi.type = "checkbox"; gl.appendChild(gi); gl.appendChild(document.createTextNode(" I guessed"));
+    row.appendChild(gl); row.appendChild(check);
     [tag, text, mk("p", "qz-hint", qzHint(q)), opts, fb, row].forEach(function(x){ card.appendChild(x); });
-    if (done[idx]) { qzMark(opts, q, done[idx].sel); qzExplain(fb, q, done[idx].ok, opts); row.hidden = true; card.classList.add("done"); }
+    if (done[idx]) { qzMark(opts, q, done[idx].sel); qzExplain(fb, q, done[idx].ok, opts, done[idx].g); row.hidden = true; card.classList.add("done"); }
     list.appendChild(card);
   });
   var end = mk("div", "qz-end"); end.appendChild(left); end.appendChild(finish); list.appendChild(end);
@@ -173,10 +178,12 @@ function qzCheck(){
   if (!QZ.sel.length) return;
   var idx = QZ.order[QZ.pos], q = QS[idx];
   QZ.checked = true;
-  var ok = qzRecord(idx, QZ.sel);
+  var guessed = $("#qz-guess").checked, ok = qzRecord(idx, QZ.sel, guessed);
+  $("#qz-guess-l").classList.add("used"); // its space stays, so "Next question" is where "Check answer" was
   qzMark($("#qz-opts"), q, QZ.sel);
-  var fb = $("#qz-feedback"); qzExplain(fb, q, ok, $("#qz-opts"));
+  var fb = $("#qz-feedback"), verdict = qzExplain(fb, q, ok, $("#qz-opts"), guessed);
   var btn = $("#qz-check"); btn.textContent = qzOpen(QZ, 0) < 0 ? "See results" : "Next question"; btn.disabled = false; btn.focus({ preventScroll: true });
+  say("qz-say", verdict + " " + q.x); // the explanation box appears with its text already in it, which screen readers don't read out
   paintSeg(); paintRunning();
   revealFeedback(fb);
 }
@@ -215,20 +222,20 @@ window.addEventListener("resize", function(){ // turning the phone after checkin
 /* missed questions grouped by exam area, a few at a time; "wrong" and "not answered" can be separated */
 var MISS_FIRST = 5;
 function missedCard(r){
-  var q = QS[r.i], m = mk("div", "miss"); m.setAttribute("data-d", q.d);
+  var q = QS[r.i], m = mk("div", "miss" + (r.ok ? " right" : "")), chose = r.sel.map(function(k){ return q.o[k]; }).join("; "); m.setAttribute("data-d", q.d);
   m.appendChild(mk("p", "q", q.q));
-  m.appendChild(mk("p", "y", r.sel.length ? "✗ You chose: " + r.sel.map(function(k){ return q.o[k]; }).join("; ") : "Not answered"));
-  m.appendChild(mk("p", "a", "✓ Right answer: " + q.a.map(function(k){ return q.o[k]; }).join("; ")));
+  m.appendChild(mk("p", r.ok ? "y ok" : "y", !r.sel.length ? "Not answered" : (r.ok ? "✓ You chose: " : "✗ You chose: ") + chose + (r.g ? " (a guess)" : "")));
+  if (!r.ok) m.appendChild(mk("p", "a", "✓ Right answer: " + q.a.map(function(k){ return q.o[k]; }).join("; ")));
   m.appendChild(mk("p", "x", q.x));
   m.appendChild(fbLinks("Question", q.q, q.o, q.s));
   return m;
 }
 function paintMissed(missed){
   var ml = $("#qz-missed"), kind = "";
-  var wrong = missed.filter(function(r){ return r.sel.length; }), skipped = missed.filter(function(r){ return !r.sel.length; });
+  var wrong = missed.filter(function(r){ return r.sel.length && !r.ok; }), skipped = missed.filter(function(r){ return !r.sel.length; }), guessed = missed.filter(function(r){ return r.ok; });
   function groups(){
     var list = ml.querySelector(".miss-groups"); list.innerHTML = "";
-    var shown = kind === "wrong" ? wrong : kind === "skipped" ? skipped : missed, first = true;
+    var shown = kind === "wrong" ? wrong : kind === "skipped" ? skipped : kind === "guessed" ? guessed : missed, first = true;
     G.domains.forEach(function(dm, i){
       var items = shown.filter(function(r){ return QS[r.i].d === i + 1; }); if (!items.length) return;
       var box = mk("details", "miss-group"); box.setAttribute("data-d", i + 1); box.open = first; first = false;
@@ -244,9 +251,9 @@ function paintMissed(missed){
     });
   }
   ml.innerHTML = "";
-  if (wrong.length && skipped.length) {
+  if ([wrong, skipped, guessed].filter(function(l){ return l.length; }).length > 1) {
     var tabs = mk("div", "chips miss-kind"); tabs.setAttribute("role", "group"); tabs.setAttribute("aria-label", "Which questions");
-    [["", "All " + missed.length], ["wrong", "Wrong " + wrong.length], ["skipped", "Not answered " + skipped.length]].forEach(function(x){
+    [["", "All " + missed.length], ["wrong", "Wrong " + wrong.length], ["guessed", "Guessed " + guessed.length], ["skipped", "Not answered " + skipped.length]].filter(function(x){ return x[0] === "" || /[1-9]/.test(x[1]); }).forEach(function(x){
       var b = mk("button", "chip", x[1]); b.type = "button"; b.setAttribute("data-kind", x[0]); b.setAttribute("aria-pressed", x[0] === "" ? "true" : "false");
       b.addEventListener("click", function(){ kind = x[0]; $$(".chip", tabs).forEach(function(c){ c.setAttribute("aria-pressed", c === b ? "true" : "false"); }); groups(); });
       tabs.appendChild(b);
@@ -264,15 +271,16 @@ function qzFinish(){
   $("#qz-pct").textContent = pct + "%";
   // a quick check on one objective (a few questions) is judged on its own terms, not as exam readiness
   var om = /^o(\d+\.\d+)$/.exec(QZ.mode || ""), v = $("#qz-verdict");
+  var guessed = res.filter(function(r){ return r.ok && r.g; }).length, sure = ok === n && !guessed;
   if (om) {
-    v.textContent = ok === n ? "All right: you know this one." : ok > 0 ? "Nearly. Reread the parts you missed." : "Reread " + om[1] + ", then check again.";
-    v.className = "verdict " + (ok === n ? "ok" : ok > 0 ? "close" : "go");
+    v.textContent = sure ? "All right: you know this one." : ok === n ? "All right, but you guessed " + (guessed === 1 ? "one" : guessed) + ". Read it again first." : ok > 0 ? "Nearly. Reread the parts you missed." : "Reread " + om[1] + ", then check again.";
+    v.className = "verdict " + (sure ? "ok" : ok > 0 ? "close" : "go");
   } else {
     v.textContent = pct >= 80 ? "Exam-ready on this set." : (pct >= 70 ? "Close. Review the misses below, then retry them." : "Keep going. Reread the notes for the areas below.");
     v.className = "verdict " + (pct >= 80 ? "ok" : pct >= 70 ? "close" : "go"); // green only for a pass; never red for "keep going"
   }
   $("#qz-scaled").hidden = $("#qz-bd-h").hidden = $("#qz-bd").hidden = !!om; // one objective: no exam score advice, no breakdown
-  $("#qz-raw").textContent = ok + " of " + n + " correct";
+  $("#qz-raw").textContent = ok + " of " + n + " correct" + (guessed ? " · " + guessed + " guessed" : "");
   var bd = $("#qz-bd"); bd.innerHTML = "";
   G.domains.forEach(function(dm, i){
     var d = i + 1, rs = res.filter(function(r){ return QS[r.i].d === d; }); if (!rs.length) return;
@@ -281,16 +289,20 @@ function qzFinish(){
     var tr = mk("div", "bd-track"), fill = mk("div", "bd-fill"); fill.style.width = (k / rs.length * 100) + "%"; tr.appendChild(fill);
     row.appendChild(tr); row.appendChild(mk("b", null, k + "/" + rs.length)); bd.appendChild(row);
   });
-  var missed = res.filter(function(r){ return !r.ok; });
+  var missed = res.filter(function(r){ return !r.ok || r.g; }); // a lucky guess is worth another look too
   QZ.missed = missed.map(function(r){ return r.i; });
-  $("#qz-missed-h").textContent = missed.length ? "Review what you missed (" + missed.length + ")" : "Nothing missed. Well done.";
-  $("#qz-retry-missed").hidden = missed.length === 0;
+  $("#qz-missed-h").textContent = missed.length ? "Review what you " + (guessed ? "missed or guessed" : "missed") + " (" + missed.length + ")" : "Nothing missed. Well done.";
+  $("#qz-retry-missed").hidden = missed.length === 0; $("#qz-retry-missed").textContent = guessed ? "Retry the ones I missed or guessed" : "Retry the ones I missed";
   paintMissed(missed);
+  // every answer, right ones too, with its explanation (closed at first)
+  var all = $("#qz-all"), list = $("#qz-all-list"); list.innerHTML = ""; all.open = false; all.hidden = !n;
+  $("#qz-all-h").textContent = "All " + n + " answers, with explanations";
+  res.forEach(function(r){ list.appendChild(missedCard(r)); });
   // a quick check on one objective leads back to it (the first choice after a miss), and offers its tick when every answer was right
   var back = $("#qz-to-notes"), tick = $("#qz-tick");
-  back.hidden = !om; tick.hidden = !om || ok < n || !!got[om[1]];
-  back.classList.toggle("primary", !!om && ok < n); $("#qz-retry-missed").classList.toggle("primary", !om);
-  back.parentNode.insertBefore(back, om && ok < n ? $("#qz-retry-missed") : $("#qz-choose")); // the main choice comes first
+  back.hidden = !om; tick.hidden = !om || !sure || !!got[om[1]];
+  back.classList.toggle("primary", !!om && !sure); $("#qz-retry-missed").classList.toggle("primary", !om);
+  back.parentNode.insertBefore(back, om && !sure ? $("#qz-retry-missed") : $("#qz-choose")); // the main choice comes first
   if (om) { back.href = objHash(om[1]); back.textContent = "Back to " + om[1] + " in the notes"; tick.setAttribute("data-obj-tick", om[1]); }
   qzView("results"); toTop(); qzFocus();
 }
@@ -314,6 +326,7 @@ function qzKey(e, tag){
     if (!QZ.checked && inp) { inp.checked = inp.type === "checkbox" ? !inp.checked : true; inp.dispatchEvent(new Event("change", { bubbles: true })); inp.focus({ preventScroll: true }); }
     e.preventDefault(); return;
   }
+  if (k === "g") { if (!QZ.checked) { var gt = $("#qz-guess"); gt.checked = !gt.checked; } e.preventDefault(); return; }
   if (k === "Enter") { if (tag === "BUTTON" || tag === "A") return; var b = $("#qz-check"); if (!b.disabled) { b.click(); e.preventDefault(); } }
 }
 

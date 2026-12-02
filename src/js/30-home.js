@@ -48,7 +48,7 @@ function guideCard(g){
   var row = mk("div", "row");
   if (ready) {
     var open = mk("a", "btn primary", hasProgress(p) ? "Continue the guide" : "Open the guide"); open.href = "#" + g.slug;
-    var quiz = mk("a", "btn", "10-question quiz"); quiz.href = "#" + g.slug + "-practice"; quiz.setAttribute("data-qmode", "quick"); quiz.setAttribute("data-qslug", g.slug);
+    var quiz = mk("a", "btn", "Quick 10"); quiz.href = "#" + g.slug + "-practice"; quiz.setAttribute("data-qmode", "quick"); quiz.setAttribute("data-qslug", g.slug); // named after the practice mode it starts
     row.appendChild(open); row.appendChild(quiz);
   } else {
     var see = mk("a", "btn primary", "See what's covered →"); see.href = "#" + g.slug;

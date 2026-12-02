@@ -37,7 +37,7 @@
 [data-d="1"]{--dc:var(--d1)} [data-d="2"]{--dc:var(--d2)} [data-d="3"]{--dc:var(--d3)} [data-d="4"]{--dc:var(--d4)}
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth; font-size:calc(var(--ts, 1) * 100%)} /* --ts: the text size chosen in settings */
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important; animation:none!important}}
 body{background:var(--bg); color:var(--ink); font-family:var(--f-body); line-height:1.6; -webkit-font-smoothing:antialiased}
 body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--surface)}
@@ -75,7 +75,7 @@ code{font-family:var(--f-mono); font-size:.86em; background:var(--surface-2); pa
 pre{margin:0; background:var(--code-bg); border:1px solid var(--line); border-radius:10px; padding:14px 16px; overflow-x:auto; font-family:var(--f-mono); font-size:.84rem; line-height:1.6; color:var(--ink)}
 pre code{background:none; padding:0; font-size:inherit}
 pre .c{color:var(--ink-2); font-style:italic}
-pre .lang{display:block; font-style:normal; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2); margin-bottom:6px}
+pre .lang{display:block; font-style:normal; font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2); margin-bottom:6px}
 ul.list,ol.list{margin:0; padding-left:1.25rem; display:flex; flex-direction:column; gap:6px}
 strong{font-weight:600}
 
@@ -91,7 +91,7 @@ strong{font-weight:600}
 .chip{font:inherit; font-size:.875rem; font-weight:500; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--ink-2); cursor:pointer; display:inline-flex; align-items:center; gap:7px}
 .chip i{width:8px; height:8px; border-radius:50%; background:var(--dc, var(--ink-2)); display:inline-block}
 .chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--bg)}
-.dtag{display:inline-flex; align-items:center; gap:6px; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--dc); font-weight:500}
+.dtag{display:inline-flex; align-items:center; gap:6px; font-family:var(--f-mono); font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:var(--dc); font-weight:500}
 .dtag::before{content:""; width:8px; height:8px; border-radius:2px; background:var(--dc)}
 
 /* views */

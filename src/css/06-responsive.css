@@ -7,14 +7,14 @@ body{font-size:1rem; overflow-wrap:break-word}
 
 /* large and ultra-wide monitors */
 @media (min-width:100em){
-  html{font-size:106.25%}
+  html{font-size:calc(var(--ts, 1) * 106.25%)}
   .wrap{max-width:1320px}
   .notes-grid{ gap:64px}
   article{max-width:820px}
   .tool{max-width:820px}
 }
 @media (min-width:137.5em){
-  html{font-size:118.75%}
+  html{font-size:calc(var(--ts, 1) * 118.75%)}
   .wrap{max-width:1480px}
 }
 
@@ -75,7 +75,7 @@ body{font-size:1rem; overflow-wrap:break-word}
   .tbl.stack tr{border-top:1px solid var(--line); padding:12px 14px}
   .tbl.stack tr:first-child{border-top:0}
   .tbl.stack td{border:0; padding:3px 0; display:grid; grid-template-columns:minmax(78px,32%) minmax(0,1fr); gap:10px}
-  .tbl.stack td::before{content:attr(data-label); font-family:var(--f-mono); font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); padding-top:3px}
+  .tbl.stack td::before{content:attr(data-label); font-family:var(--f-mono); font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); padding-top:3px}
   .tbl.stack td:first-child{display:block; font-weight:600; font-size:1rem; padding-bottom:6px}
   .tbl.stack td:first-child::before{content:none}
   .tbl.stack.stack-all td:first-child{display:grid; font-weight:400; font-size:inherit; padding-bottom:3px}
@@ -89,7 +89,7 @@ body{font-size:1rem; overflow-wrap:break-word}
 @media (max-width:30em){
   .bd-row{grid-template-columns:minmax(0,1fr) 56px; row-gap:6px}
   .bd-track{grid-column:1/-1; grid-row:2}
-  .area .mini{font-size:.74rem}
+  .area .mini{font-size:.75rem}
   .facts .fact b{font-size:1.3rem}
 }
 

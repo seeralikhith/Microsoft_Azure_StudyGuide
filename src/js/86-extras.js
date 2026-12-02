@@ -18,7 +18,7 @@ $("#g-cont-btn").addEventListener("click", function(){
   if (r && this.getAttribute("href") === "#" + r.hash) jumpY = r.y || 0;
 });
 
-/* text size and line width for the study notes */
+/* text size (the whole site) and line width (the study notes) */
 var READ_SIZES = { s: 0.9, m: 1, l: 1.15, xl: 1.3 };
 function readPrefs(){
   var p = store.get("hub:read", {}); if (!p || typeof p !== "object") p = {};
@@ -26,9 +26,9 @@ function readPrefs(){
 }
 function applyReading(){
   var p = readPrefs();
-  article.style.zoom = p.size === "m" ? "" : String(READ_SIZES[p.size]);
+  if (p.size === "m") document.documentElement.style.removeProperty("--ts"); else document.documentElement.style.setProperty("--ts", String(READ_SIZES[p.size]));
   article.setAttribute("data-width", p.width);
-  $$("#read-panel [data-rs]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-rs") === p.size ? "true" : "false"); });
+  $$("[data-rs]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-rs") === p.size ? "true" : "false"); });
   $$("#read-panel [data-rw]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-rw") === p.width ? "true" : "false"); });
 }
 (function(){
@@ -50,6 +50,8 @@ function applyReading(){
   var print = mk("button", "btn sm", "Print notes"); print.type = "button"; print.addEventListener("click", printPage); panel.appendChild(print);
   open.addEventListener("click", function(){ panel.hidden = !panel.hidden; open.setAttribute("aria-expanded", panel.hidden ? "false" : "true"); });
   tools.appendChild(open); tools.appendChild(panel);
+  // the same text size from the settings menu
+  $$("#set-pop [data-rs]").forEach(function(b){ b.addEventListener("click", function(){ var p = readPrefs(); p.size = b.getAttribute("data-rs"); store.set("hub:read", p); applyReading(); }); });
   applyReading();
 })();
 

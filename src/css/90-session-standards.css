@@ -391,7 +391,7 @@ body.returning .hub-hero{padding-bottom:16px}
 @media (forced-colors:active){
   .seg button[aria-pressed="true"],.chip[aria-pressed="true"],.theme button[aria-pressed="true"],.set-pop .theme button[aria-pressed="true"],
   .tab[aria-current="page"],.tab-more.is-current,.sn[aria-current="page"],.more-item[aria-current="page"],nav.mem-jump a[aria-current="page"],
-  .at-stat[aria-pressed="true"],.btn.known[aria-pressed="true"],.mk-nav .btn[aria-pressed="true"],.sw-stop[aria-pressed="true"],.mk-n.done{
+  .at-stat[aria-pressed="true"],.set-ts button[aria-pressed="true"],.btn.known[aria-pressed="true"],.mk-nav .btn[aria-pressed="true"],.sw-stop[aria-pressed="true"],.mk-n.done{
     forced-color-adjust:none; background:Highlight; color:HighlightText; border-color:Highlight
   }
   .meter-fill,.qz-fill,.bd-fill,.mini .f,.mh-bar,.segbar i.ok,.segbar i.no,.sprog i{forced-color-adjust:none; background:CanvasText}
@@ -439,3 +439,80 @@ body.in-session #qz-card #qz-feedback:not([hidden]){position:sticky; bottom:calc
 .keys-list dt{white-space:nowrap}
 .keys-list dd{margin:0; color:var(--ink-2)}
 .ft-link kbd{margin-left:4px}
+/* ---------- touch screens: 44px targets for the controls tapped most (Apple and Google both ask for 44–48px) ---------- */
+@media (pointer:coarse){
+  .icon-btn,.theme button{width:44px; height:44px}
+  .search-btn{min-height:44px; min-width:44px; justify-content:center}
+  .brand{min-height:44px; min-width:44px}
+  .crumb{min-height:44px; display:inline-flex; align-items:center}
+  .btn.sm,.chip{min-height:44px}
+  .toc-dh button,.check-inline{min-height:44px}
+  body:not(.hub) .brand{min-width:44px} /* a phone rule narrows the logo to 32px; a finger still needs 44 */
+  .ofold{width:44px; height:44px}
+  .notes-jump select,.gmore{min-height:44px}
+  .plan-steps a{padding-block:9px} /* Today's steps: 44px tall on one line */
+}
+/* ---------- practice: "I guessed" beside Check, and every answer on the results page ---------- */
+.guess{display:inline-flex; align-items:center; gap:8px; min-height:44px; padding-inline:2px; font-size:.9375rem; color:var(--ink-2); cursor:pointer; margin-left:auto}
+.guess[hidden]{display:none}
+.guess input{width:18px; height:18px; margin:0; accent-color:var(--accent)}
+.guess:has(input:checked){color:var(--ink); font-weight:600}
+.miss .y.ok{color:var(--good)}
+.all-answers{margin-top:18px}
+.all-answers > summary{cursor:pointer; font-weight:600; min-height:44px; display:flex; align-items:center}
+.all-list{display:flex; flex-direction:column; gap:10px; margin-top:6px}
+.guess.used{visibility:hidden} /* after Check: gone, but its space kept so the button doesn't move */
+/* ---------- flashcards shown description first: the prompt and description on the front, the term large on the back ---------- */
+.face .fc-ask{margin-top:auto; font-family:var(--f-mono); font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); text-align:center}
+.face .fc-ask[hidden],.face .fc-qdef[hidden],.face .fc-aterm[hidden],.face .term[hidden],.face .back-term[hidden]{display:none}
+.face .def.fc-qdef{margin:10px auto auto}
+.face .term.fc-aterm{margin:auto 0 0}
+.face .def.sub{margin:10px auto auto; font-size:.95rem; color:var(--ink-2)}
+/* ---------- short screens (phones held sideways): the session bars take less of the height ---------- */
+@media (max-height:30em){
+  /* the pinned buttons: less padding around them (the buttons keep their 44px) */
+  body.in-session #qz-card .qz-actions,body.in-session #mk-card .mk-nav{padding-block:6px calc(6px + env(safe-area-inset-bottom, 0px))}
+  body.in-session .fc-actions{padding-block:6px calc(6px + env(safe-area-inset-bottom, 0px))}
+  body.in-session .fc-progress.sbar{gap:4px; padding-block:6px}
+  body.in-session .fc-progress .qz-track{height:4px}
+}
+@media (max-height:30em) and (min-width:30em){
+  /* the quiz's slim bar on one line: what and how far, the progress, then the way out */
+  body.in-session #qz-sbar{flex-direction:row; align-items:center; gap:12px; padding-block:6px}
+  body.in-session #qz-sbar .qz-top{display:contents}
+  body.in-session #qz-sbar .segbar{flex:1 1 auto; min-width:48px; order:1}
+  body.in-session #qz-sbar .sbar-exit{order:2}
+}
+/* ---------- the atlas on phones: a short note, so the first services show on the first screen ---------- */
+.at-note-s{display:none}
+@media (max-width:40em){.at-note-l{display:none} .at-note-s{display:inline} .at-head .eyebrow,.at-head .lead{display:none}} /* the heading says what this is; the count is above the cards */
+/* ---------- settings menu: text size as four A's, small to large (the same setting as the notes' Aa Text) ---------- */
+.set-pop .theme + .set-h{margin-top:12px}
+.set-ts{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:4px}
+.set-ts button{font:inherit; font-family:var(--f-display); font-weight:700; line-height:1; min-height:40px; display:grid; place-items:center; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink-2); cursor:pointer}
+.set-ts button[data-rs="s"]{font-size:.8rem} .set-ts button[data-rs="m"]{font-size:1rem} .set-ts button[data-rs="l"]{font-size:1.2rem} .set-ts button[data-rs="xl"]{font-size:1.4rem}
+.set-ts button:hover{border-color:var(--ink-2); color:var(--ink)}
+.set-ts button[aria-pressed="true"]{border-color:var(--accent); background:var(--accent-soft); color:var(--accent)}
+.set-ts button:focus-visible{outline:2px solid var(--accent); outline-offset:1px}
+@media (pointer:coarse){.set-ts button{min-height:44px}}
+/* ---------- exam date: add the exam day or a daily study time to a calendar ---------- */
+.ex-cal{flex:1 1 100%}
+.ex-cal[hidden]{display:none}
+.ex-cal > summary{display:inline-flex; align-items:center; gap:6px; min-height:38px; padding:6px 12px; border:1px solid var(--line); border-radius:8px; background:var(--surface); font-weight:600; font-size:.875rem; cursor:pointer; list-style:none}
+.ex-cal > summary::-webkit-details-marker{display:none}
+.ex-cal > summary::after{content:"▾"; font-size:.8em}
+.ex-cal[open] > summary::after{content:"▴"}
+.ex-cal-b{display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; margin-top:10px}
+.ex-cal-d{display:inline-flex; flex-wrap:wrap; align-items:center; gap:8px}
+.ex-cal-d[hidden]{display:none}
+.ex-cal-d input{font:inherit; min-height:38px; padding:6px 10px; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:10px; color-scheme:light dark}
+.ex-cal p{margin:8px 0 0}
+@media (pointer:coarse){.ex-cal > summary,.ex-cal-d input{min-height:44px}}
+.all-answers > summary{list-style:none; gap:8px}
+.all-answers > summary::-webkit-details-marker{display:none}
+.all-answers > summary::after{content:"▾"; font-size:.8em; color:var(--ink-2)}
+.all-answers[open] > summary::after{content:"▴"}
+/* "Show first" sits under the card, beside "Read in the notes"; on narrow screens and with big text it wraps */
+.fc-dirl{flex-wrap:wrap; max-width:100%}
+.fc-dirl select{max-width:100%; min-width:0}
+.fc-sub .nextlink{margin-left:auto}

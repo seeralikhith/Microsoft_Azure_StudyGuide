@@ -80,7 +80,7 @@
 .pw-trail li{display:flex; align-items:center; gap:6px; min-width:0}
 .pw-trail li + li::before{content:"\203A"; color:var(--ink-2)}
 .pw-trail .linkish{color:var(--ink-2); text-decoration:none; border:1px solid var(--line); border-radius:99px; padding:4px 11px; background:var(--surface-2); overflow-wrap:anywhere}
-.pw-k{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--accent)}
+.pw-k{font-family:var(--f-mono); font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:var(--accent)}
 .pw-q{display:flex; flex-direction:column; gap:4px}
 .pw-qt{font-family:var(--f-display); font-size:1.3rem; line-height:1.25}
 .pw-opts{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap:8px}
@@ -104,7 +104,7 @@
 .sc-opts{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap:8px}
 .sc-o{text-align:left}
 .sc-give{display:flex; flex-wrap:wrap; align-items:center; gap:6px}
-.sc-give-k{font-family:var(--f-mono); font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-2)}
+.sc-give-k{font-family:var(--f-mono); font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-2)}
 .sc-empty{margin:0}
 /* overview link to the memory aids */
 .mem-promo{display:flex; align-items:center; gap:14px; padding:16px 18px; margin:0 0 40px; border-radius:14px; border:1px solid var(--line); background:linear-gradient(90deg, var(--accent-soft), var(--surface)); color:var(--ink); text-decoration:none}

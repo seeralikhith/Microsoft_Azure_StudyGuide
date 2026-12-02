@@ -15,7 +15,7 @@
       <a class="tab" href="#dp-900-notes" data-view="notes"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span class="tl">Notes</span><span class="ts">Notes</span></a>
       <a class="tab" href="#dp-900-flashcards" data-view="flashcards"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg><span class="tl">Flashcards</span><span class="ts">Cards</span></a>
       <a class="tab" href="#dp-900-memory" data-view="memory" hidden><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl">Memory aids</span><span class="ts">Memory</span></a>
-      <a class="tab" href="#dp-900-practice" data-view="practice"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span class="tl">Practice</span><span class="ts">Quiz</span></a>
+      <a class="tab" href="#dp-900-practice" data-view="practice"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span class="tl">Practice</span><span class="ts">Practice</span></a>
       <a class="tab" href="#dp-900-cheatsheet" data-view="cheatsheet"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="tl">Cheat sheet</span><span class="ts">Sheet</span></a>
       <a class="tab" href="#dp-900-plan" data-view="plan"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="tl">Plan</span><span class="ts">Plan</span></a>
       <button class="tab tab-more" type="button" id="tab-more" aria-expanded="false" aria-controls="more-menu"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span class="tl">More</span><span class="ts">More</span></button>
@@ -24,7 +24,7 @@
     <div class="tools">
       <button class="net-badge" type="button" id="net-badge" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10.5a4 4 0 0 0 .9-7.9A6 6 0 0 0 7.2 8.6 4.8 4.8 0 0 0 7 18z"/><path d="M3 3l18 18"/></svg><span class="nb-t">Offline</span><span class="sr-only">: guides saved on this device still work</span></button>
       <div class="settings" id="settings">
-        <button class="icon-btn" type="button" id="set-open" aria-expanded="false" aria-controls="set-pop" title="Theme"><span class="set-ic" id="set-ic" aria-hidden="true"></span><span class="sr-only">Theme</span></button>
+        <button class="icon-btn" type="button" id="set-open" aria-expanded="false" aria-controls="set-pop" title="Theme and text size"><span class="set-ic" id="set-ic" aria-hidden="true"></span><span class="sr-only">Theme and text size</span></button>
         <div class="set-pop" id="set-pop" hidden>
           <p class="set-h" id="set-h">Theme</p>
           <div class="theme" role="group" aria-labelledby="set-h">
@@ -32,6 +32,8 @@
             <button type="button" data-theme-set="dark" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Dark</span></button>
             <button type="button" data-theme-set="auto" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Match my device</span></button>
           </div>
+          <p class="set-h" id="set-ts-h">Text size</p>
+          <div class="set-ts" role="group" aria-labelledby="set-ts-h"><button type="button" data-rs="s" aria-label="Small text" aria-pressed="false">A</button><button type="button" data-rs="m" aria-label="Normal text" aria-pressed="true">A</button><button type="button" data-rs="l" aria-label="Large text" aria-pressed="false">A</button><button type="button" data-rs="xl" aria-label="Larger text" aria-pressed="false">A</button></div>
         </div>
       </div>
       <button class="search-btn" type="button" id="search-open" aria-label="Search terms and topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>/</kbd></button>
@@ -240,6 +242,14 @@
   <section class="exdate" aria-labelledby="ex-count">
     <div class="exd-t"><h2 id="ex-count"></h2><p class="small muted" id="ex-pace" aria-live="polite"></p></div>
     <div class="exd-c"><label class="small" for="ex-date">Exam date</label><input type="date" id="ex-date"><button class="linkish" type="button" id="ex-clear" hidden>Clear</button></div>
+    <details class="ex-cal" id="ex-cal" hidden>
+      <summary>Add to calendar</summary>
+      <div class="ex-cal-b">
+        <button class="btn sm" type="button" id="ex-cal-exam">Add the exam day</button>
+        <span class="ex-cal-d" id="ex-cal-d"><label class="small" for="ex-cal-time">Study every day at</label><input type="time" id="ex-cal-time" value="19:00"><button class="btn sm" type="button" id="ex-cal-daily">Add</button></span>
+      </div>
+      <p class="small muted" id="ex-cal-msg">Each one downloads a calendar file: your calendar app adds it and reminds you (the exam a day ahead).</p>
+    </details>
   </section>
   <ol class="path" aria-label="How to study">
     <li class="pstep">
@@ -325,7 +335,7 @@
     <div class="tool-head">
       <p class="eyebrow">Step 2 · Recall</p>
       <h2>Flashcards</h2>
-      <p class="muted">Read the term and say the answer out loud before you look. Then be honest: cards you mark <strong>Still learning</strong> come back in your next round.</p>
+      <p class="muted">Read the card and say the answer out loud before you look. Then be honest: cards you mark <strong>Still learning</strong> come back in your next round.</p>
     </div>
     <div class="fc-pick" id="fc-pick">
       <div class="chips" id="fc-filter" role="group" aria-label="Which cards"></div>
@@ -345,16 +355,18 @@
             <span class="face front">
               <span class="top"><span class="dtag" id="fc-dtag" data-d="1">Area</span><span class="ktag" id="fc-ktag" hidden>✓ Known</span></span>
               <span class="term" id="fc-term">Term</span>
+              <span class="fc-ask" id="fc-ask" hidden>Which term is this?</span><span class="def fc-qdef" id="fc-qdef" hidden></span>
               <span class="hint center"><span class="h-touch">Tap the card to see the answer</span><span class="h-mouse">Click the card or press Space to see the answer</span></span>
             </span>
             <span class="face back">
               <span class="top"><span class="back-term" id="fc-term2">Term</span><span class="hint">Answer</span></span>
-              <span class="def" id="fc-def">Definition</span>
+              <span class="term fc-aterm" id="fc-aterm" hidden></span><span class="def" id="fc-def">Definition</span>
               <span class="hint center"><span class="h-mouse">How did you do?</span><span class="h-touch">Swipe right if you knew it, left if not</span></span>
             </span>
           </span>
         </button>
       </div>
+      <p class="sr-only" id="fc-say" aria-live="polite"></p>
       <div class="fc-actions" id="fc-front-actions">
         <button class="btn fc-prev" type="button" id="fc-prev" aria-label="Previous card">← <span class="xs-hide">Previous</span></button>
         <button class="btn primary" type="button" id="fc-show">Show answer</button>
@@ -365,6 +377,7 @@
       </div>
       <div class="fc-sub">
         <span class="small muted keyhint">Keys: <kbd>Space</kbd> flip · <kbd>1</kbd> still learning · <kbd>2</kbd> knew it · <kbd>←</kbd> previous</span>
+        <label class="fc-size fc-dirl" for="fc-dir">Show first <select id="fc-dir"><option value="t">Term</option><option value="d">Description</option><option value="m">Mixed</option></select></label>
         <a class="nextlink" id="fc-notes" href="#guides">Read in the notes →</a>
       </div>
     </div>
@@ -437,13 +450,15 @@
         <p class="qz-q" id="qz-q">Loading question…</p>
         <p class="qz-hint" id="qz-hint">Choose one.</p>
         <div class="opts" id="qz-opts" role="group" aria-labelledby="qz-q"></div>
-        <div class="feedback" id="qz-feedback" hidden aria-live="polite"></div>
+        <div class="feedback" id="qz-feedback" hidden></div>
         <div class="qz-actions">
-          <span class="small muted keyhint">Keys: <kbd>A</kbd>–<kbd>D</kbd> choose · <kbd>Enter</kbd> check, then next</span>
+          <span class="small muted keyhint">Keys: <kbd>A</kbd>–<kbd>D</kbd> choose · <kbd>G</kbd> guessed · <kbd>Enter</kbd> check, then next</span>
+          <label class="guess" id="qz-guess-l"><input type="checkbox" id="qz-guess"> I guessed</label>
           <button class="btn primary" type="button" id="qz-check" disabled>Check answer</button>
         </div>
       </div>
       <p class="small muted" id="qz-running">Score so far: 0 / 0</p>
+      <p class="sr-only" id="qz-say" aria-live="polite"></p>
     </div>
     <div id="qz-mock" hidden>
       <div class="mk-top sbar"><span class="mk-clock"><span class="small muted" id="mk-time-l">Time left</span><b id="mk-time" role="timer">00:00</b></span><span class="qz-count" id="mk-count">Question 1</span><button class="btn ghost sm sbar-exit" type="button" id="mk-leave">Leave (clock keeps running)</button></div>
@@ -472,6 +487,7 @@
         <div class="row"><button class="btn primary" type="button" id="qz-tick" hidden>Tick “I can explain this”</button><button class="btn primary" type="button" id="qz-retry-missed">Retry the ones I missed</button><a class="btn" id="qz-to-notes" href="#guides" hidden>Back to the notes</a><button class="btn" type="button" id="qz-choose">Choose another set</button></div>
         <h3 class="res-h" id="qz-missed-h">Review what you missed</h3>
         <div class="missed" id="qz-missed"></div>
+        <details class="all-answers" id="qz-all" hidden><summary id="qz-all-h">All answers</summary><div class="all-list" id="qz-all-list"></div></details>
       </div>
     </div>
   </div>
@@ -530,6 +546,7 @@
   <h3>Practice questions</h3>
   <dl class="keys-list">
     <div><dt><kbd>A</kbd> to <kbd>F</kbd></dt><dd>Choose an answer</dd></div>
+    <div><dt><kbd>G</kbd></dt><dd>Mark that you guessed (the question comes back)</dd></div>
     <div><dt><kbd>Enter</kbd></dt><dd>Check, then go to the next question</dd></div>
   </dl>
   <h3>Search</h3>
@@ -546,7 +563,8 @@
       <button class="btn ghost sm" type="button" id="search-close">Close</button>
     </div>
     <div class="chips search-scope" id="search-scope" role="group" aria-label="Where to search"></div>
-    <div class="search-res" id="search-res" aria-live="polite"></div>
+    <div class="search-res" id="search-res"></div>
+    <p class="sr-only" id="search-say" aria-live="polite"></p>
   </div>
 </div>
 <button class="totop" type="button" id="totop" hidden aria-label="Back to top">↑ Top</button>

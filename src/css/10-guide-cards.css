@@ -11,7 +11,7 @@
 .gcard .gside{gap:12px}
 .gcard .gstat{padding:9px 12px}
 .gcard .gstat b{font-size:1.25rem}
-.gcard .gstat span{font-size:.72rem; line-height:1.25}
+.gcard .gstat span{font-size:.75rem; line-height:1.25}
 .gcard .row{flex-wrap:wrap; gap:8px}
 .gcard .row .btn{flex:1 1 auto; justify-content:center; text-align:center}
 /* tags sit under the role; the weight bar and outline date line up along the bottom of every card in a row */

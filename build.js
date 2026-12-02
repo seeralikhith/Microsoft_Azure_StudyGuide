@@ -140,7 +140,7 @@ const engine = fs.readdirSync(jsDir).filter((f) => f.endsWith(".js")).sort().map
   .replace("/*@SVCN@*/0", String(SVC_COUNT));
 try { new (require("vm").Script)(engine, { filename: "src/js (joined)" }); }
 catch (e) { console.error("Build stopped. The app script has a syntax error: " + e.message); process.exit(1); }
-const early = '<script>\n(function(){ try { var r = document.documentElement; window.__dp900HostTheme = r.getAttribute("data-theme"); var t = JSON.parse(localStorage.getItem("dp900:theme") || "null"); if (t === "light" || t === "dark") r.setAttribute("data-theme", t); } catch (e) {} try { var h = location.hash.slice(1); if (!h || h === "guides" || h.indexOf("services") === 0) document.body.classList.add("hub"); } catch (e) {} })();\n</script>\n';
+const early = '<script>\n(function(){ try { var r = document.documentElement; window.__dp900HostTheme = r.getAttribute("data-theme"); var t = JSON.parse(localStorage.getItem("dp900:theme") || "null"); if (t === "light" || t === "dark") r.setAttribute("data-theme", t); } catch (e) {} try { var rp = JSON.parse(localStorage.getItem("hub:read") || "null"), ts = { s: 0.9, l: 1.15, xl: 1.3 }[rp && rp.size]; if (ts) r.style.setProperty("--ts", String(ts)); } catch (e) {} try { var h = location.hash.slice(1); if (!h || h === "guides" || h.indexOf("services") === 0) document.body.classList.add("hub"); } catch (e) {} })();\n</script>\n';
 const body = early + "\n" + read(src, "shell.html") + "\n<script>\n" + engine + "</script>\n";
 
 // Icons for the browser tab and for "add to home screen", drawn here so no image files are edited by hand

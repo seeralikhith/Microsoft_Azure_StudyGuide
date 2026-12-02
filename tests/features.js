@@ -232,7 +232,7 @@ async () => {
     q("#search-close").click();
     await go("dp-900-notes", 900);
     q("#read-open").click(); q('#read-panel [data-rs="xl"]').click(); await wait(80);
-    expect("larger text", q("#notes-article").style.zoom, "1.3");
+    expect("larger text, on every page", document.documentElement.style.getPropertyValue("--ts") + " " + q("#notes-article").style.zoom, "1.3 ");
     q('#read-panel [data-rs="m"]').click();
     window.scrollTo(0, 2500); await wait(500);
     const where = Math.round(scrollY);
@@ -263,7 +263,7 @@ async () => {
     qa("#bk-actions button")[0].click(); await wait(200);
     expect("restored sort applies", q("#gf-sort").value, "code");
     expect("restored theme applies", document.documentElement.getAttribute("data-theme"), "dark");
-    expect("restored text size applies", q("#notes-article").style.zoom, "1.15");
+    expect("restored text size applies", document.documentElement.style.getPropertyValue("--ts"), "1.15");
     localStorage.clear();
     // theme behind one settings button; the browser toolbar follows it
     q("#set-open").click();
@@ -420,6 +420,55 @@ async () => {
     expect("and offers the next cards", q("#fc-restart").hidden + " " + q("#fc-restart").textContent, "false Next 20 cards");
     q("#fc-restart").click(); await wait(80);
     expect("the next round goes on to cards not seen yet", q("#fc-count").textContent + " " + (q("#fc-term").textContent !== firstTerm), "Card 1 of 20 true");
+
+    // what screen readers hear, one name for practice, guesses, every answer afterwards, cards shown
+    // description first, one text size, calendar files
+    expect("one name for practice, on phones too", q('.tab[data-view="practice"] .ts').textContent, "Practice");
+    expect("search results and quiz feedback aren't live regions (a status line reads them)", (q("#search-res").getAttribute("aria-live") || "none") + " " + (q("#qz-feedback").getAttribute("aria-live") || "none"), "none none");
+    await go("dp-900-practice", 1200);
+    q('#qz-setup [data-qmode="quick"]').click(); await wait(300);
+    const bank9 = await (await fetch("guides/dp-900.json")).json();
+    const gq = bank9.qs.find((x) => x.q === q("#qz-q").textContent), gwant = gq.a.map((k) => gq.o[k]);
+    q("#qz-guess").click();
+    qa("#qz-opts .opt").forEach((l) => { if (gwant.includes(l.querySelector(".otext").textContent)) l.querySelector("input").click(); });
+    q("#qz-check").click(); await wait(300);
+    expect("a right guess says so", q("#qz-feedback b").textContent, "Correct, but you guessed: it comes back in My mistakes.");
+    expect("the verdict is read out after Check", q("#qz-say").textContent.indexOf("Correct, but you guessed") === 0, true);
+    expect("a guess is kept as one to review", JSON.parse(localStorage.getItem("dp900:qlast"))[gq.q], 0);
+    expect("Next question is where Check answer was", getComputedStyle(q("#qz-guess-l")).visibility, "hidden");
+    for (let n = 0; n < 30 && !q("#qz-run").hidden; n++) { if (q("#qz-check").textContent === "Check answer") q("#qz-opts input").click(); q("#qz-check").click(); await wait(30); }
+    await wait(200);
+    expect("results count the guesses", / · 1 guessed$/.test(q("#qz-raw").textContent), true);
+    expect("the review list includes the guess", /missed or guessed/.test(q("#qz-missed-h").textContent) && qa("#qz-missed .miss .y.ok").some((p) => / \(a guess\)$/.test(p.textContent)), true);
+    expect("every answer can be reviewed afterwards", !q("#qz-all").hidden && qa("#qz-all-list .miss").length, 10);
+    q("#qz-choose").click(); await wait(100);
+    await go("dp-900-flashcards", 1200);
+    const fdir = q("#fc-dir"); fdir.value = "d"; fdir.dispatchEvent(new Event("change", { bubbles: true })); await wait(80);
+    expect("cards can show the description first", q("#fc-term").hidden + " " + q("#fc-qdef").hidden + " " + /^Which term is this\?/.test(q("#fc-card").getAttribute("aria-label")), "true false true");
+    q("#fc-card").focus(); q("#fc-card").click(); await wait(300);
+    expect("the term is the answer, and turning the card reads it out", q("#fc-aterm").textContent === q("#fc-term").textContent && !q("#fc-aterm").hidden && q("#fc-say").textContent.length > 0, true);
+    fdir.value = "t"; fdir.dispatchEvent(new Event("change", { bubbles: true })); await wait(50);
+    q("#set-open").click(); q('#set-pop [data-rs="l"]').click(); await wait(80);
+    expect("one text size for every page, from the settings menu", document.documentElement.style.getPropertyValue("--ts") + " " + (parseFloat(getComputedStyle(document.documentElement).fontSize) > 16), "1.15 true");
+    q('#set-pop [data-rs="m"]').click(); q("#set-open").click(); await wait(50);
+    q("#search-open").click(); q("#search-q").value = "parquet"; q("#search-q").dispatchEvent(new Event("input")); await wait(1200);
+    expect("search reads out only how many matches", /^\d+ match(es)? in DP-900$/.test(q("#search-say").textContent), true);
+    q("#search-close").click();
+    await go("dp-900", 800);
+    const examDay = new Date(Date.now() + 20 * 864e5).toISOString().slice(0, 10);
+    q("#ex-date").value = examDay; q("#ex-date").dispatchEvent(new Event("change", { bubbles: true })); await wait(80);
+    expect("a future exam date can go in a calendar", q("#ex-cal").hidden + " " + q("#ex-cal-d").hidden, "false false");
+    // read the calendar file the page makes, without the browser saving it (to Downloads, on every run)
+    let icsBlob = null; const realUrl = URL.createObjectURL; URL.createObjectURL = (b) => { icsBlob = b; return realUrl.call(URL, b); };
+    const realClick = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () { if (!this.hasAttribute("download")) realClick.call(this); };
+    q("#ex-cal").open = true; q("#ex-cal-exam").click(); await wait(50);
+    const icsExam = icsBlob ? await icsBlob.text() : "";
+    q("#ex-cal-daily").click(); await wait(50);
+    const icsDaily = icsBlob ? await icsBlob.text() : "";
+    URL.createObjectURL = realUrl; HTMLAnchorElement.prototype.click = realClick;
+    expect("the exam day, all day, with a reminder the day before", /^BEGIN:VCALENDAR/.test(icsExam) && icsExam.indexOf("DTSTART;VALUE=DATE:" + examDay.replace(/-/g, "")) > 0 && /SUMMARY:DP-900 exam/.test(icsExam) && /TRIGGER:-PT15H/.test(icsExam), true);
+    expect("a daily study time until the day before the exam", /RRULE:FREQ=DAILY;UNTIL=\d{8}T235959/.test(icsDaily) && /DTSTART:\d{8}T190000/.test(icsDaily), true);
+    q("#ex-clear").click(); await wait(50);
 
     // Today: done for today, and days in a row; the connection notice
     localStorage.clear();

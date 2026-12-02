@@ -52,7 +52,7 @@ body.hub .crumb, body.hub .crumb-sep, body.hub .tabs{display:none!important}
 .gbar span{background:var(--dc)}
 .gmeta{ color:var(--ink-2); font-variant-numeric:tabular-nums}
 .gtags{display:flex; flex-wrap:wrap; gap:6px}
-.gtags span{font-size:.74rem; font-family:var(--f-mono); padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2)}
+.gtags span{font-size:.75rem; font-family:var(--f-mono); padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2)}
 .gcard .btn{align-self:flex-start}
 .gprog{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden}
 .gstat{background:var(--bg); padding:12px 14px; display:flex; flex-direction:column; gap:2px}

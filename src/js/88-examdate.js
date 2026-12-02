@@ -24,7 +24,45 @@ function paintExamDate(){
   $("#ex-count").textContent = !set ? "Add your exam date to get a countdown and a daily pace." : days < 0 ? "Exam date passed" : days === 0 ? "Your exam is today" : plural(days, "day") + " to your exam";
   var left = OBJ_IDS.filter(function(id){ return !got[id]; }).length;
   $("#ex-pace").textContent = set ? paceText(days, left, CARDS.length - knownCount()) : "";
+  // a calendar file for a date still to come (and a daily study time if there are days left to study)
+  $("#ex-cal").hidden = !set || days < 1 || !canSave(); $("#ex-cal-d").hidden = !set || days < 2;
 }
+/* the exam day and a daily study time as calendar events: the only reminder a website can leave on any device */
+function icsDay(dn){ var d = new Date(dn * 86400000); return d.getUTCFullYear() + ("0" + (d.getUTCMonth() + 1)).slice(-2) + ("0" + d.getUTCDate()).slice(-2); }
+function icsEsc(s){ return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
+function icsFile(events){
+  var stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+  var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Study Guides//Exam calendar//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+  events.forEach(function(ev){ lines.push("BEGIN:VEVENT", "DTSTAMP:" + stamp); lines = lines.concat(ev); lines.push("END:VEVENT"); });
+  lines.push("END:VCALENDAR");
+  // lines over 75 characters are folded, as the format asks
+  return lines.map(function(l){ var out = []; while (l.length > 74) { out.push(l.slice(0, 74)); l = " " + l.slice(74); } out.push(l); return out.join("\r\n"); }).join("\r\n") + "\r\n";
+}
+function guideUrl(view){ return location.href.split("#")[0] + "#" + G.slug + (view ? "-" + view : ""); }
+function calSave(name, text, what){
+  saveFile(name, text, "text/calendar").then(function(){ $("#ex-cal-msg").textContent = what + " Open the file to add it to your calendar."; },
+    function(){ $("#ex-cal-msg").textContent = "The calendar file couldn't be saved here."; });
+}
+function calExam(){
+  var dn = dayNumber(store.get(G.key + ":examdate", null)); if (dn == null) return;
+  calSave(G.slug + "-exam.ics", icsFile([[
+    "UID:" + G.slug + "-exam@study-guides", "DTSTART;VALUE=DATE:" + icsDay(dn), "DTEND;VALUE=DATE:" + icsDay(dn + 1),
+    "SUMMARY:" + icsEsc(G.code + " exam"), "DESCRIPTION:" + icsEsc((G.cert || G.title) + ". On the day, skim the cheat sheet, then trust your preparation: " + guideUrl("cheatsheet")),
+    "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsEsc(G.code + " exam tomorrow"), "TRIGGER:-PT15H", "END:VALARM"
+  ]]), "The exam day is ready.");
+}
+function calDaily(){
+  var dn = dayNumber(store.get(G.key + ":examdate", null)), t = /^(\d{2}):(\d{2})/.exec($("#ex-cal-time").value || "") || [0, "19", "00"];
+  if (dn == null || dn - today() < 2) return;
+  calSave(G.slug + "-study.ics", icsFile([[
+    "UID:" + G.slug + "-study@study-guides", "DTSTART:" + icsDay(today() + 1) + "T" + t[1] + t[2] + "00", "DURATION:PT45M",
+    "RRULE:FREQ=DAILY;UNTIL=" + icsDay(dn - 1) + "T235959", "SUMMARY:" + icsEsc("Study " + G.code),
+    "DESCRIPTION:" + icsEsc("Today's study, about 45 minutes: " + guideUrl()),
+    "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsEsc("Time to study " + G.code), "TRIGGER:PT0M", "END:VALARM"
+  ]]), "Your daily study time is ready (every day until the day before the exam).");
+}
+$("#ex-cal-exam").addEventListener("click", calExam);
+$("#ex-cal-daily").addEventListener("click", calDaily);
 /* dates for the plan days still to do, spread over the time left */
 function paintPlanDates(){
   $$(".day .when", planBox).forEach(function(x){ x.parentNode.removeChild(x); });

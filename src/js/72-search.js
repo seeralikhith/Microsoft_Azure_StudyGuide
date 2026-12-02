@@ -28,13 +28,14 @@ function renderSearch(){
   var raw = $("#search-q").value, q = raw.trim().toLowerCase(), box = $("#search-res"); box.innerHTML = "";
   if (!inGuideNow() || searchScope === "all") { renderAllSearch(box, raw); return; }
   if (!q) {
+    say("search-say", "");
     box.appendChild(mk("p", "sr-h", "Try one of these in " + G.code));
     var sg = mk("div", "sugg");
     (G.sugg || []).forEach(function(w){ var b = mk("button", "chip", w); b.type = "button"; b.addEventListener("click", function(){ $("#search-q").value = w; renderSearch(); $("#search-q").focus(); }); sg.appendChild(b); });
     box.appendChild(sg); return;
   }
   var res = runSearch(raw);
-  if (!res.length) { box.appendChild(mk("p", "sr-none", "No matches for “" + raw.trim() + "” in " + G.code + ". Try a shorter word.")); return; }
+  if (!res.length) { var none = "No matches for “" + raw.trim() + "” in " + G.code + ". Try a shorter word."; box.appendChild(mk("p", "sr-none", none)); say("search-say", none, 450); return; }
   res = searchKindFilter(box, res, renderSearch);
   box.appendChild(srHead(res.length + (res.length === 1 ? " match" : " matches") + " in " + G.code));
   res.forEach(function(it){
@@ -54,7 +55,7 @@ function openSearch(){
 }
 function closeSearch(){
   var s = $("#search"); if (s.hidden) return;
-  s.hidden = true; document.body.style.overflow = "";
+  s.hidden = true; document.body.style.overflow = ""; say("search-say", "");
   if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
 }
 $("#search-open").addEventListener("click", openSearch);
@@ -63,7 +64,7 @@ $("#search").addEventListener("click", function(e){ if (e.target === e.currentTa
 $("#search-q").addEventListener("input", renderSearch);
 $("#search-q").addEventListener("keydown", function(e){ if (e.key === "Enter") { var f = $("#search-res .sr"); if (f) { e.preventDefault(); f.click(); } } });
 /* the count of matches, and (where there is a keyboard) how to open one */
-function srHead(text){ var p = mk("p", "sr-h", text); p.appendChild(mk("span", "h-mouse", " · Enter opens the first, ↓ goes through them")); return p; }
+function srHead(text){ say("search-say", text, 450); var p = mk("p", "sr-h", text); p.appendChild(mk("span", "h-mouse", " · Enter opens the first, ↓ goes through them")); return p; }
 /* ↓ and ↑ move from the search box through the results and back; Enter opens the one with focus */
 $("#search").addEventListener("keydown", function(e){
   if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;

@@ -10,7 +10,7 @@
 .search-btn{grid-area:search; font:inherit; font-size:.875rem; display:inline-flex; align-items:center; gap:8px; padding:7px 9px 7px 11px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink-2); cursor:pointer; justify-self:end}
 .search-btn:hover{border-color:var(--ink-2); color:var(--ink)}
 .search-btn svg{width:16px; height:16px; flex:none}
-kbd{font-family:var(--f-mono); font-size:.72rem; border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 5px; background:var(--surface); color:var(--ink-2); line-height:1.5}
+kbd{font-family:var(--f-mono); font-size:.75rem; border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 5px; background:var(--surface); color:var(--ink-2); line-height:1.5}
 @media (max-width:53.75em){
   .topbar .wrap{grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"brand search" "tabs tabs"; gap:4px 12px; padding-block:8px 6px; min-height:0}
   .tabs{justify-self:stretch; margin-left:-8px}
@@ -72,7 +72,7 @@ kbd{font-family:var(--f-mono); font-size:.72rem; border:1px solid var(--line); b
 .toc li.current button{color:var(--ink); font-weight:600}
 .toc li.current button b{color:var(--accent)}
 .keys{background:var(--accent-soft); border-radius:10px; padding:12px 16px; display:flex; flex-direction:column; gap:6px; font-size:.95rem}
-.keys .lbl{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:500}
+.keys .lbl{font-family:var(--f-mono); font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:500}
 .keys ul{margin:0; padding-left:1.15rem; display:flex; flex-direction:column; gap:4px}
 article.quick .obj > :not(.ohead):not(.keys):not(.trap):not(.tip):not(.ofoot){display:none}
 article.quick .obj{gap:12px; padding-block:22px}
@@ -91,7 +91,7 @@ article.quick .obj{gap:12px; padding-block:22px}
 .fc-stats .k{color:var(--good)} .fc-stats .l{color:var(--trap)}
 .fc.instant .fc-inner{transition:none}
 .face .hint.center{text-align:center}
-.ktag{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--good); font-weight:500}
+.ktag{font-family:var(--f-mono); font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:var(--good); font-weight:500}
 .fc-actions{display:grid; gap:10px}
 .fc-actions .btn{justify-content:center; padding:14px 16px; font-size:1rem}
 .btn.learn{background:var(--trap-soft); border-color:var(--trap-line); color:var(--trap)}
@@ -142,9 +142,9 @@ article.quick .obj{gap:12px; padding-block:22px}
 .sr:hover,.sr:focus-visible{background:var(--surface-2)}
 .sr b{font-weight:600}
 .sr span{font-size:.88rem; color:var(--ink-2)}
-.sr em{font-style:normal; font-family:var(--f-mono); font-size:.7rem; color:var(--dc); text-transform:uppercase; letter-spacing:.06em}
+.sr em{font-style:normal; font-family:var(--f-mono); font-size:.75rem; color:var(--dc); text-transform:uppercase; letter-spacing:.06em}
 .sr mark{background:var(--accent-soft); color:inherit; border-radius:2px; padding:0 1px}
-.sr-h{font-family:var(--f-mono); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2); padding:10px 12px 4px}
+.sr-h{font-family:var(--f-mono); font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2); padding:10px 12px 4px}
 .sr-none{padding:14px 12px; color:var(--ink-2); font-size:.92rem}
 .sugg{display:flex; flex-wrap:wrap; gap:6px; padding:4px 12px 10px}
 

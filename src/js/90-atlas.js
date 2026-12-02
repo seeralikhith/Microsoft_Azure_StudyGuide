@@ -106,7 +106,10 @@ function atBuild(){
   head.appendChild(mk("p", "eyebrow", "Azure services atlas · " + a.services.length + " services"));
   head.appendChild(mk("h1", null, "Every Azure service at a glance"));
   head.appendChild(mk("p", "lead", "A short glossary for each service with its status, renames and successors. Select a service to see its lineage."));
-  head.appendChild(mk("p", "small muted", "Statuses and dates reflect Microsoft announcements known as of " + a.asOf + "; a service marked retiring shows as retired once its date passes. Confirm current details on Azure Updates and Microsoft Learn."));
+  var note = mk("p", "small muted"); // phones get the short version
+  note.appendChild(mk("span", "at-note-l", "Statuses and dates reflect Microsoft announcements known as of " + a.asOf + "; a service marked retiring shows as retired once its date passes. Confirm current details on Azure Updates and Microsoft Learn."));
+  note.appendChild(mk("span", "at-note-s", "Statuses and dates as of " + a.asOf + ". Confirm them on Azure Updates."));
+  head.appendChild(note);
   wrap.appendChild(head);
   var filters = mk("div", "at-filters"); filters.id = "at-filters";
   var stats = mk("div", "at-stats");

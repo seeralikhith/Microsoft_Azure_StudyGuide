@@ -42,8 +42,8 @@
 .svc.is-retired{background:var(--surface-2); border-style:dashed; border-left-style:solid}
 .svc.is-retired .svc-n{color:var(--ink-2)}
 .svc-top{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap}
-.svc-st{font-family:var(--f-mono); font-size:.72rem; font-weight:500; letter-spacing:.04em; text-transform:uppercase; padding:2px 8px; border-radius:99px; color:var(--sc); border:1px solid var(--sc); white-space:nowrap}
-.svc-cat{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.04em; text-transform:uppercase; color:var(--cc); min-width:0; overflow-wrap:anywhere}
+.svc-st{font-family:var(--f-mono); font-size:.75rem; font-weight:500; letter-spacing:.04em; text-transform:uppercase; padding:2px 8px; border-radius:99px; color:var(--sc); border:1px solid var(--sc); white-space:nowrap}
+.svc-cat{font-family:var(--f-mono); font-size:.75rem; letter-spacing:.04em; text-transform:uppercase; color:var(--cc); min-width:0; overflow-wrap:anywhere}
 .svc-n{font-family:var(--f-display); font-size:1.08rem; line-height:1.25}
 .svc-d{font-size:.875rem; color:var(--ink-2); line-height:1.45}
 .svc-lin{font-size:.8rem; font-weight:500; color:var(--ink); border-top:1px dashed var(--line); padding-top:6px; margin-top:auto}
@@ -105,7 +105,7 @@ body.sheet-open{overflow:hidden}
 .at-sheet h2{font-size:clamp(1.4rem, 4vw, 1.9rem); margin:0}
 .sh-badges{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
 .sh-date{font-size:.88rem; color:var(--ink-2)}
-.sh-exam{font-family:var(--f-mono); font-size:.72rem; padding:2px 8px; border-radius:6px; background:var(--accent-soft); color:var(--accent); font-weight:600}
+.sh-exam{font-family:var(--f-mono); font-size:.75rem; padding:2px 8px; border-radius:6px; background:var(--accent-soft); color:var(--accent); font-weight:600}
 .sh-d{margin:0; font-size:1.02rem; line-height:1.55}
 .sh-note{margin:0; font-size:.92rem; padding:10px 12px; border-radius:10px; background:var(--tip-soft); border:1px solid var(--tip-line)}
 .sh-h{font-size:1rem; margin:8px 0 0; text-transform:uppercase; letter-spacing:.06em; font-family:var(--f-mono); color:var(--ink-2)}
@@ -125,7 +125,7 @@ body.sheet-open{overflow:hidden}
 .svc-ic.lg .svc-glyph{width:28px; height:28px; right:-7px; bottom:-7px}
 .svc-ic.lg .svc-glyph svg{width:16px; height:16px}
 .svc-ic.sm{--sz:32px; border-radius:9px}
-.svc-ic.sm b,.svc-ic.sm[data-len] b{font-size:.72rem}
+.svc-ic.sm b,.svc-ic.sm[data-len] b{font-size:.75rem}
 .svc-ic.sm[data-len="4"]{width:auto; min-width:var(--sz); padding:0 5px}
 .svc-ic.sm .svc-glyph{display:none}
 .svc-ic.is-retired{filter:grayscale(.75); opacity:.8}

@@ -16,7 +16,7 @@
 }
 /* 4K and wider at 100% scaling */
 @media (min-width:187.5em){
-  html{font-size:137.5%}
+  html{font-size:calc(var(--ts, 1) * 137.5%)}
   .wrap{max-width:1800px}
 }
 /* fifth domain colour (DP-300 has five skill areas) */
@@ -30,7 +30,7 @@
 .check-inline{min-height:28px}
 .review-link{padding-block:3px}
 .brand{min-height:32px}
-.lvl,.gstatus,.day .up,.spectrum em{font-size:.72rem}
+.lvl,.gstatus,.day .up,.spectrum em{font-size:.75rem}
 @media (max-width:25em){body:not(.hub) .brand{min-width:32px; justify-content:center}}
 @media (pointer:coarse){
   .toc-dh button,.check-inline{min-height:40px}
