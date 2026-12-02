@@ -45,6 +45,7 @@ article{min-width:0; max-width:780px}
 .callout .lbl{font-family:var(--f-mono); font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; font-weight:500}
 .trap{background:var(--trap-soft); border-color:var(--trap-line)} .trap .lbl{color:var(--trap)}
 .tip{background:var(--tip-soft); border-color:var(--tip-line)} .tip .lbl{color:var(--tip)}
+.found{background:var(--accent-soft); border-color:var(--accent)} .found .lbl{color:var(--accent)} .found p{margin:0} /* DP-900's foundations track */
 
 /* tables */
 .tw{overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--surface)}

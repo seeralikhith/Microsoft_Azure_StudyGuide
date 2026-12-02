@@ -4,11 +4,21 @@
     <div class="dmeta"><span class="dchip">Domain 1</span><span class="dweight">25–30% of the exam</span></div>
     <h2>Describe core data concepts</h2>
     <p class="dsum">The vocabulary the rest of the exam is built on: what shape data comes in, where it is stored, the two big workload types, and who does what.</p>
+    <aside class="callout found" aria-labelledby="found-h">
+      <span class="lbl" id="found-h">Foundations path</span>
+      <p>Half of DP-900 is knowledge you'll use in any data job, on any cloud; the other half is Azure product names. If you want strong foundations, not only a pass, spend most of your time on the first group.</p>
+      <p><strong>Master these:</strong> <a href="#dp-900-o-2-1">2.1 Relational concepts</a> (and SQL beyond the exam), <a href="#dp-900-o-1-3">1.3 Data workloads</a>, <a href="#dp-900-o-1-1">1.1 Ways to represent data</a> with <a href="#dp-900-o-1-2">1.2 Data storage</a>, <a href="#dp-900-o-4-1">4.1 Large-scale analytics</a> and the data model in <a href="#dp-900-o-4-3">4.3 Power BI</a>. Each has an <em>On the job</em> box.</p>
+      <p><strong>Understand the ideas:</strong> <a href="#dp-900-o-4-2">4.2 Real-time analytics</a>, <a href="#dp-900-o-3-2">3.2 Cosmos DB</a> (the NoSQL models, partitioning, consistency) and <a href="#dp-900-o-1-4">1.4 Roles</a>.</p>
+      <p><strong>Know for the exam:</strong> <a href="#dp-900-o-2-2">2.2 Azure SQL options</a>, <a href="#dp-900-o-3-1">3.1 Azure Storage</a> and the service names in domain 4. Facts to look up, not skills.</p>
+      <p><strong>Not in DP-900, but every data professional needs:</strong> SQL joins, GROUP BY, CTEs and window functions; Python with pandas; data quality checks (nulls, duplicates, loads you can safely rerun); dimensional modelling (the grain of a fact table, slowly changing dimensions); Git; and access, privacy and lineage basics.</p>
+      <p><strong>Then build something:</strong> load a few CSV files into a lake, turn them into Parquet tables in a star schema, and report on them in Power BI.</p>
+    </aside>
   </header>
 
   <div class="obj" id="o-1-1" data-short="Ways to represent data">
     <div class="ohead"><span class="onum">1.1</span><h3>Describe ways to represent data</h3></div>
     <div class="keys"><span class="lbl">Key points</span><ul><li><strong>Structured</strong>: a fixed schema shared by every row (SQL tables, CSV).</li><li><strong>Semi-structured</strong>: field names travel with each record and can vary (JSON, XML).</li><li><strong>Unstructured</strong>: no schema at all (images, video, PDFs).</li></ul></div>
+    <div class="callout found"><span class="lbl">On the job</span><p>Every pipeline starts by asking what shape the data is in. Semi-structured JSON from APIs is the everyday case: practise flattening nested fields into tables, and deciding which fields deserve their own columns.</p></div>
     <p class="covers"><b>Outline:</b> features of structured, semi-structured and unstructured data.</p>
     <p>Data is a collection of facts about <strong>entities</strong> (a customer, an order, a sensor) and their <strong>attributes</strong> (name, date, temperature). How rigidly those attributes are defined decides which of three shapes the data takes.</p>
     <div class="tw"><table class="tbl wide">
@@ -35,6 +45,7 @@
   <div class="obj" id="o-1-2" data-short="Options for data storage">
     <div class="ohead"><span class="onum">1.2</span><h3>Identify options for data storage</h3></div>
     <div class="keys"><span class="lbl">Key points</span><ul><li>CSV, JSON and XML are text. Avro is row-based binary. Parquet and ORC are columnar binary, built for analytics.</li><li>NoSQL comes in four types: key-value, document, column-family and graph.</li><li>Match the store to the job: Azure SQL for relational, Cosmos DB for global NoSQL, Blob for files, Azure Files for SMB shares, ADLS Gen2 for data lakes.</li></ul></div>
+    <div class="callout found"><span class="lbl">On the job</span><p>Choosing a file format is a daily decision. Parquet is the default for analytics because a query reads only the columns it needs; CSV is for exchange. Try it: save the same table as CSV and as Parquet, then compare their size and how fast a query reads one column.</p></div>
     <p class="covers"><b>Outline:</b> common file formats, features of common data stores including databases, and Azure datastores for common use cases.</p>
     <p>Data is persisted either in <strong>files</strong> (in a file system, blob store or data lake) or in a <strong>database</strong> that manages structure, indexing and querying for you.</p>
     <h4>Common file formats</h4>
@@ -80,6 +91,7 @@
   <div class="obj" id="o-1-3" data-short="Common data workloads">
     <div class="ohead"><span class="onum">1.3</span><h3>Describe common data workloads</h3></div>
     <div class="keys"><span class="lbl">Key points</span><ul><li><strong>OLTP</strong> records events: many small writes, normalized, protected by ACID transactions.</li><li><strong>OLAP</strong> analyzes history: large reads and aggregations over denormalized star schemas.</li><li>ACID stands for Atomicity, Consistency, Isolation, Durability.</li></ul></div>
+    <div class="callout found"><span class="lbl">On the job</span><p>Most design questions come back to this split. Systems that record events (OLTP) are normalized and protected by ACID transactions; systems that analyse history (OLAP) are denormalized into star schemas and read by column. Knowing which one you're building settles the schema, the storage and the indexes.</p></div>
     <p class="covers"><b>Outline:</b> features of transactional workloads and of analytical workloads.</p>
     <h4>Transactional workloads (OLTP)</h4>
     <p>Online transaction processing records business events as they happen: a sale, a payment, a stock movement. Many users perform small, fast reads and writes at the same time. Data is usually <strong>normalized</strong>, and every change runs inside a <strong>transaction</strong> that follows ACID rules.</p>
@@ -142,6 +154,7 @@
   <div class="obj" id="o-2-1" data-short="Relational concepts">
     <div class="ohead"><span class="onum">2.1</span><h3>Describe relational concepts</h3></div>
     <div class="keys"><span class="lbl">Key points</span><ul><li>Tables of rows and columns. A primary key identifies each row; a foreign key links to another table.</li><li>Normalization stores each fact once, at the cost of more joins.</li><li>DDL defines objects, DML works with rows, DCL manages permissions.</li><li>Views are saved queries, stored procedures are saved code, indexes speed up lookups.</li></ul></div>
+    <div class="callout found"><span class="lbl">On the job</span><p>SQL is the most used skill in data work, and the exam only scratches it. Go further: every kind of join, GROUP BY with HAVING, subqueries and CTEs, and window functions (ROW_NUMBER, LAG, running totals). Practise on a real dataset every day until queries come naturally.</p></div>
     <p class="covers"><b>Outline:</b> features of relational data, normalization, common SQL statements and common database objects.</p>
     <h4>Features of relational data</h4>
     <ul class="list">
@@ -381,6 +394,7 @@ g.V().hasLabel('employee').has('name','Sam').in('reportsTo').values('name')</cod
   <div class="obj" id="o-4-1" data-short="Large-scale analytics">
     <div class="ohead"><span class="onum">4.1</span><h3>Describe common elements of large-scale analytics</h3></div>
     <div class="keys"><span class="lbl">Key points</span><ul><li>Data flows from sources, through ingestion (ETL or ELT), into a store, then a model, then visuals.</li><li>Warehouse: tables, schema on write. Lake: files, schema on read. Lakehouse: both, via Delta Lake.</li><li>Microsoft Fabric is the unified SaaS platform on OneLake. Azure Databricks is the Apache Spark platform.</li></ul></div>
+    <div class="callout found"><span class="lbl">On the job</span><p>This is how modern data platforms are built, on any cloud: land raw files in a lake, transform them (ELT), and serve clean tables from a lakehouse or warehouse. Learn the layers (raw, cleaned, ready to report) and why Delta tables add transactions to plain Parquet files.</p></div>
     <p class="covers"><b>Outline:</b> data ingestion and processing, analytical data stores, and Microsoft cloud services for large-scale analytics including Azure Databricks and Microsoft Fabric.</p>
     <div class="flow" aria-label="Large-scale analytics architecture">
       <div class="step"><b>Sources</b><span>OLTP databases, SaaS apps, files, devices</span></div>
@@ -496,6 +510,7 @@ GROUP BY DeviceId, TumblingWindow(minute, 5)</code></pre>
   <div class="obj" id="o-4-3" data-short="Power BI">
     <div class="ohead"><span class="onum">4.3</span><h3>Describe data visualization in Microsoft Power BI</h3></div>
     <div class="keys"><span class="lbl">Key points</span><ul><li>Author in Power BI Desktop, publish and share in the Power BI service, view anywhere including mobile.</li><li>Models have measures (numbers to aggregate), dimensions (ways to slice) and hierarchies (drill-down).</li><li>Choose visuals by question: trend → line, compare → bar, one number → card, correlation → scatter.</li></ul></div>
+    <div class="callout found"><span class="lbl">On the job</span><p>A good model makes reports correct and fast. Learn to choose the grain of a fact table (one row per what?), keep descriptions in dimension tables, and write measures instead of storing totals. The same star schema works in any BI tool.</p></div>
     <p class="covers"><b>Outline:</b> capabilities of Power BI, features of data models in Power BI, and choosing appropriate visualizations.</p>
     <h4>Capabilities and components</h4>
     <div class="flow" aria-label="Power BI workflow">
