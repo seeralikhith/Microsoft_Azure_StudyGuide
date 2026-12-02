@@ -1,4 +1,14 @@
 /* ================= global clicks and keys ================= */
+/* "?" lists the keyboard shortcuts (a modal dialog: Esc or Close returns focus to where it was) */
+var keysDlg = $("#keys");
+function openKeys(){ if (keysDlg.open) return; if (keysDlg.showModal) keysDlg.showModal(); else keysDlg.setAttribute("open", ""); }
+function closeKeys(){ if (keysDlg.close) keysDlg.close(); else keysDlg.removeAttribute("open"); }
+$("#keys-close").addEventListener("click", closeKeys);
+keysDlg.addEventListener("click", function(e){ // a click on the dimmed backdrop, outside the box
+  var r = keysDlg.getBoundingClientRect();
+  if (e.target === keysDlg && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) closeKeys();
+});
+$("#keys-open").addEventListener("click", openKeys);
 document.addEventListener("click", function(e){
   var t = e.target; if (!t || !t.closest) return;
   var qm = t.closest("[data-qmode]");
@@ -20,16 +30,19 @@ document.addEventListener("click", function(e){
 document.addEventListener("keydown", function(e){
   var tag = (e.target && e.target.tagName) || "";
   var typing = tag === "TEXTAREA" || tag === "SELECT" || (tag === "INPUT" && e.target.type !== "radio" && e.target.type !== "checkbox") || (e.target && e.target.isContentEditable);
+  if (keysDlg.open) return; // the dialog handles its own keys (Esc closes it)
   if (!$("#search").hidden) { if (e.key === "Escape") { closeSearch(); e.preventDefault(); } return; }
   if ((e.key === "/" && !typing) || ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K"))) { openSearch(); e.preventDefault(); return; }
+  if (e.key === "?" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) { openKeys(); e.preventDefault(); return; }
   if (typing || e.altKey || e.ctrlKey || e.metaKey) return;
   if (current === "flashcards") fcKey(e, tag);
   else if (current === "practice" && qzScreen === "run") qzKey(e, tag);
 });
 /* scroll progress bar, header shadow, and a button back to the top of a long page */
-var totop = $("#totop"), sprogBar = $("#sprog i"), topQueued = false, totopRoom = false;
+var totop = $("#totop"), sprogBar = $("#sprog i"), topQueued = false, totopRoom = false, topLastY = 0, topGoingUp = false;
 function paintTop(){
   var de = document.documentElement, max = Math.max(0, de.scrollHeight - window.innerHeight), y = window.scrollY;
+  if (Math.abs(y - topLastY) > 8) { topGoingUp = y < topLastY; topLastY = y; } // which way the page last moved
   var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
   sprogBar.style.transform = "scaleX(" + p.toFixed(4) + ")";
   $("#sprog").classList.toggle("on", max > 200);
@@ -37,9 +50,10 @@ function paintTop(){
   // while answering or flipping cards the button would sit next to "Next", so it stays away
   var busy = current === "flashcards" || (current === "practice" && (qzScreen === "run" || qzScreen === "mock"));
   // one way only, back to the top, and only well down a long page (two screens), so it rarely covers text;
-  // phones get a small round ↑
+  // phones get a small round ↑ that shows while you scroll back up (reading down, it would sit on the
+  // buttons at the right edge, such as each objective's fold button)
   var phone = window.matchMedia && window.matchMedia("(max-width: 40em)").matches;
-  var show = !busy && max > 700 && y > window.innerHeight * 2;
+  var show = !busy && max > 700 && y > window.innerHeight * 2 && (!phone || topGoingUp || document.activeElement === totop);
   totop.hidden = !show; totop.classList.toggle("mini", phone);
   // on a page long enough for the button, its corner is kept clear for keyboard focus before it appears
   // (it shows only after the browser has scrolled a newly focused control into view)

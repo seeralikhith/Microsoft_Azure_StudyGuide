@@ -24,7 +24,9 @@
 /* two-column widths: a lone last card spans the row and lays out side by side instead of leaving a gap */
 .tier{container-type:inline-size}
 @container (min-width:39em) and (max-width:58.9em){
-  .gstack .gcard:last-child:nth-child(odd){grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:16px 28px; align-items:end}
+  .gstack .gcard:last-child:nth-child(odd){grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:16px 28px; align-items:end; position:relative}
+  /* its "Guide ready" label stays in the top corner, where the other cards have it */
+  .gstack .gcard:last-child:nth-child(odd) .gstatus{position:absolute; top:20px; right:20px}
 }
 /* narrow cards (small phones, large text): stats become a list so numbers never break */
 .gstack .gcard{container-type:inline-size}

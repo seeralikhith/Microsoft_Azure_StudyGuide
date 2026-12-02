@@ -188,6 +188,7 @@ async (opts) => {
           await settleScroll();
           mustSee(g + '-practice feedback', '#qz-q', 'the start of the question, once checked', true);
           mustSee(g + '-practice feedback', '#qz-check', '"Next question" without scrolling');
+          mustSee(g + '-practice feedback', '#qz-feedback b', 'the verdict that starts the explanation, once checked', true);
           await check(g + '-practice feedback');
         }
         $('#qz-check').click(); await wait(20);
@@ -256,7 +257,8 @@ async (opts) => {
     per.value = '20'; per.dispatchEvent(new Event('change', { bubbles: true }));
     await go('guides'); await check('hub with progress');
     // the back-to-top button appears two screens down a long page
-    await go('dp-300-notes', 250); scrollTo({ top: Math.max(2500, H * 2.5), behavior: 'instant' }); for (let i = 0; i < 20 && $('#totop').hidden; i++) await wait(100);
+    // (on phones it shows while scrolling back up)
+    await go('dp-300-notes', 250); scrollTo({ top: Math.max(2700, H * 2.8), behavior: 'instant' }); await wait(150); scrollTo({ top: Math.max(2500, H * 2.5), behavior: 'instant' }); for (let i = 0; i < 20 && $('#totop').hidden; i++) await wait(100);
     if ($('#totop').hidden && scrollY > H * 2) add('dp-300-notes', 'state', 'back-to-top button not shown after scrolling'); await check('notes scrolled', { noCover: true });
   }
   $('#search-open').click(); const q = $('#search-q'); q.value = 'data'; q.dispatchEvent(new Event('input')); await wait(120);

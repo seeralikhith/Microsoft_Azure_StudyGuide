@@ -66,6 +66,10 @@
         <div class="due exams" id="g-exams" hidden><b>Upcoming exams</b><div class="chips" id="g-exams-list"></div></div>
       </div>
     </div>
+    <div class="keep-note" id="keep-note" hidden>
+      <p id="keep-text">Your progress is saved only in this browser.</p>
+      <div class="row"><button class="btn sm primary" type="button" id="keep-backup">Back up now</button><button class="linkish" type="button" id="keep-later">Not now</button></div>
+    </div>
     <section class="tour" id="tour" aria-labelledby="tour-title" hidden>
       <p class="eyebrow" id="tour-step"></p><h3 id="tour-title"></h3><p id="tour-text"></p>
       <div class="row"><button class="btn sm primary" type="button" id="tour-next">Next</button><button class="btn sm" type="button" id="tour-back">Back</button><button class="linkish" type="button" id="tour-skip">Skip the tour</button></div>
@@ -151,7 +155,7 @@
       <div class="tool-tile"><b>New here?</b><span class="small muted">A four-step look at what the site can do.</span><button class="btn sm" type="button" id="tour-again">Take the tour</button></div>
     </div>
   <section class="backup" id="backup" aria-labelledby="bk-h" hidden>
-    <div class="bk-head"><div><h3 id="bk-h">Your progress</h3><p class="small muted">Saved in this browser only. Export it to keep a copy or move it to another device.</p></div>
+    <div class="bk-head"><div><h3 id="bk-h">Your progress</h3><p class="small muted">Saved in this browser only. Export it to keep a copy or move it to another device. <span id="bk-last"></span></p></div>
       <div class="row"><button class="btn sm" type="button" id="bk-export">Export progress</button><button class="btn sm" type="button" id="bk-import">Import progress</button></div></div>
     <div class="bk-panel" id="bk-panel" hidden>
       <p class="small" id="bk-msg" aria-live="polite"></p>
@@ -462,10 +466,10 @@
       <div class="qz-card">
         <p class="eyebrow" id="qz-res-label">Your result</p>
         <div class="score"><span class="score-big" id="qz-pct">0%</span><div><p class="verdict" id="qz-verdict"></p><p class="small muted" id="qz-raw"></p></div></div>
-        <p class="small muted">The real exam reports a scaled score where 700 passes; that isn't the same as 70% correct. Aim for 80% or more here before you book.</p>
-        <h3 class="res-h">By exam area</h3>
+        <p class="small muted" id="qz-scaled">The real exam reports a scaled score where 700 passes; that isn't the same as 70% correct. Aim for 80% or more here before you book.</p>
+        <h3 class="res-h" id="qz-bd-h">By exam area</h3>
         <div class="bd" id="qz-bd"></div>
-        <div class="row"><button class="btn primary" type="button" id="qz-retry-missed">Retry the ones I missed</button><button class="btn" type="button" id="qz-choose">Choose another set</button></div>
+        <div class="row"><button class="btn primary" type="button" id="qz-tick" hidden>Tick “I can explain this”</button><button class="btn primary" type="button" id="qz-retry-missed">Retry the ones I missed</button><a class="btn" id="qz-to-notes" href="#guides" hidden>Back to the notes</a><button class="btn" type="button" id="qz-choose">Choose another set</button></div>
         <h3 class="res-h" id="qz-missed-h">Review what you missed</h3>
         <div class="missed" id="qz-missed"></div>
       </div>
@@ -500,6 +504,7 @@
         <li><a href="#services">Azure services atlas</a></li>
         <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/" target="_blank" rel="noopener">Official study guides <span aria-hidden="true">↗</span></a></li>
         <li><button type="button" class="ft-link" id="ft-top">Back to top <span aria-hidden="true">↑</span></button></li>
+        <li class="h-mouse"><button type="button" class="ft-link" id="keys-open">Keyboard shortcuts <kbd>?</kbd></button></li>
       </ul></nav>
     </div>
     <div class="ft-bottom">
@@ -509,6 +514,30 @@
 </footer>
 <div class="sprog" id="sprog" aria-hidden="true"><i></i></div>
 
+<dialog class="keys-dialog" id="keys" aria-labelledby="keys-h">
+  <div class="keys-head"><h2 id="keys-h">Keyboard shortcuts</h2><button class="btn sm" type="button" id="keys-close">Close</button></div>
+  <dl class="keys-list">
+    <div><dt><kbd>/</kbd> or <kbd>Ctrl</kbd> <kbd>K</kbd></dt><dd>Search</dd></div>
+    <div><dt><kbd>?</kbd></dt><dd>This list</dd></div>
+    <div><dt><kbd>Esc</kbd></dt><dd>Close search, a menu or this list</dd></div>
+  </dl>
+  <h3>Flashcards</h3>
+  <dl class="keys-list">
+    <div><dt><kbd>Space</kbd></dt><dd>Turn the card</dd></div>
+    <div><dt><kbd>1</kbd> / <kbd>2</kbd></dt><dd>Still learning / I knew it</dd></div>
+    <div><dt><kbd>←</kbd> / <kbd>→</kbd></dt><dd>Previous card / show the answer</dd></div>
+  </dl>
+  <h3>Practice questions</h3>
+  <dl class="keys-list">
+    <div><dt><kbd>A</kbd> to <kbd>F</kbd></dt><dd>Choose an answer</dd></div>
+    <div><dt><kbd>Enter</kbd></dt><dd>Check, then go to the next question</dd></div>
+  </dl>
+  <h3>Search</h3>
+  <dl class="keys-list">
+    <div><dt><kbd>↓</kbd> / <kbd>↑</kbd></dt><dd>Move through the results</dd></div>
+    <div><dt><kbd>Enter</kbd></dt><dd>Open the first result, or the one with focus</dd></div>
+  </dl>
+</dialog>
 <div class="search" id="search" hidden>
   <div class="search-box" role="dialog" aria-modal="true" aria-label="Search the guide">
     <div class="search-in">

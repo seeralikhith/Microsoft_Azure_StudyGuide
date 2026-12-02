@@ -567,7 +567,7 @@ module.exports = {
    "a": [
     2
    ],
-   "x": "Parquet (like ORC) stores data by column, so a query reads only the columns it needs. Avro is row-based and suits write-heavy or streaming serialization."
+   "x": "Parquet (like ORC) stores data by column and compresses well, so a query reads only the columns it needs. Avro is row-based, which suits write-heavy and streaming serialization, and CSV and JSON are plain text read row by row."
   },
   {
    "d": 1,
@@ -597,7 +597,7 @@ module.exports = {
    "a": [
     1
    ],
-   "x": "Many small, concurrent writes that must follow ACID rules are the signature of a transactional workload."
+   "x": "Many small, concurrent writes that must each be all-or-nothing (ACID) mark a transactional (OLTP) workload. Analytical and batch workloads read large amounts of history, and streaming analytics analyzes events as they arrive instead of recording them."
   },
   {
    "d": 1,
@@ -612,7 +612,7 @@ module.exports = {
    "a": [
     0
    ],
-   "x": "Atomicity makes the transaction one indivisible unit. If any part fails, the whole transaction is rolled back."
+   "x": "Atomicity makes a transaction one indivisible unit: if any part fails, the whole transaction is rolled back. Consistency keeps data valid by the database's rules, isolation separates concurrent transactions, and durability keeps committed changes."
   },
   {
    "d": 1,
@@ -627,7 +627,7 @@ module.exports = {
    "a": [
     2
    ],
-   "x": "Isolation keeps concurrent transactions from seeing or interfering with each other's uncommitted work."
+   "x": "Isolation keeps concurrent transactions from seeing or interfering with each other's unfinished work. Atomicity is about all-or-nothing, consistency about valid data, and durability about committed changes surviving a failure."
   },
   {
    "d": 1,
@@ -658,7 +658,7 @@ module.exports = {
    "a": [
     2
    ],
-   "x": "Operating databases, including availability, backup and restore, and security permissions, is the database administrator's job."
+   "x": "Running databases (availability, backup and restore, and permissions) is the database administrator's job. Data engineers build pipelines and data stores, analysts build reports, and data scientists build models."
   },
   {
    "d": 1,
@@ -673,7 +673,7 @@ module.exports = {
    "a": [
     0
    ],
-   "x": "Data engineers build ingestion and transformation pipelines and the stores that analytics runs on."
+   "x": "Data engineers build the ingestion and transformation pipelines and the stores that analytics runs on. Database administrators keep databases running and secure, and analysts work with the data once it has landed."
   },
   {
    "d": 1,
@@ -688,7 +688,7 @@ module.exports = {
    "a": [
     2
    ],
-   "x": "Data analysts explore and model data and present insights through reports and dashboards."
+   "x": "Data analysts explore and model data and present insights in reports and dashboards. Data engineers prepare the data analysts use, and database administrators run the databases it comes from."
   },
   {
    "d": 1,
@@ -703,7 +703,7 @@ module.exports = {
    "a": [
     1
    ],
-   "x": "Graph databases store entities as nodes (vertices) and relationships as edges, which makes traversing connections efficient."
+   "x": "Graph databases store entities as nodes (vertices) and relationships as edges, so following connections is fast. Tables linked by foreign keys are relational, and key-value pairs and column families are other NoSQL models."
   },
   {
    "d": 1,
@@ -718,22 +718,22 @@ module.exports = {
    "a": [
     0
    ],
-   "x": "A key-value store treats the value as opaque and is optimized for fast reads and writes by key."
+   "x": "A key-value store treats the value as opaque and is built for fast reads and writes by key, which is all a cart lookup needs. Graph and column-family stores add structure this app doesn't use, and a relational table needs a fixed schema."
   },
   {
    "d": 1,
    "s": "1.2",
    "q": "Which statement about CSV files is correct?",
    "o": [
-    "They are unstructured because they are plain text",
+    "They count as unstructured data, because they're plain text files",
     "They hold structured, delimited data that most tools can read",
-    "They are a columnar binary format",
+    "They store data in a compressed, columnar binary format, like Parquet",
     "They can't include a header row"
    ],
    "a": [
     1
    ],
-   "x": "CSV is delimited text with a consistent set of fields per line, so it is structured data. A header row is optional."
+   "x": "CSV is delimited text with the same fields on every line, so it is structured data even though it's plain text. It is row-based and uncompressed, unlike columnar Parquet, and a header row with the column names is optional."
   },
   {
    "d": 2,
@@ -748,7 +748,7 @@ module.exports = {
    "a": [
     1
    ],
-   "x": "A primary key holds a unique, non-null value for every row."
+   "x": "A primary key holds a unique, non-null value for every row. A foreign key points to a row in another table, an index speeds up lookups, and a view is a saved query."
   },
   {
    "d": 2,
@@ -808,7 +808,7 @@ module.exports = {
    "a": [
     2
    ],
-   "x": "Data Control Language statements manage permissions on database objects."
+   "x": "Data Control Language (DCL) statements such as GRANT, DENY and REVOKE manage permissions. DDL defines objects (CREATE, ALTER, DROP), DML reads and changes data (SELECT, INSERT, UPDATE, DELETE), and transaction control commits or rolls back work."
   },
   {
    "d": 2,
@@ -830,15 +830,15 @@ module.exports = {
    "s": "2.1",
    "q": "A developer runs DELETE FROM Product; with no WHERE clause. What happens?",
    "o": [
-    "Nothing, because a WHERE clause is required",
-    "Every row is removed, but the table still exists",
-    "The table and its definition are dropped",
-    "Only the first row is removed"
+    "Nothing happens, because DELETE requires a WHERE clause",
+    "Every row is removed, but the table itself still exists",
+    "The table and its definition are dropped from the database",
+    "Only the first row in the table is removed"
    ],
    "a": [
     1
    ],
-   "x": "Without a WHERE clause, DELETE removes every row. The table itself remains; DROP TABLE would remove it."
+   "x": "Without a WHERE clause, DELETE removes every row, but the empty table and its definition remain. DROP TABLE is the statement that removes the table itself, and no SQL statement needs a WHERE clause to run."
   },
   {
    "d": 2,
@@ -853,7 +853,7 @@ module.exports = {
    "a": [
     1
    ],
-   "x": "A view is a saved query you can select from as if it were a table."
+   "x": "A view is a saved SELECT query that you can query as if it were a table. A stored procedure runs code when called, a trigger runs code when data changes, and an index speeds up lookups."
   },
   {
    "d": 2,
@@ -868,22 +868,22 @@ module.exports = {
    "a": [
     2
    ],
-   "x": "A stored procedure encapsulates SQL logic that accepts parameters and runs with EXEC."
+   "x": "A stored procedure is named SQL code that accepts parameters and runs on the server with EXEC. A view is a saved query without parameters, an index speeds up lookups, and a primary key identifies each row."
   },
   {
    "d": 2,
    "s": "2.1",
    "q": "You add an index on the LastName column of a large table. Which statement is true?",
    "o": [
-    "Queries that filter on LastName can run faster, but inserts and updates do a little more work",
-    "The table no longer needs a primary key",
-    "Every query on the table becomes faster with no downside",
-    "The index replaces the table's data"
+    "Lookups by LastName get faster, but inserts and updates do a little more work",
+    "The table no longer needs a primary key, because the new index identifies each row",
+    "Every query on the table gets faster, and inserts and updates cost nothing extra",
+    "The index holds a full second copy of the table, so the original rows can go"
    ],
    "a": [
     0
    ],
-   "x": "Indexes speed up lookups on the indexed column but use storage and must be maintained on every insert, update and delete."
+   "x": "Like a book's index, it lets lookups by LastName skip most of the table. The cost is storage and upkeep: every insert, update and delete must change the index too. It doesn't replace the table's rows or its primary key."
   },
   {
    "d": 2,
@@ -907,13 +907,13 @@ module.exports = {
    "o": [
     "Azure SQL Database",
     "Azure SQL Managed Instance",
-    "SQL Server on Azure Virtual Machines",
+    "SQL Server on an Azure VM",
     "Azure Cosmos DB"
    ],
    "a": [
     2
    ],
-   "x": "Only the IaaS option, SQL Server on an Azure VM, gives you the operating system."
+   "x": "Only SQL Server on an Azure virtual machine (IaaS) gives you the operating system, so you pick the exact version and install other software. Managed Instance is very compatible with SQL Server but is a managed service with no OS access."
   },
   {
    "d": 2,
@@ -928,7 +928,7 @@ module.exports = {
    "a": [
     0
    ],
-   "x": "An elastic pool lets many databases share a set of resources, so quiet tenants subsidize busy ones within a fixed budget."
+   "x": "An elastic pool lets many databases share one set of resources, so quiet tenants make room for busy ones within a fixed budget. Managed Instance and VMs suit moving a whole server, and Table storage isn't a relational database."
   },
   {
    "d": 2,
@@ -959,7 +959,7 @@ module.exports = {
    "a": [
     1
    ],
-   "x": "Azure Database for PostgreSQL is managed community PostgreSQL. Azure SQL runs only the SQL Server engine."
+   "x": "Azure Database for PostgreSQL is managed community PostgreSQL, so the app keeps its engine while Azure handles patching, backups and high availability. Azure SQL runs only the SQL Server engine, and the other two options are NoSQL."
   },
   {
    "d": 2,
@@ -974,7 +974,7 @@ module.exports = {
    "a": [
     0
    ],
-   "x": "The serverless compute tier scales with demand and can auto-pause during inactivity, billing only for storage while paused."
+   "x": "The serverless tier scales compute with demand and pauses automatically when idle, so while paused you pay only for storage. None of the other options pauses on its own when the database goes idle."
   },
   {
    "d": 3,
@@ -989,7 +989,7 @@ module.exports = {
    "a": [
     2
    ],
-   "x": "Append blobs only allow new blocks to be added at the end. Archive is an access tier, not a blob type."
+   "x": "Append blobs only let you add blocks at the end, which suits logs. Block blobs suit files uploaded whole, page blobs back VM disks, and Archive is an access tier, not a blob type."
   },
   {
    "d": 3,
@@ -1004,7 +1004,7 @@ module.exports = {
    "a": [
     1
    ],
-   "x": "Page blobs are collections of 512-byte pages built for random read/write, which is what VM disks need."
+   "x": "Page blobs are collections of 512-byte pages built for random reads and writes, which is what VM disks need. Block blobs suit files uploaded whole, append blobs suit logs, and Cool is an access tier, not a blob type."
   },
   {
    "d": 3,
@@ -1019,22 +1019,22 @@ module.exports = {
    "a": [
     3
    ],
-   "x": "Archive has the lowest storage cost and a 180-day minimum. Its data is offline and must be rehydrated before reading, which can take hours."
+   "x": "Archive has the lowest storage cost (with a 180-day minimum). Its data is offline and must be rehydrated before reading, which can take hours. Cool and Cold cost more to store but can be read at once."
   },
   {
    "d": 3,
    "s": "3.1",
    "q": "A blob is in the Archive tier. What must happen before an application can read it?",
    "o": [
-    "Nothing; it can be read directly at a higher cost",
+    "Nothing; the app can read it directly, just at a higher cost per read",
     "It must be rehydrated to an online tier such as Hot or Cool",
-    "It must be copied to Azure Files",
-    "The storage account must be upgraded to premium"
+    "It must first be copied into an Azure Files share",
+    "The storage account must first be upgraded to premium"
    ],
    "a": [
     1
    ],
-   "x": "Archive blobs are offline. Rehydrate them to an online tier, or copy them to an online blob, before reading."
+   "x": "Archive blobs are offline: an app can't read one until it is rehydrated to an online tier (Hot, Cool or Cold) or copied to an online blob, which can take hours. Cool and Cold are the tiers you can read directly at a higher access cost."
   },
   {
    "d": 3,
@@ -1049,7 +1049,7 @@ module.exports = {
    "a": [
     1
    ],
-   "x": "ADLS Gen2 is Blob storage with the hierarchical namespace enabled, which adds real directories and POSIX-style ACLs."
+   "x": "ADLS Gen2 is Blob storage with the hierarchical namespace turned on, which adds real directories and POSIX-style ACLs. Geo-redundancy, static websites and File Sync are separate features that don't make it a data lake."
   },
   {
    "d": 3,
@@ -1064,7 +1064,7 @@ module.exports = {
    "a": [
     1
    ],
-   "x": "Azure Files provides managed file shares over SMB (and NFS) that mount like a network drive."
+   "x": "Azure Files provides managed file shares over SMB (and NFS) that mount like a network drive, so the app's file code doesn't change. Blob storage is reached through REST APIs, and Table storage and Cosmos DB store entities, not files."
   },
   {
    "d": 3,
@@ -1072,29 +1072,29 @@ module.exports = {
    "q": "In Azure Table storage, what uniquely identifies an entity?",
    "o": [
     "The Timestamp property",
-    "The partition key and row key together",
+    "PartitionKey plus RowKey",
     "An auto-increment ID column",
-    "A foreign key"
+    "A foreign key to a parent table"
    ],
    "a": [
     1
    ],
-   "x": "PartitionKey plus RowKey form the unique key of every entity."
+   "x": "Every entity has a PartitionKey and a RowKey, and together they form its unique key (and the fastest way to find it). Timestamp is set by the service on every change, and Table storage has no auto-increment columns or foreign keys."
   },
   {
    "d": 3,
    "s": "3.1",
    "q": "Which statement about Azure Table storage is true?",
    "o": [
-    "It supports joins and foreign keys between tables",
+    "It supports joins and foreign keys between its tables",
     "Entities in the same table can have different sets of properties",
-    "Every table needs a schema defined before data is inserted",
-    "It stores data as files in folders"
+    "Every table needs a fixed schema defined before any data is inserted",
+    "It stores each entity as a file inside a folder hierarchy"
    ],
    "a": [
     1
    ],
-   "x": "Table storage is schemaless NoSQL, so entities can carry different properties. It has no joins or foreign keys."
+   "x": "Table storage is a schemaless key-value store, so entities in one table can carry different properties. It has no joins, foreign keys or predefined schema, and it stores entities, not files."
   },
   {
    "d": 3,
@@ -1109,7 +1109,7 @@ module.exports = {
    "a": [
     1
    ],
-   "x": "Cosmos DB for MongoDB speaks the MongoDB wire protocol, so existing drivers and code keep working."
+   "x": "Cosmos DB for MongoDB speaks the MongoDB wire protocol, so existing drivers and code keep working. The NoSQL, Cassandra and Table APIs would each mean rewriting the data access code."
   },
   {
    "d": 3,
@@ -1117,14 +1117,14 @@ module.exports = {
    "q": "You're building a social app that must traverse relationships such as friends of friends. Which Azure Cosmos DB API fits best?",
    "o": [
     "Apache Gremlin",
-    "Table",
+    "Apache Cassandra",
     "MongoDB",
     "PostgreSQL"
    ],
    "a": [
     0
    ],
-   "x": "The Gremlin API is a graph database: vertices and edges, built for traversing relationships."
+   "x": "The Gremlin API is a graph database: people are vertices and friendships are edges, so traversals such as friends of friends are fast. Cassandra is wide-column, MongoDB stores documents, and PostgreSQL is relational, where this needs repeated joins."
   },
   {
    "d": 3,
@@ -1139,22 +1139,22 @@ module.exports = {
    "a": [
     3
    ],
-   "x": "Cosmos DB is schema-agnostic. It indexes whatever properties your items have without a predefined schema."
+   "x": "Cosmos DB is schema-agnostic: it indexes whatever properties your items have, with no schema defined first. Global distribution, automatic indexing and single-digit millisecond latency are all real features."
   },
   {
    "d": 3,
    "s": "3.2",
    "q": "Throughput in Azure Cosmos DB is measured in:",
    "o": [
-    "DTUs",
+    "Database transaction units (DTUs)",
     "Request units per second (RU/s)",
-    "IOPS only",
-    "vCores"
+    "Input/output operations per second (IOPS)",
+    "Virtual cores (vCores)"
    ],
    "a": [
     1
    ],
-   "x": "Every Cosmos DB operation costs request units. DTUs and vCores are Azure SQL Database purchase models."
+   "x": "Every Cosmos DB operation (a read, a write, a query) costs request units, and throughput is provisioned or autoscaled in RU/s. DTUs and vCores are purchase models of Azure SQL Database, and IOPS measures disk input and output."
   },
   {
    "d": 3,
@@ -1169,7 +1169,7 @@ module.exports = {
    "a": [
     0
    ],
-   "x": "Apache Cassandra is a column-family database, and the Cosmos DB Cassandra API supports CQL."
+   "x": "Apache Cassandra is a column-family (wide-column) database, and Cosmos DB for Apache Cassandra supports CQL. Gremlin is a graph API, NoSQL stores JSON documents, and Table stores key-value entities."
   },
   {
    "d": 3,
@@ -1184,22 +1184,22 @@ module.exports = {
    "a": [
     0
    ],
-   "x": "Cosmos DB for Table is compatible with Table storage SDKs and adds global distribution, guaranteed low latency and secondary indexes."
+   "x": "Cosmos DB for Table works with the existing Table storage SDKs and adds global distribution, guaranteed low latency and automatic secondary indexes. SQL Database and Gremlin would mean a new data model, and Azure Files stores files."
   },
   {
    "d": 4,
    "s": "4.1",
    "q": "How does ELT differ from ETL?",
    "o": [
-    "ELT loads raw data into the target store first and transforms it there using the store's compute",
-    "ELT never transforms data",
-    "ELT only works with on-premises data",
-    "ELT transforms data before extracting it"
+    "ELT loads raw data into the target first, then transforms it there with the target's compute",
+    "ELT transforms data in a separate engine first, then loads only the cleaned result into the target",
+    "ELT works only with real-time streams, so it can't be used for scheduled batch loads",
+    "ELT skips the transform step and leaves all reshaping of the data to the report designer"
    ],
    "a": [
     0
    ],
-   "x": "In ELT the target (often a lake or lakehouse) does the transformation after loading. ETL transforms in a separate engine before loading."
+   "x": "In ELT the raw data lands in the target (often a lake, lakehouse or warehouse) first, and the target's own compute transforms it. Transforming in a separate engine before loading is ETL. Both still transform data, and both suit batch loads."
   },
   {
    "d": 4,
@@ -1214,22 +1214,22 @@ module.exports = {
    "a": [
     1
    ],
-   "x": "Fact tables hold the numeric measures of business events, plus keys to the dimension tables."
+   "x": "Fact tables hold the numeric measures of business events (such as SalesAmount) plus keys to the dimensions. Dimension tables hold the descriptive attributes you slice by, such as product, customer and date."
   },
   {
    "d": 4,
    "s": "4.1",
    "q": "Which statement describes a data lake?",
    "o": [
-    "A relational database with a fixed schema applied when data is written",
-    "A file store that holds raw data in many formats, with schema applied when the data is read",
-    "A single Power BI report",
-    "A transactional database for order entry"
+    "A relational database that applies a fixed schema when data is written",
+    "A file store for raw data in many formats, with schema applied when it's read",
+    "A Power BI workspace that holds the reports and dashboards built on a warehouse",
+    "A transactional database that records each order and payment as it happens"
    ],
    "a": [
     1
    ],
-   "x": "Data lakes store raw files cheaply in any format and apply structure at read time (schema on read)."
+   "x": "A data lake stores raw files cheaply in any format (CSV, JSON, Parquet, images) and applies structure when the data is read (schema on read). A relational database or warehouse applies its schema when data is written (schema on write)."
   },
   {
    "d": 4,
@@ -1244,7 +1244,7 @@ module.exports = {
    "a": [
     1
    ],
-   "x": "Delta Lake adds a transaction log on top of Parquet files, enabling ACID transactions and versioned time travel."
+   "x": "Delta Lake adds a transaction log beside the Parquet files, which brings ACID transactions, schema enforcement and time travel (reading earlier versions). CSV, Avro and XML are file formats with no transaction log."
   },
   {
    "d": 4,
@@ -1259,7 +1259,7 @@ module.exports = {
    "a": [
     1
    ],
-   "x": "Microsoft Fabric is SaaS and brings Data Factory, data engineering, warehousing, real-time intelligence and Power BI together on OneLake."
+   "x": "Microsoft Fabric is SaaS and brings Data Factory, data engineering, warehousing, real-time intelligence and Power BI together on OneLake. HDInsight runs open-source clusters such as Hadoop and Spark that you size yourself."
   },
   {
    "d": 4,
@@ -1274,22 +1274,22 @@ module.exports = {
    "a": [
     0
    ],
-   "x": "Azure Databricks is the Databricks platform on Azure, built on Spark, with Delta Lake and Unity Catalog."
+   "x": "Azure Databricks is the Databricks platform on Azure, built on Spark, with Delta Lake, collaborative notebooks and Unity Catalog. Stream Analytics runs SQL-like queries over streams, and Power BI builds reports."
   },
   {
    "d": 4,
    "s": "4.2",
    "q": "Which statement best describes stream processing?",
    "o": [
-    "Data is collected for hours and processed in one large job",
+    "Data is collected for hours and then processed in one large scheduled job",
     "Each event is processed continuously as it arrives, with low latency",
-    "Data must be loaded into a warehouse first",
-    "Only historical data is analyzed"
+    "Data must be loaded into a warehouse first, then queried in batches",
+    "Only historical data is analyzed, never data that has just arrived"
    ],
    "a": [
     1
    ],
-   "x": "Streaming handles unbounded data event by event (or in tiny micro-batches) with latency in seconds or milliseconds."
+   "x": "Streaming handles unbounded data event by event (or in tiny micro-batches), with latency of seconds or less. Collecting data for hours and processing it in one scheduled job is batch processing."
   },
   {
    "d": 4,
@@ -1304,7 +1304,7 @@ module.exports = {
    "a": [
     1
    ],
-   "x": "Collecting data over a period and processing it together on a schedule is batch processing."
+   "x": "Collecting data over a period and processing it together on a schedule is batch processing. Stream processing handles each event as it arrives, and transactional processing records individual business events."
   },
   {
    "d": 4,
@@ -1319,7 +1319,7 @@ module.exports = {
    "a": [
     0
    ],
-   "x": "Event Hubs is a big-data event ingestion service that scales to millions of events per second."
+   "x": "Event Hubs is a big-data event ingestion service that scales to millions of events per second and holds them for downstream readers. Azure Files and SQL Database aren't built for that rate, and Power BI Desktop builds reports."
   },
   {
    "d": 4,
@@ -1334,7 +1334,7 @@ module.exports = {
    "a": [
     0
    ],
-   "x": "A Stream Analytics job reads inputs, applies a SQL-like query (often over time windows) and writes to outputs such as Power BI."
+   "x": "A Stream Analytics job reads inputs such as Event Hubs, applies a SQL-like query (often over time windows) and writes to outputs such as Power BI. Data Factory moves and transforms data in batches, not continuously over streams."
   },
   {
    "d": 4,
@@ -1349,7 +1349,7 @@ module.exports = {
    "a": [
     0
    ],
-   "x": "An Eventhouse holds KQL databases optimized for time-series, telemetry and log data."
+   "x": "An Eventhouse holds KQL databases built for time-series, telemetry and log data. A Fabric warehouse is queried with T-SQL, a dashboard only displays data, and a file share can't be queried with KQL."
   },
   {
    "d": 4,
@@ -1364,7 +1364,7 @@ module.exports = {
    "a": [
     0
    ],
-   "x": "Activator monitors data and triggers alerts or actions when the conditions you define are met."
+   "x": "Activator watches data and triggers alerts or actions (such as an email, a Teams message or a Power Automate flow) when your conditions are met. OneLake stores data, Dataflow Gen2 transforms it, and a lakehouse holds tables and files."
   },
   {
    "d": 4,
@@ -1379,7 +1379,7 @@ module.exports = {
    "a": [
     1
    ],
-   "x": "Power BI Desktop is the authoring tool. Reports are then published to the Power BI service for sharing."
+   "x": "Power BI Desktop is the free authoring tool on Windows. Reports are then published to the Power BI service, where they are shared and dashboards are built, and the mobile app is for viewing them."
   },
   {
    "d": 4,
@@ -1394,7 +1394,7 @@ module.exports = {
    "a": [
     0
    ],
-   "x": "A card displays one value prominently."
+   "x": "A card shows one value in large type, which suits a headline figure. A scatter chart compares two measures, a matrix shows a grid of values, and a line chart shows a trend over time."
   },
   {
    "d": 4,
@@ -1409,7 +1409,7 @@ module.exports = {
    "a": [
     1
    ],
-   "x": "A scatter chart plots one measure against another, making correlation visible."
+   "x": "A scatter chart plots one measure against another, so a pattern in the dots shows correlation. Pie charts and treemaps show parts of a whole, and a card shows a single number."
   },
   {
    "d": 4,
@@ -1424,7 +1424,7 @@ module.exports = {
    "a": [
     1
    ],
-   "x": "A hierarchy orders attributes from general to specific so users can drill down and up."
+   "x": "A hierarchy orders fields from general to specific (Year, Quarter, Month, Day) so users can drill down and up. A measure is a calculation, a relationship links tables, and a slicer filters a report page."
   },
   {
    "d": 4,
@@ -1455,7 +1455,7 @@ module.exports = {
    "a": [
     0
    ],
-   "x": "Measures are aggregated numeric calculations, written in DAX, evaluated in whatever context the visual applies."
+   "x": "A measure is an aggregated calculation written in DAX and evaluated in whatever context the visual applies, such as one year or one region. Dimension tables hold descriptive attributes, hierarchies order fields, and relationships link tables."
   }
  ],
  scen: [

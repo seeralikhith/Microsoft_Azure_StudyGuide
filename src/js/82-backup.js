@@ -70,7 +70,7 @@ function backupRestore(b){
   function download(text){
     var name = "study-progress-" + new Date().toISOString().slice(0, 10) + ".json";
     if (viewerSave) {
-      viewerSave.save({ filename: name, data: text }).then(function(){ say("Saved " + name + "."); }, function(e){
+      viewerSave.save({ filename: name, data: text }).then(function(){ say("Saved " + name + "."); backedUp(); }, function(e){
         say(e && e.code === "declined" ? "Not saved. You can try again or use Copy text." : "The file couldn't be saved here: use Copy text instead.");
       });
       return;
@@ -78,6 +78,7 @@ function backupRestore(b){
     var a = mk("a"); a.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); a.download = name;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    backedUp();
   }
   $("#bk-export").addEventListener("click", function(){
     var text = backupText(), n = backupKeys().length;
@@ -86,7 +87,7 @@ function backupRestore(b){
     buttons((canDownload() ? [["Download file", function(){ download(text); }, "btn sm primary"]] : []).concat([
       ["Copy text", function(){
         area.focus(); area.select();
-        var done = function(){ say("Copied."); };
+        var done = function(){ say("Copied."); backedUp(); };
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function(){ say("Press Ctrl+C to copy the selected text."); });
         else say("Press Ctrl+C to copy the selected text.");
       }],
@@ -119,4 +120,34 @@ function backupRestore(b){
     ]);
   }
   box.hidden = false;
+  paintBackupAge();
 })();
+
+/* progress lives in this browser only, so the home page reminds you to keep a copy. Safari can delete a
+   site's saved data after seven days without a visit (unless it was added to the Home Screen or Dock), so
+   there the reminder comes as soon as there is progress; elsewhere after five days of study, monthly at most */
+function backedUp(){ store.set("hub:backupAt", today()); paintBackupAge(); paintKeepNote(); }
+function paintBackupAge(){
+  var last = +store.get("hub:backupAt", 0) || 0, d = today() - last;
+  $("#bk-last").textContent = "Last backup: " + (!last ? "never." : d <= 0 ? "today." : d === 1 ? "yesterday." : d + " days ago.");
+}
+function storageAtRisk(){
+  if (standaloneApp()) return false;
+  var ua = navigator.userAgent;
+  return appleMobile() || (/Safari\//.test(ua) && /Version\//.test(ua) && !/Chrome|Chromium|CriOS|FxiOS|EdgiOS|Edg\/|OPR|Android/.test(ua));
+}
+function paintKeepNote(){
+  var t = today(), last = +store.get("hub:backupAt", 0) || 0, later = +store.get("hub:keeplater", 0) || 0, days = store.get("hub:days", []);
+  var started = GUIDES.some(function(g){ return hasProgress(rawProgress(g)); }), risky = storageAtRisk();
+  var show = started && (risky ? t - last >= 7 && t - later >= 14 : (Array.isArray(days) ? days.length : 0) >= 5 && t - last >= 30 && t - later >= 30);
+  $("#keep-note").hidden = !show; if (!show) return;
+  var mobile = appleMobile(), who = /CriOS|FxiOS|EdgiOS/.test(navigator.userAgent) ? "This browser" : "Safari"; // every iPhone browser is Safari underneath
+  $("#keep-text").textContent = risky
+    ? who + " can clear your progress if you don't open the guides for a week. " + (mobile ? "Add them to your Home Screen (tap Share, then Add to Home Screen)" : "Add them to your Dock (File, then Add to Dock)") + ", or download a backup."
+    : "Your progress is saved only in this browser. Download a backup now and then, so you don't lose it.";
+}
+$("#keep-backup").addEventListener("click", function(){
+  $("#backup").scrollIntoView({ behavior: smooth(), block: "start" }); $("#bk-export").click();
+  var first = $("#bk-actions .btn"); if (first) first.focus({ preventScroll: true });
+});
+$("#keep-later").addEventListener("click", function(){ store.set("hub:keeplater", today()); $("#keep-note").hidden = true; });

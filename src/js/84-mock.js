@@ -48,7 +48,7 @@ function mockOpen(){
   var lv = $("#mk-leave"); lv.textContent = untimed(MK) ? "Save and leave" : "Leave";
   if (!untimed(MK)) lv.appendChild(mk("span", "lg", " (clock keeps running)"));
   if (!mockTimer) mockTimer = setInterval(mockTick, 1000);
-  toTop();
+  toTop(); if (current === "practice") qzFocus();
 }
 function mockStop(){ if (mockTimer) { clearInterval(mockTimer); mockTimer = null; } }
 function mockTick(){
@@ -89,7 +89,11 @@ function mockPalette(){
   $("#mk-confirm").hidden = !mockAsking;
   if (mockAsking) $("#mk-confirm-text").textContent = open || fl ? "You have " + open + " unanswered and " + fl + " flagged. Submit anyway?" : "Every question is answered. Submit now?";
 }
-function mockGo(k){ MK.pos = Math.max(0, Math.min(MK.order.length - 1, k)); mockSave(); mockRender(); keepInView($("#qz-mock")); }
+function mockGo(k){
+  MK.pos = Math.max(0, Math.min(MK.order.length - 1, k)); mockSave(); mockRender(); keepInView($("#qz-mock"));
+  // the question grid is redrawn, and Previous or Next can become disabled: then focus goes to the question
+  var a = document.activeElement; if (!a || a === document.body || a.disabled || !a.isConnected) qzFocus();
+}
 function mockSubmit(){
   if (!MK) return;
   var set = MK, results = set.order.map(function(idx, k){
@@ -125,5 +129,5 @@ $("#mk-next").addEventListener("click", function(){ mockGo(MK.pos + 1); });
 $("#mk-flag").addEventListener("click", function(){ if (MK.flags[MK.pos]) delete MK.flags[MK.pos]; else MK.flags[MK.pos] = true; mockSave(); mockRender(); });
 $("#mk-submit").addEventListener("click", function(){ mockAsking = true; mockPalette(); $("#mk-yes").focus(); });
 $("#mk-yes").addEventListener("click", mockSubmit);
-$("#mk-no").addEventListener("click", function(){ mockAsking = false; mockPalette(); });
-$("#mk-leave").addEventListener("click", function(){ mockSave(); mockStop(); qzView("setup"); paintSetup(); toTop(); });
+$("#mk-no").addEventListener("click", function(){ mockAsking = false; mockPalette(); $("#mk-submit").focus(); });
+$("#mk-leave").addEventListener("click", function(){ mockSave(); mockStop(); qzView("setup"); paintSetup(); toTop(); qzFocus(); });

@@ -1,6 +1,8 @@
 /* ================= scroll or paged layout (remembered per area) ================= */
-// the sorting games and scenario drill are a game flow: one at a time on phones, all at once on larger screens
-var LAY_DEF = { notes: "scroll", quiz: "pages", mem: "scroll", games: window.matchMedia && window.matchMedia("(max-width: 40em)").matches ? "pages" : "scroll" };
+// memory hooks, the sorting games and the scenario drill: one at a time on phones (a short page each),
+// all at once on larger screens
+var LAY_PHONE = window.matchMedia && window.matchMedia("(max-width: 40em)").matches;
+var LAY_DEF = { notes: "scroll", quiz: "pages", mem: LAY_PHONE ? "pages" : "scroll", games: LAY_PHONE ? "pages" : "scroll" };
 function layoutOf(area){ var v = store.get("hub:lay:" + area, LAY_DEF[area]); return v === "pages" || v === "scroll" ? v : LAY_DEF[area]; }
 function layToggle(area, onChange){
   var seg = mk("div", "seg lay"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "Page layout"); seg.setAttribute("data-lay-area", area);

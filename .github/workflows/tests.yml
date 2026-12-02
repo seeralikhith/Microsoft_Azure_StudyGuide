@@ -1,12 +1,16 @@
 name: Tests
 
 # Every push to main and every pull request:
-#   1. the committed site matches its sources (index.html, guides/, sw.js are built from src/);
+#   1. the committed site matches its sources (index.html, guides/, sw.js are built from src/), and the
+#      build's content warning (practice answers that can be guessed by their length) shows on the run
+#      as an annotation, without failing it;
 #   2. quick tests, on Linux with Chrome and on Windows with Edge: the feature tests (navigation, study
-#      sessions, today's plan, mock exam time, flashcard rounds and swipe, search), accessibility (contrast and names
-#      on a phone and on a dark desktop, keyboard focus never under the pinned bars, Windows high
-#      contrast), the offline copy, and the layout audit on five screens, one of them a real phone
-#      window height. Afterwards, no test browser may be left running.
+#      sessions and where keyboard focus goes in them, the quick check at the end of each objective,
+#      today's plan, mock exam time, flashcard rounds and swipe, search and its arrow keys, the cheat
+#      sheet's sections and groups, the keyboard shortcuts list, the backup reminder, the atlas),
+#      accessibility (contrast and names on a phone and on a dark desktop, keyboard focus never under the
+#      pinned bars, Windows high contrast), the offline copy, and the layout audit on five screens, one
+#      of them a real phone window height. Afterwards, no test browser may be left running.
 # Every Monday, and on demand: the full layout audit on all 138 screens.
 # Each run writes its totals and any problems to the run's summary page.
 on:
@@ -46,7 +50,13 @@ jobs:
           node-version: 22
 
       - name: Build
-        run: node build.js
+        shell: bash # stops on a failed build even though its output goes through tee (pipefail)
+        run: |
+          node build.js | tee "$RUNNER_TEMP/build-output.txt"
+          # a content check that doesn't fail the run: practice answers that can be guessed by their length
+          # (the output file sits outside the repository, so the next step doesn't see it as a change)
+          warn=$(grep -m1 '^Warning:' "$RUNNER_TEMP/build-output.txt" || true)
+          if [ -n "$warn" ]; then warn=${warn#Warning: }; echo "::warning title=Answer lengths::${warn//%/%25}"; fi
 
       - name: Compare with what is committed
         run: |

@@ -597,7 +597,8 @@ body.hub .crumb, body.hub .crumb-sep, body.hub .tabs{display:none!important}
 .gcard .gstat b{white-space:nowrap}
 .tier{container-type:inline-size}
 @container (min-width:39em) and (max-width:58.9em){
-.gstack .gcard:last-child:nth-child(odd){grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:16px 28px; align-items:end}
+.gstack .gcard:last-child:nth-child(odd){grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:16px 28px; align-items:end; position:relative}
+.gstack .gcard:last-child:nth-child(odd) .gstatus{position:absolute; top:20px; right:20px}
 }
 .gstack .gcard{container-type:inline-size}
 @container (max-width:17em){
@@ -801,6 +802,7 @@ body.has-memory .tab{font-size:min(.66rem, 3.3vw)}
 .at-stat .at-sl{font-weight:600}
 .at-stat .at-sh{font-size:.8rem; color:var(--ink-2)}
 .at-stat:hover{border-color:var(--sc)}
+.at-stat:disabled{cursor:default; color:var(--ink-2)} .at-stat:disabled:hover{border-color:var(--line)} 
 .at-stat[aria-pressed="true"]{border-color:var(--sc); box-shadow:inset 0 0 0 1px var(--sc); background:var(--surface-2)}
 .st-ga{--sc:var(--good)} .st-preview{--sc:var(--accent)} .st-retiring{--sc:var(--trap)} .st-retired{--sc:var(--bad)}
 .at-stat b{color:var(--sc)}
@@ -1681,6 +1683,31 @@ forced-color-adjust:none; background:Highlight; color:HighlightText; border-colo
 .opt:has(input:checked){outline:2px solid Highlight; outline-offset:-5px}
 .logo{border:1px solid CanvasText}
 }
+body.in-session #qz-card #qz-feedback:not([hidden]){position:sticky; bottom:calc(var(--qz-act, 0px) + 8px); z-index:5; max-height:45vh; overflow-y:auto; box-shadow:0 -8px 16px -12px rgba(12,22,32,.45)}
+.ofoot{justify-content:flex-start}
+.ofoot .nextlink{margin-left:auto}
+.ofoot .ocheck{align-self:stretch} 
+.keep-note{display:flex; flex-direction:column; gap:10px; padding:14px 16px; border:1px solid var(--trap-line); border-radius:14px; background:var(--trap-soft); color:var(--ink)}
+.keep-note[hidden]{display:none}
+.keep-note p{margin:0}
+.keep-note .row{gap:8px 14px}
+#notes-article:not([data-width="wide"]) .obj > :is(p:not(.covers), ul, ol){max-width:34em}
+.day.done{padding-block:10px}
+.day.done span.t{display:none}
+.day.done b{font-weight:500; color:var(--ink-2)}
+.sheet-jump,.sheet-groups{margin:0}
+.sheet-jump .chip-lab{align-self:center; flex:none; margin-right:4px}
+.home-intro{justify-content:flex-start}
+.keys-dialog{width:min(30rem, calc(100vw - 32px)); max-height:calc(100vh - 48px); overflow:auto; padding:18px 20px 20px; border:1px solid var(--line); border-radius:16px; background:var(--surface); color:var(--ink); box-shadow:var(--shadow)}
+.keys-dialog::backdrop{background:rgba(12,22,32,.5)}
+.keys-head{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px}
+.keys-head h2{margin:0; font-size:1.25rem}
+.keys-dialog h3{margin:16px 0 6px; font-size:.95rem}
+.keys-list{display:flex; flex-direction:column; gap:6px; margin:0}
+.keys-list > div{display:grid; grid-template-columns:8.5rem minmax(0,1fr); align-items:baseline; gap:12px; padding:4px 0; border-bottom:1px solid var(--line)}
+.keys-list dt{white-space:nowrap}
+.keys-list dd{margin:0; color:var(--ink-2)}
+.ft-link kbd{margin-left:4px}
 </style>
 </head>
 <body>
@@ -1756,6 +1783,10 @@ forced-color-adjust:none; background:Highlight; color:HighlightText; border-colo
         <div class="due" id="g-due" hidden><b id="g-due-title"></b><div class="chips" id="g-due-list"></div></div>
         <div class="due exams" id="g-exams" hidden><b>Upcoming exams</b><div class="chips" id="g-exams-list"></div></div>
       </div>
+    </div>
+    <div class="keep-note" id="keep-note" hidden>
+      <p id="keep-text">Your progress is saved only in this browser.</p>
+      <div class="row"><button class="btn sm primary" type="button" id="keep-backup">Back up now</button><button class="linkish" type="button" id="keep-later">Not now</button></div>
     </div>
     <section class="tour" id="tour" aria-labelledby="tour-title" hidden>
       <p class="eyebrow" id="tour-step"></p><h3 id="tour-title"></h3><p id="tour-text"></p>
@@ -1842,7 +1873,7 @@ forced-color-adjust:none; background:Highlight; color:HighlightText; border-colo
       <div class="tool-tile"><b>New here?</b><span class="small muted">A four-step look at what the site can do.</span><button class="btn sm" type="button" id="tour-again">Take the tour</button></div>
     </div>
   <section class="backup" id="backup" aria-labelledby="bk-h" hidden>
-    <div class="bk-head"><div><h3 id="bk-h">Your progress</h3><p class="small muted">Saved in this browser only. Export it to keep a copy or move it to another device.</p></div>
+    <div class="bk-head"><div><h3 id="bk-h">Your progress</h3><p class="small muted">Saved in this browser only. Export it to keep a copy or move it to another device. <span id="bk-last"></span></p></div>
       <div class="row"><button class="btn sm" type="button" id="bk-export">Export progress</button><button class="btn sm" type="button" id="bk-import">Import progress</button></div></div>
     <div class="bk-panel" id="bk-panel" hidden>
       <p class="small" id="bk-msg" aria-live="polite"></p>
@@ -2153,10 +2184,10 @@ forced-color-adjust:none; background:Highlight; color:HighlightText; border-colo
       <div class="qz-card">
         <p class="eyebrow" id="qz-res-label">Your result</p>
         <div class="score"><span class="score-big" id="qz-pct">0%</span><div><p class="verdict" id="qz-verdict"></p><p class="small muted" id="qz-raw"></p></div></div>
-        <p class="small muted">The real exam reports a scaled score where 700 passes; that isn't the same as 70% correct. Aim for 80% or more here before you book.</p>
-        <h3 class="res-h">By exam area</h3>
+        <p class="small muted" id="qz-scaled">The real exam reports a scaled score where 700 passes; that isn't the same as 70% correct. Aim for 80% or more here before you book.</p>
+        <h3 class="res-h" id="qz-bd-h">By exam area</h3>
         <div class="bd" id="qz-bd"></div>
-        <div class="row"><button class="btn primary" type="button" id="qz-retry-missed">Retry the ones I missed</button><button class="btn" type="button" id="qz-choose">Choose another set</button></div>
+        <div class="row"><button class="btn primary" type="button" id="qz-tick" hidden>Tick “I can explain this”</button><button class="btn primary" type="button" id="qz-retry-missed">Retry the ones I missed</button><a class="btn" id="qz-to-notes" href="#guides" hidden>Back to the notes</a><button class="btn" type="button" id="qz-choose">Choose another set</button></div>
         <h3 class="res-h" id="qz-missed-h">Review what you missed</h3>
         <div class="missed" id="qz-missed"></div>
       </div>
@@ -2191,6 +2222,7 @@ forced-color-adjust:none; background:Highlight; color:HighlightText; border-colo
         <li><a href="#services">Azure services atlas</a></li>
         <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/" target="_blank" rel="noopener">Official study guides <span aria-hidden="true">↗</span></a></li>
         <li><button type="button" class="ft-link" id="ft-top">Back to top <span aria-hidden="true">↑</span></button></li>
+        <li class="h-mouse"><button type="button" class="ft-link" id="keys-open">Keyboard shortcuts <kbd>?</kbd></button></li>
       </ul></nav>
     </div>
     <div class="ft-bottom">
@@ -2200,6 +2232,30 @@ forced-color-adjust:none; background:Highlight; color:HighlightText; border-colo
 </footer>
 <div class="sprog" id="sprog" aria-hidden="true"><i></i></div>
 
+<dialog class="keys-dialog" id="keys" aria-labelledby="keys-h">
+  <div class="keys-head"><h2 id="keys-h">Keyboard shortcuts</h2><button class="btn sm" type="button" id="keys-close">Close</button></div>
+  <dl class="keys-list">
+    <div><dt><kbd>/</kbd> or <kbd>Ctrl</kbd> <kbd>K</kbd></dt><dd>Search</dd></div>
+    <div><dt><kbd>?</kbd></dt><dd>This list</dd></div>
+    <div><dt><kbd>Esc</kbd></dt><dd>Close search, a menu or this list</dd></div>
+  </dl>
+  <h3>Flashcards</h3>
+  <dl class="keys-list">
+    <div><dt><kbd>Space</kbd></dt><dd>Turn the card</dd></div>
+    <div><dt><kbd>1</kbd> / <kbd>2</kbd></dt><dd>Still learning / I knew it</dd></div>
+    <div><dt><kbd>←</kbd> / <kbd>→</kbd></dt><dd>Previous card / show the answer</dd></div>
+  </dl>
+  <h3>Practice questions</h3>
+  <dl class="keys-list">
+    <div><dt><kbd>A</kbd> to <kbd>F</kbd></dt><dd>Choose an answer</dd></div>
+    <div><dt><kbd>Enter</kbd></dt><dd>Check, then go to the next question</dd></div>
+  </dl>
+  <h3>Search</h3>
+  <dl class="keys-list">
+    <div><dt><kbd>↓</kbd> / <kbd>↑</kbd></dt><dd>Move through the results</dd></div>
+    <div><dt><kbd>Enter</kbd></dt><dd>Open the first result, or the one with focus</dd></div>
+  </dl>
+</dialog>
 <div class="search" id="search" hidden>
   <div class="search-box" role="dialog" aria-modal="true" aria-label="Search the guide">
     <div class="search-in">
@@ -2367,7 +2423,7 @@ function activate(slug){
   $("#notes-eyebrow").textContent = "Step 1 · Learn · " + g.code;
   article.innerHTML = d.notes; buildNotes();
   sheetBox.innerHTML = d.sheet; stackTables(sheetBox);
-  addSheetPrint();
+  addSheetPrint(); addSheetNav();
   var cs = $("#cs-filter", sheetBox); if (cs) cs.setAttribute("aria-label", "Filter the cheat sheet");
   planBox.innerHTML = d.plan;
   var ph = $(".tool-head", planBox); // how the plan and Today's study fit together
@@ -2389,8 +2445,10 @@ function activate(slug){
 }
 
 /* ================= scroll or paged layout (remembered per area) ================= */
-// the sorting games and scenario drill are a game flow: one at a time on phones, all at once on larger screens
-var LAY_DEF = { notes: "scroll", quiz: "pages", mem: "scroll", games: window.matchMedia && window.matchMedia("(max-width: 40em)").matches ? "pages" : "scroll" };
+// memory hooks, the sorting games and the scenario drill: one at a time on phones (a short page each),
+// all at once on larger screens
+var LAY_PHONE = window.matchMedia && window.matchMedia("(max-width: 40em)").matches;
+var LAY_DEF = { notes: "scroll", quiz: "pages", mem: LAY_PHONE ? "pages" : "scroll", games: LAY_PHONE ? "pages" : "scroll" };
 function layoutOf(area){ var v = store.get("hub:lay:" + area, LAY_DEF[area]); return v === "pages" || v === "scroll" ? v : LAY_DEF[area]; }
 function layToggle(area, onChange){
   var seg = mk("div", "seg lay"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "Page layout"); seg.setAttribute("data-lay-area", area);
@@ -2505,6 +2563,7 @@ function show(view, scrollTop, key){
   paintSession();
   if (chromeTop) fitChrome();  // the bottom bar may have just appeared: measure it now, not next frame
   if (scrollTop && changed) toTop();
+  fitPlaceholders(); // now, so a filter box never shows a placeholder too long for it, even for a frame
   requestAnimationFrame(function(){ fitPlaceholders(); fitSheetTable(); });
 }
 /* the long introduction on a study page is shown on the first visit only (phones) */
@@ -2529,6 +2588,7 @@ function activeView(){ return $$(".view").filter(function(x){ return !x.hidden; 
 function focusView(){
   var v = activeView();
   if (!v || current === "loading") return;
+  if (current === "practice" && qzScreen !== "setup") { qzFocus(); return; } // a set or mock exam that just opened: its question (or result)
   var h = $$("h1, .tool-head h2, .ms-head h2", v).filter(function(x){ return x.offsetParent !== null; })[0] || v;
   if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1");
   h.focus({ preventScroll: true });
@@ -2774,6 +2834,7 @@ function paintGuides(){
   if (back) { if (zone.lastElementChild !== ch) zone.appendChild(ch); }
   else if (ch.nextElementSibling !== $("#gfilter")) zone.insertBefore(ch, $("#gfilter"));
   paintToday();
+  paintKeepNote();
 }
 $("#pick-toggle").addEventListener("click", function(){
   var open = $("#chooser").classList.toggle("open"); this.setAttribute("aria-expanded", open ? "true" : "false");
@@ -2954,6 +3015,13 @@ function buildNotes(){
   objs.forEach(function(o, i){
     var dom = o.closest(".domain"), d = dom.getAttribute("data-d");
     var foot = mk("div", "ofoot"), gl = o.querySelector(".gotit"); if (gl) foot.appendChild(gl);
+    // right after reading: a few questions on this objective, before deciding to tick it
+    var nq = Math.min(3, QS.filter(function(q){ return q.s === OBJ_IDS[i]; }).length);
+    if (nq >= 2) {
+      var chk = mk("a", "btn sm ocheck", "Check yourself: " + nq + " questions"); chk.href = vHref("practice"); chk.setAttribute("data-qmode", "o" + OBJ_IDS[i]);
+      chk.setAttribute("aria-label", "Check yourself: " + nq + " questions on " + OBJ_IDS[i]);
+      foot.appendChild(chk);
+    }
     var next = objs[i + 1];
     if (next) {
       var a = mk("a", "nextlink", "Next: " + objName(OBJ_IDS[i + 1]) + " →"); a.href = objHash(OBJ_IDS[i + 1]);
@@ -3032,13 +3100,16 @@ function paintObjectives(){
   $$("[data-toc-obj]").forEach(function(li){ li.classList.toggle("done", !!got[li.getAttribute("data-toc-obj")]); });
   $$("[data-obj]", article).forEach(function(el){ el.checked = !!got[el.getAttribute("data-obj")]; });
 }
+/* tick or untick "I can explain this" for an objective (from the notes, or after its quick check) */
+function setGot(id, on){
+  if (on) got[id] = true; else delete got[id];
+  gset("got", Object.keys(got)); paintObjectives();
+  if (on) actAdd("obj");
+  if (on && syncPlan(G, DATA[G.slug])) paintPlan(); // a plan day whose objectives are all ticked is done
+}
 article.addEventListener("change", function(e){
   var el = e.target; if (!el.matches || !el.matches("[data-obj]")) return;
-  var id = el.getAttribute("data-obj");
-  if (el.checked) got[id] = true; else delete got[id];
-  gset("got", Object.keys(got)); paintObjectives();
-  if (el.checked) actAdd("obj");
-  if (el.checked && syncPlan(G, DATA[G.slug])) paintPlan(); // a plan day whose objectives are all ticked is done
+  setGot(el.getAttribute("data-obj"), el.checked);
 });
 $("#toc-body").addEventListener("click", function(e){
   var b = e.target.closest && e.target.closest("[data-jump]"); if (!b) return;
@@ -3231,7 +3302,19 @@ function fcKey(e, tag){
 function modeLabel(m){
   if (m === "quick") return "Quick 10"; if (m === "full") return "Full practice"; if (m === "mistakes") return "My mistakes"; if (m === "retry") return "Retry missed";
   if (/^d\d$/.test(m)) return dLong(parseInt(m.charAt(1), 10));
+  if (/^o\d+\.\d+$/.test(m)) return "Check · " + m.slice(1); // a quick check on one objective, from the end of it in the notes
   return "Practice";
+}
+/* keyboard and screen-reader focus follows the screen: the question when a set starts or moves on,
+   the score when it ends, the heading on the setup screen (as the flashcard summary already does) */
+function focusQuiet(el){
+  if (!el) return;
+  if (!/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && !el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+  el.focus({ preventScroll: true });
+}
+function qzFocus(){
+  focusQuiet(qzScreen === "run" ? (layoutOf("quiz") === "scroll" ? $("#qz-list .qz-item:not(.done) .qz-q") || $("#qz-list .qz-q") : $("#qz-q"))
+    : qzScreen === "mock" ? $("#mk-q") : qzScreen === "results" ? $("#qz-results .score") : $("#qz-setup .tool-head h2"));
 }
 function loadAttempt(){
   var a = gget("attempt", null);
@@ -3241,12 +3324,14 @@ function loadAttempt(){
   return { mode: a.mode, label: modeLabel(a.mode), order: a.order, results: a.results, pos: qzOpen({ order: a.order, results: a.results }, 0), checked: false, sel: [] };
 }
 function inProgress(){ return !!(QZ && QZ.results.length < QZ.order.length); }
-function saveAttempt(){ gset("attempt", inProgress() ? { mode: QZ.mode, order: QZ.order, results: QZ.results } : null); }
+// a three-question check on one objective is never kept for later, so it doesn't replace an unfinished set
+function saveAttempt(){ if (QZ && /^o\d/.test(QZ.mode || "")) return; gset("attempt", inProgress() ? { mode: QZ.mode, order: QZ.order, results: QZ.results } : null); }
 function modeList(mode){
   var all = QS.map(function(q, i){ return i; });
   if (mode === "quick") return shuffle(all).slice(0, 10);
   if (mode === "mistakes") return shuffle(all.filter(function(i){ return qlast[QS[i].q] === 0; }));
   if (/^d\d$/.test(mode)) { var d = parseInt(mode.charAt(1), 10); return shuffle(all.filter(function(i){ return QS[i].d === d; })); }
+  if (/^o\d+\.\d+$/.test(mode)) { var s = mode.slice(1); return shuffle(all.filter(function(i){ return QS[i].s === s; })).slice(0, 3); }
   return shuffle(all);
 }
 function qzView(s){ qzScreen = s; $("#qz-setup").hidden = s !== "setup"; $("#qz-run").hidden = s !== "run"; $("#qz-results").hidden = s !== "results"; $("#qz-mock").hidden = s !== "mock"; if (current === "practice") { paintCrumbs(); paintSession(); } }
@@ -3267,9 +3352,9 @@ function qzStartMode(mode, list){
   if (!order.length) return;
   QZ = { mode: mode, label: modeLabel(mode), order: order, results: [], pos: 0, checked: false, sel: [] };
   saveAttempt(); qzView("run"); qzShow();
-  if (current === "practice") toTop();
+  if (current === "practice") { toTop(); qzFocus(); }
 }
-function qzResume(){ if (!inProgress()) { qzView("setup"); paintSetup(); return; } QZ.pos = Math.max(0, qzOpen(QZ, 0)); qzView("run"); qzShow(); }
+function qzResume(){ if (!inProgress()) { qzView("setup"); paintSetup(); return; } QZ.pos = Math.max(0, qzOpen(QZ, 0)); qzView("run"); qzShow(); if (current === "practice") qzFocus(); }
 function paintSetup(){
   // a mock exam (or any finished set) leaves QZ complete; the stored unfinished set may still be there
   if (!inProgress()) { var saved = loadAttempt(); if (saved) QZ = saved; }
@@ -3314,9 +3399,12 @@ function qzMark(box, q, sel){
     else if (picked) { lab.classList.add("is-wrong"); mark.textContent = "✗ Your answer"; }
   });
 }
-function qzExplain(fb, q, ok){
+function qzExplain(fb, q, ok, box){
   fb.className = "feedback " + (ok ? "ok" : "no"); fb.innerHTML = "";
-  fb.appendChild(mk("b", null, ok ? "Correct." : "Not quite.")); fb.appendChild(mk("span", null, q.x));
+  // a wrong answer also names the right option's letter: on a short screen the explanation can sit over the options
+  var right = box ? $$(".opt.is-correct .letter", box).map(function(l){ return l.textContent; }) : [];
+  fb.appendChild(mk("b", null, ok ? "Correct." : right.length ? "Not quite: the answer" + (right.length > 1 ? "s are " + right.slice(0, -1).join(", ") + " and " + right[right.length - 1] : " is " + right[0]) + "." : "Not quite."));
+  fb.appendChild(mk("span", null, q.x));
   fb.appendChild(fbLinks("Question", q.q, q.o, q.s));
   fb.hidden = false;
 }
@@ -3356,16 +3444,17 @@ function qzRenderList(){
     var tag = mk("span", "dtag", dShort(q.d)); tag.setAttribute("data-d", q.d);
     var text = mk("p", "qz-q", (k + 1) + ". " + q.q); text.id = "qzs-q" + k;
     var opts = mk("div", "opts"); opts.setAttribute("role", "group"); opts.setAttribute("aria-labelledby", text.id);
-    var fb = mk("div", "feedback"); fb.hidden = true; fb.setAttribute("aria-live", "polite");
+    var fb = mk("div", "feedback"); fb.hidden = true; // read out when it takes focus after checking
     var row = mk("div", "qz-actions"), check = mk("button", "btn primary", "Check answer"); check.type = "button"; check.disabled = true;
     qzOptions(opts, q, "qzs" + k + "-", function(s){ sel = s; check.disabled = !s.length; });
     check.addEventListener("click", function(){
       if (!sel.length) return;
-      var ok = qzRecord(idx, sel); qzMark(opts, q, sel); qzExplain(fb, q, ok); row.hidden = true; paintLeft();
+      var ok = qzRecord(idx, sel); qzMark(opts, q, sel); qzExplain(fb, q, ok, opts); row.hidden = true; card.classList.add("done"); paintLeft();
+      focusQuiet(fb); // the Check button goes; the explanation takes focus (and is read out)
     });
     row.appendChild(check);
     [tag, text, mk("p", "qz-hint", qzHint(q)), opts, fb, row].forEach(function(x){ card.appendChild(x); });
-    if (done[idx]) { qzMark(opts, q, done[idx].sel); qzExplain(fb, q, done[idx].ok); row.hidden = true; }
+    if (done[idx]) { qzMark(opts, q, done[idx].sel); qzExplain(fb, q, done[idx].ok, opts); row.hidden = true; card.classList.add("done"); }
     list.appendChild(card);
   });
   var end = mk("div", "qz-end"); end.appendChild(left); end.appendChild(finish); list.appendChild(end);
@@ -3378,6 +3467,7 @@ function qzCheck(){
     if (nextAt < 0) { qzFinish(); return; }
     QZ.pos = nextAt; qzRenderQ();
     underCover($("#qz-card"), true); // the next question starts just under the session bar
+    qzFocus(); // "Check answer" is disabled until an answer is picked, so focus moves to the new question
     return;
   }
   if (!QZ.sel.length) return;
@@ -3385,7 +3475,7 @@ function qzCheck(){
   QZ.checked = true;
   var ok = qzRecord(idx, QZ.sel);
   qzMark($("#qz-opts"), q, QZ.sel);
-  var fb = $("#qz-feedback"); qzExplain(fb, q, ok);
+  var fb = $("#qz-feedback"); qzExplain(fb, q, ok, $("#qz-opts"));
   var btn = $("#qz-check"); btn.textContent = qzOpen(QZ, 0) < 0 ? "See results" : "Next question"; btn.disabled = false; btn.focus({ preventScroll: true });
   paintSeg(); paintRunning();
   revealFeedback(fb);
@@ -3393,12 +3483,35 @@ function qzCheck(){
 /* the Next button is pinned to the bottom of the screen, so after checking, show as much of the
    explanation as fits without scrolling the question itself out of view */
 function revealFeedback(fb){
-  var top = coverTop(), bottom = window.innerHeight - coverBottom();
-  var room = $("#qz-q").getBoundingClientRect().top - top;                 // scrolling further would hide the question
-  var need = Math.min(fb.getBoundingClientRect().bottom, fb.getBoundingClientRect().top + 140) - bottom; // the start of the explanation
-  var d = room < 0 ? room : Math.max(0, Math.min(need, room));
-  if (d) window.scrollBy({ top: d, behavior: smooth() });
+  // on short screens the explanation rises above the pinned Next button (it is sticky that far from the bottom)
+  $("#qz-card").style.setProperty("--qz-act", $("#qz-card .qz-actions").offsetHeight + "px");
+  fb.style.maxHeight = "";
+  var top = coverTop(), bottom = window.innerHeight - coverBottom(), qEl = $("#qz-q"), qr = qEl.getBoundingClientRect(), fr = fb.getBoundingClientRect();
+  var room = qr.top - top - 8;                                 // scrolling further would hide the question
+  var need = Math.min(fr.bottom, fr.top + 140) - bottom;       // the start of the explanation, where it isn't held up
+  // where it is held up over the question, the question moves to the top, so both fit as well as they can
+  var d = room < 0 ? room : qr.bottom + 8 > fr.top ? room : Math.max(0, Math.min(need, room));
+  // one instant move: it lands exactly (and stops a scroll still under way, such as a flick just before
+  // checking), so the explanation is then fitted to where the page really is
+  var y = Math.round(Math.max(0, Math.min(document.documentElement.scrollHeight - window.innerHeight, window.scrollY + d)));
+  instant(function(){ window.scrollTo(0, y); });
+  fitFeedback(fb);
 }
+function qLine(el){ return parseFloat(getComputedStyle(el).lineHeight) || 24; }
+/* the held-up explanation fits under the whole question, or (a long question on a short screen) under its
+   first line, and scrolls inside */
+function fitFeedback(fb){
+  fb.style.maxHeight = "";
+  var held = window.innerHeight - $("#qz-card .qz-actions").offsetHeight - 8, fr = fb.getBoundingClientRect();
+  if (fr.bottom < held - 1) return; // in its own place below the answers: nothing to fit
+  var qEl = $("#qz-q"), qr = qEl.getBoundingClientRect(), line = qLine(qEl);
+  var below = held - (qr.bottom + 8), underFirst = held - (qr.top + line + 8);
+  var room = below >= 3 * qLine(fb) + 16 ? below : Math.max(underFirst, 2 * line + 24); // room for the verdict and two lines, or less question
+  fb.style.maxHeight = Math.round(Math.min(window.innerHeight * 0.45, room)) + "px";
+}
+window.addEventListener("resize", function(){ // turning the phone after checking
+  var fb = $("#qz-feedback"); if (current === "practice" && qzScreen === "run" && QZ && QZ.checked && !fb.hidden) fitFeedback(fb);
+});
 /* missed questions grouped by exam area, a few at a time; "wrong" and "not answered" can be separated */
 var MISS_FIRST = 5;
 function missedCard(r){
@@ -3449,9 +3562,16 @@ function qzFinish(){
   if (QZ.mode === "full" && n === QS.length && (best == null || pct > best)) { best = pct; gset("best", best); }
   $("#qz-res-label").textContent = QZ.label + " · result";
   $("#qz-pct").textContent = pct + "%";
-  var v = $("#qz-verdict");
-  v.textContent = pct >= 80 ? "Exam-ready on this set." : (pct >= 70 ? "Close. Review the misses below, then retry them." : "Keep going. Reread the notes for the areas below.");
-  v.className = "verdict " + (pct >= 80 ? "ok" : pct >= 70 ? "close" : "go"); // green only for a pass; never red for "keep going"
+  // a quick check on one objective (a few questions) is judged on its own terms, not as exam readiness
+  var om = /^o(\d+\.\d+)$/.exec(QZ.mode || ""), v = $("#qz-verdict");
+  if (om) {
+    v.textContent = ok === n ? "All right: you know this one." : ok > 0 ? "Nearly. Reread the parts you missed." : "Reread " + om[1] + ", then check again.";
+    v.className = "verdict " + (ok === n ? "ok" : ok > 0 ? "close" : "go");
+  } else {
+    v.textContent = pct >= 80 ? "Exam-ready on this set." : (pct >= 70 ? "Close. Review the misses below, then retry them." : "Keep going. Reread the notes for the areas below.");
+    v.className = "verdict " + (pct >= 80 ? "ok" : pct >= 70 ? "close" : "go"); // green only for a pass; never red for "keep going"
+  }
+  $("#qz-scaled").hidden = $("#qz-bd-h").hidden = $("#qz-bd").hidden = !!om; // one objective: no exam score advice, no breakdown
   $("#qz-raw").textContent = ok + " of " + n + " correct";
   var bd = $("#qz-bd"); bd.innerHTML = "";
   G.domains.forEach(function(dm, i){
@@ -3466,14 +3586,24 @@ function qzFinish(){
   $("#qz-missed-h").textContent = missed.length ? "Review what you missed (" + missed.length + ")" : "Nothing missed. Well done.";
   $("#qz-retry-missed").hidden = missed.length === 0;
   paintMissed(missed);
-  qzView("results"); toTop();
+  // a quick check on one objective leads back to it (the first choice after a miss), and offers its tick when every answer was right
+  var back = $("#qz-to-notes"), tick = $("#qz-tick");
+  back.hidden = !om; tick.hidden = !om || ok < n || !!got[om[1]];
+  back.classList.toggle("primary", !!om && ok < n); $("#qz-retry-missed").classList.toggle("primary", !om);
+  back.parentNode.insertBefore(back, om && ok < n ? $("#qz-retry-missed") : $("#qz-choose")); // the main choice comes first
+  if (om) { back.href = objHash(om[1]); back.textContent = "Back to " + om[1] + " in the notes"; tick.setAttribute("data-obj-tick", om[1]); }
+  qzView("results"); toTop(); qzFocus();
 }
 $("#qz-check").addEventListener("click", qzCheck);
 function qzLayoutChanged(){ if (qzScreen === "run" && QZ) { qzShow(); keepInView($("#qz-run")); } }
 $("#qz-lay-setup").appendChild(layToggle("quiz", qzLayoutChanged));
 $("#qz-lay-run").appendChild(layToggle("quiz", qzLayoutChanged));
-$("#qz-exit").addEventListener("click", function(){ saveAttempt(); qzView("setup"); paintSetup(); toTop(); });
-$("#qz-choose").addEventListener("click", function(){ qzView("setup"); paintSetup(); toTop(); });
+$("#qz-exit").addEventListener("click", function(){ saveAttempt(); qzView("setup"); paintSetup(); toTop(); qzFocus(); });
+$("#qz-choose").addEventListener("click", function(){ qzView("setup"); paintSetup(); toTop(); qzFocus(); });
+$("#qz-tick").addEventListener("click", function(){
+  var id = this.getAttribute("data-obj-tick"); if (!id) return;
+  setGot(id, true); this.hidden = true; $("#qz-verdict").textContent = "Ticked: you can explain " + id + "."; $("#qz-to-notes").focus();
+});
 $("#qz-retry-missed").addEventListener("click", function(){ if (QZ && QZ.missed && QZ.missed.length) qzStartMode("retry", shuffle(QZ.missed)); });
 function qzKey(e, tag){
   if (layoutOf("quiz") === "scroll") return;
@@ -3510,7 +3640,8 @@ function resetAll(){
 /* ================= plan + cheat sheet ================= */
 function paintPlan(){
   var inputs = $$("[data-plan]", planBox);
-  inputs.forEach(function(el){ el.checked = !!planDone[el.getAttribute("data-plan")]; });
+  // a finished day folds to its title, so the day marked Up next is near the top
+  inputs.forEach(function(el){ el.checked = !!planDone[el.getAttribute("data-plan")]; var day = el.closest(".day"); if (day) day.classList.toggle("done", el.checked); });
   var n = $("#plan-n", planBox); if (n) n.textContent = inputs.filter(function(el){ return el.checked; }).length;
   $$(".day .up", planBox).forEach(function(u){ u.parentNode.removeChild(u); });
   var first = inputs.filter(function(el){ return !el.checked; })[0];
@@ -3523,16 +3654,44 @@ planBox.addEventListener("change", function(e){
   if (el.checked) { planDone[id] = true; delete off[id]; } else { delete planDone[id]; off[id] = true; } // a day you untick stays unticked
   gset("plan", Object.keys(planDone)); gset("planoff", Object.keys(off)); paintPlan();
 });
-sheetBox.addEventListener("input", function(e){
-  var csIn = e.target; if (!csIn || csIn.id !== "cs-filter") return;
-  var q = csIn.value.trim().toLowerCase(), sep = null, shown = 0, total = 0;
+/* the cheat sheet's table: the words typed in its filter, and the group chosen with its chips */
+var sheetGroup = "";
+function sheetFilter(){
+  var inp = $("#cs-filter", sheetBox), q = inp ? inp.value.trim().toLowerCase() : "", sep = null, group = "", shown = 0, total = 0;
   function close(){ if (sep) sep.hidden = shown === 0; }
   $$("#cs-table tbody tr", sheetBox).forEach(function(r){
-    if (r.classList.contains("sep")) { close(); sep = r; shown = 0; return; }
-    var ok = !q || r.textContent.toLowerCase().indexOf(q) >= 0; r.hidden = !ok; if (ok) { shown++; total++; }
+    if (r.classList.contains("sep")) { close(); sep = r; group = r.textContent.trim(); shown = 0; return; }
+    var ok = (!sheetGroup || group === sheetGroup) && (!q || r.textContent.toLowerCase().indexOf(q) >= 0); r.hidden = !ok; if (ok) { shown++; total++; }
   });
   close(); var none = $("#cs-none", sheetBox); if (none) none.hidden = total > 0;
-});
+}
+sheetBox.addEventListener("input", function(e){ if (e.target && e.target.id === "cs-filter") sheetFilter(); });
+/* a long page on phones: chips to jump to each section, and chips that show one group of the table */
+function addSheetNav(){
+  sheetGroup = "";
+  var heads = $$(".tool > h2", sheetBox), head = $(".tool-head", sheetBox);
+  if (heads.length > 1 && head) {
+    var nav = mk("nav", "chips sheet-jump"); nav.setAttribute("aria-label", "Sections of the cheat sheet"); // a few short names: they wrap, all in view
+    // a visible label, so these read as places to go, unlike the filter chips further down
+    var lbl = mk("span", "chip-lab small muted", "Jump to"); lbl.setAttribute("aria-hidden", "true"); nav.appendChild(lbl);
+    heads.forEach(function(h){
+      var b = mk("button", "chip", h.textContent); b.type = "button";
+      b.addEventListener("click", function(){ h.scrollIntoView({ behavior: smooth(), block: "start" }); focusQuiet(h); });
+      nav.appendChild(b);
+    });
+    head.parentNode.insertBefore(nav, head.nextSibling);
+  }
+  var table = $("#cs-table", sheetBox), seps = table ? $$("tbody tr.sep", table) : [], filt = $("#cs-filter", sheetBox), lab = filt && filt.closest("label");
+  if (seps.length > 1 && lab) {
+    var row = mk("div", "chips chip-row sheet-groups"); row.setAttribute("role", "group"); row.setAttribute("aria-label", "Show one group");
+    [""].concat(seps.map(function(s){ return s.textContent.trim(); })).forEach(function(g){
+      var b = mk("button", "chip", g || "All"); b.type = "button"; b.setAttribute("aria-pressed", g ? "false" : "true");
+      b.addEventListener("click", function(){ sheetGroup = g; $$(".chip", row).forEach(function(c){ c.setAttribute("aria-pressed", c === b ? "true" : "false"); }); sheetFilter(); rowShow(row, b); });
+      row.appendChild(b);
+    });
+    lab.parentNode.insertBefore(row, lab.nextSibling);
+  }
+}
 
 /* ================= search ================= */
 var IDX = [];
@@ -3572,7 +3731,7 @@ function renderSearch(){
   var res = runSearch(raw);
   if (!res.length) { box.appendChild(mk("p", "sr-none", "No matches for “" + raw.trim() + "” in " + G.code + ". Try a shorter word.")); return; }
   res = searchKindFilter(box, res, renderSearch);
-  box.appendChild(mk("p", "sr-h", res.length + (res.length === 1 ? " match" : " matches") + " in " + G.code + " · Enter opens the first"));
+  box.appendChild(srHead(res.length + (res.length === 1 ? " match" : " matches") + " in " + G.code));
   res.forEach(function(it){
     var a = mk("a", "sr"); a.href = objHash(it.s); a.setAttribute("data-d", it.d);
     a.appendChild(mk("em", null, it.kind === "obj" ? "Objective · " + dShort(it.d) : "Term · " + it.s + " " + dShort(it.d)));
@@ -3598,8 +3757,28 @@ $("#search-close").addEventListener("click", closeSearch);
 $("#search").addEventListener("click", function(e){ if (e.target === e.currentTarget) closeSearch(); });
 $("#search-q").addEventListener("input", renderSearch);
 $("#search-q").addEventListener("keydown", function(e){ if (e.key === "Enter") { var f = $("#search-res .sr"); if (f) { e.preventDefault(); f.click(); } } });
+/* the count of matches, and (where there is a keyboard) how to open one */
+function srHead(text){ var p = mk("p", "sr-h", text); p.appendChild(mk("span", "h-mouse", " · Enter opens the first, ↓ goes through them")); return p; }
+/* ↓ and ↑ move from the search box through the results and back; Enter opens the one with focus */
+$("#search").addEventListener("keydown", function(e){
+  if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+  var list = $$("#search-res .sr"), at = list.indexOf(document.activeElement); if (!list.length) return;
+  if (e.key === "ArrowDown") list[at < 0 ? 0 : Math.min(list.length - 1, at + 1)].focus();
+  else if (at <= 0) $("#search-q").focus(); else list[at - 1].focus();
+  e.preventDefault();
+});
 
 /* ================= global clicks and keys ================= */
+/* "?" lists the keyboard shortcuts (a modal dialog: Esc or Close returns focus to where it was) */
+var keysDlg = $("#keys");
+function openKeys(){ if (keysDlg.open) return; if (keysDlg.showModal) keysDlg.showModal(); else keysDlg.setAttribute("open", ""); }
+function closeKeys(){ if (keysDlg.close) keysDlg.close(); else keysDlg.removeAttribute("open"); }
+$("#keys-close").addEventListener("click", closeKeys);
+keysDlg.addEventListener("click", function(e){ // a click on the dimmed backdrop, outside the box
+  var r = keysDlg.getBoundingClientRect();
+  if (e.target === keysDlg && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) closeKeys();
+});
+$("#keys-open").addEventListener("click", openKeys);
 document.addEventListener("click", function(e){
   var t = e.target; if (!t || !t.closest) return;
   var qm = t.closest("[data-qmode]");
@@ -3621,16 +3800,19 @@ document.addEventListener("click", function(e){
 document.addEventListener("keydown", function(e){
   var tag = (e.target && e.target.tagName) || "";
   var typing = tag === "TEXTAREA" || tag === "SELECT" || (tag === "INPUT" && e.target.type !== "radio" && e.target.type !== "checkbox") || (e.target && e.target.isContentEditable);
+  if (keysDlg.open) return; // the dialog handles its own keys (Esc closes it)
   if (!$("#search").hidden) { if (e.key === "Escape") { closeSearch(); e.preventDefault(); } return; }
   if ((e.key === "/" && !typing) || ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K"))) { openSearch(); e.preventDefault(); return; }
+  if (e.key === "?" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) { openKeys(); e.preventDefault(); return; }
   if (typing || e.altKey || e.ctrlKey || e.metaKey) return;
   if (current === "flashcards") fcKey(e, tag);
   else if (current === "practice" && qzScreen === "run") qzKey(e, tag);
 });
 /* scroll progress bar, header shadow, and a button back to the top of a long page */
-var totop = $("#totop"), sprogBar = $("#sprog i"), topQueued = false, totopRoom = false;
+var totop = $("#totop"), sprogBar = $("#sprog i"), topQueued = false, totopRoom = false, topLastY = 0, topGoingUp = false;
 function paintTop(){
   var de = document.documentElement, max = Math.max(0, de.scrollHeight - window.innerHeight), y = window.scrollY;
+  if (Math.abs(y - topLastY) > 8) { topGoingUp = y < topLastY; topLastY = y; } // which way the page last moved
   var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
   sprogBar.style.transform = "scaleX(" + p.toFixed(4) + ")";
   $("#sprog").classList.toggle("on", max > 200);
@@ -3638,9 +3820,10 @@ function paintTop(){
   // while answering or flipping cards the button would sit next to "Next", so it stays away
   var busy = current === "flashcards" || (current === "practice" && (qzScreen === "run" || qzScreen === "mock"));
   // one way only, back to the top, and only well down a long page (two screens), so it rarely covers text;
-  // phones get a small round ↑
+  // phones get a small round ↑ that shows while you scroll back up (reading down, it would sit on the
+  // buttons at the right edge, such as each objective's fold button)
   var phone = window.matchMedia && window.matchMedia("(max-width: 40em)").matches;
-  var show = !busy && max > 700 && y > window.innerHeight * 2;
+  var show = !busy && max > 700 && y > window.innerHeight * 2 && (!phone || topGoingUp || document.activeElement === totop);
   totop.hidden = !show; totop.classList.toggle("mini", phone);
   // on a page long enough for the button, its corner is kept clear for keyboard focus before it appears
   // (it shows only after the browser has scrolled a newly focused control into view)
@@ -4075,7 +4258,7 @@ function backupRestore(b){
   function download(text){
     var name = "study-progress-" + new Date().toISOString().slice(0, 10) + ".json";
     if (viewerSave) {
-      viewerSave.save({ filename: name, data: text }).then(function(){ say("Saved " + name + "."); }, function(e){
+      viewerSave.save({ filename: name, data: text }).then(function(){ say("Saved " + name + "."); backedUp(); }, function(e){
         say(e && e.code === "declined" ? "Not saved. You can try again or use Copy text." : "The file couldn't be saved here: use Copy text instead.");
       });
       return;
@@ -4083,6 +4266,7 @@ function backupRestore(b){
     var a = mk("a"); a.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); a.download = name;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    backedUp();
   }
   $("#bk-export").addEventListener("click", function(){
     var text = backupText(), n = backupKeys().length;
@@ -4091,7 +4275,7 @@ function backupRestore(b){
     buttons((canDownload() ? [["Download file", function(){ download(text); }, "btn sm primary"]] : []).concat([
       ["Copy text", function(){
         area.focus(); area.select();
-        var done = function(){ say("Copied."); };
+        var done = function(){ say("Copied."); backedUp(); };
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function(){ say("Press Ctrl+C to copy the selected text."); });
         else say("Press Ctrl+C to copy the selected text.");
       }],
@@ -4124,7 +4308,37 @@ function backupRestore(b){
     ]);
   }
   box.hidden = false;
+  paintBackupAge();
 })();
+
+/* progress lives in this browser only, so the home page reminds you to keep a copy. Safari can delete a
+   site's saved data after seven days without a visit (unless it was added to the Home Screen or Dock), so
+   there the reminder comes as soon as there is progress; elsewhere after five days of study, monthly at most */
+function backedUp(){ store.set("hub:backupAt", today()); paintBackupAge(); paintKeepNote(); }
+function paintBackupAge(){
+  var last = +store.get("hub:backupAt", 0) || 0, d = today() - last;
+  $("#bk-last").textContent = "Last backup: " + (!last ? "never." : d <= 0 ? "today." : d === 1 ? "yesterday." : d + " days ago.");
+}
+function storageAtRisk(){
+  if (standaloneApp()) return false;
+  var ua = navigator.userAgent;
+  return appleMobile() || (/Safari\//.test(ua) && /Version\//.test(ua) && !/Chrome|Chromium|CriOS|FxiOS|EdgiOS|Edg\/|OPR|Android/.test(ua));
+}
+function paintKeepNote(){
+  var t = today(), last = +store.get("hub:backupAt", 0) || 0, later = +store.get("hub:keeplater", 0) || 0, days = store.get("hub:days", []);
+  var started = GUIDES.some(function(g){ return hasProgress(rawProgress(g)); }), risky = storageAtRisk();
+  var show = started && (risky ? t - last >= 7 && t - later >= 14 : (Array.isArray(days) ? days.length : 0) >= 5 && t - last >= 30 && t - later >= 30);
+  $("#keep-note").hidden = !show; if (!show) return;
+  var mobile = appleMobile(), who = /CriOS|FxiOS|EdgiOS/.test(navigator.userAgent) ? "This browser" : "Safari"; // every iPhone browser is Safari underneath
+  $("#keep-text").textContent = risky
+    ? who + " can clear your progress if you don't open the guides for a week. " + (mobile ? "Add them to your Home Screen (tap Share, then Add to Home Screen)" : "Add them to your Dock (File, then Add to Dock)") + ", or download a backup."
+    : "Your progress is saved only in this browser. Download a backup now and then, so you don't lose it.";
+}
+$("#keep-backup").addEventListener("click", function(){
+  $("#backup").scrollIntoView({ behavior: smooth(), block: "start" }); $("#bk-export").click();
+  var first = $("#bk-actions .btn"); if (first) first.focus({ preventScroll: true });
+});
+$("#keep-later").addEventListener("click", function(){ store.set("hub:keeplater", today()); $("#keep-note").hidden = true; });
 /* ================= search across every guide and the atlas ================= */
 var ALL_IDX = null, allLoading = null, searchScope = "guide", searchAsk = 0;
 function inGuideNow(){ return !!G && !document.body.classList.contains("hub"); }
@@ -4197,7 +4411,7 @@ function paintAllResults(box, index, raw){
   if (!q) return;
   if (!res.length) { box.appendChild(mk("p", "sr-none", "No matches for “" + raw.trim() + "”. Try a shorter word.")); return; }
   var shown = searchKindFilter(box, res, function(){ box.innerHTML = ""; paintAllResults(box, index, $("#search-q").value); });
-  box.appendChild(mk("p", "sr-h", shown.length + (shown.length === 1 ? " match" : " matches") + " across all guides · Enter opens the first"));
+  box.appendChild(srHead(shown.length + (shown.length === 1 ? " match" : " matches") + " across all guides"));
   // grouped by guide (Azure services last), in the order the best match of each group came
   var groups = [], by = {};
   shown.forEach(function(it){ var k = it.kind === "svc" ? "svc" : it.g.slug; if (!by[k]) { by[k] = []; groups.push(k); } by[k].push(it); });
@@ -4283,7 +4497,7 @@ function mockOpen(){
   var lv = $("#mk-leave"); lv.textContent = untimed(MK) ? "Save and leave" : "Leave";
   if (!untimed(MK)) lv.appendChild(mk("span", "lg", " (clock keeps running)"));
   if (!mockTimer) mockTimer = setInterval(mockTick, 1000);
-  toTop();
+  toTop(); if (current === "practice") qzFocus();
 }
 function mockStop(){ if (mockTimer) { clearInterval(mockTimer); mockTimer = null; } }
 function mockTick(){
@@ -4324,7 +4538,11 @@ function mockPalette(){
   $("#mk-confirm").hidden = !mockAsking;
   if (mockAsking) $("#mk-confirm-text").textContent = open || fl ? "You have " + open + " unanswered and " + fl + " flagged. Submit anyway?" : "Every question is answered. Submit now?";
 }
-function mockGo(k){ MK.pos = Math.max(0, Math.min(MK.order.length - 1, k)); mockSave(); mockRender(); keepInView($("#qz-mock")); }
+function mockGo(k){
+  MK.pos = Math.max(0, Math.min(MK.order.length - 1, k)); mockSave(); mockRender(); keepInView($("#qz-mock"));
+  // the question grid is redrawn, and Previous or Next can become disabled: then focus goes to the question
+  var a = document.activeElement; if (!a || a === document.body || a.disabled || !a.isConnected) qzFocus();
+}
 function mockSubmit(){
   if (!MK) return;
   var set = MK, results = set.order.map(function(idx, k){
@@ -4360,8 +4578,8 @@ $("#mk-next").addEventListener("click", function(){ mockGo(MK.pos + 1); });
 $("#mk-flag").addEventListener("click", function(){ if (MK.flags[MK.pos]) delete MK.flags[MK.pos]; else MK.flags[MK.pos] = true; mockSave(); mockRender(); });
 $("#mk-submit").addEventListener("click", function(){ mockAsking = true; mockPalette(); $("#mk-yes").focus(); });
 $("#mk-yes").addEventListener("click", mockSubmit);
-$("#mk-no").addEventListener("click", function(){ mockAsking = false; mockPalette(); });
-$("#mk-leave").addEventListener("click", function(){ mockSave(); mockStop(); qzView("setup"); paintSetup(); toTop(); });
+$("#mk-no").addEventListener("click", function(){ mockAsking = false; mockPalette(); $("#mk-submit").focus(); });
+$("#mk-leave").addEventListener("click", function(){ mockSave(); mockStop(); qzView("setup"); paintSetup(); toTop(); qzFocus(); });
 /* ================= flashcard review schedule and weak areas =================
    A card you know comes back after 1, 3, 7, 14 then 30 days. A card you are still learning is due
    again the same day. */
@@ -4767,6 +4985,7 @@ function atBuild(){
     var b = mk("button", "at-stat st-" + k); b.type = "button"; b.setAttribute("data-st", k); b.setAttribute("aria-pressed", "false");
     b.appendChild(mk("b", null, String(n))); b.appendChild(mk("span", "at-sl", ST_LABEL[k])); b.appendChild(mk("span", "at-sh", ST_HELP[k]));
     b.addEventListener("click", function(){ AT.st = AT.st === k ? "" : k; atRender(); });
+    if (!n) b.disabled = true; // none in this state right now: the count says so, and there is nothing to filter to
     stats.appendChild(b);
   });
   filters.appendChild(stats);
@@ -5135,6 +5354,7 @@ function syncPlan(g, d){
 }
 function planModeLabel(g, m){
   if (m === "quick") return "Quick 10"; if (m === "full") return "full practice"; if (m === "mistakes") return "My mistakes"; if (m === "retry") return "retry";
+  if (/^o\d+\.\d+$/.test(m || "")) return m.slice(1) + " check";
   var a = /^d(\d)$/.exec(m || ""); return a && g.domains[a[1] - 1] ? g.domains[a[1] - 1].short : "practice";
 }
 /* everything the plan needs, from what is saved in this browser (the guide's data is optional) */

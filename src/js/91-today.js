@@ -76,6 +76,7 @@ function syncPlan(g, d){
 }
 function planModeLabel(g, m){
   if (m === "quick") return "Quick 10"; if (m === "full") return "full practice"; if (m === "mistakes") return "My mistakes"; if (m === "retry") return "retry";
+  if (/^o\d+\.\d+$/.test(m || "")) return m.slice(1) + " check";
   var a = /^d(\d)$/.exec(m || ""); return a && g.domains[a[1] - 1] ? g.domains[a[1] - 1].short : "practice";
 }
 /* everything the plan needs, from what is saved in this browser (the guide's data is optional) */

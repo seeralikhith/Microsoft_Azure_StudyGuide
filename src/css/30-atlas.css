@@ -19,6 +19,7 @@
 .at-stat .at-sl{font-weight:600}
 .at-stat .at-sh{font-size:.8rem; color:var(--ink-2)}
 .at-stat:hover{border-color:var(--sc)}
+.at-stat:disabled{cursor:default; color:var(--ink-2)} .at-stat:disabled:hover{border-color:var(--line)} /* nothing in that state right now */
 .at-stat[aria-pressed="true"]{border-color:var(--sc); box-shadow:inset 0 0 0 1px var(--sc); background:var(--surface-2)}
 .st-ga{--sc:var(--good)} .st-preview{--sc:var(--accent)} .st-retiring{--sc:var(--trap)} .st-retired{--sc:var(--bad)}
 .at-stat b{color:var(--sc)}

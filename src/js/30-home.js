@@ -167,6 +167,7 @@ function paintGuides(){
   if (back) { if (zone.lastElementChild !== ch) zone.appendChild(ch); }
   else if (ch.nextElementSibling !== $("#gfilter")) zone.insertBefore(ch, $("#gfilter"));
   paintToday();
+  paintKeepNote();
 }
 $("#pick-toggle").addEventListener("click", function(){
   var open = $("#chooser").classList.toggle("open"); this.setAttribute("aria-expanded", open ? "true" : "false");

@@ -115,6 +115,7 @@ function atBuild(){
     var b = mk("button", "at-stat st-" + k); b.type = "button"; b.setAttribute("data-st", k); b.setAttribute("aria-pressed", "false");
     b.appendChild(mk("b", null, String(n))); b.appendChild(mk("span", "at-sl", ST_LABEL[k])); b.appendChild(mk("span", "at-sh", ST_HELP[k]));
     b.addEventListener("click", function(){ AT.st = AT.st === k ? "" : k; atRender(); });
+    if (!n) b.disabled = true; // none in this state right now: the count says so, and there is nothing to filter to
     stats.appendChild(b);
   });
   filters.appendChild(stats);

@@ -46,7 +46,7 @@ function activate(slug){
   $("#notes-eyebrow").textContent = "Step 1 · Learn · " + g.code;
   article.innerHTML = d.notes; buildNotes();
   sheetBox.innerHTML = d.sheet; stackTables(sheetBox);
-  addSheetPrint();
+  addSheetPrint(); addSheetNav();
   var cs = $("#cs-filter", sheetBox); if (cs) cs.setAttribute("aria-label", "Filter the cheat sheet");
   planBox.innerHTML = d.plan;
   var ph = $(".tool-head", planBox); // how the plan and Today's study fit together

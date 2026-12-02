@@ -36,7 +36,7 @@ function renderSearch(){
   var res = runSearch(raw);
   if (!res.length) { box.appendChild(mk("p", "sr-none", "No matches for “" + raw.trim() + "” in " + G.code + ". Try a shorter word.")); return; }
   res = searchKindFilter(box, res, renderSearch);
-  box.appendChild(mk("p", "sr-h", res.length + (res.length === 1 ? " match" : " matches") + " in " + G.code + " · Enter opens the first"));
+  box.appendChild(srHead(res.length + (res.length === 1 ? " match" : " matches") + " in " + G.code));
   res.forEach(function(it){
     var a = mk("a", "sr"); a.href = objHash(it.s); a.setAttribute("data-d", it.d);
     a.appendChild(mk("em", null, it.kind === "obj" ? "Objective · " + dShort(it.d) : "Term · " + it.s + " " + dShort(it.d)));
@@ -62,4 +62,14 @@ $("#search-close").addEventListener("click", closeSearch);
 $("#search").addEventListener("click", function(e){ if (e.target === e.currentTarget) closeSearch(); });
 $("#search-q").addEventListener("input", renderSearch);
 $("#search-q").addEventListener("keydown", function(e){ if (e.key === "Enter") { var f = $("#search-res .sr"); if (f) { e.preventDefault(); f.click(); } } });
+/* the count of matches, and (where there is a keyboard) how to open one */
+function srHead(text){ var p = mk("p", "sr-h", text); p.appendChild(mk("span", "h-mouse", " · Enter opens the first, ↓ goes through them")); return p; }
+/* ↓ and ↑ move from the search box through the results and back; Enter opens the one with focus */
+$("#search").addEventListener("keydown", function(e){
+  if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+  var list = $$("#search-res .sr"), at = list.indexOf(document.activeElement); if (!list.length) return;
+  if (e.key === "ArrowDown") list[at < 0 ? 0 : Math.min(list.length - 1, at + 1)].focus();
+  else if (at <= 0) $("#search-q").focus(); else list[at - 1].focus();
+  e.preventDefault();
+});
 

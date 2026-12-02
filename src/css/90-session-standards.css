@@ -403,3 +403,39 @@ body.returning .hub-hero{padding-bottom:16px}
   .opt:has(input:checked){outline:2px solid Highlight; outline-offset:-5px}
   .logo{border:1px solid CanvasText}
 }
+
+/* ---------- practice: after "Check answer" on a short screen, the explanation rises above the pinned Next button ---------- */
+body.in-session #qz-card #qz-feedback:not([hidden]){position:sticky; bottom:calc(var(--qz-act, 0px) + 8px); z-index:5; max-height:45vh; overflow-y:auto; box-shadow:0 -8px 16px -12px rgba(12,22,32,.45)}
+/* the end of each objective: the tick and a quick check together, the next objective at the right */
+.ofoot{justify-content:flex-start}
+.ofoot .nextlink{margin-left:auto}
+.ofoot .ocheck{align-self:stretch} /* as tall as the tick beside it */
+/* ---------- home: a reminder to keep a copy of the progress saved in this browser ---------- */
+.keep-note{display:flex; flex-direction:column; gap:10px; padding:14px 16px; border:1px solid var(--trap-line); border-radius:14px; background:var(--trap-soft); color:var(--ink)}
+.keep-note[hidden]{display:none}
+.keep-note p{margin:0}
+.keep-note .row{gap:8px 14px}
+/* ---------- study notes: running text keeps a comfortable line length (34em is about 74 characters in this
+   font, at any text size); tables, code, boxes and callouts still use the whole column ---------- */
+#notes-article:not([data-width="wide"]) .obj > :is(p:not(.covers), ul, ol){max-width:34em}
+/* ---------- the study plan: a finished day folds to its title ---------- */
+.day.done{padding-block:10px}
+.day.done span.t{display:none}
+.day.done b{font-weight:500; color:var(--ink-2)}
+/* ---------- cheat sheet: jump to a section, show one group of the table ---------- */
+.sheet-jump,.sheet-groups{margin:0}
+.sheet-jump .chip-lab{align-self:center; flex:none; margin-right:4px}
+/* ---------- guide overview: the introduction starts at the top, level with Today ---------- */
+.home-intro{justify-content:flex-start}
+/* ---------- keyboard shortcuts ("?") ---------- */
+.keys-dialog{width:min(30rem, calc(100vw - 32px)); max-height:calc(100vh - 48px); overflow:auto; padding:18px 20px 20px; border:1px solid var(--line); border-radius:16px; background:var(--surface); color:var(--ink); box-shadow:var(--shadow)}
+.keys-dialog::backdrop{background:rgba(12,22,32,.5)}
+.keys-head{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px}
+.keys-head h2{margin:0; font-size:1.25rem}
+.keys-dialog h3{margin:16px 0 6px; font-size:.95rem}
+.keys-list{display:flex; flex-direction:column; gap:6px; margin:0}
+/* two aligned columns: the keys, then what they do right beside them */
+.keys-list > div{display:grid; grid-template-columns:8.5rem minmax(0,1fr); align-items:baseline; gap:12px; padding:4px 0; border-bottom:1px solid var(--line)}
+.keys-list dt{white-space:nowrap}
+.keys-list dd{margin:0; color:var(--ink-2)}
+.ft-link kbd{margin-left:4px}

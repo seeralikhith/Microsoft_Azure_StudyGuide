@@ -41,6 +41,7 @@ function show(view, scrollTop, key){
   paintSession();
   if (chromeTop) fitChrome();  // the bottom bar may have just appeared: measure it now, not next frame
   if (scrollTop && changed) toTop();
+  fitPlaceholders(); // now, so a filter box never shows a placeholder too long for it, even for a frame
   requestAnimationFrame(function(){ fitPlaceholders(); fitSheetTable(); });
 }
 /* the long introduction on a study page is shown on the first visit only (phones) */
@@ -65,6 +66,7 @@ function activeView(){ return $$(".view").filter(function(x){ return !x.hidden; 
 function focusView(){
   var v = activeView();
   if (!v || current === "loading") return;
+  if (current === "practice" && qzScreen !== "setup") { qzFocus(); return; } // a set or mock exam that just opened: its question (or result)
   var h = $$("h1, .tool-head h2, .ms-head h2", v).filter(function(x){ return x.offsetParent !== null; })[0] || v;
   if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1");
   h.focus({ preventScroll: true });

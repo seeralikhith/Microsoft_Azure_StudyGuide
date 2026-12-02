@@ -21,7 +21,8 @@ function resetAll(){
 /* ================= plan + cheat sheet ================= */
 function paintPlan(){
   var inputs = $$("[data-plan]", planBox);
-  inputs.forEach(function(el){ el.checked = !!planDone[el.getAttribute("data-plan")]; });
+  // a finished day folds to its title, so the day marked Up next is near the top
+  inputs.forEach(function(el){ el.checked = !!planDone[el.getAttribute("data-plan")]; var day = el.closest(".day"); if (day) day.classList.toggle("done", el.checked); });
   var n = $("#plan-n", planBox); if (n) n.textContent = inputs.filter(function(el){ return el.checked; }).length;
   $$(".day .up", planBox).forEach(function(u){ u.parentNode.removeChild(u); });
   var first = inputs.filter(function(el){ return !el.checked; })[0];
@@ -34,14 +35,42 @@ planBox.addEventListener("change", function(e){
   if (el.checked) { planDone[id] = true; delete off[id]; } else { delete planDone[id]; off[id] = true; } // a day you untick stays unticked
   gset("plan", Object.keys(planDone)); gset("planoff", Object.keys(off)); paintPlan();
 });
-sheetBox.addEventListener("input", function(e){
-  var csIn = e.target; if (!csIn || csIn.id !== "cs-filter") return;
-  var q = csIn.value.trim().toLowerCase(), sep = null, shown = 0, total = 0;
+/* the cheat sheet's table: the words typed in its filter, and the group chosen with its chips */
+var sheetGroup = "";
+function sheetFilter(){
+  var inp = $("#cs-filter", sheetBox), q = inp ? inp.value.trim().toLowerCase() : "", sep = null, group = "", shown = 0, total = 0;
   function close(){ if (sep) sep.hidden = shown === 0; }
   $$("#cs-table tbody tr", sheetBox).forEach(function(r){
-    if (r.classList.contains("sep")) { close(); sep = r; shown = 0; return; }
-    var ok = !q || r.textContent.toLowerCase().indexOf(q) >= 0; r.hidden = !ok; if (ok) { shown++; total++; }
+    if (r.classList.contains("sep")) { close(); sep = r; group = r.textContent.trim(); shown = 0; return; }
+    var ok = (!sheetGroup || group === sheetGroup) && (!q || r.textContent.toLowerCase().indexOf(q) >= 0); r.hidden = !ok; if (ok) { shown++; total++; }
   });
   close(); var none = $("#cs-none", sheetBox); if (none) none.hidden = total > 0;
-});
+}
+sheetBox.addEventListener("input", function(e){ if (e.target && e.target.id === "cs-filter") sheetFilter(); });
+/* a long page on phones: chips to jump to each section, and chips that show one group of the table */
+function addSheetNav(){
+  sheetGroup = "";
+  var heads = $$(".tool > h2", sheetBox), head = $(".tool-head", sheetBox);
+  if (heads.length > 1 && head) {
+    var nav = mk("nav", "chips sheet-jump"); nav.setAttribute("aria-label", "Sections of the cheat sheet"); // a few short names: they wrap, all in view
+    // a visible label, so these read as places to go, unlike the filter chips further down
+    var lbl = mk("span", "chip-lab small muted", "Jump to"); lbl.setAttribute("aria-hidden", "true"); nav.appendChild(lbl);
+    heads.forEach(function(h){
+      var b = mk("button", "chip", h.textContent); b.type = "button";
+      b.addEventListener("click", function(){ h.scrollIntoView({ behavior: smooth(), block: "start" }); focusQuiet(h); });
+      nav.appendChild(b);
+    });
+    head.parentNode.insertBefore(nav, head.nextSibling);
+  }
+  var table = $("#cs-table", sheetBox), seps = table ? $$("tbody tr.sep", table) : [], filt = $("#cs-filter", sheetBox), lab = filt && filt.closest("label");
+  if (seps.length > 1 && lab) {
+    var row = mk("div", "chips chip-row sheet-groups"); row.setAttribute("role", "group"); row.setAttribute("aria-label", "Show one group");
+    [""].concat(seps.map(function(s){ return s.textContent.trim(); })).forEach(function(g){
+      var b = mk("button", "chip", g || "All"); b.type = "button"; b.setAttribute("aria-pressed", g ? "false" : "true");
+      b.addEventListener("click", function(){ sheetGroup = g; $$(".chip", row).forEach(function(c){ c.setAttribute("aria-pressed", c === b ? "true" : "false"); }); sheetFilter(); rowShow(row, b); });
+      row.appendChild(b);
+    });
+    lab.parentNode.insertBefore(row, lab.nextSibling);
+  }
+}
 

@@ -52,6 +52,13 @@ async () => {
     await go("dp-300-notes");
     const objectives = shown(".obj").length;
     expect("notes scroll", objectives > 1, true);
+    // running text: about 74 characters a line at most (34em), while the column is wider (tables use all of it);
+    // DP-900's notes have long paragraphs (DP-300's are mostly boxes, tables and bullets)
+    await go("dp-900-notes");
+    const para = qa("#notes-article .obj > p:not(.covers)").find((p) => p.offsetParent && p.textContent.length > 150);
+    const ems = para ? para.getBoundingClientRect().width / parseFloat(getComputedStyle(para).fontSize) : 99;
+    expect("running text keeps a readable line length", ems <= 34.5 && q("#notes-article").getBoundingClientRect().width > para.getBoundingClientRect().width + 60, true);
+    await go("dp-300-notes");
     await lay("notes", "pages"); expect("notes pages", shown(".obj").length, 1);
     await go("dp-300-o-3-2"); expect("link opens its page", shown(".obj").map((e) => e.id).join(), "o-3-2");
     await lay("notes", "scroll"); expect("notes back to scroll", shown(".obj").length, objectives);
@@ -59,13 +66,16 @@ async () => {
     // practice: a focused session; switching layout (on the setup page) keeps the answers
     await go("dp-300-practice");
     q('#qz-setup [data-qmode="quick"]').click(); await wait(250);
+    expect("focus moves to the first question", document.activeElement && document.activeElement.id, "qz-q");
     expect("quiz is a focused session", document.body.classList.contains("in-session") && getComputedStyle(q("#backbar")).display === "none" && !q("#qz-lay-run").offsetParent, true);
     expect("check button pinned to the screen", getComputedStyle(q("#qz-card .qz-actions")).position, "sticky");
     const pick = (box) => box.querySelector("input").click();
     pick(q("#qz-opts")); q("#qz-check").click();
+    expect("the verdict names the right answer", /^(Correct.|Not quite: the answers? (is|are) [A-F])/.test(q("#qz-feedback b").textContent), true);
     expect("answers marked with a tick or a cross", qa("#qz-opts .mark").filter((m) => m.textContent).every((m) => /^[✓✗]\s/.test(m.textContent)), true);
     q("#qz-exit").click(); await wait(120);
     expect("the session ends on exit", document.body.classList.contains("in-session"), false);
+    expect("focus returns to the practice heading", document.activeElement.textContent, "Practice questions");
     const resume = async () => { q('#qz-setup [data-qmode="resume"]').click(); await wait(250); };
     await lay("quiz", "scroll"); await resume();
     expect("quiz scroll questions", shown(".qz-item").length, 10);
@@ -75,6 +85,7 @@ async () => {
     expect("quiz pages resumes at first open", q("#qz-count").textContent, "Question 2 of 10");
     for (let n = 0; !q("#qz-run").hidden && n < 40; n++) { if (q("#qz-check").textContent === "Check answer") pick(q("#qz-opts")); q("#qz-check").click(); await wait(20); }
     expect("results shown", !q("#qz-results").hidden, true);
+    expect("focus moves to the score", document.activeElement === q("#qz-results .score"), true);
     q('.crumb-back[href="#dp-300-practice"]').click(); await wait(250);
     expect("back to practice", !q("#qz-setup").hidden, true);
     q(".back-home").click(); await wait(500);
@@ -162,6 +173,7 @@ async () => {
     q("#mode-mock").click(); await wait(200);
     expect("resumes with answers", qa(".mk-n.done").length, 1);
     q("#mk-submit").click(); await wait(60); q("#mk-yes").click(); await wait(250);
+    expect("focus moves to the mock result", document.activeElement === q("#qz-results .score"), true);
     expect("mock result", q("#qz-raw").textContent.endsWith("of 50 correct"), true);
     expect("unanswered listed", q("#qz-missed").textContent.indexOf("Not answered") >= 0, true);
     const report = q("#qz-missed .report-link");
@@ -194,6 +206,22 @@ async () => {
     expect("one name for the tick", q(".ohead .otick span").textContent + " | " + q(".gotit").textContent.trim(), "I can explain this | I can explain this");
     q('.ohead .otick input[data-obj="1.1"]').click(); await wait(60);
     expect("both ticks agree", q('.gotit input[data-obj="1.1"]').checked, true);
+    // a quick check at the end of an objective, then its tick from the results
+    const chk = q("#o-1-2 .ocheck"), attBefore = localStorage.getItem("dp900:attempt");
+    expect("each objective ends with a quick check", !!chk && chk.getAttribute("data-qmode") + " " + chk.textContent, "o1.2 Check yourself: 3 questions");
+    chk.click(); await wait(500);
+    expect("the check is three questions on that objective", q("#qz-mode").textContent + " · " + q("#qz-count").textContent, "Check · 1.2 · Question 1 of 3");
+    for (let n = 0; n < 3 && !q("#qz-run").hidden; n++) {
+      const item = bank.qs.find((x) => x.q === q("#qz-q").textContent), want = item ? item.a.map((k) => item.o[k]) : [];
+      qa("#qz-opts .opt").forEach((l) => { if (want.includes(l.querySelector(".otext").textContent)) l.querySelector("input").click(); });
+      q("#qz-check").click(); await wait(30); q("#qz-check").click(); await wait(60);
+    }
+    expect("all right: the results offer the tick and the way back", !q("#qz-tick").hidden + " " + q("#qz-to-notes").getAttribute("href"), "true #dp-900-o-1-2");
+    expect("a check is judged on its own, without exam-score advice or a breakdown", q("#qz-verdict").textContent + " " + q("#qz-scaled").hidden + " " + q("#qz-bd").hidden, "All right: you know this one. true true");
+    q("#qz-tick").click(); await wait(60);
+    expect("ticking from the results ticks the objective", JSON.parse(localStorage.getItem("dp900:got") || "[]").includes("1.2"), true);
+    expect("a check never replaces an unfinished set", localStorage.getItem("dp900:attempt"), attBefore);
+    await go("dp-900-notes", 500); q('.ohead .otick input[data-obj="1.2"]').click(); await wait(60);
     q('.ohead .otick input[data-obj="1.1"]').click(); await wait(60);
     q("#search-open").click(); q("#search-q").value = "pool"; q("#search-q").dispatchEvent(new Event("input")); await wait(1200);
     q('#search-scope [data-scope="all"]').click(); await wait(1500);
@@ -222,6 +250,11 @@ async () => {
     q("#search-q").value = "token"; q("#search-q").dispatchEvent(new Event("input"));
     q('#search-scope [data-scope="all"]').click(); q('#search-scope [data-scope="guide"]').click(); await wait(1500);
     expect("this-guide search stays this guide", /across all guides/.test(q("#search-res").textContent), false);
+    const key = (k) => document.activeElement.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true }));
+    q("#search-q").focus(); key("ArrowDown");
+    expect("down arrow moves from the search box to the first result", document.activeElement === q("#search-res .sr"), true);
+    key("ArrowDown"); key("ArrowUp"); key("ArrowUp");
+    expect("up arrow goes back to the search box", document.activeElement.id, "search-q");
     q("#search-close").click();
     await go("guides", 600);
     q("#bk-import").click();
@@ -306,6 +339,16 @@ async () => {
     expect("print sits in the heading", !!q("#sheet-box .tool-head #sheet-print"), true);
     await go("dp-900-cheatsheet", 1200);
     expect("one print button after changing guide", qa("#sheet-print").length, 1);
+    expect("cheat sheet sections to jump to", qa("#sheet-box .sheet-jump .chip").length, 4);
+    const grp = qa("#sheet-box .sheet-groups .chip");
+    expect("groups of the table", grp.map((c) => c.textContent).join(), "All,Relational,Non-relational,Analytics");
+    grp[1].click(); await wait(60);
+    expect("one group at a time", qa("#cs-table tbody tr.sep").filter((r) => !r.hidden).map((r) => r.textContent.trim()).join(), "Relational");
+    grp[0].click();
+    document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "?", bubbles: true }));
+    expect("? lists the keyboard shortcuts", q("#keys").open, true);
+    q("#keys-close").click();
+    expect("and the list closes", q("#keys").open, false);
     await go("dp-900-notes", 600);
     expect("jump menu shows progress", /ticked/.test(q("#notes-jump-sel").options[0].text), true);
 
@@ -319,6 +362,8 @@ async () => {
     expect("Today moves on to the next day", q("#next-steps a").textContent, "Day 2 of your plan: Programmability");
     await go("dp-800-plan", 500);
     expect("the plan marks the same day up next", q(".day .up").closest(".day").querySelector("b").textContent, "Programmability");
+    const day1 = q('[data-plan="1"]').closest(".day");
+    expect("a finished day folds to its title", day1.classList.contains("done") + " " + getComputedStyle(day1.querySelector(".t")).display, "true none");
     q('[data-plan="1"]').click(); await wait(80);
     await go("dp-800", 600);
     expect("a day you untick stays unticked, and Today opens it in the plan", q("#next-steps a").textContent + " " + q("#next-steps a").getAttribute("href"), "Day 1 of your plan: Tables and specialized table types #dp-800-plan");
@@ -385,6 +430,11 @@ async () => {
     await go("guides", 1200);
     expect("done for today", q(".cont").classList.contains("done-today") + " " + q("#g-done").textContent.indexOf("Done for today: you ticked 1 objective"), "true 0");
     expect("days in a row", q("#g-streak").textContent, "Studied today · 3 days in a row");
+    expect("Tools says when the last backup was", q("#bk-last").textContent, "Last backup: never.");
+    localStorage.setItem("hub:days", JSON.stringify([day - 9, day - 7, day - 2, day - 1, day])); await go("dp-900", 500); await go("guides", 900);
+    expect("after a few days of study, a reminder to back up", !q("#keep-note").hidden && /saved only in this browser/.test(q("#keep-text").textContent), true);
+    q("#keep-later").click();
+    expect("the reminder can wait", q("#keep-note").hidden + " " + (localStorage.getItem("hub:keeplater") !== null), "true true");
     expect("a returning visitor is welcomed back, with the exam picker after their guides", q("#hub-h1").textContent + " " + q(".zone-guides").lastElementChild.id + " " + q("#chooser").hidden, "Welcome back chooser false");
     expect("the progress filter appears once a guide is started", q("#gf-prog").hidden, false);
     q("#g-more").click();

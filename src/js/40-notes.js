@@ -131,6 +131,13 @@ function buildNotes(){
   objs.forEach(function(o, i){
     var dom = o.closest(".domain"), d = dom.getAttribute("data-d");
     var foot = mk("div", "ofoot"), gl = o.querySelector(".gotit"); if (gl) foot.appendChild(gl);
+    // right after reading: a few questions on this objective, before deciding to tick it
+    var nq = Math.min(3, QS.filter(function(q){ return q.s === OBJ_IDS[i]; }).length);
+    if (nq >= 2) {
+      var chk = mk("a", "btn sm ocheck", "Check yourself: " + nq + " questions"); chk.href = vHref("practice"); chk.setAttribute("data-qmode", "o" + OBJ_IDS[i]);
+      chk.setAttribute("aria-label", "Check yourself: " + nq + " questions on " + OBJ_IDS[i]);
+      foot.appendChild(chk);
+    }
     var next = objs[i + 1];
     if (next) {
       var a = mk("a", "nextlink", "Next: " + objName(OBJ_IDS[i + 1]) + " →"); a.href = objHash(OBJ_IDS[i + 1]);
@@ -209,13 +216,16 @@ function paintObjectives(){
   $$("[data-toc-obj]").forEach(function(li){ li.classList.toggle("done", !!got[li.getAttribute("data-toc-obj")]); });
   $$("[data-obj]", article).forEach(function(el){ el.checked = !!got[el.getAttribute("data-obj")]; });
 }
+/* tick or untick "I can explain this" for an objective (from the notes, or after its quick check) */
+function setGot(id, on){
+  if (on) got[id] = true; else delete got[id];
+  gset("got", Object.keys(got)); paintObjectives();
+  if (on) actAdd("obj");
+  if (on && syncPlan(G, DATA[G.slug])) paintPlan(); // a plan day whose objectives are all ticked is done
+}
 article.addEventListener("change", function(e){
   var el = e.target; if (!el.matches || !el.matches("[data-obj]")) return;
-  var id = el.getAttribute("data-obj");
-  if (el.checked) got[id] = true; else delete got[id];
-  gset("got", Object.keys(got)); paintObjectives();
-  if (el.checked) actAdd("obj");
-  if (el.checked && syncPlan(G, DATA[G.slug])) paintPlan(); // a plan day whose objectives are all ticked is done
+  setGot(el.getAttribute("data-obj"), el.checked);
 });
 $("#toc-body").addEventListener("click", function(e){
   var b = e.target.closest && e.target.closest("[data-jump]"); if (!b) return;

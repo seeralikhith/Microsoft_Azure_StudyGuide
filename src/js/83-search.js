@@ -70,7 +70,7 @@ function paintAllResults(box, index, raw){
   if (!q) return;
   if (!res.length) { box.appendChild(mk("p", "sr-none", "No matches for “" + raw.trim() + "”. Try a shorter word.")); return; }
   var shown = searchKindFilter(box, res, function(){ box.innerHTML = ""; paintAllResults(box, index, $("#search-q").value); });
-  box.appendChild(mk("p", "sr-h", shown.length + (shown.length === 1 ? " match" : " matches") + " across all guides · Enter opens the first"));
+  box.appendChild(srHead(shown.length + (shown.length === 1 ? " match" : " matches") + " across all guides"));
   // grouped by guide (Azure services last), in the order the best match of each group came
   var groups = [], by = {};
   shown.forEach(function(it){ var k = it.kind === "svc" ? "svc" : it.g.slug; if (!by[k]) { by[k] = []; groups.push(k); } by[k].push(it); });
