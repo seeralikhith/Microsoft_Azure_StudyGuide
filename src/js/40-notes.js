@@ -113,6 +113,24 @@ function buildNotes(){
   OBJ_IDS = objs.map(function(o){ return o.querySelector(".onum").textContent.trim(); });
   SHORT = {};
   objs.forEach(function(o, i){ var h = o.querySelector("h3").textContent.trim(); SHORT[OBJ_IDS[i]] = o.getAttribute("data-short") || h; });
+  notesToc();
+  objs.forEach(objFooter);
+  notesJumpBar();
+  objs.forEach(objHeading);
+  /* phones: every objective starts closed (except ones you opened before), so the page is short */
+  if (narrow.matches) {
+    var was = toSet(gget("openobj", []));
+    objs.forEach(function(o, i){ setFold(o, !was[OBJ_IDS[i]]); });
+  }
+  var td = $("#toc-details"); if (td) td.open = !narrow.matches;
+  notesSpy();
+  stackTables(article);
+  paintObjectives();
+  noteAt = Math.max(0, OBJ_IDS.indexOf(gget("last", OBJ_IDS[0])));
+  notesPaint();
+}
+/* the contents beside the notes: each area, then its objectives */
+function notesToc(){
   var toc = $("#toc-body"); toc.innerHTML = "";
   $$(".domain", article).forEach(function(dom){
     var d = dom.getAttribute("data-d"), wrap = mk("div", "toc-d"); wrap.setAttribute("data-d", d);
@@ -126,31 +144,36 @@ function buildNotes(){
     });
     wrap.appendChild(ul); toc.appendChild(wrap);
   });
-  objs.forEach(function(o, i){
-    var dom = o.closest(".domain"), d = dom.getAttribute("data-d");
-    var foot = mk("div", "ofoot"), gl = o.querySelector(".gotit"); if (gl) foot.appendChild(gl);
-    // right after reading: a few questions on this objective, before deciding to tick it
-    var nq = Math.min(3, QS.filter(function(q){ return q.s === OBJ_IDS[i]; }).length);
-    if (nq >= 2) {
-      var chk = mk("a", "btn sm ocheck", "Check yourself: " + nq + " questions"); chk.href = vHref("practice"); chk.setAttribute("data-qmode", "o" + OBJ_IDS[i]);
-      chk.setAttribute("aria-label", "Check yourself: " + nq + " questions on " + OBJ_IDS[i]);
-      foot.appendChild(chk);
-    }
-    var next = objs[i + 1];
-    if (next) {
-      var a = mk("a", "nextlink", "Next: " + objName(OBJ_IDS[i + 1]) + " →"); a.href = objHash(OBJ_IDS[i + 1]);
-      a.addEventListener("click", function(e){ e.preventDefault(); notesGoTarget(next.id); next.scrollIntoView({ behavior: smooth(), block: "start" }); });
-      foot.appendChild(a);
-    }
-    o.appendChild(foot);
-    if (!next || next.closest(".domain") !== dom) {
-      var cta = mk("div", "dcta"), row = mk("div", "row"), q, c; cta.setAttribute("data-d", d);
-      if (!next) { cta.appendChild(mk("p", null, "That's the whole outline. Ready for a full practice run?")); q = mk("a", "btn primary sm", "Start full practice"); q.href = vHref("practice"); q.setAttribute("data-qmode", "full"); }
-      else { cta.appendChild(mk("p", null, "Finished domain " + d + "? Check what stuck before moving on.")); q = mk("a", "btn primary sm", "Practise this area"); q.href = vHref("practice"); q.setAttribute("data-qmode", "d" + d); }
-      c = mk("a", "btn sm", "Flashcards for this area"); c.href = vHref("flashcards"); c.setAttribute("data-cards", d);
-      row.appendChild(q); row.appendChild(c); cta.appendChild(row); dom.appendChild(cta);
-    }
-  });
+}
+/* the end of an objective: its tick, a quick check on it and the way to the next one; after an area's last
+   objective, what to do next */
+function objFooter(o, i){
+  var dom = o.closest(".domain"), d = dom.getAttribute("data-d");
+  var foot = mk("div", "ofoot"), gl = o.querySelector(".gotit"); if (gl) foot.appendChild(gl);
+  // right after reading: a few questions on this objective, before deciding to tick it
+  var nq = Math.min(3, QS.filter(function(q){ return q.s === OBJ_IDS[i]; }).length);
+  if (nq >= 2) {
+    var chk = mk("a", "btn sm ocheck", "Check yourself: " + nq + " questions"); chk.href = vHref("practice"); chk.setAttribute("data-qmode", "o" + OBJ_IDS[i]);
+    chk.setAttribute("aria-label", "Check yourself: " + nq + " questions on " + OBJ_IDS[i]);
+    foot.appendChild(chk);
+  }
+  var next = objs[i + 1];
+  if (next) {
+    var a = mk("a", "nextlink", "Next: " + objName(OBJ_IDS[i + 1]) + " →"); a.href = objHash(OBJ_IDS[i + 1]);
+    a.addEventListener("click", function(e){ e.preventDefault(); notesGoTarget(next.id); next.scrollIntoView({ behavior: smooth(), block: "start" }); });
+    foot.appendChild(a);
+  }
+  o.appendChild(foot);
+  if (!next || next.closest(".domain") !== dom) {
+    var cta = mk("div", "dcta"), row = mk("div", "row"), q, c; cta.setAttribute("data-d", d);
+    if (!next) { cta.appendChild(mk("p", null, "That's the whole outline. Ready for a full practice run?")); q = mk("a", "btn primary sm", "Start full practice"); q.href = vHref("practice"); q.setAttribute("data-qmode", "full"); }
+    else { cta.appendChild(mk("p", null, "Finished domain " + d + "? Check what stuck before moving on.")); q = mk("a", "btn primary sm", "Practise this area"); q.href = vHref("practice"); q.setAttribute("data-qmode", "d" + d); }
+    c = mk("a", "btn sm", "Flashcards for this area"); c.href = vHref("flashcards"); c.setAttribute("data-cards", d);
+    row.appendChild(q); row.appendChild(c); cta.appendChild(row); dom.appendChild(cta);
+  }
+}
+/* above the notes: jump to an objective, or fold them all */
+function notesJumpBar(){
   var jump = mk("div", "notes-jump"), sel = mk("select"), all = mk("button", "btn sm", "Collapse all"); all.type = "button"; all.id = "notes-fold-all";
   sel.setAttribute("aria-label", "Jump to an objective");
   sel.id = "notes-jump-sel";
@@ -165,23 +188,21 @@ function buildNotes(){
     objs.forEach(function(o){ setFold(o, fold); }); saveOpen();
   });
   jump.appendChild(sel); jump.appendChild(all); article.insertBefore(jump, article.firstChild);
-  objs.forEach(function(o, i){
-    var b = mk("button", "ofold"); b.type = "button"; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-label", "Show or hide objective " + OBJ_IDS[i]);
-    b.addEventListener("click", function(){ setFold(o, !o.classList.contains("folded")); saveOpen(); });
-    // the tick that drives progress and the plan is in the heading too, not only at the end of a long objective
-    var head = o.querySelector(".ohead"), h3 = head.querySelector("h3");
-    var tk = mk("label", "otick"), ti = mk("input"); ti.type = "checkbox"; ti.setAttribute("data-obj", OBJ_IDS[i]);
-    ti.setAttribute("aria-label", "I can explain this: " + OBJ_IDS[i] + " " + (h3 ? h3.textContent : "")); // the same words as the label, plus which objective
-    tk.appendChild(ti); tk.appendChild(mk("span", null, "I can explain this"));
-    head.appendChild(tk); head.appendChild(b);
-    head.addEventListener("click", function(e){ if (o.classList.contains("folded") && !e.target.closest("button, a, label, input")) { setFold(o, false); saveOpen(); } });
-  });
-  /* phones: every objective starts closed (except ones you opened before), so the page is short */
-  if (narrow.matches) {
-    var was = toSet(gget("openobj", []));
-    objs.forEach(function(o, i){ setFold(o, !was[OBJ_IDS[i]]); });
-  }
-  var td = $("#toc-details"); if (td) td.open = !narrow.matches;
+}
+/* each objective's heading: its tick (which drives progress and the plan) and its fold button */
+function objHeading(o, i){
+  var b = mk("button", "ofold"); b.type = "button"; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-label", "Show or hide objective " + OBJ_IDS[i]);
+  b.addEventListener("click", function(){ setFold(o, !o.classList.contains("folded")); saveOpen(); });
+  // the tick that drives progress and the plan is in the heading too, not only at the end of a long objective
+  var head = o.querySelector(".ohead"), h3 = head.querySelector("h3");
+  var tk = mk("label", "otick"), ti = mk("input"); ti.type = "checkbox"; ti.setAttribute("data-obj", OBJ_IDS[i]);
+  ti.setAttribute("aria-label", "I can explain this: " + OBJ_IDS[i] + " " + (h3 ? h3.textContent : "")); // the same words as the label, plus which objective
+  tk.appendChild(ti); tk.appendChild(mk("span", null, "I can explain this"));
+  head.appendChild(tk); head.appendChild(b);
+  head.addEventListener("click", function(e){ if (o.classList.contains("folded") && !e.target.closest("button, a, label, input")) { setFold(o, false); saveOpen(); } });
+}
+/* the objective being read is marked in the contents as the page scrolls */
+function notesSpy(){
   if (spy) spy.disconnect();
   if ("IntersectionObserver" in window) {
     spy = new IntersectionObserver(function(entries){
@@ -192,10 +213,6 @@ function buildNotes(){
     }, { rootMargin: "-25% 0px -65% 0px" });
     objs.forEach(function(o){ spy.observe(o); });
   }
-  stackTables(article);
-  paintObjectives();
-  noteAt = Math.max(0, OBJ_IDS.indexOf(gget("last", OBJ_IDS[0])));
-  notesPaint();
 }
 function paintObjectives(){
   var n = OBJ_IDS.filter(function(id){ return got[id]; }).length;

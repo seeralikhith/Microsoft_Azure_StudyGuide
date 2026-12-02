@@ -4,14 +4,14 @@ name: Tests
 #   1. the committed site matches its sources (index.html, guides/, sw.js are built from src/), and the
 #      build's content warning (practice answers that can be guessed by their length) shows on the run
 #      as an annotation, without failing it;
-#   2. quick tests, on Linux with Chrome and on Windows with Edge, each split over two machines that run
+#   2. quick tests, on Linux with Chrome and on Windows with Edge, each split over three machines that run
 #      side by side: the feature tests (navigation, study sessions and where keyboard focus goes in them,
 #      the quick check at the end of each objective, guesses and every answer afterwards, what screen
 #      readers hear, cards shown description first, one text size, calendar files (read without being
 #      saved), today's plan, mock exam time, flashcard rounds and swipe, search and its arrow keys, the
-#      cheat sheet's sections and groups, the keyboard shortcuts list, the backup reminder, the atlas) with
+#      cheat sheet's sections and groups, the keyboard shortcuts list, the backup reminder, the atlas);
 #      accessibility (contrast and names on a phone and on a dark desktop, keyboard focus never under the
-#      pinned bars, Windows high contrast) and the offline copy; and the layout audit on five screens, one
+#      pinned bars, Windows high contrast) with the offline copy; and the layout audit on five screens, one
 #      of them a real phone window height. Afterwards, no test browser may be left running.
 # Every Monday, and on demand: the full layout audit on all 138 screens, in three parts at once.
 # A push that changes only Markdown files (READMEs) runs nothing.
@@ -77,16 +77,21 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        part: [features, screens]
+        part: [features, accessibility and offline, five screens]
         include:
           - os: ubuntu-latest
             name: Linux, Chrome
           - os: windows-latest
             name: Windows, Edge
           - part: features
-            args: --features
-          - part: screens
+            args: --only features
+            slug: features
+          - part: accessibility and offline
+            args: --only accessibility,offline
+            slug: a11y
+          - part: five screens
             args: --smoke --layout --workers 3
+            slug: screens
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     defaults:
@@ -105,7 +110,8 @@ jobs:
         id: chrome
         with:
           chrome-version: stable
-          install-dependencies: true
+          # the Ubuntu image already has what Chrome needs (it ships Google Chrome): no apt install, which took 14-37 s
+          install-dependencies: false
 
       - name: Build
         run: node build.js
@@ -138,7 +144,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: quick-results-${{ runner.os }}-${{ matrix.part }}
+          name: quick-results-${{ runner.os }}-${{ matrix.slug }}
           path: |
             test-output.txt
             tests/results.jsonl
@@ -168,7 +174,8 @@ jobs:
         id: chrome
         with:
           chrome-version: stable
-          install-dependencies: true
+          # the Ubuntu image already has what Chrome needs (it ships Google Chrome): no apt install, which took 14-37 s
+          install-dependencies: false
 
       - name: Build
         run: node build.js

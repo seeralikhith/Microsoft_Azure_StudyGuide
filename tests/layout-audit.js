@@ -4,6 +4,9 @@ async (opts) => {
   const deep = !!opts.deep;
   const GUIDES = opts.guides || ['az-900', 'dp-900', 'ai-901', 'pl-300', 'dp-600', 'dp-700', 'dp-750', 'dp-300', 'dp-800'];
   const wait = ms => new Promise(r => setTimeout(r, ms));
+  // two animation frames (what the page does after a scroll or a change is done by then), but never longer than the
+  // fixed 60 ms this replaced: with several test browsers busy at once, frames can come slowly
+  const frames = () => Promise.race([new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))), wait(60)]);
   const de = document.documentElement;
   const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
   try { localStorage.clear(); } catch (e) {}
@@ -84,10 +87,10 @@ async (opts) => {
     }
     if (deep && !o.noCover) {
       smallTargets(view);
-      const settle = async y => { for (let i = 0; i < 20; i++) { scrollTo({ top: y, behavior: 'instant' }); await wait(60); if (Math.abs(scrollY - Math.min(y, de.scrollHeight - H)) < 2) break; } };
+      const settle = async y => { for (let i = 0; i < 20; i++) { scrollTo({ top: y, behavior: 'instant' }); await frames(); if (Math.abs(scrollY - Math.min(y, de.scrollHeight - H)) < 2) break; } };
       await settle(0); covered(view, 'at top', 'upper');
       await settle(de.scrollHeight); covered(view, 'at bottom', 'lower');
-      scrollTo(0, 0); await wait(20);
+      scrollTo({ top: 0, behavior: 'instant' }); await frames();
     }
   };
   const header = where => {
@@ -118,7 +121,7 @@ async (opts) => {
     if (r.top < tb - 2) add(view, 'deep link lands under header', id + ' top ' + Math.round(r.top) + ' < ' + Math.round(tb));
     if (r.top > H - 40 && de.scrollTop + H < de.scrollHeight - 2) add(view, 'deep link not scrolled to', id + ' at ' + Math.round(r.top));
   };
-  const go = async (h, ms) => { location.hash = h; await wait(ms || 120); for (let i = 0; i < 30 && !$('[data-view="loading"]').hidden; i++) await wait(150); };
+  const go = async (h, ms) => { location.hash = h; await wait(ms || 120); for (let i = 0; i < 150 && !$('[data-view="loading"]').hidden; i++) await wait(30); await frames(); };
   const pickAnswer = n => {
     const ins = $$('#qz-opts input'); if (!ins.length) return false;
     const a = ins[n % ins.length]; a.checked = true; a.dispatchEvent(new Event('change', { bubbles: true }));
@@ -141,15 +144,15 @@ async (opts) => {
     const rf = window.fetch;
     window.fetch = function (u) { return String(u).indexOf('dp-800') >= 0 ? Promise.reject(new TypeError('offline test')) : rf.apply(this, arguments); };
     location.hash = 'dp-800'; await wait(300);
-    for (let i = 0; i < 20 && $('#ld-actions').hidden; i++) await wait(150);
+    for (let i = 0; i < 100 && $('#ld-actions').hidden; i++) await wait(30);
     if ($('#ld-actions').hidden) add('load-error', 'state', 'error actions never shown');
     await check('load error');
     window.fetch = rf; $('#ld-retry').click(); await wait(300);
-    for (let i = 0; i < 20 && !$('[data-view="loading"]').hidden; i++) await wait(150);
+    for (let i = 0; i < 100 && !$('[data-view="loading"]').hidden; i++) await wait(30);
   }
   for (const g of GUIDES) {
     await go(g); await check(g);
-    for (let i = 0; i < 40 && ($('#gsvc').hidden || !$('.gsv')); i++) await wait(100);
+    for (let i = 0; i < 160 && ($('#gsvc').hidden || !$('.gsv')); i++) await wait(25); await frames();
     $$('.fold-t').filter(b => b.offsetParent && b.getAttribute('aria-expanded') === 'false').forEach(b => b.click()); await wait(60); // phones: open the folded sections
     if ($('#gsvc').hidden) add(g, 'state', 'Azure services section not shown');
     else { await check(g + ' services section'); if (deep && !$('#gsvc-more').hidden) { $('#gsvc-more').click(); await wait(60); await check(g + ' services section expanded'); $('#gsvc-more').click(); } }
@@ -259,7 +262,7 @@ async (opts) => {
     await go('guides'); await check('hub with progress');
     // the back-to-top button appears two screens down a long page
     // (on phones it shows while scrolling back up)
-    await go('dp-300-notes', 250); scrollTo({ top: Math.max(2700, H * 2.8), behavior: 'instant' }); await wait(150); scrollTo({ top: Math.max(2500, H * 2.5), behavior: 'instant' }); for (let i = 0; i < 20 && $('#totop').hidden; i++) await wait(100);
+    await go('dp-300-notes', 250); scrollTo({ top: Math.max(2700, H * 2.8), behavior: 'instant' }); await wait(150); scrollTo({ top: Math.max(2500, H * 2.5), behavior: 'instant' }); for (let i = 0; i < 80 && $('#totop').hidden; i++) await wait(25); await frames();
     if ($('#totop').hidden && scrollY > H * 2) add('dp-300-notes', 'state', 'back-to-top button not shown after scrolling'); await check('notes scrolled', { noCover: true });
   }
   $('#search-open').click(); const q = $('#search-q'); q.value = 'data'; q.dispatchEvent(new Event('input')); await wait(120);
@@ -267,7 +270,7 @@ async (opts) => {
   const sb = $('.search-box').getBoundingClientRect(); if (sb.top < 0 || sb.bottom > H + 1) add('search', 'search box off screen', Math.round(sb.top) + '..' + Math.round(sb.bottom));
   if (deep) { q.value = 'qqzzxx'; q.dispatchEvent(new Event('input')); await wait(100); await check('search no results', { noCover: true }); }
   document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
-  location.hash = 'services'; for (let i = 0; i < 40 && !$('.svc'); i++) await wait(100);
+  location.hash = 'services'; for (let i = 0; i < 160 && !$('.svc'); i++) await wait(25); await frames();
   { await check('atlas filters closed'); const fb = $('#at-filter-btn'); if (fb && fb.getAttribute('aria-expanded') === 'false') fb.click(); await wait(80); }
   if (!$('.svc')) add('atlas', 'state', 'atlas cards never rendered');
   await check('atlas cards'); header('atlas');

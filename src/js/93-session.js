@@ -82,7 +82,9 @@ function paintMore(){
 /* ================= search boxes keep a placeholder that fits =================
    The long one with examples where there is room, a short one on narrow screens. */
 var PH_SHORT = { "gf-q": ["Filter guides", "Filter"], "search-q": ["Search"], "at-q": ["Search services", "Search"], "cs-filter": ["Filter"] }, phCanvas = null, phTimer = null;
-var phRO = window.ResizeObserver ? new ResizeObserver(function(){ clearTimeout(phTimer); phTimer = setTimeout(fitPlaceholders, 60); }) : null;
+// refitted in the observer itself, which runs after layout and before the next paint, so a placeholder too long
+// for its box is never drawn (changing a placeholder can't resize the box, so this can't loop)
+var phRO = window.ResizeObserver ? new ResizeObserver(function(){ fitPlaceholders(); }) : null;
 function fitPlaceholders(){
   Object.keys(PH_SHORT).forEach(function(id){
     var el = document.getElementById(id); if (!el) return;

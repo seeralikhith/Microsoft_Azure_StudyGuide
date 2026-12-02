@@ -165,6 +165,7 @@ function atBuild(){
   var sh = mk("div", "at-sheet"); sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", "Service details"); sh.tabIndex = -1;
   sw.appendChild(sh); atlasEl.appendChild(sw);
   atlasBuilt = true;
+  fitPlaceholders(); // the new search box gets a placeholder that fits it right away (and again next frame, once laid out)
   requestAnimationFrame(fitPlaceholders);
 }
 function atRender(){

@@ -4,6 +4,7 @@
 //   node tests/run.js --smoke     features + layout audit on five screens (about 7 minutes)
 //   node tests/run.js --features  features, accessibility and offline only
 //   node tests/run.js --layout    the layout audit only (with --smoke, --screens or --shard)
+//   node tests/run.js --only accessibility,offline   just the parts named (features, accessibility, offline, layout)
 //   options: --workers N (default 4); --screens <file> to audit your own list; --shard i/n to audit the i-th
 //   of n even parts of the list (the slow "deep" screens spread across them), so machines can share a full
 //   audit; BROWSER=<path to Edge or Chrome>
@@ -26,6 +27,11 @@ const workers = Math.max(1, parseInt(opt("--workers"), 10) || 4);
 const shard = /^(\d+)\/(\d+)$/.exec(opt("--shard") || "");
 if (flag("--shard") && !(shard && +shard[1] >= 1 && +shard[1] <= +shard[2])) { console.error('--shard needs a part and a count, such as "--shard 2/3"'); process.exit(1); }
 const took = (t0) => " (" + Math.round((Date.now() - t0) / 1000) + "s)";
+// which parts run: --only lists them; --features and --layout are short for the usual two halves
+const PARTS = ["features", "accessibility", "offline", "layout"];
+const only = opt("--only") ? opt("--only").split(",").map((p) => p.trim()) : flag("--layout") ? ["layout"] : flag("--features") ? PARTS.slice(0, 3) : PARTS;
+if (only.some((p) => PARTS.indexOf(p) < 0)) { console.error("--only takes a list of: " + PARTS.join(", ")); process.exit(1); }
+const want = (p) => only.indexOf(p) >= 0;
 const ROOT = path.join(__dirname, ".."), OUT = path.join(__dirname, "results.jsonl");
 const script = (name) => fs.readFileSync(path.join(__dirname, name), "utf8").replace(/^(\s*\/\/.*\r?\n)+/, "").trim().replace(/;$/, "");
 const AUDIT = script("layout-audit.js"), FEATURES = script("features.js"), A11Y = script("a11y.js");
@@ -168,12 +174,10 @@ async function layout(screens) {
   if (!fs.existsSync(path.join(ROOT, "index.html"))) throw new Error('index.html is missing: run "node build.js" first');
   const server = await serve(); BASE = "http://127.0.0.1:" + server.address().port + "/";
   let failed = 0;
-  if (!flag("--layout")) {
-    failed += await features();
-    failed += await accessibility();
-    failed += offline();
-  }
-  if (!flag("--features")) {
+  if (want("features")) failed += await features();
+  if (want("accessibility")) failed += await accessibility();
+  if (want("offline")) failed += offline();
+  if (want("layout")) {
     const list = flag("--screens") ? path.resolve(opt("--screens")) : path.join(__dirname, "screens.json");
     const all = JSON.parse(fs.readFileSync(list, "utf8"));
     const smoke = [all[1], all.find((r) => r.tag === "sweep-desktop"), all.find((r) => r.tag === "sweep-touch"), all.find((r) => r.deffont === 200), all.find((r) => r.tag === "real-iphone")].filter(Boolean);
