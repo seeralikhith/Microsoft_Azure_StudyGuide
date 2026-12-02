@@ -1,0 +1,54 @@
+name: Deployment
+
+# Runs when Vercel has built a deployment (preview or production), before it is promoted: every file the
+# offline copy saves, and sw.js, must be served by that deployment exactly as they are in the commit.
+# The result is set as the commit status "Vercel - deployed site", which Vercel's Deployment Checks
+# (Settings > Build and Deployment > Deployment Checks) can require before a production deployment gets
+# the production domain. Vercel only starts this workflow when the file is on the default branch.
+# From the Actions tab (Deployment > Run workflow) it checks any URL against main, without a status.
+on:
+  repository_dispatch:
+    types: [vercel.deployment.ready]
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Deployment URL to check
+        required: true
+        default: https://microsoft-azure-study-guide.vercel.app
+
+permissions:
+  contents: read
+  statuses: write # the commit status Vercel waits for
+
+concurrency:
+  group: deployment-${{ github.event.client_payload.url || inputs.url }}
+  cancel-in-progress: true
+
+jobs:
+  deployed:
+    name: Deployed site matches the commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # a repository_dispatch run starts on main's latest commit: check out the deployment's own commit
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.client_payload.git.sha || github.sha }}
+
+      # sets the commit status (pending now, the job's result at the end) on the deployment's commit
+      - name: Report to Vercel
+        if: github.event_name == 'repository_dispatch'
+        uses: vercel/repository-dispatch/actions/status@v1
+        with:
+          name: Vercel - deployed site
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Check the deployment
+        run: node tests/deployed.js "$DEPLOYMENT_URL"
+        env:
+          DEPLOYMENT_URL: ${{ github.event.client_payload.url || inputs.url }}
+          # only needed if Deployment Protection is on (Settings > Deployment Protection > Protection Bypass for Automation)
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}

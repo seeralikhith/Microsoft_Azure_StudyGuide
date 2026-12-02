@@ -23,6 +23,7 @@ It runs on Windows with Edge and on Linux with Chrome (both on GitHub, see below
 | `a11y.js` | Text contrast (WCAG AA) and screen-reader basics: control names, references, unique ids, heading order; keyboard focus never under the header or bottom bar (WCAG 2.2, 2.4.11); with forced colours (Windows high contrast), selected and filled states stay visible. It does not replace testing with a real screen reader |
 | `offline.js` | Offline copy: a failed download, no server, an update, a returning visitor with an older worker, a slow connection |
 | `browser.js` | Starts headless Edge or Chrome for the tests. The browser picks a free port itself, and afterwards it is closed through its own control channel and anything still using its temporary profile is ended, so no test browser is left running (on Windows, Edge can hand over to a second process) |
+| `deployed.js` | Checks a live deployment: every file of the offline copy, and `sw.js`, served with status 200, the right type and the committed bytes |
 | `report.js` | Turns a run's output and `results.jsonl` into a short Markdown report (the GitHub run summary) |
 | `layout-audit.js` | On each screen: sideways scrolling, off-screen or clipped text, tiny text, cut-off placeholders, small tap targets, covered controls, deep links, and that the next button of a quiz, mock exam or flashcard round (and the question and its verdict, once checked) is on screen without scrolling |
 | `screens.json` | Screen sizes, from 280px folding phones to 4K and wider, with touch, dark theme and enlarged text, plus real browser-window heights (the screen minus the browser's toolbars, `real-*`) |
@@ -40,7 +41,23 @@ three parts at once (`--shard`), part 1 also running the feature tests. Each run
 summary page; failed quick runs, and every full audit, keep `results.jsonl` as an artifact. A slow
 machine can raise the per-screen limit with `TEST_TIMEOUT_MS`.
 
-The workflow reports problems; it does not by itself stop a host that deploys from `main`.
+The tests workflow reports problems; on its own it does not stop a host that deploys from `main`.
+
+## Before a deployment goes live (Vercel)
+
+[.github/workflows/deployment.yml](../.github/workflows/deployment.yml) runs `deployed.js` each time
+Vercel has built a deployment, before it is promoted, and sets the commit status **Vercel - deployed site**.
+To hold a production deployment until checks pass, open the Vercel project's **Settings > Build and
+Deployment > Deployment Checks**, choose **Add Checks > GitHub**, and select:
+
+- **Vercel - deployed site**: the deployment serves exactly the committed files (seconds);
+- **Built site is up to date**: the committed site matches its sources (seconds);
+- optionally the quick tests, such as **Quick tests (Linux, Chrome, features)**, which hold the release for about three minutes.
+
+Until the checks pass, the deployment is built but the production domain keeps the previous one;
+**Force Promote** on the deployment's page skips them. If Deployment Protection is on, add the
+project's *Protection Bypass for Automation* secret to the repository as `VERCEL_AUTOMATION_BYPASS_SECRET`.
+`node tests/deployed.js <url>` checks any deployment by hand, from a checkout of the commit it was built from.
 
 Details of the last layout run are written to `tests/results.jsonl` (ignored by Git).
 A screen that times out is retried once; a busy machine can still cause an occasional timeout.
