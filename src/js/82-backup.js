@@ -65,21 +65,12 @@ function backupRestore(b){
   function close(){ panel.hidden = true; area.value = ""; }
   /* inside a viewer that provides saving (a published artifact), ask it; on the plain site use a
      download link; inside any other frame neither works, so only "Copy text" is offered */
-  var viewerSave = null, framed = window.top !== window;
-  if (window.claude && window.claude.use) window.claude.use("downloads").then(function(d){ viewerSave = d; }, function(){});
-  function canDownload(){ return !!viewerSave || !framed; }
+  function canDownload(){ return canSave(); }
   function download(text){
-    var name = "study-progress-" + new Date().toISOString().slice(0, 10) + ".json";
-    if (viewerSave) {
-      viewerSave.save({ filename: name, data: text }).then(function(){ say("Saved " + name + "."); backedUp(); }, function(e){
-        say(e && e.code === "declined" ? "Not saved. You can try again or use Copy text." : "The file couldn't be saved here: use Copy text instead.");
-      });
-      return;
-    }
-    var a = mk("a"); a.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); a.download = name;
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-    backedUp();
+    var name = "study-progress-" + new Date().toISOString().slice(0, 10) + ".json", viewer = !!fileViewer;
+    saveFile(name, text, "application/json").then(function(){ if (viewer) say("Saved " + name + "."); backedUp(); }, function(e){
+      say(e && e.code === "declined" ? "Not saved. You can try again or use Copy text." : "The file couldn't be saved here: use Copy text instead.");
+    });
   }
   $("#bk-export").addEventListener("click", function(){
     var text = backupText(), n = backupKeys().length;

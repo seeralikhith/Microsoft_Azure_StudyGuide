@@ -103,7 +103,7 @@ article{min-width:0; max-width:780px}
 .face .top{display:flex; justify-content:space-between; align-items:center; gap:10px}
 .face .hint{font-size:.78rem; color:var(--ink-2); font-family:var(--f-mono)}
 .face .term{margin:auto 0; font-family:var(--f-display); font-stretch:87.5%; font-weight:800; font-size:clamp(1.7rem,4.6vw,2.5rem); line-height:1.1; text-wrap:balance; text-align:center}
-.face .def{margin:auto 0; font-size:1.125rem; line-height:1.6; text-align:center; text-wrap:pretty}
+.face .def{ font-size:1.125rem; line-height:1.6; text-wrap:pretty}
 .face .back-term{font-family:var(--f-display); font-stretch:87.5%; font-weight:700; color:var(--ink-2); font-size:1rem}
 .fc-count{font-family:var(--f-mono); font-size:.85rem; color:var(--ink-2); font-variant-numeric:tabular-nums}
 .btn.known[aria-pressed="true"]{background:var(--good-soft); border-color:var(--good); color:var(--good)}
@@ -116,7 +116,7 @@ article{min-width:0; max-width:780px}
 .qz-count{font-family:var(--f-mono); font-size:.85rem; color:var(--ink-2); font-variant-numeric:tabular-nums}
 .qz-track{height:6px; border-radius:3px; background:var(--surface-2); overflow:hidden}
 .qz-fill{height:100%; width:0; background:var(--accent); transition:width .3s}
-.qz-card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:22px; display:flex; flex-direction:column; gap:16px}
+.qz-card{background:var(--surface); border:1px solid var(--line); border-radius:14px; display:flex; flex-direction:column; gap:16px}
 .qz-q{ font-weight:500; line-height:1.5}
 .qz-hint{font-size:.85rem; color:var(--ink-2); margin-top:-8px}
 .opts{display:flex; flex-direction:column; gap:8px}

@@ -33,9 +33,9 @@
 .lvl,.gstatus,.day .up,.spectrum em{font-size:.75rem}
 @media (max-width:25em){body:not(.hub) .brand{min-width:32px; justify-content:center}}
 @media (pointer:coarse){
-  .toc-dh button,.check-inline{min-height:40px}
+  
   .review-link{padding-block:8px}
-  .brand{min-height:36px; min-width:36px}
+  
 }
 
 /* ---------- layout that follows the text size ----------
@@ -55,7 +55,7 @@ body.hdr-stack .tabs{justify-self:stretch; margin-left:-8px; flex-wrap:wrap}
 @media (max-width:40em){
   body{padding-bottom:var(--navh, calc(68px + env(safe-area-inset-bottom,0px)))}
   .totop{bottom:calc(var(--navh, 68px) + 12px)}
-  .tab{font-size:min(.7rem, 3.4vw)}
+  
 }
 @media (max-width:22.5em){.tab{font-size:min(.66rem, 3.4vw)}}
 @media (max-width:21.25em){.tab{font-size:min(.64rem, 3.65vw)}}

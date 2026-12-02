@@ -12,7 +12,8 @@
 <meta name="theme-color" content="#111C26" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"></noscript>
 <style>
 :root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 body{margin:0}
@@ -103,7 +104,6 @@ strong{font-weight:600}
 .dtag{display:inline-flex; align-items:center; gap:6px; font-family:var(--f-mono); font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:var(--dc); font-weight:500}
 .dtag::before{content:""; width:8px; height:8px; border-radius:2px; background:var(--dc)}
 .view{padding-block:32px 72px}
-.meter{display:flex; flex-direction:column; gap:6px; max-width:420px}
 .meter-track{height:8px; border-radius:4px; background:var(--surface-2); overflow:hidden}
 .meter-fill{height:100%; width:0; background:var(--accent); border-radius:4px; transition:width .3s}
 .panel{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px}
@@ -204,7 +204,7 @@ article{min-width:0; max-width:780px}
 .face .top{display:flex; justify-content:space-between; align-items:center; gap:10px}
 .face .hint{font-size:.78rem; color:var(--ink-2); font-family:var(--f-mono)}
 .face .term{margin:auto 0; font-family:var(--f-display); font-stretch:87.5%; font-weight:800; font-size:clamp(1.7rem,4.6vw,2.5rem); line-height:1.1; text-wrap:balance; text-align:center}
-.face .def{margin:auto 0; font-size:1.125rem; line-height:1.6; text-align:center; text-wrap:pretty}
+.face .def{ font-size:1.125rem; line-height:1.6; text-wrap:pretty}
 .face .back-term{font-family:var(--f-display); font-stretch:87.5%; font-weight:700; color:var(--ink-2); font-size:1rem}
 .fc-count{font-family:var(--f-mono); font-size:.85rem; color:var(--ink-2); font-variant-numeric:tabular-nums}
 .btn.known[aria-pressed="true"]{background:var(--good-soft); border-color:var(--good); color:var(--good)}
@@ -215,7 +215,7 @@ article{min-width:0; max-width:780px}
 .qz-count{font-family:var(--f-mono); font-size:.85rem; color:var(--ink-2); font-variant-numeric:tabular-nums}
 .qz-track{height:6px; border-radius:3px; background:var(--surface-2); overflow:hidden}
 .qz-fill{height:100%; width:0; background:var(--accent); transition:width .3s}
-.qz-card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:22px; display:flex; flex-direction:column; gap:16px}
+.qz-card{background:var(--surface); border:1px solid var(--line); border-radius:14px; display:flex; flex-direction:column; gap:16px}
 .qz-q{ font-weight:500; line-height:1.5}
 .qz-hint{font-size:.85rem; color:var(--ink-2); margin-top:-8px}
 .opts{display:flex; flex-direction:column; gap:8px}
@@ -290,7 +290,7 @@ kbd{font-family:var(--f-mono); font-size:.75rem; border:1px solid var(--line); b
 @media (hover:none){.keyhint{display:none}}
 .home-top{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:32px; align-items:stretch; margin-bottom:28px}
 @media (max-width:56.25em){.home-top{grid-template-columns:1fr; gap:22px}}
-.home-intro{display:flex; flex-direction:column; gap:14px; justify-content:center}
+.home-intro{display:flex; flex-direction:column; gap:14px;}
 .next{display:flex; flex-direction:column; gap:10px; border:2px solid var(--accent); background:var(--accent-soft); border-radius:14px; padding:20px 22px; justify-content:center}
 .next-eyebrow{color:var(--accent)}
 .next p{color:var(--ink-2)}
@@ -339,7 +339,7 @@ kbd{font-family:var(--f-mono); font-size:.75rem; border:1px solid var(--line); b
 .keys ul{margin:0; padding-left:1.15rem; display:flex; flex-direction:column; gap:4px}
 article.quick .obj > :not(.ohead):not(.keys):not(.trap):not(.tip):not(.ofoot){display:none}
 article.quick .obj{gap:12px; padding-block:22px}
-.ofoot{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-top:4px}
+.ofoot{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:4px}
 .ofoot .gotit{margin-top:0}
 .nextlink{display:inline-flex; align-items:center; gap:6px; font-weight:600; font-size:.92rem; text-decoration:none; color:var(--accent); padding:8px 2px}
 .nextlink:hover{text-decoration:underline; text-underline-offset:3px}
@@ -439,11 +439,9 @@ html{font-size:calc(var(--ts, 1) * 118.75%)}
 .wrap{max-width:1480px}
 }
 @media (pointer:coarse){
-.theme button{width:38px; height:34px}
 .chip{padding:9px 14px}
 .toc li button{padding-block:9px}
 .btn{min-height:44px}
-.btn.sm{min-height:38px}
 .opt{padding:14px}
 .seg button{padding-block:10px}
 }
@@ -457,7 +455,6 @@ html{font-size:calc(var(--ts, 1) * 118.75%)}
 body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 .view{padding-block:22px 40px}
 pre{font-size:.78rem; padding:12px 13px}
-.qz-card{padding:18px 16px}
 .face{padding:18px;}
 .next{padding:18px}
 .seg{width:100%}
@@ -472,7 +469,6 @@ pre{font-size:.78rem; padding:12px 13px}
 }
 @media (max-height:32.5em) and (min-width:40.0625em){
 .topbar{position:static}
-.face{min-height:190px}
 .search{padding-top:12px}
 }
 @media (max-width:41.25em){
@@ -634,9 +630,7 @@ html{font-size:calc(var(--ts, 1) * 137.5%)}
 .lvl,.gstatus,.day .up,.spectrum em{font-size:.75rem}
 @media (max-width:25em){body:not(.hub) .brand{min-width:32px; justify-content:center}}
 @media (pointer:coarse){
-.toc-dh button,.check-inline{min-height:40px}
 .review-link{padding-block:8px}
-.brand{min-height:36px; min-width:36px}
 }
 .obj{scroll-margin-top:18px}
 .dhead{scroll-margin-top:26px}
@@ -650,7 +644,6 @@ body.hdr-stack .tabs{justify-self:stretch; margin-left:-8px; flex-wrap:wrap}
 @media (max-width:40em){
 body{padding-bottom:var(--navh, calc(68px + env(safe-area-inset-bottom,0px)))}
 .totop{bottom:calc(var(--navh, 68px) + 12px)}
-.tab{font-size:min(.7rem, 3.4vw)}
 }
 @media (max-width:22.5em){.tab{font-size:min(.66rem, 3.4vw)}}
 @media (max-width:21.25em){.tab{font-size:min(.64rem, 3.65vw)}}
@@ -780,7 +773,6 @@ body{padding-bottom:var(--navh, calc(68px + env(safe-area-inset-bottom,0px)))}
 .mp-go{font-size:1.4rem; color:var(--accent)}
 @media (max-width:40em){
 .tabs{grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(0, 1fr)}
-body.has-memory .tab{font-size:min(.66rem, 3.3vw)}
 }
 @media (max-width:21.25em){body.has-memory .tab{font-size:min(.64rem, 3.6vw)}}
 .atlas-promo{display:grid; grid-template-columns:auto minmax(0, 1fr) auto; align-items:center; gap:18px; margin:0 0 40px; padding:20px 22px; border-radius:16px; border:1px solid var(--line); background:linear-gradient(110deg, var(--accent-soft), var(--surface) 70%); color:var(--ink); text-decoration:none}
@@ -997,8 +989,6 @@ summary.sn::marker{content:""}
 @media (max-width:34em){.sn-pop{grid-template-columns:minmax(0, 1fr)}}
 @media (min-width:40.01em){body.hub .topbar .wrap{grid-template-columns:auto minmax(0, 1fr) auto; grid-template-areas:"brand tabs search"; min-height:60px; padding-block:6px}}
 @media (max-width:40em){
-body.hub .topbar .wrap{grid-template-areas:"brand search" "tabs tabs"; row-gap:6px}
-body.hub .sitenav{justify-self:stretch; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:4px}
 .sn{padding:7px 6px; font-size:.86rem; gap:6px; min-width:0; white-space:normal; text-align:center}
 }
 .sprog{position:fixed; top:0; left:0; right:0; height:3px; z-index:40; pointer-events:none; overflow:hidden; opacity:0; transition:opacity .2s}
@@ -1165,7 +1155,7 @@ main [tabindex="-1"]:focus{outline:none}
 .search-scope{padding:8px 14px 0}
 .search-scope:empty{display:none}
 .due{display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; padding:14px 18px; margin-bottom:16px; border:1px solid var(--accent); border-radius:14px; background:var(--accent-soft)}
-.due[hidden],.backup[hidden],.bk-panel[hidden],.weak[hidden],.read-panel[hidden],.mk-confirm[hidden],#qz-mock[hidden]{display:none}
+.due[hidden],.backup[hidden],.bk-panel[hidden],.read-panel[hidden],.mk-confirm[hidden],#qz-mock[hidden]{display:none}
 .due a.chip{text-decoration:none; min-height:32px; box-sizing:border-box}
 .backup{display:flex; flex-direction:column; gap:12px; padding:18px 20px; margin-bottom:16px; border:1px solid var(--line); border-radius:14px; background:var(--surface)}
 .bk-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px}
@@ -1174,11 +1164,8 @@ main [tabindex="-1"]:focus{outline:none}
 .bk-panel{display:flex; flex-direction:column; gap:10px; min-width:0}
 .bk-panel p{margin:0}
 .bk-panel textarea{width:100%; box-sizing:border-box; resize:vertical; padding:10px; font-family:var(--f-mono); font-size:.8rem; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:10px}
-.weak ul{list-style:none; margin:0 0 40px; padding:0; display:flex; flex-direction:column; gap:10px}
-.weak li{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding:12px 16px; border:1px solid var(--line); border-left:4px solid var(--dc); border-radius:12px; background:var(--surface)}
 .wk-t{display:flex; flex-direction:column; flex:1 1 14em; min-width:0}
 .wk-t span{font-size:var(--t-small); color:var(--ink-2)}
-.wk-a{display:flex; flex-wrap:wrap; gap:8px}
 .mk-top{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px}
 .mk-clock{display:flex; align-items:baseline; gap:8px}
 .mk-clock b{font-family:var(--f-mono); font-size:1.4rem; font-variant-numeric:tabular-nums}
@@ -1380,7 +1367,7 @@ body.in-session .qz-card{gap:12px}
 .mk-nav .lg,.mk-top .lg{display:none}
 .mk-nav{gap:8px}
 .mk-nav .btn{padding-inline:12px}
-.mk-timing .seg{width:100%; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr))}
+.mk-timing .seg{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr))}
 .mk-timing .seg button{min-width:0; white-space:normal; overflow-wrap:anywhere; text-align:center}
 }
 @media (max-width:22.5em){.mk-nav .xs-hide{display:none}}
@@ -1597,7 +1584,6 @@ body.hub .sitenav .sn svg{width:18px; height:18px}
 .icon-btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 .set-ic{display:grid; place-items:center}
 .set-ic svg{width:17px; height:17px}
-@media (pointer:coarse){.icon-btn{width:40px; height:40px}}
 .set-pop{position:absolute; right:0; top:calc(100% + 8px); z-index:31; width:15rem; max-width:calc(100vw - 24px); padding:10px; background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow)}
 .set-h{font-family:var(--f-mono); font-size:var(--t-label, .75rem); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2); margin:2px 6px 8px}
 .set-pop .theme{display:flex; flex-direction:column; gap:2px; border:0; padding:0; background:none}
@@ -2012,12 +1998,11 @@ body.in-session #qz-sbar .sbar-exit{order:2}
     <div class="home-intro">
       <p class="eyebrow" id="ov-eyebrow">Exam</p>
       <h1 id="ov-title">Study Guide</h1>
-      <p class="lead" id="ov-lead">Everything the exam measures, explained in plain language. Learn a topic, lock it in with flashcards, then test yourself. Your progress saves automatically in this browser.</p>
+      <p class="lead">Everything the exam measures, explained in plain language. Learn a topic, lock it in with flashcards, then test yourself. Your progress saves automatically in this browser.</p>
     </div>
     <div class="next" aria-live="polite">
-      <span class="eyebrow next-eyebrow" id="next-eyebrow">Today's study</span>
+      <span class="eyebrow next-eyebrow">Today's study</span>
       <h2 id="next-title">Today in this guide</h2>
-      <p id="next-text" hidden></p>
       <p class="done-note" id="next-done" hidden></p>
       <ol class="plan-steps" id="next-steps"></ol>
       <p class="small muted plan-time" id="next-time"></p>
@@ -2063,10 +2048,6 @@ body.in-session #qz-sbar .sbar-exit{order:2}
   </a>
   <h2 class="sect-h">Progress by exam area</h2>
   <div class="areas" id="areas"></div>
-  <section class="weak" id="weak" hidden aria-labelledby="weak-h">
-    <h2 class="sect-h" id="weak-h">Where to focus</h2>
-    <ul id="weak-list"></ul>
-  </section>
   <button class="btn fold-t" type="button" aria-expanded="false" aria-controls="gsvc">Azure services in this exam</button>
   <section class="gsvc foldable" id="gsvc" hidden aria-labelledby="gsvc-h">
     <div class="gsvc-head"><div><h2 class="sect-h" id="gsvc-h">Azure services in this exam</h2><p class="small muted" id="gsvc-sub"></p></div><a class="btn sm" id="gsvc-all" href="#services">Open in the atlas →</a></div>
@@ -2199,7 +2180,7 @@ body.in-session #qz-sbar .sbar-exit{order:2}
         <div><b>You have an unfinished set.</b><p class="small muted" id="qz-resume-text"></p></div>
         <button class="btn primary" type="button" data-qmode="resume">Resume</button>
       </div>
-      <h3 class="mode-h" id="mode-h-practise">Practise</h3>
+      <h3 class="mode-h">Practise</h3>
       <div class="modes">
         <button class="mode primary" type="button" data-qmode="quick"><b>Quick 10</b><span>Ten random questions from every area. About 5 minutes.</span></button>
         <button class="mode" type="button" data-qmode="full"><b>Full practice</b><span id="full-text">All questions, shuffled. Your best score is saved.</span></button>
@@ -2208,7 +2189,7 @@ body.in-session #qz-sbar .sbar-exit{order:2}
         </div>
         <button class="mode" type="button" data-qmode="mistakes" id="mode-mistakes"><b>My mistakes</b><span id="mistakes-text">None yet. Questions you miss collect here so you can retry them.</span></button>
       </div>
-      <h3 class="mode-h" id="mode-h-exam">Exam simulation</h3>
+      <h3 class="mode-h">Exam simulation</h3>
       <div class="modes one">
         <button class="mode" type="button" id="mode-mock"><b>Mock exam</b><span id="mock-text">Timed, with questions weighted like the exam.</span></button>
       </div>
@@ -3081,9 +3062,7 @@ function notesPaint(){
   var old = $(".pager", article); if (old) old.parentNode.removeChild(old);
   if (paged) {
     article.appendChild(pager(objs.length, noteAt, "Objective", function(i){ noteAt = i; notesPaint(); keepInView(article); }));
-    var s = OBJ_IDS[noteAt];
-    $$("[data-toc-obj]").forEach(function(li){ li.classList.toggle("current", li.getAttribute("data-toc-obj") === s); });
-    gset("last", s);
+    tocCurrent(OBJ_IDS[noteAt]);
   }
 }
 /* make the objective (or domain) behind a link the visible page before scrolling to it */
@@ -3178,9 +3157,7 @@ function buildNotes(){
     spy = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
         if (!en.isIntersecting) return;
-        var s = en.target.querySelector(".onum").textContent.trim();
-        $$("[data-toc-obj]").forEach(function(li){ li.classList.toggle("current", li.getAttribute("data-toc-obj") === s); });
-        gset("last", s);
+        tocCurrent(en.target.querySelector(".onum").textContent.trim());
       });
     }, { rootMargin: "-25% 0px -65% 0px" });
     objs.forEach(function(o){ spy.observe(o); });
@@ -3206,6 +3183,11 @@ function paintObjectives(){
   $$("[data-obj]", article).forEach(function(el){ el.checked = !!got[el.getAttribute("data-obj")]; });
 }
 /* tick or untick "I can explain this" for an objective (from the notes, or after its quick check) */
+/* the objective being read: marked in the contents and remembered for next time */
+function tocCurrent(s){
+  $$("[data-toc-obj]").forEach(function(li){ li.classList.toggle("current", li.getAttribute("data-toc-obj") === s); });
+  gset("last", s);
+}
 function setGot(id, on){
   if (on) got[id] = true; else delete got[id];
   gset("got", Object.keys(got)); paintObjectives();
@@ -3274,12 +3256,7 @@ function buildChips(){
 $("#fc-filter").addEventListener("click", function(e){ var ch = e.target.closest && e.target.closest(".chip"); if (ch) fcSetDomain(parseInt(ch.getAttribute("data-fd"), 10)); });
 function fcChips(){ $$("#fc-filter .chip").forEach(function(o){ o.setAttribute("aria-pressed", parseInt(o.getAttribute("data-fd"), 10) === FC.d ? "true" : "false"); }); fcShowChip(); }
 /* on phones the filters are one scrolling row: keep the selected one in sight */
-function fcShowChip(){
-  var row = $("#fc-filter"), on = $('#fc-filter .chip[aria-pressed="true"]');
-  if (!on || row.scrollWidth <= row.clientWidth) return;
-  var left = on.getBoundingClientRect().left - row.getBoundingClientRect().left, over = left + on.offsetWidth - row.clientWidth;
-  if (left < 0) row.scrollLeft += left - 8; else if (over > 0) row.scrollLeft += over + 8;
-}
+function fcShowChip(){ rowShow($("#fc-filter"), $('#fc-filter .chip[aria-pressed="true"]')); }
 // the new round first: it shows the card choices again, so the chosen chip can be scrolled into sight
 function fcSetDomain(d){ FC.d = d; fcNewRound(); fcChips(); }
 /* the chosen set in the order rounds take it: due cards (still learning, or known and back for review),
@@ -3650,9 +3627,9 @@ function fitFeedback(fb){
   var room = below >= 3 * qLine(fb) + 16 ? below : Math.max(underFirst, 2 * line + 24); // room for the verdict and two lines, or less question
   fb.style.maxHeight = Math.round(Math.min(window.innerHeight * 0.45, room)) + "px";
 }
-window.addEventListener("resize", function(){ // turning the phone after checking
-  var fb = $("#qz-feedback"); if (current === "practice" && qzScreen === "run" && QZ && QZ.checked && !fb.hidden) fitFeedback(fb);
-});
+// fitted again when the page changes size after checking (a phone turned, or the fonts arriving)
+function refitFeedback(){ var fb = $("#qz-feedback"); if (current === "practice" && qzScreen === "run" && QZ && QZ.checked && !fb.hidden) fitFeedback(fb); }
+window.addEventListener("resize", refitFeedback);
 /* missed questions grouped by exam area, a few at a time; "wrong" and "not answered" can be separated */
 var MISS_FIRST = 5;
 function missedCard(r){
@@ -3849,18 +3826,7 @@ function buildSearchIndex(){
     IDX.push({ kind: "obj", t: OBJ_IDS[i] + " " + o.querySelector("h3").textContent, a: keys ? keys.textContent.replace(/^\s*Key points/, "").replace(/\s+/g, " ").trim() : "", s: OBJ_IDS[i], d: parseInt(o.closest(".domain").getAttribute("data-d"), 10) });
   });
 }
-function runSearch(raw){
-  var q = raw.trim().toLowerCase(); if (!q) return [];
-  var words = q.split(/\s+/), out = [];
-  IDX.forEach(function(it){
-    var t = it.t.toLowerCase(), a = it.a.toLowerCase(), sc = 0;
-    if (t === q) sc = 10; else if (t.indexOf(q) === 0) sc = 6; else if (t.indexOf(q) >= 0) sc = 4; else if (a.indexOf(q) >= 0) sc = 2;
-    else if (words.every(function(w){ return t.indexOf(w) >= 0 || a.indexOf(w) >= 0; })) sc = 1;
-    if (sc) out.push({ it: it, sc: sc - (it.kind === "obj" ? 0.5 : 0) });
-  });
-  out.sort(function(x, y){ return y.sc - x.sc; });
-  return out.slice(0, 14).map(function(o){ return o.it; });
-}
+function runSearch(raw){ return matchIndex(IDX, raw, 14, "obj"); } // within a guide, a term ranks just above an objective
 function hl(parent, text, q){
   var lower = text.toLowerCase(), i = 0;
   if (q) { for (;;) { var j = lower.indexOf(q, i); if (j < 0) break; if (j > i) parent.appendChild(document.createTextNode(text.slice(i, j))); parent.appendChild(mk("mark", null, text.slice(j, j + q.length))); i = j + q.length; } }
@@ -3880,13 +3846,15 @@ function renderSearch(){
   if (!res.length) { var none = "No matches for “" + raw.trim() + "” in " + G.code + ". Try a shorter word."; box.appendChild(mk("p", "sr-none", none)); say("search-say", none, 450); return; }
   res = searchKindFilter(box, res, renderSearch);
   box.appendChild(srHead(res.length + (res.length === 1 ? " match" : " matches") + " in " + G.code));
-  res.forEach(function(it){
-    var a = mk("a", "sr"); a.href = objHash(it.s); a.setAttribute("data-d", it.d);
-    a.appendChild(mk("em", null, it.kind === "obj" ? "Objective · " + dShort(it.d) : "Term · " + it.s + " " + dShort(it.d)));
-    var b = mk("b"); hl(b, it.t, q); a.appendChild(b);
-    var sp = mk("span"); hl(sp, it.kind === "obj" ? "Open this objective in the notes" : it.a, q); a.appendChild(sp);
-    box.appendChild(a);
-  });
+  res.forEach(function(it){ box.appendChild(srItem(objHash(it.s), it.kind === "obj" ? "Objective · " + dShort(it.d) : "Term · " + it.s + " " + dShort(it.d), it, q)); });
+}
+/* one result: where it is, its name and description with the typed words marked */
+function srItem(href, label, it, q){
+  var a = mk("a", "sr"); a.href = href; if (it.d) a.setAttribute("data-d", it.d);
+  a.appendChild(mk("em", null, label));
+  var b = mk("b"); hl(b, it.t, q); a.appendChild(b);
+  var sp = mk("span"); hl(sp, it.kind === "obj" ? "Open this objective in the notes" : it.a, q); a.appendChild(sp);
+  return a;
 }
 var lastFocus = null;
 function openSearch(){
@@ -4401,21 +4369,12 @@ function backupRestore(b){
   function close(){ panel.hidden = true; area.value = ""; }
   /* inside a viewer that provides saving (a published artifact), ask it; on the plain site use a
      download link; inside any other frame neither works, so only "Copy text" is offered */
-  var viewerSave = null, framed = window.top !== window;
-  if (window.claude && window.claude.use) window.claude.use("downloads").then(function(d){ viewerSave = d; }, function(){});
-  function canDownload(){ return !!viewerSave || !framed; }
+  function canDownload(){ return canSave(); }
   function download(text){
-    var name = "study-progress-" + new Date().toISOString().slice(0, 10) + ".json";
-    if (viewerSave) {
-      viewerSave.save({ filename: name, data: text }).then(function(){ say("Saved " + name + "."); backedUp(); }, function(e){
-        say(e && e.code === "declined" ? "Not saved. You can try again or use Copy text." : "The file couldn't be saved here: use Copy text instead.");
-      });
-      return;
-    }
-    var a = mk("a"); a.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); a.download = name;
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-    backedUp();
+    var name = "study-progress-" + new Date().toISOString().slice(0, 10) + ".json", viewer = !!fileViewer;
+    saveFile(name, text, "application/json").then(function(){ if (viewer) say("Saved " + name + "."); backedUp(); }, function(e){
+      say(e && e.code === "declined" ? "Not saved. You can try again or use Copy text." : "The file couldn't be saved here: use Copy text instead.");
+    });
   }
   $("#bk-export").addEventListener("click", function(){
     var text = backupText(), n = backupKeys().length;
@@ -4520,14 +4479,16 @@ function loadAllIndex(){
   }
   return allLoading;
 }
-function matchIndex(index, raw, limit){
+/* the matches for what was typed, best first: the whole name, its start, part of it, the description, then every word
+   somewhere; at the same score the kind named in "lower" comes after the others */
+function matchIndex(index, raw, limit, lower){
   var q = raw.trim().toLowerCase(); if (!q) return [];
   var words = q.split(/\s+/), out = [];
   index.forEach(function(it){
     var t = it.t.toLowerCase(), a = (it.a + " " + (it.former || "")).toLowerCase(), sc = 0;
     if (t === q) sc = 10; else if (t.indexOf(q) === 0) sc = 6; else if (t.indexOf(q) >= 0) sc = 4; else if (a.indexOf(q) >= 0) sc = 2;
     else if (words.every(function(w){ return t.indexOf(w) >= 0 || a.indexOf(w) >= 0; })) sc = 1;
-    if (sc) out.push({ it: it, sc: sc - (it.kind === "card" ? 0.5 : 0) });
+    if (sc) out.push({ it: it, sc: sc - (it.kind === lower ? 0.5 : 0) });
   });
   out.sort(function(x, y){ return y.sc - x.sc; });
   return out.slice(0, limit).map(function(o){ return o.it; });
@@ -4556,7 +4517,7 @@ function renderAllSearch(box, raw){
   });
 }
 function paintAllResults(box, index, raw){
-  var q = raw.trim().toLowerCase(), res = matchIndex(index, raw, 20);
+  var q = raw.trim().toLowerCase(), res = matchIndex(index, raw, 20, "card");
   if (!q) return;
   if (!res.length) { var none = "No matches for “" + raw.trim() + "”. Try a shorter word."; box.appendChild(mk("p", "sr-none", none)); say("search-say", none, 450); return; }
   var shown = searchKindFilter(box, res, function(){ box.innerHTML = ""; paintAllResults(box, index, $("#search-q").value); });
@@ -4569,13 +4530,8 @@ function paintAllResults(box, index, raw){
     var first = by[k][0];
     box.appendChild(mk("p", "sr-g", (k === "svc" ? "Azure services atlas" : first.g.code + " · " + first.g.title) + " · " + by[k].length));
     by[k].forEach(function(it){
-      var svc = it.kind === "svc", a = mk("a", "sr");
-      a.href = svc ? "#services-" + it.id : "#" + it.g.slug + "-o-" + String(it.s).replace(".", "-");
-      if (!svc) a.setAttribute("data-d", it.d);
-      a.appendChild(mk("em", null, svc ? "Azure service" : it.g.code + " · " + (it.kind === "obj" ? "Objective" : "Term")));
-      var b = mk("b"); hl(b, it.t, q); a.appendChild(b);
-      var sp = mk("span"); hl(sp, it.kind === "obj" ? "Open this objective in the notes" : it.a, q); a.appendChild(sp);
-      box.appendChild(a);
+      var svc = it.kind === "svc";
+      box.appendChild(srItem(svc ? "#services-" + it.id : "#" + it.g.slug + "-o-" + String(it.s).replace(".", "-"), svc ? "Azure service" : it.g.code + " · " + (it.kind === "obj" ? "Objective" : "Term"), it, q));
     });
   });
 }
@@ -4770,7 +4726,7 @@ function paintDueHome(){
 }
 /* weak areas on the guide overview, from the last answer to each question */
 function paintWeak(){
-  var box = $("#weak"), by = {};
+  var by = {};
   QS.forEach(function(q){
     if (!has(qlast, q.q)) return;
     var e = by[q.s] || (by[q.s] = { s: q.s, d: q.d, n: 0, miss: 0 });
@@ -4778,8 +4734,7 @@ function paintWeak(){
   });
   var weak = Object.keys(by).map(function(k){ return by[k]; }).filter(function(e){ return e.miss > 0; })
     .sort(function(a, b){ return (b.miss / b.n - a.miss / a.n) || (b.miss - a.miss); }).slice(0, 5);
-  // shown inside "Progress by exam area", under the area each objective belongs to, not as a section of its own
-  box.hidden = true;
+  // shown inside "Progress by exam area", under the area each objective belongs to
   $$(".area-focus", $("#areas")).forEach(function(x){ x.parentNode.removeChild(x); });
   weak.forEach(function(e){
     var row = $('.area[data-d="' + e.d + '"]', $("#areas")); if (!row) return;
@@ -5880,6 +5835,8 @@ function fitSheetTable(){
   if (t.scrollWidth <= tw.clientWidth + 1) tw.classList.add("sticky-ok");
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPlaceholders);
+// the fonts load without blocking the first paint, so whatever is sized by its text is fitted again when they arrive
+if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", function(){ fitPlaceholders(); fitSheetTable(); refitFeedback(); });
 
 /* ================= install as an app =================
    Where the browser offers it, a button; on iPhone and iPad, where it doesn't, the steps. */

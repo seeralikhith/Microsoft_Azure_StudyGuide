@@ -216,9 +216,9 @@ function fitFeedback(fb){
   var room = below >= 3 * qLine(fb) + 16 ? below : Math.max(underFirst, 2 * line + 24); // room for the verdict and two lines, or less question
   fb.style.maxHeight = Math.round(Math.min(window.innerHeight * 0.45, room)) + "px";
 }
-window.addEventListener("resize", function(){ // turning the phone after checking
-  var fb = $("#qz-feedback"); if (current === "practice" && qzScreen === "run" && QZ && QZ.checked && !fb.hidden) fitFeedback(fb);
-});
+// fitted again when the page changes size after checking (a phone turned, or the fonts arriving)
+function refitFeedback(){ var fb = $("#qz-feedback"); if (current === "practice" && qzScreen === "run" && QZ && QZ.checked && !fb.hidden) fitFeedback(fb); }
+window.addEventListener("resize", refitFeedback);
 /* missed questions grouped by exam area, a few at a time; "wrong" and "not answered" can be separated */
 var MISS_FIRST = 5;
 function missedCard(r){

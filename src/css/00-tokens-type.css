@@ -97,7 +97,6 @@ strong{font-weight:600}
 /* views */
 .view{padding-block:32px 72px}
 
-.meter{display:flex; flex-direction:column; gap:6px; max-width:420px}
 .meter-track{height:8px; border-radius:4px; background:var(--surface-2); overflow:hidden}
 .meter-fill{height:100%; width:0; background:var(--accent); border-radius:4px; transition:width .3s}
 .panel{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px}

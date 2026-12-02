@@ -92,9 +92,7 @@ function notesPaint(){
   var old = $(".pager", article); if (old) old.parentNode.removeChild(old);
   if (paged) {
     article.appendChild(pager(objs.length, noteAt, "Objective", function(i){ noteAt = i; notesPaint(); keepInView(article); }));
-    var s = OBJ_IDS[noteAt];
-    $$("[data-toc-obj]").forEach(function(li){ li.classList.toggle("current", li.getAttribute("data-toc-obj") === s); });
-    gset("last", s);
+    tocCurrent(OBJ_IDS[noteAt]);
   }
 }
 /* make the objective (or domain) behind a link the visible page before scrolling to it */
@@ -189,9 +187,7 @@ function buildNotes(){
     spy = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
         if (!en.isIntersecting) return;
-        var s = en.target.querySelector(".onum").textContent.trim();
-        $$("[data-toc-obj]").forEach(function(li){ li.classList.toggle("current", li.getAttribute("data-toc-obj") === s); });
-        gset("last", s);
+        tocCurrent(en.target.querySelector(".onum").textContent.trim());
       });
     }, { rootMargin: "-25% 0px -65% 0px" });
     objs.forEach(function(o){ spy.observe(o); });
@@ -217,6 +213,11 @@ function paintObjectives(){
   $$("[data-obj]", article).forEach(function(el){ el.checked = !!got[el.getAttribute("data-obj")]; });
 }
 /* tick or untick "I can explain this" for an objective (from the notes, or after its quick check) */
+/* the objective being read: marked in the contents and remembered for next time */
+function tocCurrent(s){
+  $$("[data-toc-obj]").forEach(function(li){ li.classList.toggle("current", li.getAttribute("data-toc-obj") === s); });
+  gset("last", s);
+}
 function setGot(id, on){
   if (on) got[id] = true; else delete got[id];
   gset("got", Object.keys(got)); paintObjectives();

@@ -2,7 +2,7 @@
 .search-scope{padding:8px 14px 0}
 .search-scope:empty{display:none}
 .due{display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; padding:14px 18px; margin-bottom:16px; border:1px solid var(--accent); border-radius:14px; background:var(--accent-soft)}
-.due[hidden],.backup[hidden],.bk-panel[hidden],.weak[hidden],.read-panel[hidden],.mk-confirm[hidden],#qz-mock[hidden]{display:none}
+.due[hidden],.backup[hidden],.bk-panel[hidden],.read-panel[hidden],.mk-confirm[hidden],#qz-mock[hidden]{display:none}
 .due a.chip{text-decoration:none; min-height:32px; box-sizing:border-box}
 .backup{display:flex; flex-direction:column; gap:12px; padding:18px 20px; margin-bottom:16px; border:1px solid var(--line); border-radius:14px; background:var(--surface)}
 .bk-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px}
@@ -11,11 +11,8 @@
 .bk-panel{display:flex; flex-direction:column; gap:10px; min-width:0}
 .bk-panel p{margin:0}
 .bk-panel textarea{width:100%; box-sizing:border-box; resize:vertical; padding:10px; font-family:var(--f-mono); font-size:.8rem; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:10px}
-.weak ul{list-style:none; margin:0 0 40px; padding:0; display:flex; flex-direction:column; gap:10px}
-.weak li{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding:12px 16px; border:1px solid var(--line); border-left:4px solid var(--dc); border-radius:12px; background:var(--surface)}
 .wk-t{display:flex; flex-direction:column; flex:1 1 14em; min-width:0}
 .wk-t span{font-size:var(--t-small); color:var(--ink-2)}
-.wk-a{display:flex; flex-wrap:wrap; gap:8px}
 
 /* ---------- mock exam ---------- */
 .mk-top{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px}

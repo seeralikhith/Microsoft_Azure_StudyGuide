@@ -1,23 +1,25 @@
 name: Tests
 
-# Every push to main and every pull request:
+# Every push to main and every pull request, all jobs at once (each one builds the site itself):
 #   1. the committed site matches its sources (index.html, guides/, sw.js are built from src/), and the
 #      build's content warning (practice answers that can be guessed by their length) shows on the run
 #      as an annotation, without failing it;
-#   2. quick tests, on Linux with Chrome and on Windows with Edge: the feature tests (navigation, study
-#      sessions and where keyboard focus goes in them, the quick check at the end of each objective,
-#      guesses and every answer afterwards, what screen readers hear, cards shown description first,
-#      one text size, calendar files (read without being saved), today's plan, mock exam time,
-#      flashcard rounds and swipe, search and its arrow keys, the cheat sheet's sections and groups,
-#      the keyboard shortcuts list, the backup reminder, the atlas), accessibility (contrast and names
-#      on a phone and on a dark desktop, keyboard focus never under the pinned bars, Windows high
-#      contrast), the offline copy, and the layout audit on five screens, one of them a real phone
-#      window height. Afterwards, no test browser may be left running.
-# Every Monday, and on demand: the full layout audit on all 138 screens.
+#   2. quick tests, on Linux with Chrome and on Windows with Edge, each split over two machines that run
+#      side by side: the feature tests (navigation, study sessions and where keyboard focus goes in them,
+#      the quick check at the end of each objective, guesses and every answer afterwards, what screen
+#      readers hear, cards shown description first, one text size, calendar files (read without being
+#      saved), today's plan, mock exam time, flashcard rounds and swipe, search and its arrow keys, the
+#      cheat sheet's sections and groups, the keyboard shortcuts list, the backup reminder, the atlas) with
+#      accessibility (contrast and names on a phone and on a dark desktop, keyboard focus never under the
+#      pinned bars, Windows high contrast) and the offline copy; and the layout audit on five screens, one
+#      of them a real phone window height. Afterwards, no test browser may be left running.
+# Every Monday, and on demand: the full layout audit on all 138 screens, in three parts at once.
+# A push that changes only Markdown files (READMEs) runs nothing.
 # Each run writes its totals and any problems to the run's summary page.
 on:
   push:
     branches: [main]
+    paths-ignore: ["**.md"]
   pull_request:
   schedule:
     - cron: "30 3 * * 1" # Mondays, 03:30 UTC
@@ -69,19 +71,24 @@ jobs:
           fi
 
   quick:
-    name: Quick tests (${{ matrix.name }})
-    needs: site
+    name: Quick tests (${{ matrix.name }}, ${{ matrix.part }})
     if: github.event_name == 'push' || github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.full)
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-latest, windows-latest]
+        part: [features, screens]
         include:
-          - name: Linux, Chrome
-            os: ubuntu-latest
-          - name: Windows, Edge
-            os: windows-latest
+          - os: ubuntu-latest
+            name: Linux, Chrome
+          - os: windows-latest
+            name: Windows, Edge
+          - part: features
+            args: --features
+          - part: screens
+            args: --smoke --layout --workers 3
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 40
+    timeout-minutes: 25
     defaults:
       run:
         shell: bash
@@ -103,10 +110,10 @@ jobs:
       - name: Build
         run: node build.js
 
-      - name: Features, accessibility, offline, five screens
+      - name: Tests (${{ matrix.part }})
         env:
           BROWSER: ${{ steps.chrome.outputs.chrome-path }}
-        run: node tests/run.js --smoke --workers 2 | tee test-output.txt
+        run: node tests/run.js ${{ matrix.args }} | tee test-output.txt
 
       - name: No test browser left behind
         if: always()
@@ -125,13 +132,13 @@ jobs:
 
       - name: Summary
         if: always()
-        run: node tests/report.js test-output.txt "Quick tests (${{ matrix.name }})" >> "$GITHUB_STEP_SUMMARY"
+        run: node tests/report.js test-output.txt "Quick tests (${{ matrix.name }}, ${{ matrix.part }})" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Keep the results
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: quick-results-${{ runner.os }}
+          name: quick-results-${{ runner.os }}-${{ matrix.part }}
           path: |
             test-output.txt
             tests/results.jsonl
@@ -139,11 +146,14 @@ jobs:
           retention-days: 14
 
   full:
-    name: Full layout audit (138 screens)
-    needs: site
+    name: Full layout audit (part ${{ matrix.part }} of 3)
     if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.full)
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 60
     defaults:
       run:
         shell: bash
@@ -163,21 +173,22 @@ jobs:
       - name: Build
         run: node build.js
 
-      - name: Features, accessibility, offline, all 138 screens
+      # each part audits a third of the 138 screens (the slow ones spread evenly); part 1 also runs the feature tests
+      - name: Layout audit, part ${{ matrix.part }} of 3
         env:
           BROWSER: ${{ steps.chrome.outputs.chrome-path }}
-        run: node tests/run.js --workers 3 | tee test-output.txt
+        run: node tests/run.js ${{ matrix.part != 1 && '--layout' || '' }} --shard ${{ matrix.part }}/3 --workers 3 | tee test-output.txt
 
       - name: Summary
         if: always()
-        run: node tests/report.js test-output.txt "Full layout audit" >> "$GITHUB_STEP_SUMMARY"
+        run: node tests/report.js test-output.txt "Full layout audit, part ${{ matrix.part }} of 3" >> "$GITHUB_STEP_SUMMARY"
 
       # kept every time: the weekly audit's per-screen results are worth a look even when it passes
       - name: Keep the results
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: full-audit-results
+          name: full-audit-results-${{ matrix.part }}
           path: |
             test-output.txt
             tests/results.jsonl

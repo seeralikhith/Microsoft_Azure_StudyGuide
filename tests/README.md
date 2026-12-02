@@ -4,8 +4,10 @@
 node build.js
 node tests/run.js --smoke      # features + five screens (one a real phone height), about 7 minutes
 node tests/run.js              # features + every screen in screens.json, about 25 minutes
-node tests/run.js --features   # features only
+node tests/run.js --features   # features, accessibility and offline only
+node tests/run.js --layout     # the layout audit only (with --smoke, --screens or --shard)
 node tests/run.js --screens f  # audit the screens listed in file f instead
+node tests/run.js --shard 2/3  # audit the 2nd of 3 even parts of the screens (machines can share a full audit)
 ```
 
 Needs Node.js 20 or later and Microsoft Edge or Google Chrome. There are no packages to install.
@@ -28,10 +30,12 @@ It runs on Windows with Edge and on Linux with Chrome (both on GitHub, see below
 
 [.github/workflows/tests.yml](../.github/workflows/tests.yml) runs on every push and pull request:
 it checks that the committed site matches the sources (and shows the build's warning about practice
-answers that can be guessed by their length as an annotation on the run, without failing it), then runs the quick tests (features,
-accessibility, offline and the five-screen layout check) on Linux with Chrome and on Windows with
-Edge, and checks that no test browser is left running. The full 138-screen audit runs every Monday,
-or from the Actions tab (**Tests → Run workflow**). Each run writes its totals and any problems to its
+answers that can be guessed by their length as an annotation on the run, without failing it), and, at the same time, the quick tests on Linux with Chrome and on Windows with Edge. Each platform's
+quick tests run on two machines side by side (features, accessibility and offline on one; the
+five-screen layout check on the other), so a run takes about as long as the slower half, and each
+checks that no test browser is left running. A push that changes only Markdown files runs nothing.
+The full 138-screen audit runs every Monday, or from the Actions tab (**Tests → Run workflow**), in
+three parts at once (`--shard`), part 1 also running the feature tests. Each run writes its totals and any problems to its
 summary page; failed quick runs, and every full audit, keep `results.jsonl` as an artifact. A slow
 machine can raise the per-screen limit with `TEST_TIMEOUT_MS`.
 

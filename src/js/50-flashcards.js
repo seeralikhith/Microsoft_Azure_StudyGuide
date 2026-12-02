@@ -40,12 +40,7 @@ function buildChips(){
 $("#fc-filter").addEventListener("click", function(e){ var ch = e.target.closest && e.target.closest(".chip"); if (ch) fcSetDomain(parseInt(ch.getAttribute("data-fd"), 10)); });
 function fcChips(){ $$("#fc-filter .chip").forEach(function(o){ o.setAttribute("aria-pressed", parseInt(o.getAttribute("data-fd"), 10) === FC.d ? "true" : "false"); }); fcShowChip(); }
 /* on phones the filters are one scrolling row: keep the selected one in sight */
-function fcShowChip(){
-  var row = $("#fc-filter"), on = $('#fc-filter .chip[aria-pressed="true"]');
-  if (!on || row.scrollWidth <= row.clientWidth) return;
-  var left = on.getBoundingClientRect().left - row.getBoundingClientRect().left, over = left + on.offsetWidth - row.clientWidth;
-  if (left < 0) row.scrollLeft += left - 8; else if (over > 0) row.scrollLeft += over + 8;
-}
+function fcShowChip(){ rowShow($("#fc-filter"), $('#fc-filter .chip[aria-pressed="true"]')); }
 // the new round first: it shows the card choices again, so the chosen chip can be scrolled into sight
 function fcSetDomain(d){ FC.d = d; fcNewRound(); fcChips(); }
 /* the chosen set in the order rounds take it: due cards (still learning, or known and back for review),

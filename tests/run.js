@@ -1,9 +1,12 @@
 // Tests for the built site. Needs only Node.js and Microsoft Edge or Google Chrome.
 //
-//   node tests/run.js             features + layout audit on every screen in screens.json (about 15 minutes)
-//   node tests/run.js --smoke     features + layout audit on five screens (about 4 minutes)
+//   node tests/run.js             features + layout audit on every screen in screens.json (about 25 minutes)
+//   node tests/run.js --smoke     features + layout audit on five screens (about 7 minutes)
 //   node tests/run.js --features  features, accessibility and offline only
-//   options: --workers N (default 4); --screens <file> to audit your own list; BROWSER=<path to Edge or Chrome>
+//   node tests/run.js --layout    the layout audit only (with --smoke, --screens or --shard)
+//   options: --workers N (default 4); --screens <file> to audit your own list; --shard i/n to audit the i-th
+//   of n even parts of the list (the slow "deep" screens spread across them), so machines can share a full
+//   audit; BROWSER=<path to Edge or Chrome>
 //
 // Run "node build.js" first: the tests load index.html and guides/ from the repository root.
 const { spawnSync } = require("child_process");
@@ -18,8 +21,11 @@ if (typeof WebSocket === "undefined") {
 
 const { sleep, openTab, withBrowser, TYPES } = require("./browser.js");
 
-const args = process.argv.slice(2), flag = (f) => args.includes(f);
-const workers = Math.max(1, (flag("--workers") && parseInt(args[args.indexOf("--workers") + 1], 10)) || 4);
+const args = process.argv.slice(2), flag = (f) => args.includes(f), opt = (f) => (flag(f) ? args[args.indexOf(f) + 1] : null);
+const workers = Math.max(1, parseInt(opt("--workers"), 10) || 4);
+const shard = /^(\d+)\/(\d+)$/.exec(opt("--shard") || "");
+if (flag("--shard") && !(shard && +shard[1] >= 1 && +shard[1] <= +shard[2])) { console.error('--shard needs a part and a count, such as "--shard 2/3"'); process.exit(1); }
+const took = (t0) => " (" + Math.round((Date.now() - t0) / 1000) + "s)";
 const ROOT = path.join(__dirname, ".."), OUT = path.join(__dirname, "results.jsonl");
 const script = (name) => fs.readFileSync(path.join(__dirname, name), "utf8").replace(/^(\s*\/\/.*\r?\n)+/, "").trim().replace(/;$/, "");
 const AUDIT = script("layout-audit.js"), FEATURES = script("features.js"), A11Y = script("a11y.js");
@@ -81,24 +87,27 @@ async function runOne(port, ua, run, source) {
 }
 
 async function features() {
-  const out = await withBrowser(0, (port, ua) => runOne(port, ua, { w: 1280, h: 800 }, FEATURES));
+  const t0 = Date.now(), out = await withBrowser(0, (port, ua) => runOne(port, ua, { w: 1280, h: 800 }, FEATURES));
   const problems = out.failures.concat(out.jsErrors);
-  console.log("features: " + out.checks + " checks, " + problems.length + " failed");
+  console.log("features: " + out.checks + " checks, " + problems.length + " failed" + took(t0));
   problems.forEach((p) => console.log("  " + p));
   return problems.length;
 }
 
 // contrast, screen-reader basics and focus, on a phone in light mode and a desktop in dark mode;
-// then selected states with forced colours (Windows high contrast)
+// then selected states with forced colours (Windows high contrast). One browser for the three
+// (each run has its own tab, and the script clears what it stores)
 async function accessibility() {
   let total = 0;
-  for (const run of [{ w: 390, h: 664, dsf: 2, mobile: true, scheme: "light" }, { w: 1280, h: 800, scheme: "dark" }, { w: 1280, h: 800, scheme: "light", forced: true }]) {
-    const out = await withBrowser(0, (port, ua) => runOne(port, ua, run, A11Y));
-    const problems = out.failures.concat(out.jsErrors);
-    console.log("accessibility " + (run.forced ? "high contrast" : run.scheme) + " " + run.w + "px: " + out.checks + " checks, " + problems.length + " failed");
-    problems.forEach((p) => console.log("  " + p));
-    total += problems.length;
-  }
+  await withBrowser(0, async (port, ua) => {
+    for (const run of [{ w: 390, h: 664, dsf: 2, mobile: true, scheme: "light" }, { w: 1280, h: 800, scheme: "dark" }, { w: 1280, h: 800, scheme: "light", forced: true }]) {
+      const t0 = Date.now(), out = await runOne(port, ua, run, A11Y);
+      const problems = out.failures.concat(out.jsErrors);
+      console.log("accessibility " + (run.forced ? "high contrast" : run.scheme) + " " + run.w + "px: " + out.checks + " checks, " + problems.length + " failed" + took(t0));
+      problems.forEach((p) => console.log("  " + p));
+      total += problems.length;
+    }
+  });
   return total;
 }
 
@@ -158,14 +167,23 @@ async function layout(screens) {
 (async () => {
   if (!fs.existsSync(path.join(ROOT, "index.html"))) throw new Error('index.html is missing: run "node build.js" first');
   const server = await serve(); BASE = "http://127.0.0.1:" + server.address().port + "/";
-  let failed = await features();
-  failed += await accessibility();
-  failed += offline();
+  let failed = 0;
+  if (!flag("--layout")) {
+    failed += await features();
+    failed += await accessibility();
+    failed += offline();
+  }
   if (!flag("--features")) {
-    const list = flag("--screens") ? path.resolve(args[args.indexOf("--screens") + 1]) : path.join(__dirname, "screens.json");
+    const list = flag("--screens") ? path.resolve(opt("--screens")) : path.join(__dirname, "screens.json");
     const all = JSON.parse(fs.readFileSync(list, "utf8"));
     const smoke = [all[1], all.find((r) => r.tag === "sweep-desktop"), all.find((r) => r.tag === "sweep-touch"), all.find((r) => r.deffont === 200), all.find((r) => r.tag === "real-iphone")].filter(Boolean);
-    failed += await layout(flag("--smoke") ? smoke : all);
+    let screens = flag("--smoke") ? smoke : all;
+    if (shard) { // every n-th screen, the slow "deep" ones first, so each part takes about as long
+      const i = +shard[1], n = +shard[2];
+      screens = screens.map((s, k) => [s, k]).sort((a, b) => (b[0].deep ? 1 : 0) - (a[0].deep ? 1 : 0) || a[1] - b[1]).filter((_, k) => k % n === i - 1).map((x) => x[0]);
+      console.log("layout part " + i + " of " + n + ": " + screens.length + " screens");
+    }
+    failed += await layout(screens);
   }
   server.close();
   console.log(failed ? "\nFAILED" : "\nPASSED");

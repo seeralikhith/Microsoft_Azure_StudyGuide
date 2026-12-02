@@ -30,14 +30,16 @@ function loadAllIndex(){
   }
   return allLoading;
 }
-function matchIndex(index, raw, limit){
+/* the matches for what was typed, best first: the whole name, its start, part of it, the description, then every word
+   somewhere; at the same score the kind named in "lower" comes after the others */
+function matchIndex(index, raw, limit, lower){
   var q = raw.trim().toLowerCase(); if (!q) return [];
   var words = q.split(/\s+/), out = [];
   index.forEach(function(it){
     var t = it.t.toLowerCase(), a = (it.a + " " + (it.former || "")).toLowerCase(), sc = 0;
     if (t === q) sc = 10; else if (t.indexOf(q) === 0) sc = 6; else if (t.indexOf(q) >= 0) sc = 4; else if (a.indexOf(q) >= 0) sc = 2;
     else if (words.every(function(w){ return t.indexOf(w) >= 0 || a.indexOf(w) >= 0; })) sc = 1;
-    if (sc) out.push({ it: it, sc: sc - (it.kind === "card" ? 0.5 : 0) });
+    if (sc) out.push({ it: it, sc: sc - (it.kind === lower ? 0.5 : 0) });
   });
   out.sort(function(x, y){ return y.sc - x.sc; });
   return out.slice(0, limit).map(function(o){ return o.it; });
@@ -66,7 +68,7 @@ function renderAllSearch(box, raw){
   });
 }
 function paintAllResults(box, index, raw){
-  var q = raw.trim().toLowerCase(), res = matchIndex(index, raw, 20);
+  var q = raw.trim().toLowerCase(), res = matchIndex(index, raw, 20, "card");
   if (!q) return;
   if (!res.length) { var none = "No matches for “" + raw.trim() + "”. Try a shorter word."; box.appendChild(mk("p", "sr-none", none)); say("search-say", none, 450); return; }
   var shown = searchKindFilter(box, res, function(){ box.innerHTML = ""; paintAllResults(box, index, $("#search-q").value); });
@@ -79,13 +81,8 @@ function paintAllResults(box, index, raw){
     var first = by[k][0];
     box.appendChild(mk("p", "sr-g", (k === "svc" ? "Azure services atlas" : first.g.code + " · " + first.g.title) + " · " + by[k].length));
     by[k].forEach(function(it){
-      var svc = it.kind === "svc", a = mk("a", "sr");
-      a.href = svc ? "#services-" + it.id : "#" + it.g.slug + "-o-" + String(it.s).replace(".", "-");
-      if (!svc) a.setAttribute("data-d", it.d);
-      a.appendChild(mk("em", null, svc ? "Azure service" : it.g.code + " · " + (it.kind === "obj" ? "Objective" : "Term")));
-      var b = mk("b"); hl(b, it.t, q); a.appendChild(b);
-      var sp = mk("span"); hl(sp, it.kind === "obj" ? "Open this objective in the notes" : it.a, q); a.appendChild(sp);
-      box.appendChild(a);
+      var svc = it.kind === "svc";
+      box.appendChild(srItem(svc ? "#services-" + it.id : "#" + it.g.slug + "-o-" + String(it.s).replace(".", "-"), svc ? "Azure service" : it.g.code + " · " + (it.kind === "obj" ? "Objective" : "Term"), it, q));
     });
   });
 }

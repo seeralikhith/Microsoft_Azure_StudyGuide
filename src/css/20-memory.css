@@ -118,7 +118,7 @@
 /* phone bottom bar: one column per visible tab; seven tabs need slightly smaller labels */
 @media (max-width:40em){
   .tabs{grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(0, 1fr)}
-  body.has-memory .tab{font-size:min(.66rem, 3.3vw)}
+  
 }
 @media (max-width:21.25em){body.has-memory .tab{font-size:min(.64rem, 3.6vw)}}
 

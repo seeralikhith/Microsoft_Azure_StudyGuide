@@ -201,7 +201,7 @@ async () => {
     const bank = await (await fetch("guides/dp-900.json")).json();
     localStorage.setItem("dp900:qlast", JSON.stringify({ [bank.qs[0].q]: 0 }));
     await go("dp-900", 600);
-    expect("weak areas shown inside their exam area", qa("#areas .area .area-focus").length > 0 && q("#weak").hidden, true);
+    expect("weak areas shown inside their exam area", qa("#areas .area .area-focus").length > 0 && !q("#weak"), true);
     expect("the tick is in the objective's heading too", (await go("dp-900-notes", 700), qa(".ohead .otick input[data-obj]").length), 11);
     expect("one name for the tick", q(".ohead .otick span").textContent + " | " + q(".gotit").textContent.trim(), "I can explain this | I can explain this");
     q('.ohead .otick input[data-obj="1.1"]').click(); await wait(60);

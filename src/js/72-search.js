@@ -7,18 +7,7 @@ function buildSearchIndex(){
     IDX.push({ kind: "obj", t: OBJ_IDS[i] + " " + o.querySelector("h3").textContent, a: keys ? keys.textContent.replace(/^\s*Key points/, "").replace(/\s+/g, " ").trim() : "", s: OBJ_IDS[i], d: parseInt(o.closest(".domain").getAttribute("data-d"), 10) });
   });
 }
-function runSearch(raw){
-  var q = raw.trim().toLowerCase(); if (!q) return [];
-  var words = q.split(/\s+/), out = [];
-  IDX.forEach(function(it){
-    var t = it.t.toLowerCase(), a = it.a.toLowerCase(), sc = 0;
-    if (t === q) sc = 10; else if (t.indexOf(q) === 0) sc = 6; else if (t.indexOf(q) >= 0) sc = 4; else if (a.indexOf(q) >= 0) sc = 2;
-    else if (words.every(function(w){ return t.indexOf(w) >= 0 || a.indexOf(w) >= 0; })) sc = 1;
-    if (sc) out.push({ it: it, sc: sc - (it.kind === "obj" ? 0.5 : 0) });
-  });
-  out.sort(function(x, y){ return y.sc - x.sc; });
-  return out.slice(0, 14).map(function(o){ return o.it; });
-}
+function runSearch(raw){ return matchIndex(IDX, raw, 14, "obj"); } // within a guide, a term ranks just above an objective
 function hl(parent, text, q){
   var lower = text.toLowerCase(), i = 0;
   if (q) { for (;;) { var j = lower.indexOf(q, i); if (j < 0) break; if (j > i) parent.appendChild(document.createTextNode(text.slice(i, j))); parent.appendChild(mk("mark", null, text.slice(j, j + q.length))); i = j + q.length; } }
@@ -38,13 +27,15 @@ function renderSearch(){
   if (!res.length) { var none = "No matches for “" + raw.trim() + "” in " + G.code + ". Try a shorter word."; box.appendChild(mk("p", "sr-none", none)); say("search-say", none, 450); return; }
   res = searchKindFilter(box, res, renderSearch);
   box.appendChild(srHead(res.length + (res.length === 1 ? " match" : " matches") + " in " + G.code));
-  res.forEach(function(it){
-    var a = mk("a", "sr"); a.href = objHash(it.s); a.setAttribute("data-d", it.d);
-    a.appendChild(mk("em", null, it.kind === "obj" ? "Objective · " + dShort(it.d) : "Term · " + it.s + " " + dShort(it.d)));
-    var b = mk("b"); hl(b, it.t, q); a.appendChild(b);
-    var sp = mk("span"); hl(sp, it.kind === "obj" ? "Open this objective in the notes" : it.a, q); a.appendChild(sp);
-    box.appendChild(a);
-  });
+  res.forEach(function(it){ box.appendChild(srItem(objHash(it.s), it.kind === "obj" ? "Objective · " + dShort(it.d) : "Term · " + it.s + " " + dShort(it.d), it, q)); });
+}
+/* one result: where it is, its name and description with the typed words marked */
+function srItem(href, label, it, q){
+  var a = mk("a", "sr"); a.href = href; if (it.d) a.setAttribute("data-d", it.d);
+  a.appendChild(mk("em", null, label));
+  var b = mk("b"); hl(b, it.t, q); a.appendChild(b);
+  var sp = mk("span"); hl(sp, it.kind === "obj" ? "Open this objective in the notes" : it.a, q); a.appendChild(sp);
+  return a;
 }
 var lastFocus = null;
 function openSearch(){

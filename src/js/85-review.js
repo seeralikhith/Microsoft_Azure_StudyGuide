@@ -39,7 +39,7 @@ function paintDueHome(){
 }
 /* weak areas on the guide overview, from the last answer to each question */
 function paintWeak(){
-  var box = $("#weak"), by = {};
+  var by = {};
   QS.forEach(function(q){
     if (!has(qlast, q.q)) return;
     var e = by[q.s] || (by[q.s] = { s: q.s, d: q.d, n: 0, miss: 0 });
@@ -47,8 +47,7 @@ function paintWeak(){
   });
   var weak = Object.keys(by).map(function(k){ return by[k]; }).filter(function(e){ return e.miss > 0; })
     .sort(function(a, b){ return (b.miss / b.n - a.miss / a.n) || (b.miss - a.miss); }).slice(0, 5);
-  // shown inside "Progress by exam area", under the area each objective belongs to, not as a section of its own
-  box.hidden = true;
+  // shown inside "Progress by exam area", under the area each objective belongs to
   $$(".area-focus", $("#areas")).forEach(function(x){ x.parentNode.removeChild(x); });
   weak.forEach(function(e){
     var row = $('.area[data-d="' + e.d + '"]', $("#areas")); if (!row) return;

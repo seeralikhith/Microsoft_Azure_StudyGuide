@@ -32,6 +32,7 @@ async (opts) => {
     const scrolls = de.scrollHeight > H + 2;
     for (const el of $$(INTER)) {
       if (el.closest('[hidden]')) continue;
+      if (el.disabled) continue; // can't take focus or be used (an answer locked after Check): a pinned bar over it hides nothing to act on
       if (el.checkVisibility && !el.checkVisibility()) continue; // e.g. inside a closed section: it still reports a position
       const t = target(el); const r = shown(t); if (!r) continue;
       if (r.top < 0 || r.bottom > H || r.left < 0 || r.right > de.clientWidth) continue;

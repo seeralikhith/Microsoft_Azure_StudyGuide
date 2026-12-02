@@ -58,8 +58,8 @@ summary.sn::marker{content:""}
 /* the hub has no section tabs, so its header keeps one row on tablets and two short rows on phones */
 @media (min-width:40.01em){body.hub .topbar .wrap{grid-template-columns:auto minmax(0, 1fr) auto; grid-template-areas:"brand tabs search"; min-height:60px; padding-block:6px}}
 @media (max-width:40em){
-  body.hub .topbar .wrap{grid-template-areas:"brand search" "tabs tabs"; row-gap:6px}
-  body.hub .sitenav{justify-self:stretch; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:4px}
+  
+  
   .sn{padding:7px 6px; font-size:.86rem; gap:6px; min-width:0; white-space:normal; text-align:center}
 }
 

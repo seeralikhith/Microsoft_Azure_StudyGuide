@@ -107,6 +107,8 @@ function fitSheetTable(){
   if (t.scrollWidth <= tw.clientWidth + 1) tw.classList.add("sticky-ok");
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPlaceholders);
+// the fonts load without blocking the first paint, so whatever is sized by its text is fitted again when they arrive
+if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", function(){ fitPlaceholders(); fitSheetTable(); refitFeedback(); });
 
 /* ================= install as an app =================
    Where the browser offers it, a button; on iPhone and iPad, where it doesn't, the steps. */
