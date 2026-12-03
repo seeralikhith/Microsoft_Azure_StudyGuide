@@ -46,11 +46,11 @@ The tests workflow reports problems; on its own it does not stop a host that dep
 ## Before a deployment goes live (Vercel)
 
 [.github/workflows/deployment.yml](../.github/workflows/deployment.yml) runs `deployed.js` each time
-Vercel has built a deployment, before it is promoted, and sets the commit status **Vercel - deployed site**.
+Vercel has built a deployment, before it is promoted, and sets the commit status **Vercel - microsoft-azure-study-guide: deployed-site** (in Vercel's Add Checks dialog, the check name is `deployed-site`).
 To hold a production deployment until checks pass, open the Vercel project's **Settings > Build and
 Deployment > Deployment Checks**, choose **Add Checks > GitHub**, and select:
 
-- **Vercel - deployed site**: the deployment serves exactly the committed files (seconds);
+- **deployed-site**: the deployment serves exactly the committed files (seconds);
 - **Built site is up to date**: the committed site matches its sources (seconds);
 - optionally the quick tests, such as **Quick tests (Linux, Chrome, features)**, which hold the release for about three minutes.
 

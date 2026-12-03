@@ -2,7 +2,7 @@ name: Deployment
 
 # Runs when Vercel has built a deployment (preview or production), before it is promoted: every file the
 # offline copy saves, and sw.js, must be served by that deployment exactly as they are in the commit.
-# The result is set as the commit status "Vercel - deployed site", which Vercel's Deployment Checks
+# The result is set as the commit status "Vercel - microsoft-azure-study-guide: deployed-site", which Vercel's Deployment Checks
 # (Settings > Build and Deployment > Deployment Checks) can require before a production deployment gets
 # the production domain. Vercel only starts this workflow when the file is on the default branch.
 # From the Actions tab (Deployment > Run workflow) it checks any URL against main, without a status.
@@ -40,7 +40,7 @@ jobs:
         if: github.event_name == 'repository_dispatch'
         uses: vercel/repository-dispatch/actions/status@v1
         with:
-          name: Vercel - deployed site
+          name: "Vercel - microsoft-azure-study-guide: deployed-site"
 
       - uses: actions/setup-node@v7
         with:
