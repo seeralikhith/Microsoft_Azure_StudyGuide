@@ -1625,13 +1625,27 @@ body.hub .sitenav .sn svg{width:18px; height:18px}
 body.returning .hub-hero .lead{display:none}
 body.returning .hub-hero{padding-bottom:16px}
 .chooser[hidden]{display:none}
-@media (min-width:64em) and (max-width:99.99em){.view[data-view="guides"] > .zone-today{max-width:46rem}}
 .gfilter:not(.gf-open):has(.gf-count:empty) .gf-bottom{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
-@media (min-width:100em){
-.view[data-view="guides"]:not([hidden]){display:grid; grid-template-columns:minmax(0, 26rem) minmax(0, 1fr); column-gap:40px; align-items:start}
-.view[data-view="guides"] > .hub-hero,.view[data-view="guides"] > .zone-tools,.view[data-view="guides"] > .hub-note{grid-column:1 / -1}
-.view[data-view="guides"] > .zone-today{grid-column:1}
-.view[data-view="guides"] > .zone-guides{grid-column:2}
+@media (min-width:64em), (min-width:46em) and (max-height:32.5em) and (orientation:landscape){
+.view[data-view="guides"]:not([hidden]){display:grid; grid-template-columns:minmax(0, min(24rem, 32%)) minmax(0, 1fr); grid-template-rows:auto auto 1fr; column-gap:32px; align-items:start}
+.view[data-view="guides"] > *{grid-column:1 / -1}
+.view[data-view="guides"] > .hub-hero{grid-row:1}
+.view[data-view="guides"] > .zone-today{grid-column:1; grid-row:2}
+.view[data-view="guides"] > .zone-tools{grid-column:1; grid-row:3}
+.view[data-view="guides"] > .zone-guides{grid-column:2; grid-row:2 / span 2}
+.view[data-view="guides"] > .zone-tools .tools-grid{grid-template-columns:minmax(0, 1fr)}
+}
+@media (min-width:100em){.view[data-view="guides"]:not([hidden]){grid-template-columns:minmax(0, min(26rem, 30%)) minmax(0, 1fr); column-gap:40px}}
+@media (max-height:32.5em) and (orientation:landscape) and (min-width:46em) and (max-width:63.99em){
+.view[data-view="guides"]:not([hidden]){grid-template-columns:minmax(0, 17rem) minmax(0, 1fr); column-gap:20px; padding-top:10px}
+.view[data-view="guides"] .hub-hero{padding-bottom:10px}
+.view[data-view="guides"] .hub-hero .lead.lead-short{display:none}
+main .view[data-view="guides"] .hub-hero h1{font-size:1.5rem}
+.view[data-view="guides"] .zone{gap:8px}
+.zone-today .cont{padding:12px 14px; gap:6px}
+.zone-today .cont .next-eyebrow,#g-cont-text{display:none}
+.zone-today .cont h3{font-size:1.05rem}
+.zone-guides .gfilter{padding:10px; gap:8px; margin-bottom:16px}
 }
 @media (min-width:75em){
 body.mock-on[data-page="practice"] .tool{max-width:1120px}
